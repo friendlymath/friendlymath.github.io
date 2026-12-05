@@ -1,0 +1,68 @@
+---
+titolo: "The Guardian of the Valley: the Sphinx of Paradoxes"
+descrizione: "Review challenge for logic: true and false, connectives, syllogisms, sets, Boole, contradiction and Zeno."
+macroargomento: logica-insiemi
+sottoargomento: "Logic"
+grado: 3
+regione: 4
+stanza: 8
+guardiano: true
+nomeStanza: "The Sphinx of Paradoxes"
+distrattore: barone
+prerequisiti:
+  - logica-insiemi/connettivi
+  - logica-insiemi/insiemi
+scenaStanza:
+  ambiente: fortezza
+  loci:
+    - { oggetto: trono, concetto: "The Sphinx: every answer needs a reason", ancora: "the-sphinxs-rules" }
+    - { oggetto: scacchiera, concetto: "Truth tables and sets", ancora: "the-sphinxs-rules" }
+    - { oggetto: clessidra, concetto: "The Baron of Panic facing the riddles", ancora: "errore-tipico" }
+    - { oggetto: forziere, concetto: "Knights and knaves", ancora: "esempio" }
+    - { oggetto: catapulta, concetto: "The Sphinx’s riddles", ancora: "sfida" }
+essenziale:
+  idee:
+    - 'A **proposition** is true or false, never both (non-contradiction, excluded middle).'
+    - '**and** is true only if both are; **or** needs just one; **if A then B** is false only when A is true and B is false.'
+    - '**Union** = “or”, **intersection** = “and”: to count two groups, remove the duplicates, $|A \cup B| = |A| + |B| - |A \cap B|$.'
+    - 'By contradiction: assume the opposite and look for the impossible.'
+  esempio: 'If it rains then I take my umbrella. I don’t have my umbrella: so **it isn’t raining** (if it were, I’d have it).'
+---
+
+<Scena personaggio="narratore">
+At the far end of the Valley, crouched at the door of the Tower of Infinity, a Sphinx is waiting for you. She doesn’t want to eat you: she just wants
+you to **reason**. “Every answer you give me”, she says, “must have a why. Guessing doesn’t count.”
+</Scena>
+
+## The Sphinx’s rules
+
+To get past you need every tool from the Valley:
+
+| tool | in short |
+|---|---|
+| propositions | a sentence is true or false, not both |
+| connectives | “and” needs both, “or” needs one, “if… then” only fails with true ⇒ false |
+| syllogism | draw the circles: if the conclusion can be false, the reasoning doesn’t hold |
+| sets | union and intersection, without counting twice |
+| Boole | true = 1, false = 0, “and” = product |
+| contradiction | assume the opposite and find the impossible |
+
+<Attenzione distrattore="barone">
+The Baron of Panic sees a long riddle and shouts: “It’s too complicated, impossible!”. Breathe: a logic riddle comes apart **one sentence at a time**.
+Write down what you know, try an assumption and check whether it leads to a contradiction. If you get it wrong, you can try again as often as you like.
+</Attenzione>
+
+<Esempio titolo="Worked example: knights and knaves">
+On an island **knights** always tell the truth and **knaves** always lie. Anna says: “Bruno and I are both knaves”.
+If Anna were a knight she would be telling the truth, but then she’d be a knave: **contradiction**. So Anna is a knave and her sentence is false:
+they aren’t both knaves, so Bruno is a knight.
+</Esempio>
+
+<Sfida titolo="The Sphinx challenges you!" domande={[
+  { testo: "A is true, B is false. “A and B” is…", opzioni: ["true", "false"], risposta: 1, spiegazione: "“And” is true only if both are." },
+  { testo: "A is false, B is false. “If A then B” is…", opzioni: ["true", "false"], risposta: 0, spiegazione: "With a false premise the implication is true: the promise hasn’t been broken." },
+  { testo: "All squares are rectangles. This shape is not a rectangle. So…", opzioni: ["it is not a square", "it is a square", "we can’t tell"], risposta: 0, spiegazione: "The squares circle sits inside the rectangles circle: anything outside the big one is outside the small one too." },
+  { testo: "In a class of 24, 15 can swim, 12 can ski and 5 can do both. How many can do neither?", risposta: 2, spiegazione: "At least one: 15 + 12 − 5 = 22. Neither: 24 − 22 = 2." },
+  { testo: "In Boolean algebra, what is A + B − A·B with A = 0 and B = 1?", risposta: 1, spiegazione: "0 + 1 − 0 = 1: “or” is true if at least one is." },
+  { testo: "What is 1/2 + 1/4 + 1/8 + … for ever?", risposta: 1, spiegazione: "Each piece fills half of what’s missing: the sum is exactly 1." },
+]} />

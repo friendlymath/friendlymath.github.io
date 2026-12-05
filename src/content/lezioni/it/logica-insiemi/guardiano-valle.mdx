@@ -1,0 +1,68 @@
+---
+titolo: "Il Guardiano della Valle: la Sfinge dei Paradossi"
+descrizione: "Sfida riassuntiva della logica: vero e falso, connettivi, sillogismi, insiemi, Boole, assurdo e Zenone."
+macroargomento: logica-insiemi
+sottoargomento: "Logica"
+grado: 3
+regione: 4
+stanza: 8
+guardiano: true
+nomeStanza: "La Sfinge dei Paradossi"
+distrattore: barone
+prerequisiti:
+  - logica-insiemi/connettivi
+  - logica-insiemi/insiemi
+scenaStanza:
+  ambiente: fortezza
+  loci:
+    - { oggetto: trono, concetto: "La Sfinge: ogni risposta va giustificata", ancora: "le-regole-della-sfinge" }
+    - { oggetto: scacchiera, concetto: "Tavole di verità e insiemi", ancora: "le-regole-della-sfinge" }
+    - { oggetto: clessidra, concetto: "Il Barone del Panico davanti agli enigmi", ancora: "errore-tipico" }
+    - { oggetto: forziere, concetto: "Cavalieri e furfanti", ancora: "esempio" }
+    - { oggetto: catapulta, concetto: "Gli enigmi della Sfinge", ancora: "sfida" }
+essenziale:
+  idee:
+    - 'Una **proposizione** è vera o falsa, mai tutte e due (non contraddizione, terzo escluso).'
+    - '**e** è vera solo se lo sono entrambe; **o** basta una; **se A allora B** è falsa solo con A vera e B falsa.'
+    - '**Unione** = “o”, **intersezione** = “e”: per contare due gruppi togli i doppioni, $|A \cup B| = |A| + |B| - |A \cap B|$.'
+    - 'Per assurdo: supponi il contrario e cerca la contraddizione.'
+  esempio: 'Se piove allora prendo l’ombrello. Non ho l’ombrello: allora **non piove** (se piovesse, l’avrei).'
+---
+
+<Scena personaggio="narratore">
+In fondo alla Valle, accovacciata sulla porta della Torre dell'Infinito, ti aspetta una Sfinge. Non vuole mangiarti: vuole solo
+che tu **ragioni**. «Ogni risposta che mi dai», dice, «deve avere un perché. Indovinare non vale».
+</Scena>
+
+## Le regole della Sfinge
+
+Per passare ti servono tutti gli attrezzi della Valle:
+
+| attrezzo | in breve |
+|---|---|
+| proposizioni | una frase è vera o falsa, non tutte e due |
+| connettivi | “e” vuole entrambe, “o” ne vuole una, “se… allora” cade solo con vera ⇒ falsa |
+| sillogismo | disegna i cerchi: se la conclusione può essere falsa, il ragionamento non regge |
+| insiemi | unione e intersezione, senza contare due volte |
+| Boole | vero = 1, falso = 0, “e” = prodotto |
+| assurdo | supponi il contrario e trova l’impossibile |
+
+<Attenzione distrattore="barone">
+Il Barone del Panico vede un enigma lungo e grida: «È troppo complicato, impossibile!». Respira: un enigma di logica si smonta **una frase alla volta**.
+Scrivi cosa sai, prova un'ipotesi e controlla se porta a una contraddizione. Se sbagli, puoi riprovare quante volte vuoi.
+</Attenzione>
+
+<Esempio titolo="Esempio pratico: cavalieri e furfanti">
+Su un'isola i **cavalieri** dicono sempre il vero e i **furfanti** mentono sempre. Anna dice: «Io e Bruno siamo furfanti».
+Se Anna fosse un cavaliere direbbe il vero, ma allora sarebbe un furfante: **assurdo**. Quindi Anna è una furfante e la sua frase è falsa:
+non sono furfanti entrambi, perciò Bruno è un cavaliere.
+</Esempio>
+
+<Sfida titolo="La Sfinge ti sfida!" domande={[
+  { testo: "A è vera, B è falsa. «A e B» è…", opzioni: ["vera", "falsa"], risposta: 1, spiegazione: "“E” è vera solo se lo sono entrambe." },
+  { testo: "A è falsa, B è falsa. «Se A allora B» è…", opzioni: ["vera", "falsa"], risposta: 0, spiegazione: "Con la premessa falsa l’implicazione è vera: la promessa non è stata infranta." },
+  { testo: "Tutti i quadrati sono rettangoli. Questa figura non è un rettangolo. Allora…", opzioni: ["non è un quadrato", "è un quadrato", "non si può dire"], risposta: 0, spiegazione: "Il cerchio dei quadrati sta dentro quello dei rettangoli: chi è fuori dal grande è fuori anche dal piccolo." },
+  { testo: "In una classe di 24, 15 sanno nuotare, 12 sciare e 5 entrambe le cose. Quanti non fanno nessuna delle due?", risposta: 2, spiegazione: "Almeno una: 15 + 12 − 5 = 22. Nessuna: 24 − 22 = 2." },
+  { testo: "In algebra di Boole, quanto vale A + B − A·B con A = 0 e B = 1?", risposta: 1, spiegazione: "0 + 1 − 0 = 1: “o” è vera se almeno una lo è." },
+  { testo: "Quanto fa 1/2 + 1/4 + 1/8 + … all'infinito?", risposta: 1, spiegazione: "Ogni pezzo riempie metà di ciò che manca: la somma è esattamente 1." },
+]} />
