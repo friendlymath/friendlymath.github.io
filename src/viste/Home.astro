@@ -163,11 +163,37 @@ const curiosita = (await pubblicati('curiosita', l)).slice(0, 3);
   .porta:hover .mini-gradi li:nth-child(even) { transform: translateY(-4px) rotate(6deg); }
   .giu { position: absolute; left: 50%; bottom: 1rem; transform: translateX(-50%); width: 3rem; height: 3rem; border-radius: 50%; background: var(--superficie); border: 3px solid var(--oro); display: grid; place-items: center; text-decoration: none; font-size: 1.6rem; line-height: 1; color: var(--testo); box-shadow: var(--ombra); z-index: 2; }
   @media (prefers-reduced-motion: no-preference) { .giu { animation: rimbalza 1.8s ease-in-out infinite; } @keyframes rimbalza { 50% { transform: translate(-50%, 6px); } } }
+  /* Computer: le due porte stanno per intero nella prima schermata, al centro della pagina */
+  @media (min-width: 861px) {
+    .bivio { height: calc(100svh - 67px); min-height: 600px; }
+    .insegna { padding: .8rem 16px .7rem; }
+    .nome-sito { font-size: clamp(2.2rem, 4.4vw, 4.2rem); }
+    .nome-sito::after { margin-top: .3rem; }
+    .motto { font-size: clamp(1rem, 1.3vw, 1.15rem); margin: .3rem auto .1rem; }
+    .porta { padding: 1.2rem clamp(16px, 3vw, 3rem) 2.6rem; gap: .5rem; align-items: center; text-align: center; }
+    .porta-arte { height: clamp(150px, 30svh, 330px); width: auto; max-width: 100%; display: flex; justify-content: center; }
+    .porta-arte :global(svg) { height: 100%; width: auto; max-width: 100%; }
+    .porta-testo { align-items: center; }
+    .porta h2 { font-size: clamp(2rem, 3.2vw, 3rem); }
+    .porta p { font-size: 1rem; }
+    .porta .btn { align-self: center; margin-top: .3rem; }
+    .capitoli, .mini-gradi { justify-content: center; margin: .3rem 0 !important; }
+    .giu { bottom: .6rem; width: 2.4rem; height: 2.4rem; font-size: 1.3rem; }
+  }
   @media (max-width: 860px) {
     .bivio { grid-template-columns: 1fr; }
-    .porta { min-height: 80svh; padding-top: 2rem; }
+    /* Telefono: porte compatte, così le due scelte si vedono subito una sotto l'altra */
+    .insegna { padding: .7rem 16px .6rem; }
+    .nome-sito { font-size: clamp(1.9rem, 10vw, 2.6rem); }
+    .motto { font-size: .95rem; line-height: 1.45; margin: .25rem auto 0; }
+    .porta { padding: .9rem 16px 1.1rem; gap: .35rem; align-items: center; text-align: center; }
+    .porta-arte { height: 15svh; min-height: 90px; width: auto; display: flex; justify-content: center; }
+    .porta-arte :global(svg) { height: 100%; width: auto; max-width: 100%; }
+    .porta h2 { font-size: 1.9rem; }
+    .porta p { font-size: .95rem; margin: 0; }
+    .capitoli, .mini-gradi { display: none !important; }
+    .porta .btn { align-self: center; }
     .porta.libro { border-right: 0; border-bottom: 3px solid var(--oro); }
-    .porta.cammino { padding-top: 3rem; }
     .giu { display: none; }
   }
 

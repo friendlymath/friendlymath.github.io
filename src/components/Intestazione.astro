@@ -29,7 +29,7 @@ const verso = altraLingua(Astro.url);
     </nav>
     <div class="azioni">
       <details class="mappa-sito">
-        <summary aria-label={t('Mappa del sito', 'Site map')}><span aria-hidden="true" class="ico">🗺️</span><span class="testo-mappa"> {t('Mappa del sito', 'Site map')}</span><span class="hamb" aria-hidden="true">☰</span></summary>
+        <summary aria-label={t('Mappa del sito', 'Site map')} title={t('Mappa del sito', 'Site map')}><span aria-hidden="true" class="ico">🗺️</span><span class="testo-mappa"> {t('Mappa del sito', 'Site map')}</span><span class="hamb" aria-hidden="true">☰</span></summary>
         <div class="pannello-mappa" role="navigation" aria-label={t('Mappa del sito', 'Site map')}>
           <p class="tema-menu"><button type="button" class="btn vuoto" data-tema>🌓 {t('Tema chiaro/scuro', 'Light/dark theme')}</button></p>
           {SEZIONI.map((s) => (
@@ -146,7 +146,7 @@ const verso = altraLingua(Astro.url);
   .gruppo a { display: block; padding: .35rem .5rem; border-radius: 10px; text-decoration: none; color: var(--testo); }
   .gruppo a span { display: block; font-size: .8rem; color: var(--testo-tenue); }
   .gruppo a:hover, .gruppo a[aria-current] { background: var(--fiducia-chiaro); color: var(--fiducia); }
-  @media (max-width: 1399px) { .testo-mappa { display: none; } }
+  .testo-mappa { display: none; }
   @media (max-width: 640px) {
     .pannello-mappa { grid-template-columns: 1fr; position: fixed; left: 16px; right: 16px; width: auto; top: 72px; max-height: calc(100svh - 90px); overflow-y: auto; }
     .ico { display: none; } .hamb { display: inline; }
