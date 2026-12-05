@@ -1,0 +1,57 @@
+---
+titolo: "Mean, mode and median: summing up data in one number"
+descrizione: "Three different ways of saying “the typical value”, and why the mean is sometimes misleading."
+macroargomento: probabilita-statistica
+sottoargomento: "Statistics"
+grado: 1
+ispirazione:
+  - "https://www.youmath.it"
+essenziale:
+  idee:
+    - '**Mean**: add up all the values and divide by how many there are.'
+    - '**Median**: put the values in order and take the one **in the middle** (with an even number of values, the mean of the two middle ones).'
+    - '**Mode**: the value that appears **most often**.'
+    - 'A value very different from the others shifts the mean, not the median.'
+  esempio: 'Marks $6, 7, 7, 8, 10$: mean $= 38 \div 5 = 7.6$, median $= 7$, mode $= 7$.'
+---
+
+## The mean
+
+In your last five tests you got **6, 7, 7, 8, 10**. The (arithmetic) **mean** is worked out by adding up and dividing by the number of values:
+
+$$
+\bar{x} = \frac{6 + 7 + 7 + 8 + 10}{5} = \frac{38}{5} = 7.6
+$$
+
+It’s as if all the marks had been “levelled out” to the same value.
+
+## The median
+
+Put the data **in order** and take the **middle** value. In $6, 7, \mathbf{7}, 8, 10$ the median is **7**.
+If there is an even number of values, the median is the mean of the two middle ones: in $2, 4, 6, 8$ it’s $\dfrac{4 + 6}{2} = 5$.
+
+## The mode
+
+It’s the value that appears **most often**. In the marks above the mode is **7**. The mode works with non-numerical data too: the class’s favourite colour, the best-selling size.
+
+<Esempio titolo="Worked example: the “average” salary">
+In a small firm four employees earn **€1500** and the owner **€9000**. The mean is $\dfrac{4 \cdot 1500 + 9000}{5} = 3000$ €,
+but no employee earns €3000! The **median** (€1500) describes the typical situation better. When one value is far from the others, look at the median.
+</Esempio>
+
+<Attenzione distrattore="barone">
+The Baron of Panic reads “mean of 7.6” and shouts: “So I never got a 10!” The mean says nothing about the individual values: there was a 10.
+To really understand data you also need to look at them one by one, or at least know the median and the mode.
+</Attenzione>
+
+<Applicazioni voci={[
+  { ambito: "quotidiano", titolo: "House prices", testo: "Property market statistics often give the median price: a few luxury villas would raise the mean without telling you anything about the typical home." },
+  { ambito: "informatica", titolo: "Image filters", testo: "The “median filter” removes speckles from a photo by replacing each pixel with the median of its neighbours." },
+  { ambito: "ingegneria", titolo: "Repeated measurements", testo: "When you measure the same thing several times, the mean reduces the effect of random errors." }
+]} />
+
+<Sfida domande={[
+  { testo: "Mean of 4, 8, 9?", risposta: 7, spiegazione: "(4 + 8 + 9) / 3 = 21 / 3 = 7." },
+  { testo: "Median of 3, 9, 1, 7, 5?", risposta: 5, spiegazione: "In order: 1, 3, 5, 7, 9. The middle one is 5." },
+  { testo: "Mode of 2, 4, 4, 5, 4, 2?", risposta: 4, spiegazione: "4 appears three times, more than any other." }
+]} />

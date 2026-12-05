@@ -1,0 +1,59 @@
+---
+titolo: "The square root: the side of the square"
+descrizione: "If you know the area of a square, the root gives you its side. Perfect squares, estimates and why √2 never ends."
+macroargomento: numeri
+sottoargomento: "Operations"
+grado: 2
+prerequisiti:
+  - numeri/potenze
+ispirazione:
+  - "https://www.youmath.it"
+essenziale:
+  idee:
+    - 'The **square root** of a number is the number that, **multiplied by itself**, gives it: $\sqrt{49} = 7$ because $7^2 = 49$.'
+    - 'Think of it like this: area of the square → **side**.'
+    - '**Perfect squares** (1, 4, 9, 16, 25…) have whole-number roots; the others are **estimated** between two whole numbers.'
+    - 'There is no (real) square root of a negative number.'
+  esempio: '$\sqrt{30}$ lies between $5$ and $6$, because $25 < 30 < 36$; close to $5.5$ ($5.5^2 = 30.25$).'
+---
+
+## The inverse of squaring
+
+A square has an **area of 64 cm²**. How long is its side? You need the number that multiplied by itself makes 64: it’s **8**.
+
+$$
+\sqrt{64} = 8 \qquad \text{because} \qquad 8^2 = 64
+$$
+
+The square root “undoes” squaring, as subtraction undoes addition.
+
+## Perfect squares and estimates
+
+The numbers $1, 4, 9, 16, 25, 36, 49, 64, 81, 100$ are **perfect squares**: their roots are whole numbers. The others are **estimated**:
+$\sqrt{50}$ lies between $7$ ($49$) and $8$ ($64$), very close to 7 because 50 is close to 49. With a calculator: $\sqrt{50} \approx 7.07$.
+
+## Numbers that never end
+
+$\sqrt{2} \approx 1.41421\ldots$ is **irrational**: its decimal digits never end and never repeat. It’s the diagonal of a square with side 1,
+as you can see with <a href="/en/libro/geometria/teorema-di-pitagora/">Pythagoras’ theorem</a>: $1^2 + 1^2 = 2$.
+
+<Esempio titolo="Worked example: the square rug">
+You want a square rug covering **6.25 m²**. The side is $\sqrt{6.25} = 2.5$ m.
+</Esempio>
+
+<Attenzione>
+Common mistake: $\sqrt{9 + 16} = \sqrt{9} + \sqrt{16}$? No! $\sqrt{25} = 5$, while $3 + 4 = 7$. The root of a sum is **not** the sum of the roots.
+For a product, though, it works: $\sqrt{4 \cdot 9} = \sqrt{4} \cdot \sqrt{9} = 6$.
+</Attenzione>
+
+<Applicazioni voci={[
+  { ambito: "quotidiano", titolo: "The TV diagonal", testo: "From a screen’s width and height, the diagonal comes from a root: √(width² + height²)." },
+  { ambito: "ingegneria", titolo: "Paper sizes", testo: "In A4, A3… sheets, the ratio between the long and the short side is √2: folding in half gives a sheet with the same shape." },
+  { ambito: "informatica", titolo: "Distances", testo: "Video games and maps compute distances between points with the square root, millions of times a second." }
+]} />
+
+<Sfida domande={[
+  { testo: "What is √144?", risposta: 12, spiegazione: "12 × 12 = 144." },
+  { testo: "Between which whole numbers does √40 lie?", opzioni: ["5 and 6", "6 and 7", "7 and 8"], risposta: 1, spiegazione: "36 < 40 < 49, so between 6 and 7." },
+  { testo: "A square has an area of 81 m². How long is its side (in m)?", risposta: 9, spiegazione: "√81 = 9 m." }
+]} />

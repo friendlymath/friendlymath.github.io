@@ -1,0 +1,62 @@
+---
+titolo: "Decimal numbers: the point that splits the unit"
+descrizione: "Tenths, hundredths, thousandths: how numbers with a decimal point work, from prices to measurements."
+macroargomento: numeri
+sottoargomento: "Counting and writing numbers"
+grado: 1
+prerequisiti:
+  - numeri/valore-posizionale
+ispirazione:
+  - "https://www.youmath.it"
+essenziale:
+  idee:
+    - 'To the right of the decimal point place value carries on: **tenths**, **hundredths**, **thousandths**.'
+    - 'Each place is worth **10 times less** than the one on its left.'
+    - 'To compare two decimals, look at the whole numbers first, then the tenths, then the hundredths…'
+    - 'Zeros at the end after the point don’t change the value: $0.5 = 0.50$.'
+  esempio: '$3.47 = 3 + \tfrac{4}{10} + \tfrac{7}{100}$: three ones, four tenths, seven hundredths.'
+---
+
+## Beyond the unit: tenths and hundredths
+
+In <a href="/en/libro/numeri/valore-posizionale/">place value</a> each place is worth 10 times the one to its right. If you carry on to the right **past the ones**,
+after a **decimal point**, you find smaller and smaller places:
+
+$$
+2.35 = 2 + \frac{3}{10} + \frac{5}{100}
+$$
+
+- the first digit after the point counts **tenths** (one unit split into 10);
+- the second counts **hundredths** (split into 100);
+- the third counts **thousandths** (split into 1000).
+
+With money it’s easy: **€2.35** is 2 euros and 35 cents. (In Italy, and much of Europe, the decimal point is written as a comma: 2,35.)
+
+## Comparing decimals
+
+Which is bigger, **0.8** or **0.75**? Compare place by place, from the left: the whole numbers are equal (0), the tenths are not: **8 tenths** beat **7 tenths**.
+So $0.8 > 0.75$, even though 75 “looks” bigger than 8.
+
+A trick: add zeros at the end so both have the same number of digits. $0.8 = 0.80$, and $80$ hundredths are more than $75$.
+
+<Esempio titolo="Worked example: the 100-metre race">
+Three friends run 100 metres in **14.8**, **14.75** and **15.1** seconds. Who wins? The smallest time wins: $14.75 < 14.8 < 15.1$.
+The second friend wins by five hundredths of a second.
+</Esempio>
+
+<Attenzione distrattore="mercante">
+“0.10 is bigger than 0.9, because 10 is more than 9!” Wrong: 0.10 is **10 hundredths**, 0.9 is **90 hundredths**. After the point you don’t compare “whole” numbers,
+you compare place by place.
+</Attenzione>
+
+<Applicazioni voci={[
+  { ambito: "quotidiano", titolo: "Prices and receipts", testo: "Every price in euros is a decimal with two digits: the cents." },
+  { ambito: "ingegneria", titolo: "Precision measurements", testo: "A caliper measures thickness to a tenth or a hundredth of a millimetre: 2.35 mm. More decimal places, more precision." },
+  { ambito: "informatica", titolo: "Point or comma", testo: "Calculators and programs written in English use 2.35 with a point; in Italy people write 2,35. Same number, different convention." }
+]} />
+
+<Sfida domande={[
+  { testo: "Which number is bigger?", opzioni: ["0.9", "0.85", "0.099"], risposta: 0, spiegazione: "9 tenths beat 8 tenths and 0 tenths." },
+  { testo: "How many hundredths are there in 0.4?", risposta: 40, spiegazione: "0.4 = 0.40: forty hundredths." },
+  { testo: "What is 2.5 + 1.75?", risposta: 4.25, tolleranza: 0.001, spiegazione: "Line up the points: 2.50 + 1.75 = 4.25." }
+]} />

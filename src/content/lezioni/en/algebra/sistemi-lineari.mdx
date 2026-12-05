@@ -1,0 +1,65 @@
+---
+titolo: "Simultaneous equations: two mysteries, two clues"
+descrizione: "When there are two unknowns you need two equations. The substitution method, step by step."
+macroargomento: algebra
+sottoargomento: "Equations"
+grado: 3
+prerequisiti:
+  - algebra/equazioni-primo-grado
+ispirazione:
+  - "https://www.youmath.it"
+  - "https://matepratica.it"
+essenziale:
+  idee:
+    - 'With **two unknowns** ($x$ and $y$) you need **two equations**: together they form a **system**.'
+    - '**Substitution**: get one unknown from one equation and put it into the other.'
+    - 'You get an equation with a single unknown: solve it, then find the other.'
+    - 'On the Cartesian plane the solution is the **meeting point** of two lines.'
+  esempio: '$x + y = 10$, $x - y = 4$: from the second $x = 4 + y$; in the first $4 + 2y = 10$, $y = 3$, $x = 7$.'
+---
+
+## Two unknowns, two clues
+
+A sandwich and a drink cost **€7**; two sandwiches and a drink cost **€11**. How much is each?
+Call $x$ the price of the sandwich and $y$ that of the drink:
+
+$$
+\begin{cases} x + y = 7 \\ 2x + y = 11 \end{cases}
+$$
+
+One equation alone isn’t enough (there are infinitely many pairs that add up to 7): you need **both** pieces of information.
+
+## The substitution method
+
+1. From the first, get $y$: $y = 7 - x$.
+2. **Substitute** it into the second: $2x + (7 - x) = 11$.
+3. Solve: $x + 7 = 11$, so $x = 4$.
+4. Go back: $y = 7 - 4 = 3$.
+
+The sandwich costs **€4**, the drink **€3**. Check: $4 + 3 = 7$ ✔️ and $8 + 3 = 11$ ✔️.
+
+## What it looks like on a graph
+
+Every linear equation in $x$ and $y$ is a **straight line** on the Cartesian plane. The solution of the system is the point where the two lines **meet**.
+If the lines are parallel they never meet: the system has **no solution**. If they coincide, there are **infinitely many** solutions.
+
+<Esempio titolo="Worked example: hens and rabbits">
+In a yard there are **10 animals**, hens and rabbits, with **28 legs** altogether. $h + r = 10$ and $2h + 4r = 28$.
+From $h = 10 - r$: $2(10 - r) + 4r = 28 \Rightarrow 20 + 2r = 28 \Rightarrow r = 4$, $h = 6$. Six hens and four rabbits.
+</Esempio>
+
+<Attenzione distrattore="sirena">
+The Siren of Later whispers: “You’ve found x, that’s enough.” But the problem asks for **both** values: go back and find $y$ too. Then check in **both** equations.
+</Attenzione>
+
+<Applicazioni voci={[
+  { ambito: "quotidiano", titolo: "Comparing deals", testo: "Two phone plans with different monthly fees and per-minute costs: the system tells you after how many minutes they cost the same." },
+  { ambito: "ingegneria", titolo: "Electrical networks", testo: "Kirchhoff’s laws give a system of equations: solving it gives the current in each branch of a circuit." },
+  { ambito: "informatica", titolo: "Graphics and simulations", testo: "Structural analysis and graphics programs solve systems with thousands of unknowns using matrices." }
+]} />
+
+<Sfida domande={[
+  { testo: "Solve x + y = 12, x − y = 2. What is x?", risposta: 7, spiegazione: "Adding the equations: 2x = 14, x = 7 (and y = 5)." },
+  { testo: "In the same system, what is y?", risposta: 5, spiegazione: "y = 12 − 7 = 5." },
+  { testo: "Two distinct parallel lines give a system with…", opzioni: ["one solution", "no solution", "infinitely many solutions"], risposta: 1, spiegazione: "They never meet: no solution." }
+]} />

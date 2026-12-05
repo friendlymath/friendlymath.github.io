@@ -1,0 +1,77 @@
+---
+titolo: "Prime numbers: the building blocks of every number"
+descrizione: "Numbers divisible only by 1 and themselves, and the prime factorisation every number has: just one."
+macroargomento: numeri
+sottoargomento: "Divisibility"
+grado: 2
+prerequisiti:
+  - numeri/divisione-con-resto
+fonti:
+  - titolo: "Euclid of Alexandria"
+    url: "https://mathshistory.st-andrews.ac.uk/Biographies/Euclid/"
+    editore: "MacTutor History of Mathematics, University of St Andrews"
+    consultato: "2026-12-05"
+  - titolo: "Eratosthenes of Cyrene"
+    url: "https://mathshistory.st-andrews.ac.uk/Biographies/Eratosthenes/"
+    editore: "MacTutor History of Mathematics, University of St Andrews"
+    consultato: "2026-12-05"
+ispirazione:
+  - "https://www.youmath.it"
+essenziale:
+  idee:
+    - 'A **prime** number has exactly two divisors: **1** and **itself** (2, 3, 5, 7, 11, 13…).'
+    - '**1 is not prime**: it has only one divisor.'
+    - 'Every number greater than 1 can be written as a **product of primes**, in only one way (apart from the order).'
+    - '**Divisibility rules**: by 2 if it ends in an even digit, by 3 if the sum of its digits is divisible by 3, by 5 if it ends in 0 or 5.'
+  esempio: '$60 = 2 \times 2 \times 3 \times 5 = 2^2 \times 3 \times 5$.'
+---
+
+## What is a prime number
+
+A number is **prime** if it can be divided exactly (with no remainder) **only by 1 and by itself**.
+
+- **7** is prime: no number from 2 to 6 divides it.
+- **9** is not prime: $9 = 3 \times 3$.
+- **2** is the only even prime.
+- **1** is not prime: it has only one divisor.
+
+The primes up to 30: **2, 3, 5, 7, 11, 13, 17, 19, 23, 29**.
+
+## Divisibility rules
+
+To tell quickly whether a number divides:
+
+- by **2**: the last digit is even (0, 2, 4, 6, 8);
+- by **3**: the **sum of the digits** is divisible by 3 ($123 \to 1+2+3 = 6$ ✔️);
+- by **5**: it ends in 0 or 5;
+- by **10**: it ends in 0.
+
+## Prime factorisation
+
+Every number greater than 1 can be written as a **product of prime numbers**, and this is a fundamental result: the factorisation is **unique** (at most the order changes).
+You divide by the smallest possible prime until you reach 1:
+
+$$
+84 \div 2 = 42,\quad 42 \div 2 = 21,\quad 21 \div 3 = 7,\quad 7 \div 7 = 1 \quad\Rightarrow\quad 84 = 2^2 \times 3 \times 7
+$$
+
+<Storia titolo="Infinitely many, and sifted">
+Euclid’s **Elements** (about 300 BC) contains the proof that there are **infinitely many** primes: however many you list, there is always another.
+In Alexandria, **Eratosthenes** invented a method for finding them, the **sieve**: write out the numbers and cross off the multiples of 2, then of 3, of 5… the ones left are prime.
+</Storia>
+
+<Attenzione>
+Common mistake: thinking that all odd numbers are prime. **9, 15, 21, 25, 27** are odd but not prime. And 51? $51 = 3 \times 17$ (its digits add up to 6, which is divisible by 3).
+</Attenzione>
+
+<Applicazioni voci={[
+  { ambito: "informatica", titolo: "The padlocks of the internet", testo: "RSA cryptography, used for secure connections, relies on the fact that multiplying two huge primes is easy, while finding them again from the product is extremely hard." },
+  { ambito: "natura", titolo: "Cicadas", testo: "Some North American cicadas come out of the ground every 13 or 17 years: two prime numbers." },
+  { ambito: "quotidiano", titolo: "Splitting into groups", testo: "With 24 people you can make groups of 2, 3, 4, 6, 8 or 12; with 23 you can’t: 23 is prime." }
+]} />
+
+<Sfida domande={[
+  { testo: "Which of these numbers is prime?", opzioni: ["21", "29", "27"], risposta: 1, spiegazione: "21 = 3 × 7 and 27 = 3 × 9; 29 has only the divisors 1 and 29." },
+  { testo: "Factorise 36 = 2^a × 3^b. What is a + b?", risposta: 4, spiegazione: "36 = 2² × 3²: a = 2, b = 2, total 4." },
+  { testo: "Is the number 1 prime?", opzioni: ["Yes", "No"], risposta: 1, spiegazione: "A prime has exactly two divisors; 1 has only one." }
+]} />

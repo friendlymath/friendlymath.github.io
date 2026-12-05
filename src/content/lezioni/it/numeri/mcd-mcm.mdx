@@ -1,0 +1,63 @@
+---
+titolo: "MCD e mcm: dividere a pezzi uguali e far coincidere i turni"
+descrizione: "Il massimo comune divisore e il minimo comune multiplo, con un metodo semplice e due problemi della vita vera."
+macroargomento: numeri
+sottoargomento: "Divisibilità"
+grado: 2
+prerequisiti:
+  - numeri/numeri-primi
+ispirazione:
+  - "https://www.youmath.it"
+  - "https://matepratica.it"
+essenziale:
+  idee:
+    - 'Il **MCD** è il numero più grande che divide esattamente entrambi i numeri.'
+    - 'Il **mcm** è il numero più piccolo (diverso da zero) che è multiplo di entrambi.'
+    - 'Con le scomposizioni: **MCD** = fattori **comuni** con l’esponente **più piccolo**; **mcm** = **tutti** i fattori con l’esponente **più grande**.'
+    - 'Per due numeri $a$ e $b$: $\text{MCD} \times \text{mcm} = a \times b$.'
+  esempio: '$12 = 2^2 \cdot 3$ e $18 = 2 \cdot 3^2$: MCD $= 2 \cdot 3 = 6$, mcm $= 2^2 \cdot 3^2 = 36$.'
+---
+
+## Il massimo comune divisore (MCD)
+
+Hai un cartoncino di **12 cm × 18 cm** e vuoi tagliarlo in **quadrati tutti uguali, i più grandi possibili**, senza sprechi.
+Il lato del quadrato deve dividere sia 12 che 18: i divisori comuni sono 1, 2, 3, 6. Il più grande è **6**: $\text{MCD}(12, 18) = 6$.
+
+## Il minimo comune multiplo (mcm)
+
+Due fari lampeggiano: uno ogni **12 secondi**, l'altro ogni **18**. Se lampeggiano insieme adesso, quando lo rifaranno?
+Serve un numero che sia multiplo di entrambi, il più piccolo: i multipli di 18 sono 18, **36**, 54… e 36 è anche multiplo di 12. Quindi $\text{mcm}(12, 18) = 36$.
+
+## Il metodo con le scomposizioni
+
+Scomponi i numeri in <a href="/libro/numeri/numeri-primi/">fattori primi</a>:
+
+$$
+12 = 2^2 \cdot 3 \qquad 18 = 2 \cdot 3^2
+$$
+
+- **MCD**: prendi solo i fattori **comuni**, con l'esponente **più piccolo** → $2 \cdot 3 = 6$.
+- **mcm**: prendi **tutti** i fattori, con l'esponente **più grande** → $2^2 \cdot 3^2 = 36$.
+
+Controllo: $6 \times 36 = 216 = 12 \times 18$ ✔️.
+
+<Esempio titolo="Esempio pratico: i sacchetti della festa">
+Hai **24** caramelle e **36** cioccolatini e vuoi fare sacchetti tutti uguali, usando tutto, con il maggior numero di sacchetti.
+$\text{MCD}(24, 36) = 12$: fai **12** sacchetti, ognuno con 2 caramelle e 3 cioccolatini.
+</Esempio>
+
+<Attenzione>
+Errore tipico: scambiare MCD e mcm. Un trucco: il **MCD** è al massimo il **più piccolo** dei due numeri (deve dividerli), il **mcm** è almeno il **più grande** (deve esserne multiplo).
+</Attenzione>
+
+<Applicazioni voci={[
+  { ambito: "quotidiano", titolo: "Autobus e coincidenze", testo: "Due linee che passano ogni 12 e 18 minuti si ritrovano insieme ogni mcm(12, 18) = 36 minuti. Provalo in «Tutto è matematica»." },
+  { ambito: "ingegneria", titolo: "Ingranaggi", testo: "Due ruote dentate da 12 e 18 denti tornano nella posizione di partenza dopo mcm(12, 18) = 36 denti: questo distribuisce l’usura in modo uniforme." },
+  { ambito: "quotidiano", titolo: "Frazioni", testo: "Per sommare 1/12 + 1/18 serve un denominatore comune: il più comodo è proprio il mcm, 36." }
+]} />
+
+<Sfida domande={[
+  { testo: "Calcola MCD(20, 30).", risposta: 10, spiegazione: "20 = 2²·5, 30 = 2·3·5: fattori comuni 2·5 = 10." },
+  { testo: "Calcola mcm(4, 6).", risposta: 12, spiegazione: "4 = 2², 6 = 2·3: 2²·3 = 12." },
+  { testo: "Due semafori diventano verdi ogni 8 e 12 secondi. Dopo quanti secondi tornano verdi insieme?", risposta: 24, spiegazione: "mcm(8, 12) = 24 secondi." }
+]} />

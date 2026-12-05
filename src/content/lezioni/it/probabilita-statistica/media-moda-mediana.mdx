@@ -1,0 +1,57 @@
+---
+titolo: "Media, moda e mediana: riassumere i dati in un numero"
+descrizione: "Tre modi diversi di dire «il valore tipico», e perché a volte la media inganna."
+macroargomento: probabilita-statistica
+sottoargomento: "Statistica"
+grado: 1
+ispirazione:
+  - "https://www.youmath.it"
+essenziale:
+  idee:
+    - '**Media**: sommi tutti i valori e dividi per quanti sono.'
+    - '**Mediana**: metti i valori in ordine e prendi quello **in mezzo** (con un numero pari di valori, la media dei due centrali).'
+    - '**Moda**: il valore che compare **più spesso**.'
+    - 'Un valore molto diverso dagli altri sposta la media, non la mediana.'
+  esempio: 'Voti $6, 7, 7, 8, 10$: media $= 38 : 5 = 7{,}6$, mediana $= 7$, moda $= 7$.'
+---
+
+## La media
+
+Nelle ultime cinque verifiche hai preso **6, 7, 7, 8, 10**. La **media** (aritmetica) si calcola sommando e dividendo per il numero dei dati:
+
+$$
+\bar{x} = \frac{6 + 7 + 7 + 8 + 10}{5} = \frac{38}{5} = 7{,}6
+$$
+
+È come se tutti i voti fossero «livellati» allo stesso valore.
+
+## La mediana
+
+Metti i dati **in ordine** e prendi quello **centrale**. In $6, 7, \mathbf{7}, 8, 10$ la mediana è **7**.
+Se i dati sono in numero pari, la mediana è la media dei due centrali: in $2, 4, 6, 8$ è $\dfrac{4 + 6}{2} = 5$.
+
+## La moda
+
+È il valore che compare **più volte**. Nei voti sopra la moda è **7**. La moda funziona anche con dati non numerici: il colore preferito della classe, la taglia più venduta.
+
+<Esempio titolo="Esempio pratico: lo stipendio «medio»">
+In una piccola ditta quattro dipendenti guadagnano **1500 €** e il titolare **9000 €**. La media è $\dfrac{4 \cdot 1500 + 9000}{5} = 3000$ €,
+ma nessun dipendente guadagna 3000 €! La **mediana** (1500 €) descrive meglio la situazione tipica. Quando c'è un valore molto lontano dagli altri, guarda la mediana.
+</Esempio>
+
+<Attenzione distrattore="barone">
+Il Barone del Panico legge «media di 7,6» e grida: «Allora non ho mai preso un 10!». La media non dice niente sui singoli valori: un 10 c'era.
+Per capire davvero dei dati serve guardarli anche uno per uno, o almeno conoscere mediana e moda.
+</Attenzione>
+
+<Applicazioni voci={[
+  { ambito: "quotidiano", titolo: "Il prezzo delle case", testo: "Le statistiche sul mercato immobiliare riportano spesso il prezzo mediano: poche ville di lusso alzerebbero la media senza dire nulla della casa tipica." },
+  { ambito: "informatica", titolo: "Filtri sulle immagini", testo: "Il «filtro mediano» toglie i puntini di disturbo da una foto sostituendo ogni pixel con la mediana dei vicini." },
+  { ambito: "ingegneria", titolo: "Misure ripetute", testo: "Quando si misura più volte la stessa cosa, la media riduce l’effetto degli errori casuali." }
+]} />
+
+<Sfida domande={[
+  { testo: "Media di 4, 8, 9?", risposta: 7, spiegazione: "(4 + 8 + 9) / 3 = 21 / 3 = 7." },
+  { testo: "Mediana di 3, 9, 1, 7, 5?", risposta: 5, spiegazione: "In ordine: 1, 3, 5, 7, 9. Il centrale è 5." },
+  { testo: "Moda di 2, 4, 4, 5, 4, 2?", risposta: 4, spiegazione: "Il 4 compare tre volte, più di tutti." }
+]} />

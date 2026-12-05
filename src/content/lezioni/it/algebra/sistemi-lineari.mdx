@@ -1,0 +1,65 @@
+---
+titolo: "Sistemi di equazioni: due misteri, due indizi"
+descrizione: "Quando le incognite sono due servono due equazioni. Il metodo di sostituzione, passo per passo."
+macroargomento: algebra
+sottoargomento: "Equazioni"
+grado: 3
+prerequisiti:
+  - algebra/equazioni-primo-grado
+ispirazione:
+  - "https://www.youmath.it"
+  - "https://matepratica.it"
+essenziale:
+  idee:
+    - 'Con **due incognite** ($x$ e $y$) servono **due equazioni**: insieme formano un **sistema**.'
+    - '**Sostituzione**: ricavi una incognita da un’equazione e la metti nell’altra.'
+    - 'Ottieni un’equazione con una sola incognita: la risolvi, poi trovi l’altra.'
+    - 'Sul piano cartesiano la soluzione è il **punto d’incontro** di due rette.'
+  esempio: '$x + y = 10$, $x - y = 4$: dalla seconda $x = 4 + y$; nella prima $4 + 2y = 10$, $y = 3$, $x = 7$.'
+---
+
+## Due incognite, due indizi
+
+Un panino e una bibita costano **7 €**; due panini e una bibita **11 €**. Quanto costa ciascuno?
+Chiamiamo $x$ il prezzo del panino e $y$ quello della bibita:
+
+$$
+\begin{cases} x + y = 7 \\ 2x + y = 11 \end{cases}
+$$
+
+Un'equazione da sola non basta (ci sono infinite coppie con somma 7): servono **entrambe** le informazioni.
+
+## Il metodo di sostituzione
+
+1. Dalla prima ricavi $y$: $y = 7 - x$.
+2. Lo **sostituisci** nella seconda: $2x + (7 - x) = 11$.
+3. Risolvi: $x + 7 = 11$, quindi $x = 4$.
+4. Torni indietro: $y = 7 - 4 = 3$.
+
+Il panino costa **4 €**, la bibita **3 €**. Verifica: $4 + 3 = 7$ ✔️ e $8 + 3 = 11$ ✔️.
+
+## Il significato grafico
+
+Ogni equazione di primo grado in $x$ e $y$ è una **retta** sul piano cartesiano. La soluzione del sistema è il punto in cui le due rette **si incontrano**.
+Se le rette sono parallele non si incontrano mai: il sistema è **impossibile**. Se coincidono, le soluzioni sono **infinite**.
+
+<Esempio titolo="Esempio pratico: galline e conigli">
+In un cortile ci sono **10 animali** tra galline e conigli, con **28 zampe** in tutto. $g + c = 10$ e $2g + 4c = 28$.
+Da $g = 10 - c$: $2(10 - c) + 4c = 28 \Rightarrow 20 + 2c = 28 \Rightarrow c = 4$, $g = 6$. Sei galline e quattro conigli.
+</Esempio>
+
+<Attenzione distrattore="sirena">
+La Sirena del Dopo sussurra: «Hai trovato x, basta così». Ma il problema chiede **entrambi** i valori: torna indietro e trova anche $y$. E poi fai la verifica in **tutte e due** le equazioni.
+</Attenzione>
+
+<Applicazioni voci={[
+  { ambito: "quotidiano", titolo: "Confrontare offerte", testo: "Due tariffe telefoniche con canone e costo al minuto diversi: il sistema dice dopo quanti minuti costano uguale." },
+  { ambito: "ingegneria", titolo: "Le reti elettriche", testo: "Le leggi di Kirchhoff danno un sistema di equazioni: risolvendolo si trovano le correnti in ogni ramo di un circuito." },
+  { ambito: "informatica", titolo: "Grafica e simulazioni", testo: "I programmi di calcolo strutturale e di grafica risolvono sistemi con migliaia di incognite usando le matrici." }
+]} />
+
+<Sfida domande={[
+  { testo: "Risolvi x + y = 12, x − y = 2. Quanto vale x?", risposta: 7, spiegazione: "Sommando le equazioni: 2x = 14, x = 7 (e y = 5)." },
+  { testo: "Nello stesso sistema, quanto vale y?", risposta: 5, spiegazione: "y = 12 − 7 = 5." },
+  { testo: "Due rette parallele e distinte danno un sistema…", opzioni: ["con una soluzione", "impossibile", "con infinite soluzioni"], risposta: 1, spiegazione: "Non si incontrano mai: nessuna soluzione." }
+]} />

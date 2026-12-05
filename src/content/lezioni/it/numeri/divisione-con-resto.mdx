@@ -1,0 +1,63 @@
+---
+titolo: "La divisione con il resto: quando non si divide in parti uguali"
+descrizione: "Dividendo, divisore, quoziente e resto: che cosa succede quando le caramelle non bastano per tutti."
+macroargomento: numeri
+sottoargomento: "Le operazioni"
+grado: 1
+prerequisiti:
+  - numeri/tabelline
+ispirazione:
+  - "https://matepratica.it"
+essenziale:
+  idee:
+    - 'Dividere vuol dire **fare gruppi uguali** (o distribuire in parti uguali).'
+    - 'Il **resto** è quello che avanza: è sempre **più piccolo del divisore**.'
+    - 'La prova: **divisore × quoziente + resto = dividendo**.'
+  esempio: '$17 : 5$ fa $3$ con resto $2$, perché $5 \times 3 + 2 = 17$.'
+---
+
+## Dividere vuol dire fare gruppi uguali
+
+Hai **17** caramelle da distribuire a **5** amici, in parti uguali. Ne dai 3 a testa ($5 \times 3 = 15$) e ne **avanzano 2**.
+Si scrive:
+
+$$
+17 : 5 = 3 \quad \text{resto } 2
+$$
+
+- **17** è il **dividendo** (quello che dividi);
+- **5** è il **divisore** (in quante parti dividi);
+- **3** è il **quoziente** (quanto tocca a ciascuno);
+- **2** è il **resto** (quello che avanza).
+
+## La prova della divisione
+
+C'è un modo sicuro per controllare il risultato:
+
+$$
+\text{divisore} \times \text{quoziente} + \text{resto} = \text{dividendo}
+$$
+
+$5 \times 3 + 2 = 17$ ✔️. E un'altra regola d'oro: **il resto è sempre più piccolo del divisore**. Se avanzassero 5 caramelle su 5 amici, potresti darne un'altra a testa!
+
+<Esempio titolo="Esempio pratico: i pulmini della gita">
+Alla gita partono **47** alunni e ogni pulmino porta **9** persone. $47 : 9 = 5$ con resto $2$.
+Cinque pulmini non bastano: i 2 che avanzano hanno bisogno di un **sesto** pulmino. Nei problemi reali, il resto va sempre interpretato!
+</Esempio>
+
+<Attenzione distrattore="mercante">
+«Il resto non conta, si butta via!» dice il Mercante. Dipende: se dividi 47 alunni nei pulmini, il resto sono due bambini da non lasciare a casa.
+Se invece tagli un nastro da 47 cm in pezzi da 9 cm, il resto è davvero un avanzo. Chiediti sempre: **che cosa rappresenta il resto?**
+</Attenzione>
+
+<Applicazioni voci={[
+  { ambito: "quotidiano", titolo: "Le ore e i minuti", testo: "135 minuti sono quante ore? 135 : 60 = 2 con resto 15: due ore e un quarto." },
+  { ambito: "informatica", titolo: "Pari o dispari", testo: "I programmi controllano se un numero è pari guardando il resto della divisione per 2: resto 0 = pari. Si chiama operazione «modulo»." },
+  { ambito: "quotidiano", titolo: "Il calendario", testo: "Se oggi è lunedì, che giorno sarà tra 30 giorni? 30 : 7 = 4 con resto 2: due giorni dopo lunedì, cioè mercoledì." }
+]} />
+
+<Sfida domande={[
+  { testo: "Quanto fa il resto di 29 : 4?", risposta: 1, spiegazione: "4 × 7 = 28, e 29 − 28 = 1." },
+  { testo: "Qual è il quoziente di 50 : 8?", risposta: 6, spiegazione: "8 × 6 = 48 e avanza 2: quoziente 6, resto 2." },
+  { testo: "Dividendo per 6, quale di questi NON può essere un resto?", opzioni: ["0", "5", "6"], risposta: 2, spiegazione: "Il resto è sempre più piccolo del divisore: con 6 i resti possibili vanno da 0 a 5." }
+]} />

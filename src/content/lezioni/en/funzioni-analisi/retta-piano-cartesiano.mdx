@@ -1,0 +1,68 @@
+---
+titolo: "The straight line on the Cartesian plane: y = mx + c"
+descrizione: "Coordinates, gradient and starting point: how an equation becomes a line and a line becomes an equation."
+macroargomento: funzioni-analisi
+sottoargomento: "Functions and graphs"
+grado: 3
+prerequisiti:
+  - algebra/equazioni-primo-grado
+fonti:
+  - titolo: "René Descartes"
+    url: "https://mathshistory.st-andrews.ac.uk/Biographies/Descartes/"
+    editore: "MacTutor History of Mathematics, University of St Andrews"
+    consultato: "2026-12-05"
+ispirazione:
+  - "https://www.youmath.it"
+essenziale:
+  idee:
+    - 'Every point on the plane has two **coordinates** $(x, y)$: how far right, how far up.'
+    - 'An equation $y = mx + c$ draws a **straight line**.'
+    - '$m$ is the **gradient**: how much $y$ goes up when $x$ increases by 1.'
+    - '$c$ is the **intercept**: where the line crosses the $y$-axis. (In Italy it is usually called $q$.)'
+  esempio: '$y = 2x + 1$: it starts at $(0, 1)$ and for every step right it goes up by 2: it passes through $(1, 3)$, $(2, 5)$.'
+---
+
+## Coordinates
+
+The Cartesian plane has two perpendicular axes: the **x**-axis (horizontal) and the **y**-axis (vertical), crossing at the **origin** $(0, 0)$.
+Every point is identified by two numbers: $(3, 2)$ means “3 to the right, 2 up”. It’s the idea René Descartes published in 1637 in *La Géométrie*.
+
+## From equation to line
+
+Take $y = 2x + 1$ and work out a few points:
+
+| $x$ | 0 | 1 | 2 | 3 |
+|---|---|---|---|---|
+| $y$ | 1 | 3 | 5 | 7 |
+
+They all lie in a row: the equation describes a **straight line**.
+
+## Gradient and intercept
+
+In $y = mx + c$:
+
+- $c$ is where the line **crosses the y-axis** (for $x = 0$, $y = c$);
+- $m$ is the **gradient** (slope): how much it goes up (or down, if $m < 0$) for each step of 1 to the right.
+
+Two points are enough to find the gradient: $m = \dfrac{y_2 - y_1}{x_2 - x_1}$.
+
+<Esempio titolo="Worked example: the taxi on a graph">
+A taxi costs **€3** to start and **€2** per kilometre: $y = 2x + 3$. Gradient 2 (euros per km), intercept 3 (the starting charge).
+For 5 km: $y = 2 \cdot 5 + 3 = 13$ €. It’s the same equation as in the <a href="/en/libro/algebra/equazioni-primo-grado/">lesson on equations</a>, seen as a picture.
+</Esempio>
+
+<Attenzione>
+Common mistake: swapping the coordinates. $(2, 5)$ and $(5, 2)$ are different points: **x first** (horizontal), then y. And watch the sign of $m$: if it’s negative the line **goes down** as you move right.
+</Attenzione>
+
+<Applicazioni voci={[
+  { ambito: "quotidiano", titolo: "Tariffs and bills", testo: "Every “fixed + variable” cost is a straight line: the intercept is the fixed charge, the gradient the price per unit." },
+  { ambito: "ingegneria", titolo: "Road gradients", testo: "A ramp that rises 8 cm for every metre has gradient 0.08, that is 8%: it’s the number m of its line." },
+  { ambito: "informatica", titolo: "Drawing lines on screen", testo: "To draw a line, graphics programs work out which pixels lie on the straight line between two points." }
+]} />
+
+<Sfida domande={[
+  { testo: "On the line y = 3x − 2, what is y when x = 4?", risposta: 10, spiegazione: "y = 3 · 4 − 2 = 10." },
+  { testo: "Where does the line y = −x + 5 cross the y-axis? (write y)", risposta: 5, spiegazione: "For x = 0, y = 5: the point (0, 5)." },
+  { testo: "Gradient of the line through (1, 2) and (3, 8)?", risposta: 3, spiegazione: "m = (8 − 2) / (3 − 1) = 6 / 2 = 3." }
+]} />

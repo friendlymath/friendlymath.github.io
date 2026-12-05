@@ -1,0 +1,55 @@
+---
+titolo: "Perimeter and area of polygons: the fence and the lawn"
+descrizione: "Perimeter measures the edge, area the surface. The formulas for rectangle, square, triangle, parallelogram and trapezium, each derived from the last."
+macroargomento: geometria
+sottoargomento: "Plane shapes"
+grado: 1
+ispirazione:
+  - "https://www.youmath.it"
+  - "https://www.matematika.it"
+essenziale:
+  idee:
+    - 'The **perimeter** is the length of the edge: the sum of the sides. It’s measured in cm, m…'
+    - 'The **area** is the surface inside: it’s measured in cm², m²…'
+    - 'Rectangle: $A = b \cdot h$. Triangle: $A = \dfrac{b \cdot h}{2}$ (half a rectangle).'
+    - 'Parallelogram: $A = b \cdot h$. Trapezium: $A = \dfrac{(B + b) \cdot h}{2}$.'
+  esempio: 'Rectangle $8 \times 5$ m: perimeter $2 \cdot (8 + 5) = 26$ m, area $8 \cdot 5 = 40$ m².'
+---
+
+## Perimeter and area: two different questions
+
+You have a rectangular vegetable patch of **8 m × 5 m**.
+
+- How much **fencing** do you need to go round it? That’s the **perimeter**: $8 + 5 + 8 + 5 = 26$ m.
+- How much **grass seed** do you need to cover it? That depends on the **area**: $8 \times 5 = 40$ m².
+
+Perimeter is a **length** (m), area is a **surface** (m²): they can’t be compared or added together.
+
+## The formulas, one from another
+
+- **Rectangle**: $A = b \cdot h$ (rows of squares times squares in each row). The **square** is a rectangle with equal sides: $A = l^2$.
+- **Parallelogram**: cut a triangle off one side and move it to the other: it becomes a rectangle with the same base and the same height. $A = b \cdot h$.
+- **Triangle**: two identical triangles make a parallelogram, so the triangle is **half**: $A = \dfrac{b \cdot h}{2}$.
+- **Trapezium** (trapezoid in the US): two identical trapeziums, one upside down, make a parallelogram with base $B + b$: $A = \dfrac{(B + b) \cdot h}{2}$.
+
+<Esempio titolo="Worked example: painting a wall">
+A wall is **4 m** wide and **2.5 m** high, with a door of **0.8 m × 2 m**. Surface to paint: $4 \cdot 2.5 - 0.8 \cdot 2 = 10 - 1.6 = 8.4$ m².
+If one litre of paint covers 10 m², less than a litre is enough for one coat.
+</Esempio>
+
+<Attenzione>
+Common mistake: using the slanted side as the **height**. The height is always **perpendicular** to the base: in a “tilted” parallelogram it’s shorter than the slanted side.
+And another: thinking two shapes with the same perimeter have the same area. A 9 × 1 rectangle and a 5 × 5 square both have perimeter 20, but areas 9 and 25.
+</Attenzione>
+
+<Applicazioni voci={[
+  { ambito: "ingegneria", titolo: "Floors and estimates", testo: "Builders and designers work out surfaces in m² to order tiles, plaster and insulation, adding a percentage for waste." },
+  { ambito: "quotidiano", titolo: "Rent per square metre", testo: "House prices are compared in euros per m²: it’s the area, not the perimeter, that counts." },
+  { ambito: "natura", titolo: "Hexagonal cells", testo: "Bees build hexagonal cells: among the shapes that tile the plane without gaps, the regular hexagon encloses the most area for a given perimeter." }
+]} />
+
+<Sfida domande={[
+  { testo: "Area of a triangle with base 10 cm and height 6 cm (in cm²)?", risposta: 30, spiegazione: "(10 · 6) / 2 = 30 cm²." },
+  { testo: "Perimeter of a square with side 7 m?", risposta: 28, spiegazione: "4 · 7 = 28 m." },
+  { testo: "Area of a trapezium with bases 8 and 4 and height 5?", risposta: 30, spiegazione: "(8 + 4) · 5 / 2 = 30." }
+]} />

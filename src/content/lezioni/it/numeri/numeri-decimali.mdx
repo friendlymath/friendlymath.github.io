@@ -1,0 +1,62 @@
+---
+titolo: "I numeri decimali: la virgola che divide l'unità"
+descrizione: "Decimi, centesimi, millesimi: come funzionano i numeri con la virgola, dai prezzi alle misure."
+macroargomento: numeri
+sottoargomento: "Contare e scrivere i numeri"
+grado: 1
+prerequisiti:
+  - numeri/valore-posizionale
+ispirazione:
+  - "https://www.youmath.it"
+essenziale:
+  idee:
+    - 'A destra della virgola il valore posizionale continua: **decimi**, **centesimi**, **millesimi**.'
+    - 'Ogni posto vale **10 volte meno** di quello alla sua sinistra.'
+    - 'Per confrontare due decimali si guardano prima gli interi, poi i decimi, poi i centesimi…'
+    - 'Gli zeri in fondo dopo la virgola non cambiano il valore: $0{,}5 = 0{,}50$.'
+  esempio: '$3{,}47 = 3 + \tfrac{4}{10} + \tfrac{7}{100}$: tre unità, quattro decimi, sette centesimi.'
+---
+
+## Oltre l'unità: decimi e centesimi
+
+Nel <a href="/libro/numeri/valore-posizionale/">valore posizionale</a> ogni posto vale 10 volte quello alla sua destra. Se continui verso destra **oltre le unità**,
+mettendo una **virgola**, trovi posti sempre più piccoli:
+
+$$
+2{,}35 = 2 + \frac{3}{10} + \frac{5}{100}
+$$
+
+- la prima cifra dopo la virgola conta i **decimi** (un'unità divisa in 10);
+- la seconda i **centesimi** (divisa in 100);
+- la terza i **millesimi** (divisa in 1000).
+
+Con gli euro è facile: **2,35 €** sono 2 euro e 35 centesimi.
+
+## Confrontare i decimali
+
+Quale è più grande, **0,8** o **0,75**? Si confronta posto per posto, da sinistra: gli interi sono uguali (0), i decimi no: **8 decimi** battono **7 decimi**.
+Quindi $0{,}8 > 0{,}75$, anche se 75 «sembra» più grande di 8.
+
+Un trucco: aggiungi zeri in fondo per avere lo stesso numero di cifre. $0{,}8 = 0{,}80$ e $80$ centesimi sono più di $75$.
+
+<Esempio titolo="Esempio pratico: la gara dei 100 metri">
+Tre amici corrono i 100 metri in **14,8**, **14,75** e **15,1** secondi. Chi vince? Vince il tempo più piccolo: $14{,}75 < 14{,}8 < 15{,}1$.
+Il secondo amico vince per cinque centesimi di secondo.
+</Esempio>
+
+<Attenzione distrattore="mercante">
+«0,10 è più grande di 0,9, perché 10 è più di 9!» Sbagliato: 0,10 sono **10 centesimi**, 0,9 sono **90 centesimi**. Dopo la virgola non si confrontano i numeri «interi»,
+ma posto per posto.
+</Attenzione>
+
+<Applicazioni voci={[
+  { ambito: "quotidiano", titolo: "Prezzi e scontrini", testo: "Tutti i prezzi in euro sono decimali con due cifre: i centesimi." },
+  { ambito: "ingegneria", titolo: "Le misure di precisione", testo: "Un calibro misura spessori al decimo o al centesimo di millimetro: 2,35 mm. Più cifre decimali, più precisione." },
+  { ambito: "informatica", titolo: "Il punto al posto della virgola", testo: "Calcolatrici e programmi in inglese scrivono 2.35 con il punto: è lo stesso numero, cambia solo la convenzione." }
+]} />
+
+<Sfida domande={[
+  { testo: "Quale numero è più grande?", opzioni: ["0,9", "0,85", "0,099"], risposta: 0, spiegazione: "9 decimi battono 8 decimi e 0 decimi." },
+  { testo: "Quanti centesimi ci sono in 0,4?", risposta: 40, spiegazione: "0,4 = 0,40: quaranta centesimi." },
+  { testo: "Quanto fa 2,5 + 1,75?", risposta: 4.25, tolleranza: 0.001, spiegazione: "Allinea le virgole: 2,50 + 1,75 = 4,25." }
+]} />

@@ -1,0 +1,68 @@
+---
+titolo: "La retta nel piano cartesiano: y = mx + q"
+descrizione: "Coordinate, pendenza e punto di partenza: come un'equazione diventa una linea e una linea un'equazione."
+macroargomento: funzioni-analisi
+sottoargomento: "Funzioni e grafici"
+grado: 3
+prerequisiti:
+  - algebra/equazioni-primo-grado
+fonti:
+  - titolo: "René Descartes"
+    url: "https://mathshistory.st-andrews.ac.uk/Biographies/Descartes/"
+    editore: "MacTutor History of Mathematics, University of St Andrews"
+    consultato: "2026-12-05"
+ispirazione:
+  - "https://www.youmath.it"
+essenziale:
+  idee:
+    - 'Ogni punto del piano ha due **coordinate** $(x, y)$: quanto a destra, quanto in alto.'
+    - 'Un’equazione $y = mx + q$ disegna una **retta**.'
+    - '$m$ è la **pendenza**: di quanto sale $y$ quando $x$ aumenta di 1.'
+    - '$q$ è l’**intercetta**: il punto in cui la retta taglia l’asse $y$.'
+  esempio: '$y = 2x + 1$: parte da $(0, 1)$ e per ogni passo a destra sale di 2: passa per $(1, 3)$, $(2, 5)$.'
+---
+
+## Le coordinate
+
+Il piano cartesiano ha due assi perpendicolari: l'asse **x** (orizzontale) e l'asse **y** (verticale), che si incrociano nell'**origine** $(0, 0)$.
+Ogni punto si individua con due numeri: $(3, 2)$ vuol dire «3 a destra, 2 in alto». È l'idea che René Descartes pubblicò nel 1637 nella *Géométrie*.
+
+## Dall'equazione alla retta
+
+Prendi $y = 2x + 1$ e calcola qualche punto:
+
+| $x$ | 0 | 1 | 2 | 3 |
+|---|---|---|---|---|
+| $y$ | 1 | 3 | 5 | 7 |
+
+Sono tutti allineati: l'equazione descrive una **retta**.
+
+## Pendenza e intercetta
+
+In $y = mx + q$:
+
+- $q$ è dove la retta **taglia l'asse y** (per $x = 0$, $y = q$);
+- $m$ è la **pendenza**: quanto sale (o scende, se $m < 0$) per ogni passo di 1 verso destra.
+
+Due punti bastano per trovare la pendenza: $m = \dfrac{y_2 - y_1}{x_2 - x_1}$.
+
+<Esempio titolo="Esempio pratico: il taxi sul grafico">
+Un taxi costa **3 €** alla partenza e **2 €** al chilometro: $y = 2x + 3$. Pendenza 2 (euro per km), intercetta 3 (la partenza).
+Con 5 km: $y = 2 \cdot 5 + 3 = 13$ €. È la stessa equazione della <a href="/libro/algebra/equazioni-primo-grado/">lezione sulle equazioni</a>, vista come disegno.
+</Esempio>
+
+<Attenzione>
+Errore tipico: invertire le coordinate. $(2, 5)$ e $(5, 2)$ sono punti diversi: **prima la x** (orizzontale), poi la y. E il segno di $m$: se è negativo la retta **scende** andando verso destra.
+</Attenzione>
+
+<Applicazioni voci={[
+  { ambito: "quotidiano", titolo: "Tariffe e bollette", testo: "Ogni costo «fisso + variabile» è una retta: l’intercetta è la quota fissa, la pendenza il prezzo per unità." },
+  { ambito: "ingegneria", titolo: "Pendenze delle strade", testo: "Una rampa che sale di 8 cm ogni metro ha pendenza 0,08, cioè l’8%: è il numero m della sua retta." },
+  { ambito: "informatica", titolo: "Disegnare linee sullo schermo", testo: "Per tracciare una linea, i programmi di grafica calcolano quali pixel stanno sulla retta tra due punti." }
+]} />
+
+<Sfida domande={[
+  { testo: "Nella retta y = 3x − 2, quanto vale y per x = 4?", risposta: 10, spiegazione: "y = 3 · 4 − 2 = 10." },
+  { testo: "Dove taglia l’asse y la retta y = −x + 5? (scrivi y)", risposta: 5, spiegazione: "Per x = 0, y = 5: il punto (0, 5)." },
+  { testo: "Pendenza della retta che passa per (1, 2) e (3, 8)?", risposta: 3, spiegazione: "m = (8 − 2) / (3 − 1) = 6 / 2 = 3." }
+]} />

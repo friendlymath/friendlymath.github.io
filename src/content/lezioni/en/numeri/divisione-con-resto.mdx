@@ -1,0 +1,63 @@
+---
+titolo: "Division with remainder: when things don’t share out equally"
+descrizione: "Dividend, divisor, quotient and remainder: what happens when there aren’t enough sweets for everyone."
+macroargomento: numeri
+sottoargomento: "Operations"
+grado: 1
+prerequisiti:
+  - numeri/tabelline
+ispirazione:
+  - "https://matepratica.it"
+essenziale:
+  idee:
+    - 'Dividing means **making equal groups** (or sharing into equal parts).'
+    - 'The **remainder** is what’s left over: it is always **smaller than the divisor**.'
+    - 'The check: **divisor × quotient + remainder = dividend**.'
+  esempio: '$17 \div 5$ is $3$ remainder $2$, because $5 \times 3 + 2 = 17$.'
+---
+
+## Dividing means making equal groups
+
+You have **17** sweets to share among **5** friends, equally. You give each of them 3 ($5 \times 3 = 15$) and **2 are left over**.
+We write:
+
+$$
+17 \div 5 = 3 \quad \text{remainder } 2
+$$
+
+- **17** is the **dividend** (what you divide);
+- **5** is the **divisor** (how many parts you divide into);
+- **3** is the **quotient** (how much each one gets);
+- **2** is the **remainder** (what’s left over).
+
+## Checking a division
+
+There is a sure way to check the result:
+
+$$
+\text{divisor} \times \text{quotient} + \text{remainder} = \text{dividend}
+$$
+
+$5 \times 3 + 2 = 17$ ✔️. And another golden rule: **the remainder is always smaller than the divisor**. If 5 sweets were left over for 5 friends, you could give each of them one more!
+
+<Esempio titolo="Worked example: the school-trip minibuses">
+**47** pupils are going on a trip and each minibus carries **9** people. $47 \div 9 = 5$ remainder $2$.
+Five minibuses aren’t enough: the 2 left over need a **sixth** minibus. In real problems, you always have to interpret the remainder!
+</Esempio>
+
+<Attenzione distrattore="mercante">
+“The remainder doesn’t count, just throw it away!” says the Merchant. It depends: if you are sharing 47 pupils among minibuses, the remainder is two children you mustn’t leave behind.
+If you are cutting a 47 cm ribbon into 9 cm pieces, the remainder really is an offcut. Always ask yourself: **what does the remainder stand for?**
+</Attenzione>
+
+<Applicazioni voci={[
+  { ambito: "quotidiano", titolo: "Hours and minutes", testo: "How many hours are 135 minutes? 135 ÷ 60 = 2 remainder 15: two and a quarter hours." },
+  { ambito: "informatica", titolo: "Odd or even", testo: "Programs check whether a number is even by looking at the remainder when dividing by 2: remainder 0 = even. It’s called the “modulo” operation." },
+  { ambito: "quotidiano", titolo: "The calendar", testo: "If today is Monday, what day will it be in 30 days? 30 ÷ 7 = 4 remainder 2: two days after Monday, so Wednesday." }
+]} />
+
+<Sfida domande={[
+  { testo: "What is the remainder of 29 ÷ 4?", risposta: 1, spiegazione: "4 × 7 = 28, and 29 − 28 = 1." },
+  { testo: "What is the quotient of 50 ÷ 8?", risposta: 6, spiegazione: "8 × 6 = 48 with 2 left over: quotient 6, remainder 2." },
+  { testo: "Dividing by 6, which of these CANNOT be a remainder?", opzioni: ["0", "5", "6"], risposta: 2, spiegazione: "The remainder is always smaller than the divisor: with 6 the possible remainders go from 0 to 5." }
+]} />

@@ -1,0 +1,59 @@
+---
+titolo: "La radice quadrata: il lato del quadrato"
+descrizione: "Se conosci l'area di un quadrato, la radice ti dà il lato. Quadrati perfetti, stime e perché √2 non finisce mai."
+macroargomento: numeri
+sottoargomento: "Le operazioni"
+grado: 2
+prerequisiti:
+  - numeri/potenze
+ispirazione:
+  - "https://www.youmath.it"
+essenziale:
+  idee:
+    - 'La **radice quadrata** di un numero è il numero che, **moltiplicato per sé stesso**, lo dà: $\sqrt{49} = 7$ perché $7^2 = 49$.'
+    - 'Pensala così: area del quadrato → **lato**.'
+    - 'I **quadrati perfetti** (1, 4, 9, 16, 25…) hanno radice intera; gli altri si **stimano** tra due interi.'
+    - 'Non esiste la radice quadrata (reale) di un numero negativo.'
+  esempio: '$\sqrt{30}$ è tra $5$ e $6$, perché $25 < 30 < 36$; più vicina a $5{,}5$ ($5{,}5^2 = 30{,}25$).'
+---
+
+## L'operazione inversa del quadrato
+
+Un quadrato ha **area 64 cm²**. Quanto è lungo il lato? Serve il numero che moltiplicato per sé stesso fa 64: è **8**.
+
+$$
+\sqrt{64} = 8 \qquad \text{perché} \qquad 8^2 = 64
+$$
+
+La radice quadrata «disfa» il quadrato, come la sottrazione disfa l'addizione.
+
+## Quadrati perfetti e stime
+
+I numeri $1, 4, 9, 16, 25, 36, 49, 64, 81, 100$ sono **quadrati perfetti**: la loro radice è intera. Per gli altri si **stima**:
+$\sqrt{50}$ sta tra $7$ ($49$) e $8$ ($64$), molto vicina a 7 perché 50 è vicino a 49. Con la calcolatrice: $\sqrt{50} \approx 7{,}07$.
+
+## Numeri che non finiscono
+
+$\sqrt{2} \approx 1{,}41421\ldots$ è **irrazionale**: le sue cifre decimali non finiscono e non si ripetono mai. È la diagonale di un quadrato di lato 1,
+come si vede con il <a href="/libro/geometria/teorema-di-pitagora/">teorema di Pitagora</a>: $1^2 + 1^2 = 2$.
+
+<Esempio titolo="Esempio pratico: il tappeto quadrato">
+Vuoi un tappeto quadrato che copra **6,25 m²**. Il lato è $\sqrt{6{,}25} = 2{,}5$ m.
+</Esempio>
+
+<Attenzione>
+Errore tipico: $\sqrt{9 + 16} = \sqrt{9} + \sqrt{16}$? No! $\sqrt{25} = 5$, mentre $3 + 4 = 7$. La radice di una somma **non** è la somma delle radici.
+Invece per il prodotto funziona: $\sqrt{4 \cdot 9} = \sqrt{4} \cdot \sqrt{9} = 6$.
+</Attenzione>
+
+<Applicazioni voci={[
+  { ambito: "quotidiano", titolo: "La diagonale della TV", testo: "Da larghezza e altezza di uno schermo, la diagonale si ottiene con una radice: √(larghezza² + altezza²)." },
+  { ambito: "ingegneria", titolo: "Formati della carta", testo: "Nei fogli A4, A3… il rapporto tra lato lungo e lato corto è √2: piegando a metà si ottiene un foglio con la stessa forma." },
+  { ambito: "informatica", titolo: "Distanze", testo: "Videogiochi e mappe calcolano distanze tra punti con la radice quadrata, milioni di volte al secondo." }
+]} />
+
+<Sfida domande={[
+  { testo: "Quanto vale √144?", risposta: 12, spiegazione: "12 × 12 = 144." },
+  { testo: "Tra quali interi si trova √40?", opzioni: ["5 e 6", "6 e 7", "7 e 8"], risposta: 1, spiegazione: "36 < 40 < 49, quindi tra 6 e 7." },
+  { testo: "Un quadrato ha area 81 m². Quanto misura il lato (in m)?", risposta: 9, spiegazione: "√81 = 9 m." }
+]} />

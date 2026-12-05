@@ -1,0 +1,77 @@
+---
+titolo: "I numeri primi: i mattoni di tutti i numeri"
+descrizione: "Numeri che si dividono solo per 1 e per sé stessi, e la scomposizione in fattori che ogni numero ha, una sola."
+macroargomento: numeri
+sottoargomento: "Divisibilità"
+grado: 2
+prerequisiti:
+  - numeri/divisione-con-resto
+fonti:
+  - titolo: "Euclid of Alexandria"
+    url: "https://mathshistory.st-andrews.ac.uk/Biographies/Euclid/"
+    editore: "MacTutor History of Mathematics, University of St Andrews"
+    consultato: "2026-12-05"
+  - titolo: "Eratosthenes of Cyrene"
+    url: "https://mathshistory.st-andrews.ac.uk/Biographies/Eratosthenes/"
+    editore: "MacTutor History of Mathematics, University of St Andrews"
+    consultato: "2026-12-05"
+ispirazione:
+  - "https://www.youmath.it"
+essenziale:
+  idee:
+    - 'Un numero **primo** ha esattamente due divisori: **1** e **sé stesso** (2, 3, 5, 7, 11, 13…).'
+    - '**1 non è primo**: ha un solo divisore.'
+    - 'Ogni numero maggiore di 1 si scrive come **prodotto di primi**, in un solo modo (a parte l’ordine).'
+    - '**Criteri di divisibilità**: per 2 se finisce pari, per 3 se la somma delle cifre è divisibile per 3, per 5 se finisce con 0 o 5.'
+  esempio: '$60 = 2 \times 2 \times 3 \times 5 = 2^2 \times 3 \times 5$.'
+---
+
+## Che cos'è un numero primo
+
+Un numero è **primo** se si può dividere esattamente (senza resto) **solo per 1 e per sé stesso**.
+
+- **7** è primo: nessun numero tra 2 e 6 lo divide.
+- **9** non è primo: $9 = 3 \times 3$.
+- **2** è l'unico primo pari.
+- **1** non è primo: ha un solo divisore.
+
+I primi fino a 30: **2, 3, 5, 7, 11, 13, 17, 19, 23, 29**.
+
+## I criteri di divisibilità
+
+Per capire in fretta se un numero si divide:
+
+- per **2**: l'ultima cifra è pari (0, 2, 4, 6, 8);
+- per **3**: la **somma delle cifre** è divisibile per 3 ($123 \to 1+2+3 = 6$ ✔️);
+- per **5**: finisce con 0 o 5;
+- per **10**: finisce con 0.
+
+## La scomposizione in fattori primi
+
+Ogni numero maggiore di 1 si può scrivere come **prodotto di numeri primi**, ed è un risultato fondamentale: la scomposizione è **una sola** (cambiando al massimo l'ordine).
+Si divide per il primo più piccolo possibile, finché si arriva a 1:
+
+$$
+84 : 2 = 42,\quad 42 : 2 = 21,\quad 21 : 3 = 7,\quad 7 : 7 = 1 \quad\Rightarrow\quad 84 = 2^2 \times 3 \times 7
+$$
+
+<Storia titolo="Infiniti e setacciati">
+Negli **Elementi** di Euclide (circa 300 a.C.) c'è la dimostrazione che i numeri primi sono **infiniti**: comunque tu ne elenchi tanti, ce n'è sempre un altro.
+Ad Alessandria, **Eratostene** inventò un metodo per trovarli, il **crivello**: scrivi i numeri e cancelli i multipli di 2, poi di 3, di 5… quelli che restano sono primi.
+</Storia>
+
+<Attenzione>
+Errore tipico: pensare che tutti i dispari siano primi. **9, 15, 21, 25, 27** sono dispari ma non primi. E 51? $51 = 3 \times 17$ (la somma delle cifre fa 6, divisibile per 3).
+</Attenzione>
+
+<Applicazioni voci={[
+  { ambito: "informatica", titolo: "I lucchetti di internet", testo: "La crittografia RSA, usata per le connessioni sicure, si basa sul fatto che moltiplicare due primi enormi è facile, mentre ritrovarli partendo dal prodotto è difficilissimo." },
+  { ambito: "natura", titolo: "Le cicale", testo: "Alcune cicale nordamericane escono dal terreno ogni 13 o 17 anni: due numeri primi." },
+  { ambito: "quotidiano", titolo: "Dividere in gruppi", testo: "Con 24 persone puoi fare gruppi da 2, 3, 4, 6, 8 o 12; con 23 no: 23 è primo." }
+]} />
+
+<Sfida domande={[
+  { testo: "Quale di questi numeri è primo?", opzioni: ["21", "29", "27"], risposta: 1, spiegazione: "21 = 3 × 7 e 27 = 3 × 9; 29 ha solo i divisori 1 e 29." },
+  { testo: "Scomponi 36 = 2^a × 3^b. Quanto vale a + b?", risposta: 4, spiegazione: "36 = 2² × 3²: a = 2, b = 2, somma 4." },
+  { testo: "Il numero 1 è primo?", opzioni: ["Sì", "No"], risposta: 1, spiegazione: "Un primo ha esattamente due divisori; 1 ne ha uno solo." }
+]} />

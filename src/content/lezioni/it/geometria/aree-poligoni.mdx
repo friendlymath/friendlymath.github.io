@@ -1,0 +1,55 @@
+---
+titolo: "Perimetro e area dei poligoni: il recinto e il prato"
+descrizione: "Il perimetro misura il bordo, l'area la superficie. Le formule di rettangolo, quadrato, triangolo, parallelogramma e trapezio, ricavate una dall'altra."
+macroargomento: geometria
+sottoargomento: "Figure piane"
+grado: 1
+ispirazione:
+  - "https://www.youmath.it"
+  - "https://www.matematika.it"
+essenziale:
+  idee:
+    - 'Il **perimetro** è la lunghezza del bordo: la somma dei lati. Si misura in cm, m…'
+    - 'L’**area** è la superficie interna: si misura in cm², m²…'
+    - 'Rettangolo: $A = b \cdot h$. Triangolo: $A = \dfrac{b \cdot h}{2}$ (metà rettangolo).'
+    - 'Parallelogramma: $A = b \cdot h$. Trapezio: $A = \dfrac{(B + b) \cdot h}{2}$.'
+  esempio: 'Rettangolo $8 \times 5$ m: perimetro $2 \cdot (8 + 5) = 26$ m, area $8 \cdot 5 = 40$ m².'
+---
+
+## Perimetro e area: due domande diverse
+
+Hai un orto rettangolare di **8 m × 5 m**.
+
+- Quanta **rete** serve per recintarlo? È il **perimetro**: $8 + 5 + 8 + 5 = 26$ m.
+- Quanti **semi d'erba** servono per coprirlo? Dipende dall'**area**: $8 \times 5 = 40$ m².
+
+Il perimetro è una **lunghezza** (m), l'area una **superficie** (m²): non si possono confrontare né sommare tra loro.
+
+## Le formule, una dall'altra
+
+- **Rettangolo**: $A = b \cdot h$ (righe di quadratini per quadratini in ogni riga). Il **quadrato** è un rettangolo con i lati uguali: $A = l^2$.
+- **Parallelogramma**: taglia un triangolo da un lato e spostalo dall'altro: diventa un rettangolo con la stessa base e la stessa altezza. $A = b \cdot h$.
+- **Triangolo**: due triangoli uguali formano un parallelogramma, quindi il triangolo è **metà**: $A = \dfrac{b \cdot h}{2}$.
+- **Trapezio**: due trapezi uguali, uno capovolto, formano un parallelogramma di base $B + b$: $A = \dfrac{(B + b) \cdot h}{2}$.
+
+<Esempio titolo="Esempio pratico: dipingere una parete">
+Una parete è larga **4 m** e alta **2,5 m**, con una porta di **0,8 m × 2 m**. Superficie da dipingere: $4 \cdot 2{,}5 - 0{,}8 \cdot 2 = 10 - 1{,}6 = 8{,}4$ m².
+Se un litro di pittura copre 10 m², basta meno di un litro per una mano.
+</Esempio>
+
+<Attenzione>
+Errore tipico: usare come **altezza** il lato obliquo. L'altezza è sempre **perpendicolare** alla base: in un parallelogramma «inclinato» è più corta del lato obliquo.
+E un altro: pensare che due figure con lo stesso perimetro abbiano la stessa area. Un rettangolo 9 × 1 e un quadrato 5 × 5 hanno entrambi perimetro 20, ma aree 9 e 25.
+</Attenzione>
+
+<Applicazioni voci={[
+  { ambito: "ingegneria", titolo: "Pavimenti e preventivi", testo: "Imprese e progettisti calcolano le superfici in m² per ordinare piastrelle, intonaco e isolante, aggiungendo una percentuale per gli sfridi." },
+  { ambito: "quotidiano", titolo: "Affitto al metro quadro", testo: "Il prezzo delle case si confronta in euro al m²: è l’area, non il perimetro, a contare." },
+  { ambito: "natura", titolo: "Le celle esagonali", testo: "Le api costruiscono celle esagonali: tra le figure che ricoprono il piano senza buchi, l’esagono regolare racchiude più area a parità di perimetro." }
+]} />
+
+<Sfida domande={[
+  { testo: "Area di un triangolo con base 10 cm e altezza 6 cm (in cm²)?", risposta: 30, spiegazione: "(10 · 6) / 2 = 30 cm²." },
+  { testo: "Perimetro di un quadrato di lato 7 m?", risposta: 28, spiegazione: "4 · 7 = 28 m." },
+  { testo: "Area di un trapezio con basi 8 e 4 e altezza 5?", risposta: 30, spiegazione: "(8 + 4) · 5 / 2 = 30." }
+]} />

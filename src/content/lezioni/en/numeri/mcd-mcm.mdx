@@ -1,0 +1,64 @@
+---
+titolo: "GCD and LCM: cutting into equal pieces and lining up the turns"
+descrizione: "The greatest common divisor and the lowest common multiple, with a simple method and two real-life problems."
+macroargomento: numeri
+sottoargomento: "Divisibility"
+grado: 2
+prerequisiti:
+  - numeri/numeri-primi
+ispirazione:
+  - "https://www.youmath.it"
+  - "https://matepratica.it"
+essenziale:
+  idee:
+    - 'The **GCD** is the biggest number that divides both numbers exactly.'
+    - 'The **LCM** is the smallest (non-zero) number that is a multiple of both.'
+    - 'With factorisations: **GCD** = **common** factors with the **smallest** exponent; **LCM** = **all** factors with the **largest** exponent.'
+    - 'For two numbers $a$ and $b$: $\text{GCD} \times \text{LCM} = a \times b$.'
+  esempio: '$12 = 2^2 \cdot 3$ and $18 = 2 \cdot 3^2$: GCD $= 2 \cdot 3 = 6$, LCM $= 2^2 \cdot 3^2 = 36$.'
+---
+
+## The greatest common divisor (GCD)
+
+You have a piece of card **12 cm × 18 cm** and want to cut it into **identical squares, as big as possible**, with no waste.
+The side of the square must divide both 12 and 18: the common divisors are 1, 2, 3, 6. The biggest is **6**: $\text{GCD}(12, 18) = 6$.
+(In the UK it is also called the highest common factor, HCF.)
+
+## The lowest common multiple (LCM)
+
+Two lighthouses flash: one every **12 seconds**, the other every **18**. If they flash together now, when will they do it again?
+You need a number that is a multiple of both, the smallest one: the multiples of 18 are 18, **36**, 54… and 36 is also a multiple of 12. So $\text{LCM}(12, 18) = 36$.
+
+## The factorisation method
+
+Break the numbers into <a href="/en/libro/numeri/numeri-primi/">prime factors</a>:
+
+$$
+12 = 2^2 \cdot 3 \qquad 18 = 2 \cdot 3^2
+$$
+
+- **GCD**: take only the **common** factors, with the **smallest** exponent → $2 \cdot 3 = 6$.
+- **LCM**: take **all** the factors, with the **largest** exponent → $2^2 \cdot 3^2 = 36$.
+
+Check: $6 \times 36 = 216 = 12 \times 18$ ✔️.
+
+<Esempio titolo="Worked example: party bags">
+You have **24** sweets and **36** chocolates and want to make identical bags, using everything, with as many bags as possible.
+$\text{GCD}(24, 36) = 12$: make **12** bags, each with 2 sweets and 3 chocolates.
+</Esempio>
+
+<Attenzione>
+Common mistake: mixing up GCD and LCM. A trick: the **GCD** is at most the **smaller** of the two numbers (it has to divide them), the **LCM** is at least the **larger** (it has to be a multiple of it).
+</Attenzione>
+
+<Applicazioni voci={[
+  { ambito: "quotidiano", titolo: "Buses and connections", testo: "Two lines running every 12 and 18 minutes meet up every LCM(12, 18) = 36 minutes. Try it in “Everything is maths”." },
+  { ambito: "ingegneria", titolo: "Gears", testo: "Two gear wheels with 12 and 18 teeth return to their starting position after LCM(12, 18) = 36 teeth: this spreads wear evenly." },
+  { ambito: "quotidiano", titolo: "Fractions", testo: "To add 1/12 + 1/18 you need a common denominator: the handiest one is the LCM, 36." }
+]} />
+
+<Sfida domande={[
+  { testo: "Work out GCD(20, 30).", risposta: 10, spiegazione: "20 = 2²·5, 30 = 2·3·5: common factors 2·5 = 10." },
+  { testo: "Work out LCM(4, 6).", risposta: 12, spiegazione: "4 = 2², 6 = 2·3: 2²·3 = 12." },
+  { testo: "Two traffic lights turn green every 8 and 12 seconds. After how many seconds do they turn green together again?", risposta: 24, spiegazione: "LCM(8, 12) = 24 seconds." }
+]} />
