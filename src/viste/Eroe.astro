@@ -6,6 +6,10 @@ import { corpiL, classiL, stirpiL, doniL, abilitaL, caratteristicheL, stiliCapel
 import { linguaDa, traduttore, href } from '../lib/lingua';
 const l = linguaDa(Astro.url);
 const t = traduttore(l);
+import { existsSync } from 'node:fs';
+// i ritratti delle classi compaiono solo quando ci sono tutti e sei, per non mescolare stili
+const TUTTE_CLASSI = ['guerriero', 'mago', 'esploratore', 'bardo', 'veggente', 'scaltro'];
+const RITRATTI_CLASSI = TUTTE_CLASSI.every((c) => existsSync(`public/ritratti/classe-${c}.png`)) ? TUTTE_CLASSI : [];
 const CORPI = corpiL(l), CLASSI = classiL(l), STIRPI = stirpiL(l), DONI = doniL(l), ABILITA = abilitaL(l), CARATTERISTICHE = caratteristicheL(l), STILI_CAPELLI = stiliCapelliL(l);
 ---
 <Base titolo={t('Crea il tuo eroe', 'Create your hero')} descrizione={t('Scegli corpo, classe, aspetto e caratteristiche del tuo personaggio per il Cammino di Numeria.', 'Choose your character’s lineage, class, looks and abilities for the Quest of Numeria.')}>
@@ -67,7 +71,9 @@ const CORPI = corpiL(l), CLASSI = classiL(l), STIRPI = stirpiL(l), DONI = doniL(
             {Object.entries(CLASSI).map(([id, c]) => (
               <label class="carta classe">
                 <input type="radio" name="classe" value={id} />
-                <span class="icona-classe">{c.icona}</span>
+                {RITRATTI_CLASSI.includes(id)
+                  ? <img class="ritratto-classe" src={`/ritratti/classe-${id}.png`} width="96" height="96" alt="" loading="lazy" decoding="async" />
+                  : <span class="icona-classe">{c.icona}</span>}
                 <b data-nome-classe={id}>{c.nomi.neutro}</b>
                 <span class="tenue">{c.descrizione}</span>
                 <span class="abilita-classe">{ABILITA[id as keyof typeof ABILITA].icona} <b>{ABILITA[id as keyof typeof ABILITA].nome}</b>: {ABILITA[id as keyof typeof ABILITA].spiega}</span>
@@ -206,6 +212,7 @@ const CORPI = corpiL(l), CLASSI = classiL(l), STIRPI = stirpiL(l), DONI = doniL(
   .carta:has(input:focus-visible) { outline: 3px solid var(--gioco); }
   .classe { text-align: left; }
   .icona-classe { font-size: 1.8rem; }
+  .ritratto-classe { width: 96px; height: 96px; border-radius: 14px; object-fit: cover; border: 3px solid #c9a24a; box-shadow: 0 0 0 2px #5b3a26, 0 4px 10px rgba(0,0,0,.3); margin-bottom: .3rem; }
   .abilita-classe { font-size: .85rem; background: var(--superficie-2); border-radius: 8px; padding: .3rem .45rem; }
   .abilita-anteprima { font-size: .9rem; font-weight: 700; margin: 0 0 .8rem; }
   .dono-mezzelfo { margin-top: .8rem; }
