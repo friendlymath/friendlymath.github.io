@@ -1,0 +1,98 @@
+---
+titolo: "Not, and, or, if… then: connectives and truth tables"
+descrizione: "How to build complicated sentences out of simple ones, and how to work out whether they are true."
+macroargomento: logica-insiemi
+sottoargomento: "Logic"
+grado: 3
+prerequisiti:
+  - logica-insiemi/proposizioni
+fonti:
+  - titolo: "Chrysippus of Soli - Biography"
+    url: "https://mathshistory.st-andrews.ac.uk/Biographies/Chrysippus/"
+    editore: "MacTutor History of Mathematics, University of St Andrews"
+    consultato: "2026-12-05"
+  - titolo: "Logica matematica, lezione 7: Lezione sotto il portico (Crisippo) [in Italian]"
+    url: "https://www.youtube.com/watch?v=utx64SAikFE"
+    editore: "Università Telematica Internazionale UNINETTUNO"
+    autore: "Piergiorgio Odifreddi"
+    consultato: "2026-12-05"
+essenziale:
+  idee:
+    - '**not** $A$ is true when $A$ is false, and vice versa.'
+    - '$A$ **and** $B$ is true only if **both** are true.'
+    - '$A$ **or** $B$ is true if **at least one** is true.'
+    - '**if** $A$ **then** $B$ is false in one case only: $A$ true and $B$ false.'
+  esempio: '“It’s raining **and** it’s cold” is false if it’s raining but warm. “It’s raining **or** it’s cold”, on the other hand, is true.'
+---
+
+## The linking words
+
+From simple propositions you can build richer sentences using a few words called **connectives**:
+
+| connective | symbol | example |
+|---|---|---|
+| not | $\lnot A$ | “it isn’t raining” |
+| and | $A \land B$ | “it’s raining and it’s cold” |
+| or | $A \lor B$ | “it’s raining or it’s cold” |
+| if… then | $A \Rightarrow B$ | “if it rains, then I take my umbrella” |
+
+The beautiful thing is that the truth of the compound sentence **can be calculated** from the truth of its parts, like a sum.
+
+## Truth tables
+
+A **truth table** lists every possible case. With two propositions $A$ and $B$ there are 4 cases (T = true, F = false):
+
+| $A$ | $B$ | $\lnot A$ | $A \land B$ | $A \lor B$ | $A \Rightarrow B$ |
+|---|---|---|---|---|---|
+| T | T | F | T | T | T |
+| T | F | F | F | T | **F** |
+| F | T | T | F | T | T |
+| F | F | T | F | F | T |
+
+- **and** is demanding: it wants everything true.
+- **or** is generous: one true is enough. Careful: in logic “or” means “**at least one**”, possibly both.
+  The menu’s “either… or” (“starter **or** main”), which rules out the other, is a different connective, **exclusive or**.
+- **if… then** is a **promise**: it is broken only if $A$ happens and $B$ doesn’t.
+
+<Interattivo tipo="connettivi" titolo="The connectives lab" didascalia="Change A and B: each connective lights up when the compound sentence is true." altezza={300} />
+
+## When the premise is false
+
+The row that surprises everyone is the last one in the “if… then” column. Take the promise “**if you win the race, then I’ll buy you a pizza**”.
+
+- You win and I buy the pizza: promise kept (T).
+- You win and I buy nothing: promise **broken** (F).
+- You don’t win: whatever I do, I **haven’t broken** the promise (T).
+
+That’s why, in logic, $A \Rightarrow B$ is true whenever $A$ is false.
+
+<Esempio titolo="Worked example: negating an “and”">
+The sign says: “Free entry if you are **under 12 and** accompanied”.
+When do you **not** get in free? When it isn’t true that (under 12 **and** accompanied), that is, when you are **12 or over, or** not accompanied.
+This is **De Morgan’s law**: $\lnot(A \land B)$ is equivalent to $\lnot A \lor \lnot B$. Negating an “and” gives an “or”.
+</Esempio>
+
+<Attenzione distrattore="mercante">
+The Shortcut Merchant reasons like this: “If it rains the road is wet. The road is wet, **so** it’s raining!”. No: the road may be wet because the street sweeper went by.
+From $A \Rightarrow B$ it does **not** follow that $B \Rightarrow A$. Turning a promise round is one of the commonest mistakes, adults included.
+</Attenzione>
+
+<Storia titolo="Lessons under the porch">
+Connectives were studied in depth by the **Stoics**, the philosophers who taught in Athens under a painted porch (in Greek *stoa poikile*).
+The greatest Stoic logician was **Chrysippus** (about 280–206 BC): according to Diogenes Laertius he wrote 118 works on logic, seven of them on the liar paradox alone.
+Truth tables as we use them today came much later, in the twentieth century: Ludwig Wittgenstein’s *Tractatus* (1921) made them famous.
+Odifreddi tells the Stoics’ story in his lesson <a href="https://www.youtube.com/watch?v=utx64SAikFE" rel="noopener">“Lesson under the porch”</a> (in Italian).
+</Storia>
+
+<Applicazioni voci={[
+  { ambito: "informatica", titolo: "Conditions in programs", testo: "if (age >= 18 && document) … : programs use && for “and”, || for “or”, ! for “not”. A mistake in the connectives lets in someone who shouldn’t get in." },
+  { ambito: "quotidiano", titolo: "Rules and contracts", testo: "“You get a refund if the product is faulty and you return it within 14 days”: reading the “and” properly tells you when you’re entitled and when you’re not." },
+  { ambito: "ingegneria", titolo: "Alarm systems", testo: "An alarm sounds if “door open or window open” and “system on”: designers write these conditions with connectives and check them with truth tables." }
+]} />
+
+<Sfida domande={[
+  { testo: "A is true, B is false. What is “A and B”?", opzioni: ["True", "False"], risposta: 1, spiegazione: "“And” wants both to be true." },
+  { testo: "A is true, B is false. What is “A or B”?", opzioni: ["True", "False"], risposta: 0, spiegazione: "For “or”, one true is enough." },
+  { testo: "In how many of the 4 cases is “if A then B” false?", risposta: 1, spiegazione: "Only one: A true and B false." },
+  { testo: "What is the negation of “I study and I have fun”?", opzioni: ["I don’t study and I don’t have fun", "I don’t study or I don’t have fun", "I study or I have fun"], risposta: 1, spiegazione: "De Morgan’s law: negating an “and” gives an “or” of negations." }
+]} />

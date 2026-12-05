@@ -1,0 +1,93 @@
+---
+titolo: "Boolean algebra: how a computer thinks"
+descrizione: "True becomes 1, false becomes 0, and logic turns into arithmetic: from George Boole’s ideas to the circuits in every phone."
+macroargomento: logica-insiemi
+sottoargomento: "Logic"
+grado: 3
+prerequisiti:
+  - logica-insiemi/connettivi
+fonti:
+  - titolo: "George Boole - Biography"
+    url: "https://mathshistory.st-andrews.ac.uk/Biographies/Boole/"
+    editore: "MacTutor History of Mathematics, University of St Andrews"
+    consultato: "2026-12-05"
+  - titolo: "Logica matematica, lezione 9: Un inglese calcolatore (Boole) [in Italian]"
+    url: "https://www.youtube.com/watch?v=kj0bszFL92U"
+    editore: "Università Telematica Internazionale UNINETTUNO"
+    autore: "Piergiorgio Odifreddi"
+    consultato: "2026-12-05"
+essenziale:
+  idee:
+    - 'Write **1** for true and **0** for false.'
+    - '**and** becomes multiplication: $A \cdot B$ is 1 only if $A = B = 1$.'
+    - '**not** becomes $1 - A$.'
+    - 'Computers do everything with **switches** that are on (1) or off (0).'
+  esempio: '$1 \cdot 0 = 0$: “true **and** false” is false. $1 - 0 = 1$: “**not** false” is true.'
+---
+
+## From true and false to 1 and 0
+
+In 1854 the Englishman **George Boole** had a bold idea: to treat reasoning as **arithmetic**. Just write
+
+$$
+\text{true} = 1 \qquad \text{false} = 0
+$$
+
+and the <a href="/en/libro/logica-insiemi/connettivi/">connectives</a> become operations on numbers:
+
+| connective | in Boole | why it works |
+|---|---|---|
+| $A$ **and** $B$ | $A \cdot B$ | the product is 1 only if both are 1 |
+| **not** $A$ | $1 - A$ | swaps 0 and 1 |
+| $A$ **or** $B$ | $A + B - A \cdot B$ | it is 1 if at least one is 1 |
+
+Check the “or” with $A = B = 1$: $1 + 1 - 1 = 1$. It works.
+
+## A strange rule: $x \cdot x = x$
+
+In ordinary algebra $3 \cdot 3 = 9$. In Boolean algebra the only values are 0 and 1, and for both of them
+
+$$
+x \cdot x = x
+$$
+
+because $0 \cdot 0 = 0$ and $1 \cdot 1 = 1$. In words: saying “it’s raining **and** it’s raining” is the same as saying “it’s raining”. Boole regarded it as one of the fundamental laws of thought.
+
+## Circuits: logic made of wires
+
+A switch is perfect for Boolean algebra: it is **closed** (current flows, 1) or **open** (0).
+
+- Two switches **in series**: the bulb lights up only if **both** are closed. That’s “and”.
+- Two switches **in parallel**: **one** closed is enough. That’s “or”.
+
+<Interattivo tipo="circuiti" titolo="Light the bulb" didascalia="Tap the switches: in series you need A and B, in parallel A or B is enough." altezza={300} />
+
+<Esempio titolo="Worked example: the perfect search">
+You’re looking for a second-hand scooter that is **cheap and** close to home, **but not** broken. In Boole: $C \cdot N \cdot (1 - R)$.
+An ad that is cheap ($C = 1$), nearby ($N = 1$) and not broken ($R = 0$) gives $1 \cdot 1 \cdot 1 = 1$: that’s the one. If it’s broken, $1 - R = 0$ and the whole product becomes 0.
+</Esempio>
+
+<Attenzione>
+Common mistake: thinking that in Boole $1 + 1 = 2$. With “or” the result can only be 0 or 1: that’s why the formula subtracts $A \cdot B$.
+In computer circuits this operation is called **OR** and gives 1, not 2.
+</Attenzione>
+
+<Storia titolo="A schoolteacher who changed the world">
+**George Boole** (1815–1864) never went to university: at 16 he was already working as an assistant teacher to support his family. He taught himself mathematics.
+In 1854 he published *An Investigation of the Laws of Thought*, in which logic became algebra. He became a professor in Cork, Ireland.
+More than eighty years later, in 1937, the American engineer **Claude Shannon** showed that Boolean algebra describes switching circuits perfectly: it is the foundation of every computer.
+Odifreddi tells Boole’s story in his lesson <a href="https://www.youtube.com/watch?v=kj0bszFL92U" rel="noopener">“An English calculator”</a> (in Italian).
+</Storia>
+
+<Applicazioni voci={[
+  { ambito: "informatica", titolo: "Logic gates", testo: "A phone’s processor contains billions of tiny switches, transistors, arranged into AND, OR and NOT gates: the whole of Boolean algebra in a few millimetres." },
+  { ambito: "quotidiano", titolo: "The staircase light", testo: "The staircase light can be switched from two different switches: they are wired so that flipping either one changes the state of the bulb. It’s a Boolean circuit." },
+  { ambito: "ingegneria", titolo: "Automation", testo: "An automatic gate closes if “remote pressed” and “no obstacle”: control units work it out with Boolean algebra." }
+]} />
+
+<Sfida domande={[
+  { testo: "In Boolean algebra, what is 1 · 0?", risposta: 0, spiegazione: "“True and false” is false: 0." },
+  { testo: "What is 1 − A if A = 1?", risposta: 0, spiegazione: "“Not true” is false: 0." },
+  { testo: "A = 1, B = 1. What is A + B − A·B (the “or”)?", risposta: 1, spiegazione: "1 + 1 − 1 = 1: at least one is true." },
+  { testo: "Two switches in series correspond to…", opzioni: ["“and”", "“or”", "“not”"], risposta: 0, spiegazione: "In series, current flows only if both are closed." }
+]} />

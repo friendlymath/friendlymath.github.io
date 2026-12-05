@@ -1,0 +1,82 @@
+---
+titolo: "Tutti, alcuni, nessuno: il sillogismo di Aristotele"
+descrizione: "Da due frasi giuste se ne ricava una terza sicura: la macchina per ragionare più antica del mondo, e le trappole che la imitano."
+macroargomento: logica-insiemi
+sottoargomento: "Logica"
+grado: 2
+prerequisiti:
+  - logica-insiemi/proposizioni
+fonti:
+  - titolo: "Aristotle - Biography"
+    url: "https://mathshistory.st-andrews.ac.uk/Biographies/Aristotle/"
+    editore: "MacTutor History of Mathematics, University of St Andrews"
+    consultato: "2026-12-05"
+  - titolo: "Logica matematica, lezione 6: Una metafisica liceale (Aristotele)"
+    url: "https://www.youtube.com/watch?v=o_I9iKtfe40"
+    editore: "Università Telematica Internazionale UNINETTUNO"
+    autore: "Piergiorgio Odifreddi"
+    consultato: "2026-12-05"
+essenziale:
+  idee:
+    - 'Un **sillogismo** ha due premesse e una conclusione.'
+    - 'Usa le parole **tutti**, **alcuni**, **nessuno** (i *quantificatori*).'
+    - 'Se le premesse sono vere e la forma è giusta, la conclusione è **sicuramente** vera.'
+    - 'Per controllare, disegna le premesse come **cerchi** uno dentro l''altro.'
+  esempio: 'Tutti i gatti sono mammiferi. Tutti i mammiferi respirano. **Quindi** tutti i gatti respirano.'
+---
+
+## Due premesse, una conclusione
+
+Il **sillogismo** è un ragionamento in tre righe:
+
+1. **Tutti i gatti sono mammiferi.** (premessa)
+2. **Tutti i mammiferi respirano.** (premessa)
+3. **Quindi tutti i gatti respirano.** (conclusione)
+
+Se le due premesse sono vere, la conclusione **non può** essere falsa. Non serve controllare i gatti uno per uno: basta la **forma** del ragionamento.
+
+Le parole che reggono tutto sono i **quantificatori**:
+
+- **tutti** («tutti i quadrati sono rettangoli»);
+- **alcuni**, cioè «almeno uno» («alcuni numeri sono pari»);
+- **nessuno** («nessun numero dispari è divisibile per 2»).
+
+## Controllare con i cerchi
+
+Un trucco per non sbagliare: disegna ogni gruppo come un **cerchio**. «Tutti gli A sono B» vuol dire che il cerchio A sta **dentro** il cerchio B.
+
+- Gatti dentro mammiferi, mammiferi dentro «cose che respirano»: allora i gatti sono per forza dentro «cose che respirano».
+- «Nessun A è B» vuol dire che i due cerchi **non si toccano**.
+- «Alcuni A sono B» vuol dire che i due cerchi **si sovrappongono almeno un po'**.
+
+Se riesci a disegnare le premesse in un modo in cui la conclusione **non** vale, il ragionamento è sbagliato.
+
+<Esempio titolo="Esempio pratico: i numeri">
+Tutti i multipli di 4 sono pari. Nessun numero pari è dispari. Quindi **nessun multiplo di 4 è dispari**.
+Disegno: il cerchio dei multipli di 4 sta dentro quello dei pari, che non tocca quello dei dispari. Quindi neanche il cerchio dei multipli di 4 può toccarlo.
+</Esempio>
+
+<Attenzione distrattore="mercante">
+Il Mercante di Scorciatoie: «Tutti i gatti hanno quattro zampe. Il mio cane ha quattro zampe. **Quindi** il mio cane è un gatto!».
+Disegna i cerchi: il cerchio dei gatti sta dentro quello degli animali a quattro zampe, ma dentro quel cerchio grande c'è posto anche per i cani.
+Le premesse sono vere, la conclusione è falsa: la **forma** è sbagliata.
+</Attenzione>
+
+<Storia titolo="Il primo logico">
+**Aristotele** (384–322 a.C.) fu allievo di Platone per vent'anni e poi maestro del giovane Alessandro Magno. Ad Atene fondò una sua scuola, il **Liceo**.
+Fu il primo a studiare i ragionamenti in modo sistematico: le sue opere di logica furono poi raccolte con il nome di *Organon*, cioè «strumento».
+Per quasi duemila anni la logica è stata, in pratica, la logica di Aristotele.
+Odifreddi gli dedica la lezione <a href="https://www.youtube.com/watch?v=o_I9iKtfe40" rel="noopener">«Una metafisica liceale»</a>.
+</Storia>
+
+<Applicazioni voci={[
+  { ambito: "quotidiano", titolo: "Smontare le generalizzazioni", testo: "«Alcuni turisti sono maleducati» non permette di concludere niente su un turista in particolare. Il sillogismo ti insegna quando una conclusione è autorizzata e quando no." },
+  { ambito: "informatica", titolo: "I filtri delle ricerche", testo: "Quando filtri «tutte le scarpe da corsa» e poi «solo taglia 42», stai facendo un ragionamento con gruppi uno dentro l'altro." },
+  { ambito: "natura", titolo: "Classificare i viventi", testo: "La classificazione degli esseri viventi è fatta di gruppi uno dentro l'altro: specie, genere, famiglia… Ogni proprietà di un gruppo vale per tutti quelli che ci stanno dentro." }
+]} />
+
+<Sfida domande={[
+  { testo: "Tutti i quadrati sono rombi. Tutti i rombi hanno quattro lati uguali. Quindi…", opzioni: ["tutti i quadrati hanno quattro lati uguali", "tutti i rombi sono quadrati", "nessun quadrato è un rombo"], risposta: 0, spiegazione: "Quadrati dentro rombi, rombi dentro «quattro lati uguali»." },
+  { testo: "Tutti i pesci vivono in acqua. Il delfino vive in acqua. Possiamo concludere che il delfino è un pesce?", opzioni: ["Sì", "No"], risposta: 1, spiegazione: "No: nel cerchio «vive in acqua» c'è posto anche per chi non è un pesce. E infatti il delfino è un mammifero." },
+  { testo: "In logica, «alcuni» vuol dire…", opzioni: ["almeno uno", "la metà", "quasi tutti"], risposta: 0, spiegazione: "«Alcuni» vuol dire «almeno uno», anche se fossero tutti." }
+]} />

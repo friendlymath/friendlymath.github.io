@@ -1,0 +1,85 @@
+---
+titolo: "Gli insiemi e i diagrammi di Venn"
+descrizione: "Raggruppare le cose con precisione: appartenenza, unione, intersezione, e il barbiere che non sa se radersi."
+macroargomento: logica-insiemi
+sottoargomento: "Insiemi"
+grado: 2
+fonti:
+  - titolo: "John Venn - Biography"
+    url: "https://mathshistory.st-andrews.ac.uk/Biographies/Venn/"
+    editore: "MacTutor History of Mathematics, University of St Andrews"
+    consultato: "2026-12-05"
+  - titolo: "Russell's Paradox"
+    url: "https://plato.stanford.edu/entries/russell-paradox/"
+    editore: "Stanford Encyclopedia of Philosophy"
+    consultato: "2026-12-05"
+  - titolo: "Bertrand Russell - Biography"
+    url: "https://mathshistory.st-andrews.ac.uk/Biographies/Russell/"
+    editore: "MacTutor History of Mathematics, University of St Andrews"
+    consultato: "2026-12-05"
+essenziale:
+  idee:
+    - 'Un **insieme** è un gruppo di oggetti scelti con una regola precisa.'
+    - '$x \in A$ vuol dire «$x$ **appartiene** ad $A$».'
+    - 'L''**unione** $A \cup B$ contiene tutto ciò che sta in $A$ **o** in $B$.'
+    - 'L''**intersezione** $A \cap B$ contiene solo ciò che sta in $A$ **e** in $B$.'
+  esempio: '$A = \{1, 2, 3\}$, $B = \{2, 3, 4\}$: $A \cup B = \{1, 2, 3, 4\}$, $A \cap B = \{2, 3\}$.'
+---
+
+## Che cos'è un insieme
+
+Un **insieme** è un gruppo di oggetti, chiamati **elementi**, scelti con una regola **precisa**: per ogni oggetto deve essere chiaro se ci sta dentro o no.
+
+- «I giorni della settimana» è un insieme: lunedì sì, gennaio no.
+- «Le canzoni belle» **non** è un insieme in matematica: dipende dai gusti.
+
+Si scrive tra parentesi graffe: $V = \{a, e, i, o, u\}$ è l'insieme delle vocali.
+Per dire che un elemento ci sta dentro si usa il simbolo $\in$: $a \in V$ («$a$ appartiene a $V$»), mentre $b \notin V$.
+
+Se tutti gli elementi di $A$ stanno anche in $B$, $A$ è un **sottoinsieme** di $B$: $A \subseteq B$. I numeri pari sono un sottoinsieme dei numeri naturali.
+
+## Unione e intersezione
+
+Con due insiemi $A$ e $B$ se ne costruiscono di nuovi:
+
+- **unione** $A \cup B$: gli elementi che stanno in $A$ **o** in $B$ (o in tutti e due);
+- **intersezione** $A \cap B$: gli elementi che stanno in $A$ **e** in $B$;
+- **differenza** $A \setminus B$: gli elementi di $A$ che **non** stanno in $B$.
+
+Hai notato? Unione e intersezione sono la «o» e la «e» dei <a href="/libro/logica-insiemi/connettivi/">connettivi</a>.
+
+## I diagrammi di Venn
+
+Per vedere gli insiemi si disegnano come **cerchi** che si sovrappongono. La zona in comune è l'intersezione, tutto il colorato insieme è l'unione.
+
+<Interattivo tipo="venn" titolo="Smista gli elementi" didascalia="Tocca un'operazione: si colora la zona del diagramma che le corrisponde, con l'elenco degli elementi." altezza={320} />
+
+<Esempio titolo="Esempio pratico: la classe">
+In una classe di 25 alunni, 14 giocano a calcio, 9 suonano uno strumento e 4 fanno tutte e due le cose. Quanti non fanno nessuna delle due?
+Chi fa almeno una cosa: $14 + 9 - 4 = 19$ (i 4 vanno tolti perché li avevi contati due volte). Nessuna delle due: $25 - 19 = 6$.
+</Esempio>
+
+<Attenzione>
+Errore tipico: sommare i due gruppi senza togliere l'intersezione. $14 + 9 = 23$ conta **due volte** chi fa entrambe le cose.
+Disegna sempre i cerchi e riempi **prima** la zona in comune.
+</Attenzione>
+
+<Curiosita titolo="Il barbiere del villaggio">
+In un villaggio il barbiere rade **tutti e soli** quelli che non si radono da soli. Chi rade il barbiere?
+Se si rade da solo, allora non dovrebbe farlo (rade solo chi non si rade da solo). Se non si rade, allora deve radersi lui.
+Conclusione: un barbiere così **non può esistere**. Questa storiella imita un problema serissimo, il **paradosso di Russell** (1901):
+l'«insieme di tutti gli insiemi che non contengono se stessi» porta alla stessa contraddizione. Bertrand Russell lo scrisse a Gottlob Frege, e la teoria degli insiemi dovette essere ricostruita con regole più prudenti.
+</Curiosita>
+
+<Applicazioni voci={[
+  { ambito: "informatica", titolo: "Database e ricerche", testo: "«Clienti di Bolzano che hanno comprato una bici»: è l'intersezione di due insiemi. I database lavorano proprio con unioni, intersezioni e differenze." },
+  { ambito: "quotidiano", titolo: "Organizzare un evento", testo: "Chi mangia senza glutine e chi è vegetariano: con un diagramma di Venn capisci subito quanti piatti di ogni tipo servono, senza contare due volte nessuno." },
+  { ambito: "natura", titolo: "Genetica", testo: "I biologi confrontano i geni presenti in due specie: quelli in comune sono l'intersezione, quelli tipici di una sola sono la differenza." }
+]} />
+
+<Sfida domande={[
+  { testo: "A = {1, 2, 3, 4}, B = {3, 4, 5}. Quanti elementi ha A ∩ B?", risposta: 2, spiegazione: "In comune ci sono 3 e 4." },
+  { testo: "A = {1, 2, 3, 4}, B = {3, 4, 5}. Quanti elementi ha A ∪ B?", risposta: 5, spiegazione: "{1, 2, 3, 4, 5}: il 3 e il 4 si contano una volta sola." },
+  { testo: "In 30 persone, 18 bevono caffè, 15 tè e 7 entrambi. Quante non bevono né caffè né tè?", risposta: 4, spiegazione: "Almeno una bevanda: 18 + 15 − 7 = 26. Nessuna: 30 − 26 = 4." },
+  { testo: "«I numeri grandi» è un insieme in senso matematico?", opzioni: ["Sì", "No"], risposta: 1, spiegazione: "No: «grande» non è una regola precisa. «I numeri maggiori di 100» invece sì." }
+]} />

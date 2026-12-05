@@ -1,0 +1,98 @@
+---
+titolo: "Non, e, o, se… allora: i connettivi e le tavole di verità"
+descrizione: "Come si costruiscono frasi complicate da frasi semplici, e come si calcola se sono vere."
+macroargomento: logica-insiemi
+sottoargomento: "Logica"
+grado: 3
+prerequisiti:
+  - logica-insiemi/proposizioni
+fonti:
+  - titolo: "Chrysippus of Soli - Biography"
+    url: "https://mathshistory.st-andrews.ac.uk/Biographies/Chrysippus/"
+    editore: "MacTutor History of Mathematics, University of St Andrews"
+    consultato: "2026-12-05"
+  - titolo: "Logica matematica, lezione 7: Lezione sotto il portico (Crisippo)"
+    url: "https://www.youtube.com/watch?v=utx64SAikFE"
+    editore: "Università Telematica Internazionale UNINETTUNO"
+    autore: "Piergiorgio Odifreddi"
+    consultato: "2026-12-05"
+essenziale:
+  idee:
+    - '**non** $A$ è vera quando $A$ è falsa, e viceversa.'
+    - '$A$ **e** $B$ è vera solo se **tutte e due** sono vere.'
+    - '$A$ **o** $B$ è vera se **almeno una** è vera.'
+    - '**se** $A$ **allora** $B$ è falsa in un caso solo: $A$ vera e $B$ falsa.'
+  esempio: '«Piove **e** fa freddo» è falsa se piove ma fa caldo. «Piove **o** fa freddo» invece è vera.'
+---
+
+## Le parole che collegano
+
+Con le proposizioni semplici si costruiscono frasi più ricche, usando poche parole chiamate **connettivi**:
+
+| connettivo | simbolo | esempio |
+|---|---|---|
+| non | $\lnot A$ | «non piove» |
+| e | $A \land B$ | «piove e fa freddo» |
+| o | $A \lor B$ | «piove o fa freddo» |
+| se… allora | $A \Rightarrow B$ | «se piove, allora prendo l'ombrello» |
+
+La cosa bella è che la verità della frase composta **si calcola** dalla verità dei pezzi, come in un'operazione.
+
+## Le tavole di verità
+
+Una **tavola di verità** elenca tutti i casi possibili. Con due proposizioni $A$ e $B$ i casi sono 4 (V = vera, F = falsa):
+
+| $A$ | $B$ | $\lnot A$ | $A \land B$ | $A \lor B$ | $A \Rightarrow B$ |
+|---|---|---|---|---|---|
+| V | V | F | V | V | V |
+| V | F | F | F | V | **F** |
+| F | V | V | F | V | V |
+| F | F | V | F | F | V |
+
+- **e** è esigente: vuole tutto vero.
+- **o** è generoso: gli basta un vero. Attenzione: in logica «o» vuol dire «**almeno uno**», anche tutti e due.
+  Il «o… o…» del menù («primo **o** secondo») che esclude l'altro è un connettivo diverso, la **o esclusiva**.
+- **se… allora** è una **promessa**: viene tradita solo se $A$ succede e $B$ no.
+
+<Interattivo tipo="connettivi" titolo="Il laboratorio dei connettivi" didascalia="Cambia A e B: i connettivi si accendono quando la frase composta è vera." altezza={300} />
+
+## Quando la premessa è falsa
+
+La riga che sorprende tutti è l'ultima della colonna «se… allora». Prendi la promessa «**se vinci la gara, allora ti offro una pizza**».
+
+- Vinci e ti offro la pizza: promessa mantenuta (V).
+- Vinci e non ti offro niente: promessa **tradita** (F).
+- Non vinci: qualunque cosa io faccia, **non ho tradito** la promessa (V).
+
+Per questo, in logica, $A \Rightarrow B$ è vera ogni volta che $A$ è falsa.
+
+<Esempio titolo="Esempio pratico: la negazione di una «e»">
+Il cartello dice: «Ingresso libero se hai **meno di 12 anni e** sei accompagnato».
+Quando **non** entri gratis? Quando non è vero che (meno di 12 anni **e** accompagnato), cioè quando hai **almeno 12 anni o** non sei accompagnato.
+È la **legge di De Morgan**: $\lnot(A \land B)$ equivale a $\lnot A \lor \lnot B$. Negando una «e» si ottiene una «o».
+</Esempio>
+
+<Attenzione distrattore="mercante">
+Il Mercante di Scorciatoie ragiona così: «Se piove la strada è bagnata. La strada è bagnata, **quindi** piove!». No: la strada può essere bagnata perché è passata la spazzatrice.
+Da $A \Rightarrow B$ **non** segue $B \Rightarrow A$. Girare una promessa al contrario è uno degli errori più comuni, anche negli adulti.
+</Attenzione>
+
+<Storia titolo="Lezioni sotto il portico">
+I connettivi furono studiati a fondo dagli **stoici**, i filosofi che insegnavano ad Atene sotto un portico dipinto (in greco *stoà poikíle*).
+Il più grande logico stoico fu **Crisippo** (circa 280–206 a.C.): secondo Diogene Laerzio scrisse 118 opere di logica, sette delle quali solo sul paradosso del mentitore.
+Le tavole di verità come le usiamo oggi arrivarono molto più tardi, nel Novecento: le rese famose il *Tractatus* di Ludwig Wittgenstein (1921).
+Odifreddi racconta gli stoici nella lezione <a href="https://www.youtube.com/watch?v=utx64SAikFE" rel="noopener">«Lezione sotto il portico»</a>.
+</Storia>
+
+<Applicazioni voci={[
+  { ambito: "informatica", titolo: "Le condizioni nei programmi", testo: "if (età >= 18 && documento) … : i programmi usano && per «e», || per «o», ! per «non». Un errore nei connettivi fa entrare chi non dovrebbe." },
+  { ambito: "quotidiano", titolo: "Regolamenti e contratti", testo: "«Il rimborso spetta se il prodotto è difettoso e lo restituisci entro 14 giorni»: saper leggere la «e» ti dice quando hai diritto e quando no." },
+  { ambito: "ingegneria", titolo: "Sistemi di allarme", testo: "Un allarme suona se «porta aperta o finestra aperta» e «impianto acceso»: i progettisti scrivono queste condizioni con i connettivi e le controllano con le tavole di verità." }
+]} />
+
+<Sfida domande={[
+  { testo: "A è vera, B è falsa. Com'è «A e B»?", opzioni: ["Vera", "Falsa"], risposta: 1, spiegazione: "La «e» vuole tutte e due vere." },
+  { testo: "A è vera, B è falsa. Com'è «A o B»?", opzioni: ["Vera", "Falsa"], risposta: 0, spiegazione: "Alla «o» basta che una sia vera." },
+  { testo: "In quanti casi su 4 «se A allora B» è falsa?", risposta: 1, spiegazione: "Uno solo: A vera e B falsa." },
+  { testo: "Qual è la negazione di «studio e mi diverto»?", opzioni: ["Non studio e non mi diverto", "Non studio o non mi diverto", "Studio o mi diverto"], risposta: 1, spiegazione: "Legge di De Morgan: negando una «e» si ottiene una «o» di negazioni." }
+]} />

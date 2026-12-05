@@ -1,0 +1,102 @@
+---
+titolo: "Vero o falso: le proposizioni e il paradosso del mentitore"
+descrizione: "Che cos'è una frase di cui si può dire «è vera» o «è falsa», e perché «io sto mentendo» manda in tilt la logica."
+macroargomento: logica-insiemi
+sottoargomento: "Logica"
+grado: 2
+fonti:
+  - titolo: "Liar Paradox"
+    url: "https://plato.stanford.edu/entries/liar-paradox/"
+    editore: "Stanford Encyclopedia of Philosophy"
+    consultato: "2026-12-05"
+  - titolo: "Logica matematica, lezione 2: Il naso di Pinocchio (il paradosso del mentitore)"
+    url: "https://www.youtube.com/watch?v=xLmxyDtrnNQ"
+    editore: "Università Telematica Internazionale UNINETTUNO"
+    autore: "Piergiorgio Odifreddi"
+    consultato: "2026-12-05"
+  - titolo: "Aristotle - Biography"
+    url: "https://mathshistory.st-andrews.ac.uk/Biographies/Aristotle/"
+    editore: "MacTutor History of Mathematics, University of St Andrews"
+    consultato: "2026-12-05"
+essenziale:
+  idee:
+    - 'Una **proposizione** è una frase che è **vera** oppure **falsa**.'
+    - 'Domande, ordini ed esclamazioni **non** sono proposizioni: non sono né vere né false.'
+    - 'Una proposizione non può essere vera e falsa insieme (**non contraddizione**), e deve essere l''una o l''altra (**terzo escluso**).'
+    - 'La frase «io sto mentendo» non riesce a essere né vera né falsa: è un **paradosso**.'
+  esempio: '«Roma è in Italia» è una proposizione vera. «7 è pari» è una proposizione falsa. «Che ore sono?» non è una proposizione.'
+---
+
+## Frasi vere e frasi false
+
+La logica comincia da una domanda semplice: **di quali frasi ha senso chiedersi se sono vere?**
+
+Una **proposizione** è una frase che afferma qualcosa e che quindi è **vera** oppure **falsa**:
+
+- «Roma è in Italia» → vera;
+- «7 è un numero pari» → falsa;
+- «Il Sole è più grande della Terra» → vera.
+
+Non sono proposizioni le frasi che non affermano niente:
+
+- le **domande**: «Che ore sono?»;
+- gli **ordini**: «Chiudi la porta!»;
+- le **esclamazioni**: «Che bello!».
+
+Non ha senso dire che «Chiudi la porta!» è falsa.
+
+## Le due regole d'oro
+
+Da più di duemila anni la logica si appoggia su due regole, che **Aristotele** discute nel quarto libro della *Metafisica*:
+
+1. **Non contraddizione**: una proposizione non può essere **vera e falsa nello stesso momento**.
+2. **Terzo escluso**: una proposizione è **o vera o falsa**, non c'è una terza possibilità.
+
+Sembrano ovvie. Eppure c'è una frase brevissima che le mette in crisi.
+
+## Il paradosso del mentitore
+
+Prova a decidere se questa frase è vera o falsa:
+
+$$
+\text{«Questa frase è falsa.»}
+$$
+
+- Se è **vera**, allora ha ragione lei: è falsa. Contraddizione.
+- Se è **falsa**, allora non è vero che è falsa: è vera. Di nuovo contraddizione.
+
+Non riesce a stare né da una parte né dall'altra. Questo è un **paradosso**: un ragionamento che sembra filare liscio e arriva a una conclusione impossibile.
+La versione antica è attribuita a **Eubulide**, un filosofo greco della scuola di Megara, nella forma «io sto mentendo».
+
+<Interattivo tipo="mentitore" titolo="Prova a decidere" didascalia="Scegli una frase e dichiarala vera o falsa: guarda dove ti porta il ragionamento." altezza={260} />
+
+<Esempio titolo="Esempio pratico: Epimenide il cretese">
+Un'antica storia racconta che **Epimenide**, che veniva da Creta, disse: «Tutti i cretesi mentono sempre».
+Sembra un paradosso, ma non lo è del tutto. La frase **non può essere vera** (sarebbe vera detta da un cretese che mente sempre).
+Però **può essere falsa senza problemi**: basta che almeno un cretese, almeno una volta, dica la verità.
+Il vero paradosso arriva solo con la frase che parla **di se stessa**: «io sto mentendo».
+</Esempio>
+
+<Attenzione distrattore="gnomo">
+Lo Gnomo Copione ti passa la risposta: «Facile, il mentitore è una frase falsa e basta!». Prova a verificarlo: se è falsa, quello che dice («sono falsa») è vero.
+Quando una frase parla della propria verità, le regole semplici non bastano. Non ti fidare delle risposte già pronte: rifai il ragionamento.
+</Attenzione>
+
+<Curiosita titolo="Il naso di Pinocchio">
+Una versione moderna: Pinocchio dice «**Adesso il mio naso si allunga**». Il naso cresce solo quando mente.
+Se il naso si allunga, la frase era vera, quindi non doveva allungarsi; se non si allunga, la frase era falsa, quindi doveva allungarsi.
+Piergiorgio Odifreddi ha intitolato proprio «Il naso di Pinocchio» la sua lezione sul mentitore, nel corso di logica matematica registrato per il Consorzio Nettuno: <a href="https://www.youtube.com/watch?v=xLmxyDtrnNQ" rel="noopener">guardala su YouTube</a>.
+</Curiosita>
+
+<Applicazioni voci={[
+  { ambito: "quotidiano", titolo: "Distinguere i fatti", testo: "«Questo telefono costa 300 €» si può controllare: è vera o falsa. «Questo telefono è il migliore!» è un'opinione travestita. Saperle distinguere aiuta a non farsi incantare dalla pubblicità." },
+  { ambito: "informatica", titolo: "Vero e falso nei programmi", testo: "Ogni programma decide continuamente se una condizione è vera o falsa: «la password è corretta?», «il livello è finito?». In informatica si chiamano valori booleani." },
+  { ambito: "ingegneria", titolo: "Controlli di sicurezza", testo: "Un ascensore parte solo se «le porte sono chiuse» è vera. Le macchine sicure sono costruite su proposizioni chiare, senza ambiguità." }
+]} />
+
+<Sfida domande={[
+  { testo: "Quale di queste frasi è una proposizione?", opzioni: ["Apri la finestra!", "Il numero 12 è divisibile per 5", "Che ore sono?"], risposta: 1, spiegazione: "Afferma qualcosa: è una proposizione (falsa). Le altre sono un ordine e una domanda." },
+  { testo: "«8 è maggiore di 3»: com'è questa proposizione?", opzioni: ["Vera", "Falsa", "Né vera né falsa"], risposta: 0, spiegazione: "8 > 3: è vera." },
+  { testo: "La regola che dice «una proposizione non può essere vera e falsa insieme» si chiama…", opzioni: ["terzo escluso", "non contraddizione", "paradosso"], risposta: 1, spiegazione: "È il principio di non contraddizione, discusso da Aristotele." },
+  { testo: "«Tutti i cretesi mentono sempre», detta da un cretese, può essere falsa senza contraddizioni?", opzioni: ["Sì", "No"], risposta: 0, spiegazione: "Sì: basta che qualche cretese, qualche volta, dica la verità." }
+]} />

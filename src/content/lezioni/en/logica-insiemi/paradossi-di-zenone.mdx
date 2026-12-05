@@ -1,0 +1,91 @@
+---
+titolo: "Achilles and the tortoise: Zeno and infinite sums"
+descrizione: "How can Achilles, the fastest of the Greeks, never catch a tortoise? The paradox that waited two thousand years for its answer."
+macroargomento: logica-insiemi
+sottoargomento: "Paradoxes"
+grado: 3
+prerequisiti:
+  - numeri/frazioni-equivalenti
+  - numeri/numeri-decimali
+fonti:
+  - titolo: "Zeno of Elea - Biography"
+    url: "https://mathshistory.st-andrews.ac.uk/Biographies/Zeno_of_Elea/"
+    editore: "MacTutor History of Mathematics, University of St Andrews"
+    consultato: "2026-12-05"
+  - titolo: "Logica matematica, lezione 3: Le gambe di Achille (il paradosso di Zenone) [in Italian]"
+    url: "https://www.youtube.com/watch?v=76UzA6YGl7w"
+    editore: "Università Telematica Internazionale UNINETTUNO"
+    autore: "Piergiorgio Odifreddi"
+    consultato: "2026-12-05"
+essenziale:
+  idee:
+    - 'Zeno splits the race into **infinitely many pieces**, smaller and smaller.'
+    - 'Infinitely many pieces can have a **finite sum**: $\tfrac{1}{2} + \tfrac{1}{4} + \tfrac{1}{8} + \dots = 1$.'
+    - 'Shorter and shorter stretches take **shorter and shorter times**, and the total time is finite.'
+    - 'So Achilles **does catch** the tortoise, and you can work out where.'
+  esempio: 'Achilles runs at 10 m/s, the tortoise at 1 m/s with a 100 m head start. Achilles gains 9 m every second: he catches her after $100 \div 9 \approx 11.1$ seconds.'
+---
+
+## The paradox
+
+Achilles challenges a tortoise and, being a gentleman, gives her a **100 metre** head start. Achilles runs 10 times faster. **Zeno** reasons like this:
+
+1. By the time Achilles reaches the tortoise’s starting point (100 m), she has moved on **10 m**.
+2. By the time Achilles covers those 10 m, she is **1 m** ahead.
+3. By the time he covers that metre, she is **10 cm** ahead… and so on, **for ever**.
+
+Every time Achilles reaches where the tortoise was, she is already a little further on. So, Zeno concludes, **he will never catch her**.
+Yet we know perfectly well he overtakes her in a few seconds. Where is the mistake?
+
+## Infinitely many pieces, a finite sum
+
+The mistake is thinking that **infinitely many** pieces must add up to an **infinite** distance. Look at this sum:
+
+$$
+\frac{1}{2} + \frac{1}{4} + \frac{1}{8} + \frac{1}{16} + \dots = 1
+$$
+
+Take a bar of length 1: colour half of it, then half of what’s left, then half again… You’ll never leave the bar, and you get as close to 1 as you like.
+The sum of infinitely many smaller and smaller pieces can be a **finite number**: in maths we say the **series converges**.
+
+<Interattivo tipo="zenone" titolo="Achilles gives chase" didascalia="Each tap adds one of Zeno’s stages: the distances become tiny and the total stops near 111.1 metres." altezza={280} />
+
+## Where he catches her
+
+For Achilles the stages are $100 + 10 + 1 + 0.1 + \dots = 111.111\ldots$ metres: a **finite** distance, about **111.1 m**.
+
+You get the same result without any infinity. Achilles gains $10 - 1 = 9$ metres every second, and has to make up 100:
+
+$$
+t = \frac{100}{9} \approx 11.1 \text{ s}, \qquad 10 \cdot \frac{100}{9} = \frac{1000}{9} \approx 111.1 \text{ m}
+$$
+
+Both calculations give the same number: logic is saved.
+
+<Esempio titolo="Worked example: 0.999… = 1">
+The recurring decimal $0.999\ldots$ is the sum $\tfrac{9}{10} + \tfrac{9}{100} + \tfrac{9}{1000} + \dots$, just like Achilles’ stages.
+What does it equal? Call it $x$: $10x = 9.999\ldots$, so $10x - x = 9$, that is $x = 1$. Not “almost” 1: **exactly** 1.
+</Esempio>
+
+<Attenzione distrattore="menestrello">
+The Minstrel sings: “Infinity is for philosophers, I’ll never understand it”. But you already use it: $\tfrac{1}{3} = 0.333\ldots$ is a sum of infinitely many pieces and you write it without fear.
+Zeno’s mistake isn’t a matter of intelligence: to really understand it, mathematics needed more than two thousand years.
+</Attenzione>
+
+<Storia titolo="Achilles’ legs">
+**Zeno of Elea** (about 490–425 BC) was a pupil of Parmenides, who held that motion is an illusion. To defend his master he devised, according to Proclus, **forty paradoxes**.
+Aristotle, in his *Physics*, reports four about motion: the dichotomy, Achilles, the arrow and the stadium. Elea is in today’s Campania, in southern Italy.
+The rigorous answer, with series and limits, only came in the nineteenth century. Odifreddi discusses it in his lesson <a href="https://www.youtube.com/watch?v=76UzA6YGl7w" rel="noopener">“Achilles’ legs”</a> (in Italian).
+</Storia>
+
+<Applicazioni voci={[
+  { ambito: "quotidiano", titolo: "The bouncing ball", testo: "A ball that bounces back to half its height each time makes infinitely many bounces, yet stops after a finite time: the bounce times form an infinite sum that converges." },
+  { ambito: "informatica", titolo: "Approximating precisely", testo: "Calculators compute π, roots and logarithms by adding smaller and smaller pieces of a series, and stop when the next piece no longer changes the digits on display." },
+  { ambito: "ingegneria", titolo: "Shock absorbers", testo: "A suspension’s oscillations shrink with every cycle like a geometric series: engineers work out the sum to know how far the car will move in total." }
+]} />
+
+<Sfida domande={[
+  { testo: "What is 1/2 + 1/4 + 1/8 + … (for ever)?", risposta: 1, spiegazione: "Each piece fills half of what’s missing: the sum gets closer and closer to 1 without passing it, and equals exactly 1." },
+  { testo: "Achilles at 8 m/s, tortoise at 2 m/s with a 30 m head start. After how many seconds does he catch her?", risposta: 5, spiegazione: "Achilles gains 8 − 2 = 6 m every second: 30 ÷ 6 = 5 s." },
+  { testo: "0.999… (with never-ending 9s) is…", opzioni: ["a little less than 1", "exactly 1", "more than 1"], risposta: 1, spiegazione: "10x − x = 9, so x = 1." }
+]} />

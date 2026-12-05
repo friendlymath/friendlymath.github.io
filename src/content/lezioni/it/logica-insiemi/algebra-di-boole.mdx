@@ -1,0 +1,93 @@
+---
+titolo: "L'algebra di Boole: come ragiona un computer"
+descrizione: "Vero diventa 1, falso diventa 0, e la logica si trasforma in calcoli: dalle idee di George Boole ai circuiti di ogni telefono."
+macroargomento: logica-insiemi
+sottoargomento: "Logica"
+grado: 3
+prerequisiti:
+  - logica-insiemi/connettivi
+fonti:
+  - titolo: "George Boole - Biography"
+    url: "https://mathshistory.st-andrews.ac.uk/Biographies/Boole/"
+    editore: "MacTutor History of Mathematics, University of St Andrews"
+    consultato: "2026-12-05"
+  - titolo: "Logica matematica, lezione 9: Un inglese calcolatore (Boole)"
+    url: "https://www.youtube.com/watch?v=kj0bszFL92U"
+    editore: "Università Telematica Internazionale UNINETTUNO"
+    autore: "Piergiorgio Odifreddi"
+    consultato: "2026-12-05"
+essenziale:
+  idee:
+    - 'Si scrive **1** per vero e **0** per falso.'
+    - '**e** diventa una moltiplicazione: $A \cdot B$ vale 1 solo se $A = B = 1$.'
+    - '**non** diventa $1 - A$.'
+    - 'I computer fanno tutto con **interruttori** che sono accesi (1) o spenti (0).'
+  esempio: '$1 \cdot 0 = 0$: «vero **e** falso» è falso. $1 - 0 = 1$: «**non** falso» è vero.'
+---
+
+## Da vero e falso a 1 e 0
+
+Nel 1854 l'inglese **George Boole** ebbe un'idea audace: trattare il ragionamento come un **calcolo**. Basta scrivere
+
+$$
+\text{vero} = 1 \qquad \text{falso} = 0
+$$
+
+e i <a href="/libro/logica-insiemi/connettivi/">connettivi</a> diventano operazioni con i numeri:
+
+| connettivo | in Boole | perché funziona |
+|---|---|---|
+| $A$ **e** $B$ | $A \cdot B$ | il prodotto vale 1 solo se tutti e due valgono 1 |
+| **non** $A$ | $1 - A$ | scambia 0 e 1 |
+| $A$ **o** $B$ | $A + B - A \cdot B$ | vale 1 se almeno uno vale 1 |
+
+Controlla la «o» con $A = B = 1$: $1 + 1 - 1 = 1$. Torna.
+
+## Una regola strana: $x \cdot x = x$
+
+Nell'algebra normale $3 \cdot 3 = 9$. Nell'algebra di Boole i soli valori sono 0 e 1, e per entrambi vale
+
+$$
+x \cdot x = x
+$$
+
+perché $0 \cdot 0 = 0$ e $1 \cdot 1 = 1$. In parole: dire «piove **e** piove» è come dire «piove». Boole la considerava una delle leggi fondamentali del pensiero.
+
+## Circuiti: la logica fatta di fili
+
+Un interruttore è perfetto per l'algebra di Boole: è **chiuso** (passa corrente, 1) o **aperto** (0).
+
+- Due interruttori **in serie**: la lampadina si accende solo se sono chiusi **tutti e due**. È la «e».
+- Due interruttori **in parallelo**: basta **uno** chiuso. È la «o».
+
+<Interattivo tipo="circuiti" titolo="Accendi la lampadina" didascalia="Tocca gli interruttori: in serie serve A e B, in parallelo basta A o B." altezza={300} />
+
+<Esempio titolo="Esempio pratico: la ricerca perfetta">
+Cerchi un monopattino usato, **economico e** vicino a casa, **ma non** rotto. In Boole: $E \cdot V \cdot (1 - R)$.
+Un annuncio economico ($E = 1$), vicino ($V = 1$) e non rotto ($R = 0$) dà $1 \cdot 1 \cdot 1 = 1$: è quello giusto. Se è rotto, $1 - R = 0$ e tutto il prodotto diventa 0.
+</Esempio>
+
+<Attenzione>
+Errore tipico: pensare che in Boole $1 + 1 = 2$. Nella «o» il risultato può essere solo 0 o 1: per questo la formula toglie $A \cdot B$.
+Nei circuiti dei computer questa operazione si chiama **OR** e dà 1, non 2.
+</Attenzione>
+
+<Storia titolo="Un maestro di scuola che cambiò il mondo">
+**George Boole** (1815–1864) non andò mai all'università: a 16 anni faceva già l'assistente in una scuola, per mantenere la famiglia. Studiò la matematica da solo.
+Nel 1854 pubblicò *An Investigation of the Laws of Thought* («Un'indagine sulle leggi del pensiero»), dove la logica diventava algebra. Divenne professore a Cork, in Irlanda.
+Più di ottant'anni dopo, nel 1937, l'ingegnere americano **Claude Shannon** mostrò che l'algebra di Boole descrive perfettamente i circuiti a interruttori: è la base di tutti i computer.
+Odifreddi racconta Boole nella lezione <a href="https://www.youtube.com/watch?v=kj0bszFL92U" rel="noopener">«Un inglese calcolatore»</a>.
+</Storia>
+
+<Applicazioni voci={[
+  { ambito: "informatica", titolo: "Porte logiche", testo: "Il processore di un telefono contiene miliardi di minuscoli interruttori, i transistor, organizzati in porte AND, OR e NOT: tutta l'algebra di Boole in pochi millimetri." },
+  { ambito: "quotidiano", titolo: "La luce delle scale", testo: "La luce delle scale si accende da due interruttori diversi: il collegamento è fatto in modo che cambiando uno qualsiasi dei due cambi lo stato della lampadina. È un circuito booleano." },
+  { ambito: "ingegneria", titolo: "Automazione", testo: "Un cancello automatico si chiude se «telecomando premuto» e «nessun ostacolo»: le centraline lo calcolano con l'algebra di Boole." }
+]} />
+
+<Sfida domande={[
+  { testo: "In algebra di Boole, quanto vale 1 · 0?", risposta: 0, spiegazione: "«Vero e falso» è falso: 0." },
+  { testo: "Quanto vale 1 − A se A = 1?", risposta: 0, spiegazione: "«Non vero» è falso: 0." },
+  { testo: "A = 1, B = 1. Quanto vale A + B − A·B (la «o»)?", risposta: 1, spiegazione: "1 + 1 − 1 = 1: almeno uno è vero." },
+  { testo: "Due interruttori in serie corrispondono a…", opzioni: ["la «e»", "la «o»", "il «non»"], risposta: 0, spiegazione: "In serie la corrente passa solo se sono chiusi tutti e due." }
+]} />

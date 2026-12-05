@@ -1,0 +1,85 @@
+---
+titolo: "Dimostrare per assurdo: perché √2 non è una frazione"
+descrizione: "Supponi il contrario e guarda crollare tutto: il ragionamento che sconvolse i pitagorici."
+macroargomento: logica-insiemi
+sottoargomento: "Logica"
+grado: 3
+prerequisiti:
+  - numeri/radice-quadrata
+  - logica-insiemi/proposizioni
+fonti:
+  - titolo: "Pythagoras of Samos - Biography"
+    url: "https://mathshistory.st-andrews.ac.uk/Biographies/Pythagoras/"
+    editore: "MacTutor History of Mathematics, University of St Andrews"
+    consultato: "2026-12-05"
+  - titolo: "Logica matematica, lezione 4: Il teatro dell'assurdo (Pitagora)"
+    url: "https://www.youtube.com/watch?v=T_ugtEwTs0k"
+    editore: "Università Telematica Internazionale UNINETTUNO"
+    autore: "Piergiorgio Odifreddi"
+    consultato: "2026-12-05"
+essenziale:
+  idee:
+    - 'Per dimostrare che una cosa è vera, **supponi che sia falsa**.'
+    - 'Ragiona finché arrivi a una **contraddizione**, cioè a una cosa impossibile.'
+    - 'Allora la supposizione era sbagliata: la cosa di partenza è **vera**.'
+    - 'Con questo metodo si dimostra che $\sqrt{2}$ **non** si può scrivere come frazione.'
+  esempio: 'Non esiste un numero naturale più grande di tutti: se ci fosse, chiamalo $N$; ma $N + 1$ è ancora più grande. Contraddizione.'
+---
+
+## L'idea: supponi il contrario
+
+Certe cose sono difficili da dimostrare direttamente. Allora si usa un trucco antichissimo:
+
+1. **supponi** che la cosa da dimostrare sia **falsa**;
+2. ragiona correttamente a partire da questa supposizione;
+3. se arrivi a qualcosa di **impossibile** (una contraddizione), la supposizione era sbagliata.
+
+Per il <a href="/libro/logica-insiemi/proposizioni/">principio del terzo escluso</a> una cosa è vera o falsa: se «falsa» porta all'assurdo, resta solo «vera».
+
+## Un primo esempio: il numero più grande
+
+Esiste un numero naturale più grande di tutti? Supponiamo di **sì** e chiamiamolo $N$.
+Ma $N + 1$ è un numero naturale ed è più grande di $N$. Allora $N$ non era il più grande: **contraddizione**.
+Quindi un numero naturale più grande di tutti **non esiste**.
+
+## Il grande esempio: $\sqrt{2}$
+
+Il lato di un quadrato misura 1: la diagonale, per il <a href="/libro/geometria/teorema-di-pitagora/">teorema di Pitagora</a>, misura $\sqrt{2}$. Si può scrivere come frazione?
+
+**Supponiamo di sì**: $\sqrt{2} = \dfrac{a}{b}$, con la frazione già **ridotta ai minimi termini** (così $a$ e $b$ non sono tutti e due pari).
+
+1. Elevo al quadrato: $2 = \dfrac{a^2}{b^2}$, cioè $a^2 = 2b^2$. Quindi $a^2$ è **pari**.
+2. Se $a^2$ è pari, anche $a$ è pari (il quadrato di un dispari è dispari). Scrivo $a = 2k$.
+3. Sostituisco: $4k^2 = 2b^2$, cioè $b^2 = 2k^2$. Quindi anche $b^2$, e dunque $b$, è **pari**.
+4. Ma allora $a$ e $b$ sono **tutti e due pari**, e avevamo detto che la frazione era ridotta. **Contraddizione!**
+
+Conclusione: $\sqrt{2}$ **non** è una frazione. È un numero **irrazionale**, come già sospettavi vedendo che le sue cifre decimali <a href="/libro/numeri/radice-quadrata/">non finiscono mai</a>.
+
+<Esempio titolo="Esempio pratico: il detective">
+Un detective sospetta che il maggiordomo abbia mentito. Ragiona così: «Supponiamo che dica la verità e che alle 22 fosse in cucina.
+Ma alle 22 la cucina era chiusa a chiave e lui non ha la chiave. **Impossibile.** Quindi non era in cucina: ha mentito».
+È una dimostrazione per assurdo, la stessa che usano i matematici.
+</Esempio>
+
+<Attenzione distrattore="barone">
+Il Barone del Panico si spaventa: «Ho trovato una contraddizione, allora tutta la matematica è sbagliata!». Calma: la contraddizione dice solo che la **supposizione** iniziale era falsa.
+E attenzione al punto 2: per concludere che $a$ è pari serve un motivo (il quadrato di un dispari è dispari). In una dimostrazione per assurdo ogni passaggio deve essere giustificato, altrimenti la contraddizione potrebbe venire da un tuo errore.
+</Attenzione>
+
+<Storia titolo="Il teatro dell'assurdo">
+Per i **pitagorici** «tutto è numero», e per numero intendevano i numeri interi e i loro rapporti. Scoprire che la diagonale del quadrato **non** è un rapporto di interi fu uno shock.
+Secondo MacTutor la scoperta degli irrazionali va attribuita ai pitagorici, ma difficilmente a Pitagora in persona. Attorno a questa scoperta sono fiorite molte leggende, difficili da verificare.
+Odifreddi le racconta nella lezione <a href="https://www.youtube.com/watch?v=T_ugtEwTs0k" rel="noopener">«Il teatro dell'assurdo»</a>.
+</Storia>
+
+<Applicazioni voci={[
+  { ambito: "quotidiano", titolo: "Smascherare una scusa", testo: "«Non ho visto il messaggio perché avevo il telefono spento». Ma allora come hai messo il «mi piace» alla foto un minuto dopo? Supporre vera la scusa porta a una contraddizione." },
+  { ambito: "informatica", titolo: "Il programma che non può esistere", testo: "Alan Turing dimostrò per assurdo che non può esistere un programma capace di dire, per ogni altro programma, se prima o poi si fermerà. È uno dei risultati fondamentali dell'informatica." },
+  { ambito: "ingegneria", titolo: "Verificare un progetto", testo: "Per essere sicuri che due treni non possano mai trovarsi sullo stesso binario, gli ingegneri suppongono che succeda e mostrano che i segnali lo renderebbero impossibile." }
+]} />
+
+<Sfida domande={[
+  { testo: "In una dimostrazione per assurdo, da che cosa si parte?", opzioni: ["Dalla tesi", "Dal contrario della tesi", "Da un esempio"], risposta: 1, spiegazione: "Si suppone che la tesi sia falsa e si cerca una contraddizione." },
+  { testo: "Se a² è pari, allora a è…", opzioni: ["pari", "dispari", "può essere tutti e due"], risposta: 0, spiegazione: "Se a fosse dispari, anche a² sarebbe dispari." },
+  { testo: "√2 è un numero…", opzioni: ["razionale (una frazione)", "irrazionale", "intero"], risposta: 1, spiegazione: "La dimostrazione per assurdo mostra che non si può scrivere come frazione." }
+]} />

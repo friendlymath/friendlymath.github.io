@@ -49,7 +49,7 @@ export const PROGRAMMA: Anno[] = [
   ] },
   // ——— Scuola secondaria di primo grado ———
   { id: 'medie-1', ciclo: 'Scuola media', classe: '1ª media', grado: 2, argomenti: [
-    a('Insiemi', 'logica-insiemi'), a('Il sistema di numerazione decimale', 'numeri', 'numeri/valore-posizionale'), a('Le quattro operazioni e le espressioni', 'numeri'),
+    a('Insiemi', 'logica-insiemi', 'logica-insiemi/insiemi'), a('Il sistema di numerazione decimale', 'numeri', 'numeri/valore-posizionale'), a('Le quattro operazioni e le espressioni', 'numeri'),
     a('Le potenze e le loro proprietà', 'numeri', 'numeri/potenze'), a('Criteri di divisibilità', 'numeri', 'numeri/numeri-primi'), a('Numeri primi e scomposizione', 'numeri', 'numeri/numeri-primi'),
     a('MCD e mcm', 'numeri', 'numeri/mcd-mcm'), a('Le frazioni e le loro operazioni', 'numeri', 'numeri/frazioni-equivalenti'),
     a('Punti, rette, piani, segmenti, angoli', 'geometria'), a('Triangoli e quadrilateri', 'geometria'), a('Indagini statistiche', 'probabilita-statistica'),
@@ -68,7 +68,7 @@ export const PROGRAMMA: Anno[] = [
   ] },
   // ——— Scuola secondaria di secondo grado (riferimento: liceo scientifico) ———
   { id: 'superiori-1', ciclo: 'Scuola superiore', classe: '1ª superiore', grado: 3, nota: 'Riferimento: liceo scientifico. Altri indirizzi trattano gli stessi temi con meno approfondimento.', argomenti: [
-    a('Insiemi e logica', 'logica-insiemi'), a('Numeri naturali, interi, razionali', 'numeri'), a('Monomi e polinomi', 'algebra'),
+    a('Insiemi e logica', 'logica-insiemi', 'logica-insiemi/connettivi'), a('Numeri naturali, interi, razionali', 'numeri'), a('Monomi e polinomi', 'algebra'),
     a('Prodotti notevoli', 'algebra', 'algebra/prodotti-notevoli'), a('Scomposizione in fattori', 'algebra'), a('Frazioni algebriche', 'algebra'),
     a('Equazioni di primo grado', 'algebra', 'algebra/equazioni-primo-grado'), a('Disequazioni di primo grado', 'algebra'),
     a('Geometria euclidea: triangoli e congruenza', 'geometria'), a('Rette parallele e perpendicolari', 'geometria'), a('Statistica descrittiva', 'probabilita-statistica'),

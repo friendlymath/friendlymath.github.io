@@ -1,0 +1,102 @@
+---
+titolo: "True or false: propositions and the liar paradox"
+descrizione: "What makes a sentence something you can call “true” or “false”, and why “I am lying” sends logic into a spin."
+macroargomento: logica-insiemi
+sottoargomento: "Logic"
+grado: 2
+fonti:
+  - titolo: "Liar Paradox"
+    url: "https://plato.stanford.edu/entries/liar-paradox/"
+    editore: "Stanford Encyclopedia of Philosophy"
+    consultato: "2026-12-05"
+  - titolo: "Logica matematica, lezione 2: Il naso di Pinocchio (il paradosso del mentitore) [in Italian]"
+    url: "https://www.youtube.com/watch?v=xLmxyDtrnNQ"
+    editore: "Università Telematica Internazionale UNINETTUNO"
+    autore: "Piergiorgio Odifreddi"
+    consultato: "2026-12-05"
+  - titolo: "Aristotle - Biography"
+    url: "https://mathshistory.st-andrews.ac.uk/Biographies/Aristotle/"
+    editore: "MacTutor History of Mathematics, University of St Andrews"
+    consultato: "2026-12-05"
+essenziale:
+  idee:
+    - 'A **proposition** is a sentence that is either **true** or **false**.'
+    - 'Questions, orders and exclamations are **not** propositions: they are neither true nor false.'
+    - 'A proposition cannot be true and false at once (**non-contradiction**), and it must be one or the other (**excluded middle**).'
+    - 'The sentence “I am lying” manages to be neither true nor false: it is a **paradox**.'
+  esempio: '“Rome is in Italy” is a true proposition. “7 is even” is a false proposition. “What time is it?” is not a proposition.'
+---
+
+## True sentences and false sentences
+
+Logic starts with a simple question: **which sentences can sensibly be called true or false?**
+
+A **proposition** is a sentence that states something, and so is either **true** or **false**:
+
+- “Rome is in Italy” → true;
+- “7 is an even number” → false;
+- “The Sun is bigger than the Earth” → true.
+
+Sentences that state nothing are not propositions:
+
+- **questions**: “What time is it?”;
+- **orders**: “Shut the door!”;
+- **exclamations**: “How lovely!”.
+
+It makes no sense to say that “Shut the door!” is false.
+
+## The two golden rules
+
+For more than two thousand years logic has rested on two rules, which **Aristotle** discusses in Book IV of his *Metaphysics*:
+
+1. **Non-contradiction**: a proposition cannot be **true and false at the same time**.
+2. **Excluded middle**: a proposition is **either true or false**; there is no third option.
+
+They look obvious. And yet one very short sentence throws them into crisis.
+
+## The liar paradox
+
+Try to decide whether this sentence is true or false:
+
+$$
+\text{“This sentence is false.”}
+$$
+
+- If it is **true**, then it is right about itself: it is false. Contradiction.
+- If it is **false**, then it isn’t true that it is false: it is true. Contradiction again.
+
+It can’t settle on either side. This is a **paradox**: reasoning that seems perfectly smooth and arrives at an impossible conclusion.
+The ancient version is credited to **Eubulides**, a Greek philosopher of the Megarian school, in the form “I am lying”.
+
+<Interattivo tipo="mentitore" titolo="Try to decide" didascalia="Pick a sentence and declare it true or false: see where the reasoning takes you." altezza={260} />
+
+<Esempio titolo="Worked example: Epimenides the Cretan">
+An ancient story tells that **Epimenides**, who came from Crete, said: “All Cretans always lie”.
+It looks like a paradox, but not quite. The sentence **cannot be true** (it would be a true sentence spoken by a Cretan who always lies).
+But it **can be false without any trouble**: all it takes is for at least one Cretan, at least once, to tell the truth.
+The real paradox only comes with a sentence that talks **about itself**: “I am lying”.
+</Esempio>
+
+<Attenzione distrattore="gnomo">
+The Copycat Gnome hands you the answer: “Easy, the liar is just a false sentence!”. Try checking it: if it is false, what it says (“I am false”) is true.
+When a sentence talks about its own truth, simple rules aren’t enough. Don’t trust ready-made answers: redo the reasoning yourself.
+</Attenzione>
+
+<Curiosita titolo="Pinocchio’s nose">
+A modern version: Pinocchio says “**My nose is growing now**”. His nose grows only when he lies.
+If it grows, the sentence was true, so it shouldn’t have grown; if it doesn’t grow, the sentence was false, so it should have grown.
+Piergiorgio Odifreddi titled his lesson on the liar “Pinocchio’s nose”, in the mathematical logic course he recorded for the Nettuno consortium: <a href="https://www.youtube.com/watch?v=xLmxyDtrnNQ" rel="noopener">watch it on YouTube</a> (in Italian).
+</Curiosita>
+
+<Applicazioni voci={[
+  { ambito: "quotidiano", titolo: "Telling facts apart", testo: "“This phone costs €300” can be checked: it is true or false. “This phone is the best!” is an opinion in disguise. Knowing the difference helps you see through advertising." },
+  { ambito: "informatica", titolo: "True and false in programs", testo: "Every program keeps deciding whether a condition is true or false: “is the password right?”, “is the level over?”. In computing these are called Boolean values." },
+  { ambito: "ingegneria", titolo: "Safety checks", testo: "A lift only moves if “the doors are closed” is true. Safe machines are built on clear, unambiguous propositions." }
+]} />
+
+<Sfida domande={[
+  { testo: "Which of these sentences is a proposition?", opzioni: ["Open the window!", "The number 12 is divisible by 5", "What time is it?"], risposta: 1, spiegazione: "It states something: it is a proposition (a false one). The others are an order and a question." },
+  { testo: "“8 is greater than 3”: what kind of proposition is it?", opzioni: ["True", "False", "Neither true nor false"], risposta: 0, spiegazione: "8 > 3: it is true." },
+  { testo: "The rule “a proposition cannot be true and false at once” is called…", opzioni: ["excluded middle", "non-contradiction", "paradox"], risposta: 1, spiegazione: "It is the principle of non-contradiction, discussed by Aristotle." },
+  { testo: "Can “All Cretans always lie”, said by a Cretan, be false without contradiction?", opzioni: ["Yes", "No"], risposta: 0, spiegazione: "Yes: it is enough that some Cretan, sometimes, tells the truth." }
+]} />

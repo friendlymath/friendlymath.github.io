@@ -1,0 +1,82 @@
+---
+titolo: "All, some, none: Aristotle’s syllogism"
+descrizione: "From two correct sentences you get a third one for certain: the oldest reasoning machine in the world, and the traps that imitate it."
+macroargomento: logica-insiemi
+sottoargomento: "Logic"
+grado: 2
+prerequisiti:
+  - logica-insiemi/proposizioni
+fonti:
+  - titolo: "Aristotle - Biography"
+    url: "https://mathshistory.st-andrews.ac.uk/Biographies/Aristotle/"
+    editore: "MacTutor History of Mathematics, University of St Andrews"
+    consultato: "2026-12-05"
+  - titolo: "Logica matematica, lezione 6: Una metafisica liceale (Aristotele) [in Italian]"
+    url: "https://www.youtube.com/watch?v=o_I9iKtfe40"
+    editore: "Università Telematica Internazionale UNINETTUNO"
+    autore: "Piergiorgio Odifreddi"
+    consultato: "2026-12-05"
+essenziale:
+  idee:
+    - 'A **syllogism** has two premises and one conclusion.'
+    - 'It uses the words **all**, **some**, **none** (the *quantifiers*).'
+    - 'If the premises are true and the form is right, the conclusion is **certainly** true.'
+    - 'To check, draw the premises as **circles** one inside the other.'
+  esempio: 'All cats are mammals. All mammals breathe. **So** all cats breathe.'
+---
+
+## Two premises, one conclusion
+
+A **syllogism** is a piece of reasoning in three lines:
+
+1. **All cats are mammals.** (premise)
+2. **All mammals breathe.** (premise)
+3. **So all cats breathe.** (conclusion)
+
+If the two premises are true, the conclusion **cannot** be false. You don’t need to check the cats one by one: the **form** of the reasoning is enough.
+
+The words holding it all together are the **quantifiers**:
+
+- **all** (“all squares are rectangles”);
+- **some**, meaning “at least one” (“some numbers are even”);
+- **none** (“no odd number is divisible by 2”).
+
+## Checking with circles
+
+A trick for not going wrong: draw each group as a **circle**. “All A are B” means circle A sits **inside** circle B.
+
+- Cats inside mammals, mammals inside “things that breathe”: then cats are bound to be inside “things that breathe”.
+- “No A is B” means the two circles **don’t touch**.
+- “Some A are B” means the two circles **overlap at least a little**.
+
+If you can draw the premises in a way where the conclusion **doesn’t** hold, the reasoning is wrong.
+
+<Esempio titolo="Worked example: numbers">
+All multiples of 4 are even. No even number is odd. So **no multiple of 4 is odd**.
+Drawing: the circle of multiples of 4 sits inside the circle of even numbers, which doesn’t touch the circle of odd numbers. So the multiples-of-4 circle can’t touch it either.
+</Esempio>
+
+<Attenzione distrattore="mercante">
+The Shortcut Merchant: “All cats have four legs. My dog has four legs. **So** my dog is a cat!”.
+Draw the circles: the cats circle sits inside the four-legged-animals circle, but inside that big circle there’s room for dogs too.
+The premises are true, the conclusion is false: the **form** is wrong.
+</Attenzione>
+
+<Storia titolo="The first logician">
+**Aristotle** (384–322 BC) studied with Plato for twenty years and then taught the young Alexander the Great. In Athens he founded his own school, the **Lyceum**.
+He was the first to study reasoning systematically: his works on logic were later collected under the name *Organon*, meaning “tool”.
+For nearly two thousand years, logic was in practice Aristotle’s logic.
+Odifreddi devotes his lesson <a href="https://www.youtube.com/watch?v=o_I9iKtfe40" rel="noopener">“A high-school metaphysics”</a> to him (in Italian).
+</Storia>
+
+<Applicazioni voci={[
+  { ambito: "quotidiano", titolo: "Taking generalisations apart", testo: "“Some tourists are rude” lets you conclude nothing about any particular tourist. The syllogism teaches you when a conclusion is allowed and when it isn’t." },
+  { ambito: "informatica", titolo: "Search filters", testo: "When you filter “all running shoes” and then “size 42 only”, you’re reasoning with groups nested inside each other." },
+  { ambito: "natura", titolo: "Classifying living things", testo: "The classification of living things is made of groups nested inside each other: species, genus, family… Every property of a group holds for everything inside it." }
+]} />
+
+<Sfida domande={[
+  { testo: "All squares are rhombuses. All rhombuses have four equal sides. So…", opzioni: ["all squares have four equal sides", "all rhombuses are squares", "no square is a rhombus"], risposta: 0, spiegazione: "Squares inside rhombuses, rhombuses inside “four equal sides”." },
+  { testo: "All fish live in water. The dolphin lives in water. Can we conclude the dolphin is a fish?", opzioni: ["Yes", "No"], risposta: 1, spiegazione: "No: inside the “lives in water” circle there is room for things that aren’t fish. And indeed the dolphin is a mammal." },
+  { testo: "In logic, “some” means…", opzioni: ["at least one", "half", "almost all"], risposta: 0, spiegazione: "“Some” means “at least one”, even if it turned out to be all of them." }
+]} />

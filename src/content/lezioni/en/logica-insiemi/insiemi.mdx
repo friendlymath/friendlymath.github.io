@@ -1,0 +1,85 @@
+---
+titolo: "Sets and Venn diagrams"
+descrizione: "Grouping things precisely: membership, union, intersection, and the barber who can’t decide whether to shave."
+macroargomento: logica-insiemi
+sottoargomento: "Sets"
+grado: 2
+fonti:
+  - titolo: "John Venn - Biography"
+    url: "https://mathshistory.st-andrews.ac.uk/Biographies/Venn/"
+    editore: "MacTutor History of Mathematics, University of St Andrews"
+    consultato: "2026-12-05"
+  - titolo: "Russell's Paradox"
+    url: "https://plato.stanford.edu/entries/russell-paradox/"
+    editore: "Stanford Encyclopedia of Philosophy"
+    consultato: "2026-12-05"
+  - titolo: "Bertrand Russell - Biography"
+    url: "https://mathshistory.st-andrews.ac.uk/Biographies/Russell/"
+    editore: "MacTutor History of Mathematics, University of St Andrews"
+    consultato: "2026-12-05"
+essenziale:
+  idee:
+    - 'A **set** is a group of objects chosen by a precise rule.'
+    - '$x \in A$ means “$x$ **belongs** to $A$”.'
+    - 'The **union** $A \cup B$ contains everything in $A$ **or** in $B$.'
+    - 'The **intersection** $A \cap B$ contains only what is in $A$ **and** in $B$.'
+  esempio: '$A = \{1, 2, 3\}$, $B = \{2, 3, 4\}$: $A \cup B = \{1, 2, 3, 4\}$, $A \cap B = \{2, 3\}$.'
+---
+
+## What is a set
+
+A **set** is a group of objects, called **elements**, chosen by a **precise** rule: for every object it must be clear whether it’s in or out.
+
+- “The days of the week” is a set: Monday yes, January no.
+- “Good songs” is **not** a set in maths: it depends on taste.
+
+You write it between curly brackets: $V = \{a, e, i, o, u\}$ is the set of vowels.
+To say an element is inside you use the symbol $\in$: $a \in V$ (“$a$ belongs to $V$”), while $b \notin V$.
+
+If every element of $A$ is also in $B$, $A$ is a **subset** of $B$: $A \subseteq B$. The even numbers are a subset of the natural numbers.
+
+## Union and intersection
+
+From two sets $A$ and $B$ you can build new ones:
+
+- **union** $A \cup B$: the elements in $A$ **or** in $B$ (or in both);
+- **intersection** $A \cap B$: the elements in $A$ **and** in $B$;
+- **difference** $A \setminus B$: the elements of $A$ that are **not** in $B$.
+
+Did you notice? Union and intersection are the “or” and the “and” of the <a href="/en/libro/logica-insiemi/connettivi/">connectives</a>.
+
+## Venn diagrams
+
+To see sets, you draw them as overlapping **circles**. The shared area is the intersection; everything coloured together is the union.
+
+<Interattivo tipo="venn" titolo="Sort the elements" didascalia="Tap an operation: the matching area of the diagram lights up, with the list of elements." altezza={320} />
+
+<Esempio titolo="Worked example: the class">
+In a class of 25 pupils, 14 play football, 9 play an instrument and 4 do both. How many do neither?
+Those who do at least one: $14 + 9 - 4 = 19$ (the 4 must be taken away because you counted them twice). Neither: $25 - 19 = 6$.
+</Esempio>
+
+<Attenzione>
+Common mistake: adding the two groups without taking away the intersection. $14 + 9 = 23$ counts the pupils who do both **twice**.
+Always draw the circles and fill in the shared area **first**.
+</Attenzione>
+
+<Curiosita titolo="The village barber">
+In a village the barber shaves **all and only** those who don’t shave themselves. Who shaves the barber?
+If he shaves himself, then he shouldn’t (he only shaves people who don’t shave themselves). If he doesn’t, then he has to shave himself.
+Conclusion: such a barber **cannot exist**. This little story imitates a very serious problem, **Russell’s paradox** (1901):
+the “set of all sets that don’t contain themselves” leads to the same contradiction. Bertrand Russell wrote about it to Gottlob Frege, and set theory had to be rebuilt with more careful rules.
+</Curiosita>
+
+<Applicazioni voci={[
+  { ambito: "informatica", titolo: "Databases and searches", testo: "“Customers in Bolzano who bought a bike”: that’s the intersection of two sets. Databases work exactly with unions, intersections and differences." },
+  { ambito: "quotidiano", titolo: "Planning an event", testo: "Who eats gluten-free and who is vegetarian: with a Venn diagram you instantly see how many dishes of each kind you need, without counting anyone twice." },
+  { ambito: "natura", titolo: "Genetics", testo: "Biologists compare the genes found in two species: the shared ones are the intersection, those typical of just one are the difference." }
+]} />
+
+<Sfida domande={[
+  { testo: "A = {1, 2, 3, 4}, B = {3, 4, 5}. How many elements does A ∩ B have?", risposta: 2, spiegazione: "3 and 4 are shared." },
+  { testo: "A = {1, 2, 3, 4}, B = {3, 4, 5}. How many elements does A ∪ B have?", risposta: 5, spiegazione: "{1, 2, 3, 4, 5}: 3 and 4 are counted only once." },
+  { testo: "Of 30 people, 18 drink coffee, 15 tea and 7 both. How many drink neither coffee nor tea?", risposta: 4, spiegazione: "At least one drink: 18 + 15 − 7 = 26. Neither: 30 − 26 = 4." },
+  { testo: "Is “big numbers” a set in the mathematical sense?", opzioni: ["Yes", "No"], risposta: 1, spiegazione: "No: “big” isn’t a precise rule. “Numbers greater than 100”, on the other hand, is." }
+]} />

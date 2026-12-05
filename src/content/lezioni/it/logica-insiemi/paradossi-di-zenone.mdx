@@ -1,0 +1,91 @@
+---
+titolo: "Achille e la tartaruga: Zenone e le somme infinite"
+descrizione: "Come può Achille, il più veloce dei greci, non raggiungere mai una tartaruga? Il paradosso che ha aspettato duemila anni la sua soluzione."
+macroargomento: logica-insiemi
+sottoargomento: "Paradossi"
+grado: 3
+prerequisiti:
+  - numeri/frazioni-equivalenti
+  - numeri/numeri-decimali
+fonti:
+  - titolo: "Zeno of Elea - Biography"
+    url: "https://mathshistory.st-andrews.ac.uk/Biographies/Zeno_of_Elea/"
+    editore: "MacTutor History of Mathematics, University of St Andrews"
+    consultato: "2026-12-05"
+  - titolo: "Logica matematica, lezione 3: Le gambe di Achille (il paradosso di Zenone)"
+    url: "https://www.youtube.com/watch?v=76UzA6YGl7w"
+    editore: "Università Telematica Internazionale UNINETTUNO"
+    autore: "Piergiorgio Odifreddi"
+    consultato: "2026-12-05"
+essenziale:
+  idee:
+    - 'Zenone divide la corsa in **infiniti pezzi**, sempre più piccoli.'
+    - 'Infiniti pezzi possono avere una **somma finita**: $\tfrac{1}{2} + \tfrac{1}{4} + \tfrac{1}{8} + \dots = 1$.'
+    - 'Pezzi di strada sempre più corti si percorrono in **tempi sempre più corti**, e la somma dei tempi è finita.'
+    - 'Quindi Achille **raggiunge** la tartaruga, e si può calcolare dove.'
+  esempio: 'Achille corre a 10 m/s, la tartaruga a 1 m/s con 100 m di vantaggio. Achille guadagna 9 m al secondo: la raggiunge dopo $100 : 9 \approx 11{,}1$ secondi.'
+---
+
+## Il paradosso
+
+Achille sfida una tartaruga e, per cavalleria, le concede **100 metri** di vantaggio. Achille corre 10 volte più veloce. **Zenone** ragiona così:
+
+1. Quando Achille arriva dove partiva la tartaruga (100 m), lei si è spostata di **10 m**.
+2. Quando Achille percorre quei 10 m, lei è avanti di **1 m**.
+3. Quando lui fa quel metro, lei è avanti di **10 cm**… e così via, **all'infinito**.
+
+Ogni volta che Achille arriva dove era la tartaruga, lei è già un po' più avanti. Quindi, conclude Zenone, **non la raggiungerà mai**.
+Eppure sappiamo benissimo che la supera in pochi secondi. Dov'è l'errore?
+
+## Infiniti pezzi, somma finita
+
+L'errore è pensare che **infiniti** pezzi diano per forza una distanza **infinita**. Guarda questa somma:
+
+$$
+\frac{1}{2} + \frac{1}{4} + \frac{1}{8} + \frac{1}{16} + \dots = 1
+$$
+
+Prendi una barretta lunga 1: colorane metà, poi metà di quello che resta, poi ancora metà… Non uscirai mai dalla barretta, e ti avvicini a 1 quanto vuoi.
+La somma di infiniti pezzi sempre più piccoli può essere un **numero finito**: in matematica si dice che la **serie converge**.
+
+<Interattivo tipo="zenone" titolo="Achille insegue" didascalia="Ogni tocco aggiunge una tappa di Zenone: le distanze diventano minuscole e la somma si ferma vicino a 111,1 metri." altezza={280} />
+
+## Dove la raggiunge
+
+Per Achille le tappe sono $100 + 10 + 1 + 0{,}1 + \dots = 111{,}111\ldots$ metri: una distanza **finita**, circa **111,1 m**.
+
+Si arriva allo stesso risultato senza infinito. Achille guadagna $10 - 1 = 9$ metri ogni secondo, e deve recuperarne 100:
+
+$$
+t = \frac{100}{9} \approx 11{,}1 \text{ s}, \qquad 10 \cdot \frac{100}{9} = \frac{1000}{9} \approx 111{,}1 \text{ m}
+$$
+
+I due conti danno lo stesso numero: la logica è salva.
+
+<Esempio titolo="Esempio pratico: 0,999… = 1">
+Il numero periodico $0{,}999\ldots$ è la somma $\tfrac{9}{10} + \tfrac{9}{100} + \tfrac{9}{1000} + \dots$, proprio come le tappe di Achille.
+Quanto fa? Chiamalo $x$: $10x = 9{,}999\ldots$, quindi $10x - x = 9$, cioè $x = 1$. Non «quasi» 1: **esattamente** 1.
+</Esempio>
+
+<Attenzione distrattore="menestrello">
+Il Menestrello canta: «L'infinito è roba da filosofi, io non lo capirò mai». Ma lo usi già: $\tfrac{1}{3} = 0{,}333\ldots$ è una somma di infiniti pezzi e la scrivi senza paura.
+L'errore di Zenone non è di intelligenza: per capirlo davvero la matematica ha avuto bisogno di più di duemila anni.
+</Attenzione>
+
+<Storia titolo="Le gambe di Achille">
+**Zenone di Elea** (circa 490–425 a.C.) era allievo di Parmenide, che sosteneva che il movimento è un'illusione. Per difendere il maestro inventò, secondo Proclo, **quaranta paradossi**.
+Aristotele, nella *Fisica*, ne riporta quattro sul movimento: la dicotomia, Achille, la freccia e lo stadio. Elea si trova nell'attuale Campania, nel Cilento.
+La soluzione rigorosa, con le serie e i limiti, arrivò soltanto nell'Ottocento. Odifreddi ne parla nella lezione <a href="https://www.youtube.com/watch?v=76UzA6YGl7w" rel="noopener">«Le gambe di Achille»</a>.
+</Storia>
+
+<Applicazioni voci={[
+  { ambito: "quotidiano", titolo: "La palla che rimbalza", testo: "Una palla che rimbalza ogni volta a metà altezza fa infiniti rimbalzi, ma si ferma dopo un tempo finito: i tempi dei rimbalzi sono una somma infinita che converge." },
+  { ambito: "informatica", titolo: "Approssimare con precisione", testo: "Le calcolatrici calcolano π, radici e logaritmi sommando pezzi sempre più piccoli di una serie, e si fermano quando il pezzo successivo non cambia più le cifre mostrate." },
+  { ambito: "ingegneria", titolo: "Ammortizzatori", testo: "Le oscillazioni di una sospensione diminuiscono a ogni ciclo come una serie geometrica: gli ingegneri calcolano la somma per sapere quanto si muoverà in totale l'auto." }
+]} />
+
+<Sfida domande={[
+  { testo: "Quanto fa 1/2 + 1/4 + 1/8 + … (all'infinito)?", risposta: 1, spiegazione: "Ogni pezzo riempie metà di quello che manca: la somma si avvicina a 1 senza superarlo, e vale esattamente 1." },
+  { testo: "Achille a 8 m/s, tartaruga a 2 m/s con 30 m di vantaggio. Dopo quanti secondi la raggiunge?", risposta: 5, spiegazione: "Achille guadagna 8 − 2 = 6 m al secondo: 30 : 6 = 5 s." },
+  { testo: "0,999… (con i 9 che non finiscono) è…", opzioni: ["un po' meno di 1", "esattamente 1", "più di 1"], risposta: 1, spiegazione: "10x − x = 9, quindi x = 1." }
+]} />

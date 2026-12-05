@@ -1,0 +1,85 @@
+---
+titolo: "Proof by contradiction: why √2 is not a fraction"
+descrizione: "Assume the opposite and watch everything collapse: the reasoning that shook the Pythagoreans."
+macroargomento: logica-insiemi
+sottoargomento: "Logic"
+grado: 3
+prerequisiti:
+  - numeri/radice-quadrata
+  - logica-insiemi/proposizioni
+fonti:
+  - titolo: "Pythagoras of Samos - Biography"
+    url: "https://mathshistory.st-andrews.ac.uk/Biographies/Pythagoras/"
+    editore: "MacTutor History of Mathematics, University of St Andrews"
+    consultato: "2026-12-05"
+  - titolo: "Logica matematica, lezione 4: Il teatro dell'assurdo (Pitagora) [in Italian]"
+    url: "https://www.youtube.com/watch?v=T_ugtEwTs0k"
+    editore: "Università Telematica Internazionale UNINETTUNO"
+    autore: "Piergiorgio Odifreddi"
+    consultato: "2026-12-05"
+essenziale:
+  idee:
+    - 'To prove that something is true, **assume it is false**.'
+    - 'Reason until you reach a **contradiction**, that is, something impossible.'
+    - 'Then the assumption was wrong: the original statement is **true**.'
+    - 'This method proves that $\sqrt{2}$ **cannot** be written as a fraction.'
+  esempio: 'There is no largest natural number: if there were, call it $N$; but $N + 1$ is even larger. Contradiction.'
+---
+
+## The idea: assume the opposite
+
+Some things are hard to prove directly. So we use a very old trick:
+
+1. **assume** that what you want to prove is **false**;
+2. reason correctly from that assumption;
+3. if you reach something **impossible** (a contradiction), the assumption was wrong.
+
+By the <a href="/en/libro/logica-insiemi/proposizioni/">law of excluded middle</a> a statement is either true or false: if “false” leads to the absurd, only “true” is left.
+
+## A first example: the largest number
+
+Is there a natural number larger than all the others? Let’s assume **yes** and call it $N$.
+But $N + 1$ is a natural number and it is larger than $N$. So $N$ wasn’t the largest: **contradiction**.
+Therefore a largest natural number **does not exist**.
+
+## The big example: $\sqrt{2}$
+
+A square has side 1: its diagonal, by <a href="/en/libro/geometria/teorema-di-pitagora/">Pythagoras’ theorem</a>, is $\sqrt{2}$. Can it be written as a fraction?
+
+**Assume it can**: $\sqrt{2} = \dfrac{a}{b}$, with the fraction already **in its lowest terms** (so $a$ and $b$ are not both even).
+
+1. Square both sides: $2 = \dfrac{a^2}{b^2}$, so $a^2 = 2b^2$. Therefore $a^2$ is **even**.
+2. If $a^2$ is even, $a$ is even too (the square of an odd number is odd). Write $a = 2k$.
+3. Substitute: $4k^2 = 2b^2$, so $b^2 = 2k^2$. Therefore $b^2$, and so $b$, is **even** too.
+4. But then $a$ and $b$ are **both even**, and we said the fraction was in lowest terms. **Contradiction!**
+
+Conclusion: $\sqrt{2}$ is **not** a fraction. It is an **irrational** number, as you already suspected when you saw that its decimal digits <a href="/en/libro/numeri/radice-quadrata/">never end</a>.
+
+<Esempio titolo="Worked example: the detective">
+A detective suspects the butler lied. She reasons: “Suppose he is telling the truth and was in the kitchen at 10 pm.
+But at 10 pm the kitchen was locked and he has no key. **Impossible.** So he wasn’t in the kitchen: he lied”.
+That is a proof by contradiction, the same kind mathematicians use.
+</Esempio>
+
+<Attenzione distrattore="barone">
+The Baron of Panic takes fright: “I found a contradiction, so the whole of maths is wrong!”. Calm down: the contradiction only says that the initial **assumption** was false.
+And watch step 2: concluding that $a$ is even needs a reason (the square of an odd number is odd). In a proof by contradiction every step must be justified, or the contradiction might come from your own mistake.
+</Attenzione>
+
+<Storia titolo="The theatre of the absurd">
+For the **Pythagoreans** “all is number”, and by number they meant whole numbers and their ratios. Discovering that the diagonal of a square is **not** a ratio of whole numbers was a shock.
+According to MacTutor the discovery of irrationals should be credited to the Pythagoreans, but hardly to Pythagoras himself. Many legends have grown up around it, and they are hard to verify.
+Odifreddi tells them in his lesson <a href="https://www.youtube.com/watch?v=T_ugtEwTs0k" rel="noopener">“The theatre of the absurd”</a> (in Italian).
+</Storia>
+
+<Applicazioni voci={[
+  { ambito: "quotidiano", titolo: "Seeing through an excuse", testo: "“I didn’t see your message because my phone was off.” Then how did you like that photo a minute later? Assuming the excuse is true leads to a contradiction." },
+  { ambito: "informatica", titolo: "The program that cannot exist", testo: "Alan Turing proved by contradiction that there can be no program able to tell, for every other program, whether it will eventually stop. It is one of the fundamental results of computer science." },
+  { ambito: "ingegneria", titolo: "Checking a design", testo: "To be sure two trains can never end up on the same track, engineers assume it happens and show that the signals would make it impossible." }
+]} />
+
+<Sfida domande={[
+  { testo: "In a proof by contradiction, where do you start?", opzioni: ["From the statement", "From the opposite of the statement", "From an example"], risposta: 1, spiegazione: "You assume the statement is false and look for a contradiction." },
+  { testo: "If a² is even, then a is…", opzioni: ["even", "odd", "could be either"], risposta: 0, spiegazione: "If a were odd, a² would be odd too." },
+  { testo: "√2 is a number that is…", opzioni: ["rational (a fraction)", "irrational", "whole"], risposta: 1, spiegazione: "The proof by contradiction shows it can’t be written as a fraction." }
+]} />
