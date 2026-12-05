@@ -20,7 +20,7 @@ export const REGIONI_MAPPA: RegioneMappa[] = [
   { numero: 1, centro: [270, 790], raggioNebbia: 160, testoNebbia: [270, 790], etichetta: [250, 965], porta: [455, 700],
     posti: [[150, 880], [250, 820], [345, 860], [205, 735], [315, 745], [400, 800]] },
   { numero: 2, centro: [585, 660], raggioNebbia: 160, testoNebbia: [625, 690], etichetta: [590, 860], porta: [745, 540],
-    posti: [[505, 770], [585, 705], [665, 760], [520, 625], [625, 610], [700, 680]] },
+    posti: [[505, 770], [585, 705], [665, 760], [520, 625], [625, 610], [700, 680], [570, 560]] },
   { numero: 3, centro: [860, 420], raggioNebbia: 165, testoNebbia: [860, 430], etichetta: [860, 205], porta: [1010, 560],
     posti: [[800, 520], [870, 470], [945, 505], [775, 395], [880, 345], [960, 420]] },
   { numero: 4, centro: [1130, 720], raggioNebbia: 165, testoNebbia: [1130, 730], etichetta: [1130, 955], porta: [1290, 590],
