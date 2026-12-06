@@ -95,7 +95,10 @@ export default bilingue({
    ]
   },
   {
-   "t": "$(3 \\cdot 10^4) \\cdot (2 \\cdot 10^3)$",
+   "t": [
+    "Calcola $(3 \\cdot 10^4) \\cdot (2 \\cdot 10^3)$.",
+    "Compute $(3 \\cdot 10^4) \\cdot (2 \\cdot 10^3)$."
+   ],
    "r": "$6 \\cdot 10^7$",
    "i": [
     "Moltiplica le mantisse e **somma** gli esponenti.",
@@ -103,7 +106,10 @@ export default bilingue({
    ]
   },
   {
-   "t": "$(5 \\cdot 10^3) \\cdot (4 \\cdot 10^{-5})$",
+   "t": [
+    "Calcola $(5 \\cdot 10^3) \\cdot (4 \\cdot 10^{-5})$.",
+    "Compute $(5 \\cdot 10^3) \\cdot (4 \\cdot 10^{-5})$."
+   ],
    "r": "$2 \\cdot 10^{-1}$",
    "s": "$20 \\cdot 10^{-2}$",
    "i": [
@@ -112,7 +118,10 @@ export default bilingue({
    ]
   },
   {
-   "t": "$\\dfrac{8 \\cdot 10^6}{2 \\cdot 10^2}$",
+   "t": [
+    "Calcola $\\dfrac{8 \\cdot 10^6}{2 \\cdot 10^2}$.",
+    "Compute $\\dfrac{8 \\cdot 10^6}{2 \\cdot 10^2}$."
+   ],
    "r": "$4 \\cdot 10^4$",
    "i": [
     "Dividi le mantisse e **sottrai** gli esponenti.",
@@ -120,7 +129,10 @@ export default bilingue({
    ]
   },
   {
-   "t": "$\\dfrac{3 \\cdot 10^2}{6 \\cdot 10^{-3}}$",
+   "t": [
+    "Calcola $\\dfrac{3 \\cdot 10^2}{6 \\cdot 10^{-3}}$.",
+    "Compute $\\dfrac{3 \\cdot 10^2}{6 \\cdot 10^{-3}}$."
+   ],
    "r": "$5 \\cdot 10^4$",
    "s": [
     "$0{,}5 \\cdot 10^5$",
@@ -132,7 +144,10 @@ export default bilingue({
    ]
   },
   {
-   "t": "$(2 \\cdot 10^3)^2$",
+   "t": [
+    "Calcola $(2 \\cdot 10^3)^2$.",
+    "Compute $(2 \\cdot 10^3)^2$."
+   ],
    "r": "$4 \\cdot 10^6$",
    "i": [
     "Eleva **sia** la mantissa sia la potenza di 10.",
@@ -140,7 +155,10 @@ export default bilingue({
    ]
   },
   {
-   "t": "$3 \\cdot 10^4 + 5 \\cdot 10^3$",
+   "t": [
+    "Calcola $3 \\cdot 10^4 + 5 \\cdot 10^3$.",
+    "Compute $3 \\cdot 10^4 + 5 \\cdot 10^3$."
+   ],
    "r": [
     "$3{,}5 \\cdot 10^4$",
     "$3.5 \\cdot 10^4$"
@@ -152,7 +170,10 @@ export default bilingue({
    ]
   },
   {
-   "t": "$7 \\cdot 10^{-3} - 2 \\cdot 10^{-4}$",
+   "t": [
+    "Calcola $7 \\cdot 10^{-3} - 2 \\cdot 10^{-4}$.",
+    "Compute $7 \\cdot 10^{-3} - 2 \\cdot 10^{-4}$."
+   ],
    "r": [
     "$6{,}8 \\cdot 10^{-3}$",
     "$6.8 \\cdot 10^{-3}$"
@@ -310,7 +331,10 @@ export default bilingue({
    ]
   },
   {
-   "t": "$\\sqrt{4 \\cdot 10^{6}}$",
+   "t": [
+    "Calcola $\\sqrt{4 \\cdot 10^{6}}$.",
+    "Compute $\\sqrt{4 \\cdot 10^{6}}$."
+   ],
    "r": "$2 \\cdot 10^3$",
    "i": [
     "Radice: dimezza l’esponente (se è pari).",
@@ -318,7 +342,10 @@ export default bilingue({
    ]
   },
   {
-   "t": "$\\sqrt{9 \\cdot 10^{-5}}$",
+   "t": [
+    "Calcola $\\sqrt{9 \\cdot 10^{-5}}$.",
+    "Compute $\\sqrt{9 \\cdot 10^{-5}}$."
+   ],
    "r": [
     "$3 \\cdot 10^{-2{,}5} \\approx 9{,}5 \\cdot 10^{-3}$",
     "$3 \\cdot 10^{-2.5} \\approx 9.5 \\cdot 10^{-3}$"
