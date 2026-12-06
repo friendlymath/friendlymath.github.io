@@ -321,7 +321,10 @@ export default bilingue({
     "Risolvi $x^2 - 5x = 0$ scomponendo.",
     "Solve $x^2 - 5x = 0$ by factorising."
    ],
-   "r": "$x = 0$ o $x = 5$",
+   "r": [
+    "$x = 0$ o $x = 5$",
+    "$x = 0$ or $x = 5$"
+   ],
    "s": "$x(x - 5) = 0$",
    "i": [
     "**Legge di annullamento del prodotto**: un prodotto è zero se e solo se almeno un fattore è zero. Tranello: non dividere per $x$, perderesti $x = 0$.",
@@ -333,7 +336,10 @@ export default bilingue({
     "Risolvi $x^2 = 16$.",
     "Solve $x^2 = 16$."
    ],
-   "r": "$x = 4$ o $x = -4$",
+   "r": [
+    "$x = 4$ o $x = -4$",
+    "$x = 4$ or $x = -4$"
+   ],
    "s": "$(x - 4)(x + 4) = 0$",
    "i": [
     "Tranello: le soluzioni sono **due**. La scomposizione le mostra entrambe.",
@@ -430,7 +436,10 @@ export default bilingue({
     "Trova due numeri interi la cui differenza dei quadrati sia 15 e la differenza 1.",
     "Find two integers whose squares differ by 15 and which differ by 1."
    ],
-   "r": "$8$ e $7$",
+   "r": [
+    "$8$ e $7$",
+    "$8$ and $7$"
+   ],
    "s": "$(a - b)(a + b) = 15$, $a - b = 1 \\Rightarrow a + b = 15$",
    "i": [
     "Usa la differenza di quadrati per trasformare il problema in un sistema semplice.",
