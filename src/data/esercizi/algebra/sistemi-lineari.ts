@@ -78,7 +78,10 @@ export default bilingue({
     "Risolvi $\\begin{cases} 2x + y = 7 \\\\ 2x - 3y = -1 \\end{cases}$",
     "Solve $\\begin{cases} 2x + y = 7 \\\\ 2x - 3y = -1 \\end{cases}$"
    ],
-   "r": "$(2{,}5;\\ 2)$",
+   "r": [
+    "$(2{,}5;\\ 2)$",
+    "$(2.5;\\ 2)$"
+   ],
    "s": [
     "sottraggo: $4y = 8$",
     "subtract: $4y = 8$"
@@ -210,7 +213,7 @@ export default bilingue({
   {
    "t": [
     "Risolvi $\\begin{cases} 0{,}2x + 0{,}5y = 1{,}6 \\\\ x - y = 1 \\end{cases}$",
-    "Solve $\\begin{cases} 0{,}2x + 0{,}5y = 1{,}6 \\\\ x - y = 1 \\end{cases}$"
+    "Solve $\\begin{cases} 0.2x + 0.5y = 1.6 \\\\ x - y = 1 \\end{cases}$"
    ],
    "r": "$(3, 2)$",
    "s": [
@@ -470,7 +473,10 @@ export default bilingue({
     "20 L al 10% e 10 L al 40%",
     "20 L at 10% and 10 L at 40%"
    ],
-   "s": "$a + b = 30$, $0{,}1a + 0{,}4b = 6$",
+   "s": [
+    "$a + b = 30$, $0{,}1a + 0{,}4b = 6$",
+    "$a + b = 30$, $0.1a + 0.4b = 6$"
+   ],
    "i": [
     "Un’equazione per il volume, una per la sostanza.",
     "One equation for volume, one for the substance."

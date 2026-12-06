@@ -385,7 +385,10 @@ export default bilingue({
     "A taxi charges €3 to start and €1.20 per km. With €15, how many km can you go at most?"
    ],
    "r": "$10$ km",
-   "s": "$3 + 1{,}2x \\le 15$",
+   "s": [
+    "$3 + 1{,}2x \\le 15$",
+    "$3 + 1.2x \\le 15$"
+   ],
    "i": [
     "«Al massimo» si traduce con $\\le$.",
     "“At most” translates to $\\le$."
@@ -401,7 +404,10 @@ export default bilingue({
     "oltre $133$ min (da 134)",
     "over $133$ min (from 134)"
    ],
-   "s": "$20 + 0{,}1x < 0{,}25x \\Rightarrow x > 133{,}3$",
+   "s": [
+    "$20 + 0{,}1x < 0{,}25x \\Rightarrow x > 133{,}3$",
+    "$20 + 0.1x < 0.25x \\Rightarrow x > 133.3$"
+   ],
    "i": [
     "Confrontare due offerte è risolvere una disequazione.",
     "Comparing two offers means solving an inequality."
@@ -414,7 +420,10 @@ export default bilingue({
     "You have 6, 7 and 5. What mark do you need in the fourth test for an average of at least 6.5?"
    ],
    "r": "$\\ge 8$",
-   "s": "$\\frac{18 + x}{4} \\ge 6{,}5$",
+   "s": [
+    "$\\frac{18 + x}{4} \\ge 6{,}5$",
+    "$\\frac{18 + x}{4} \\ge 6.5$"
+   ],
    "i": [
     "Moltiplica per 4 (positivo): il verso resta.",
     "Multiply by 4 (positive): the direction stays."
