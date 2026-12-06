@@ -1,0 +1,55 @@
+---
+import { mini } from '../lib/mini';
+import { linguaDa, traduttore } from '../lib/lingua';
+import { schedaDi, pdfDi } from '../lib/esercizi';
+import { existsSync } from 'node:fs';
+interface Props { slug: string; }
+const { slug } = Astro.props;
+const l = linguaDa(Astro.url);
+const t = traduttore(l);
+const P = l === 'en' ? '/en' : '';
+const s = schedaDi(slug, l);
+const pdf = pdfDi(slug, l);
+const haPdf = existsSync(`public${pdf}`);
+const gruppi = s ? [
+  { id: 'esercizi', titolo: t('Esercizi', 'Exercises'), voci: s.esercizi, inizio: 1 },
+  { id: 'problemi', titolo: t('Problemi', 'Problems'), voci: s.problemi, inizio: s.esercizi.length + 1 },
+] : [];
+---
+{s && (
+  <section class="eserciziario solo-libro" id="eserciziario" aria-labelledby="titolo-eserciziario">
+    <h2 id="titolo-eserciziario">📝 {t('Eserciziario', 'Exercise sheet')}</h2>
+    <p class="tenue">{t('Prova da solo, poi apri la soluzione. Gli esercizi vanno dal più facile al più difficile; i problemi mettono la lezione al lavoro nella realtà.',
+      'Try on your own, then open the solution. Exercises go from easiest to hardest; problems put the lesson to work in real life.')}</p>
+    <p class="azioni">
+      {haPdf && <a class="btn" href={pdf} download>⬇️ {t('Scarica il PDF', 'Download the PDF')}</a>}
+      <a class="btn vuoto" href={`${P}/esercizi/${slug}/`}>🖨️ {t('Versione da stampare', 'Printable version')}</a>
+    </p>
+    {gruppi.filter((g) => g.voci.length).map((g) => (
+      <>
+        <h3>{g.titolo}</h3>
+        <ol class="voci" start={g.inizio}>
+          {g.voci.map((v) => (
+            <li>
+              <p set:html={mini(v.t)} />
+              <details>
+                <summary>{t('Soluzione', 'Solution')}</summary>
+                <p><b>{t('Risposta', 'Answer')}:</b> <span set:html={mini(v.r)} /></p>
+                {v.s && <p class="svolgimento" set:html={mini(v.s)} />}
+              </details>
+            </li>
+          ))}
+        </ol>
+      </>
+    ))}
+  </section>
+)}
+<style>
+  .eserciziario { margin-top: 2.5rem; border-top: 3px double var(--oro); padding-top: 1rem; }
+  .azioni { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .voci { display: grid; gap: .7rem; padding-left: 1.6rem; }
+  .voci li p { margin: 0 0 .3rem; }
+  details { background: var(--superficie-2); border-radius: var(--raggio-s); padding: .3rem .7rem; }
+  summary { cursor: pointer; font-weight: 800; font-family: var(--font-ui); }
+  .svolgimento { color: var(--testo-tenue, inherit); }
+</style>

@@ -6,6 +6,7 @@ import type { Lezione } from '../lib/contenuti';
 import Fonti from '../components/Fonti.astro';
 import Stemma from '../components/arte/Stemma.astro';
 import StanzaLoci from '../components/StanzaLoci.astro';
+import Eserciziario from '../components/Eserciziario.astro';
 import { FORMULE, formulaL } from '../lib/palestra';
 import { mini } from '../lib/mini';
 
@@ -86,6 +87,8 @@ const altroHref = contesto === 'libro' ? `${P}/cammino/${lezione.id}/` : `${P}/l
         <button type="button" class="btn" data-avanti>{t('Avanti', 'Next')} →</button>
       </div>
     </nav>
+
+    {contesto === 'libro' && <Eserciziario slug={lezione.id} />}
 
     {d.prerequisiti.length > 0 && <p class="tenue">{t('Prima di questa lezione è utile', 'Before this lesson it helps to know')}: {d.prerequisiti.map((p, i) => <>{i > 0 && ', '}<a href={`${P}/${contesto}/${p}/`}>{p.split('/').pop()}</a></>)}</p>}
 

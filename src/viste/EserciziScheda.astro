@@ -1,0 +1,78 @@
+---
+import Base from '../layouts/Base.astro';
+import { mini } from '../lib/mini';
+import { linguaDa, traduttore } from '../lib/lingua';
+import { schedaDi, pdfDi } from '../lib/esercizi';
+import { lezioniPubblicate } from '../lib/contenuti';
+import { macroL, gradoL } from '../lib/mondo';
+import { existsSync } from 'node:fs';
+interface Props { slug: string; }
+const { slug } = Astro.props;
+const l = linguaDa(Astro.url);
+const t = traduttore(l);
+const P = l === 'en' ? '/en' : '';
+const s = schedaDi(slug, l)!;
+const lez = (await lezioniPubblicate(l)).find((x) => x.id === slug)!;
+const m = macroL(lez.data.macroargomento, l);
+const g = gradoL(lez.data.grado, l);
+const pdf = pdfDi(slug, l);
+const haPdf = existsSync(`public${pdf}`);
+const tutte = [...s.esercizi.map((v) => ({ ...v, p: false })), ...s.problemi.map((v) => ({ ...v, p: true }))];
+---
+<Base titolo={`${t('Esercizi', 'Exercises')}: ${lez.data.titolo}`} descrizione={t(`Esercizi e problemi con soluzioni su ${lez.data.titolo.toLowerCase()}, da stampare o scaricare in PDF.`, `Exercises and problems with solutions on ${lez.data.titolo.toLowerCase()}, to print or download as PDF.`)}>
+  <article class="contenitore stretto foglio">
+    <nav class="tenue briciole schermo"><a href={`${P}/esercizi/`}>📝 {t('Eserciziario', 'Exercise sheets')}</a> › {m.nome}</nav>
+    <header class="intestazione">
+      <p class="marchio">FriendlyMath · {t('Eserciziario', 'Exercise sheet')} · {m.nome} · {t('Grado', 'Grade')} {g.numero} ({g.fase})</p>
+      <h1>{lez.data.titolo}</h1>
+      <p class="nome-riga">{t('Nome', 'Name')} ______________________ &nbsp; {t('Data', 'Date')} ____________</p>
+    </header>
+    <p class="azioni schermo">
+      {haPdf && <a class="btn" href={pdf} download>⬇️ {t('Scarica il PDF', 'Download the PDF')}</a>}
+      <button type="button" class="btn vuoto" onclick="window.print()">🖨️ {t('Stampa', 'Print')}</button>
+      <a class="btn vuoto" href={`${P}/libro/${slug}/`}>📖 {t('Rileggi la lezione', 'Read the lesson again')}</a>
+    </p>
+
+    <h2>{t('Esercizi', 'Exercises')}</h2>
+    <ol class="voci">{s.esercizi.map((v) => <li><p set:html={mini(v.t)} /><div class="spazio" /></li>)}</ol>
+    {s.problemi.length > 0 && <>
+      <h2>{t('Problemi', 'Problems')}</h2>
+      <ol class="voci" start={s.esercizi.length + 1}>{s.problemi.map((v) => <li><p set:html={mini(v.t)} /><div class="spazio alto" /></li>)}</ol>
+    </>}
+
+    <section class="soluzioni">
+      <h2>{t('Soluzioni', 'Solutions')}</h2>
+      <ol class="sol">{tutte.map((v) => <li><b set:html={mini(v.r)} />{v.s && <> — <span set:html={mini(v.s)} /></>}</li>)}</ol>
+    </section>
+    <p class="piede-foglio">friendlymath.github.io{P}/libro/{slug}/ · {t('Esercizi originali, liberi per uso scolastico e personale.', 'Original exercises, free for school and personal use.')}</p>
+  </article>
+</Base>
+<style>
+  .foglio { padding-top: 1.2rem; }
+  .briciole a { color: inherit; }
+  .marchio { font-size: .85rem; letter-spacing: .04em; text-transform: uppercase; margin: .6rem 0 0; color: var(--magia); font-weight: 800; }
+  .nome-riga { font-family: var(--font-ui); }
+  .azioni { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .voci { display: grid; gap: .5rem; padding-left: 1.6rem; }
+  .voci p { margin: 0; }
+  .spazio { display: none; }
+  .soluzioni { margin-top: 2rem; border-top: 3px double var(--oro); }
+  .sol { font-size: .95rem; display: grid; gap: .3rem; }
+  .piede-foglio { font-size: .8rem; opacity: .7; margin-top: 1.5rem; }
+  @media print {
+    :global(body) { background: #fff !important; color: #000 !important; }
+    :global(.testata), :global(.piede), :global(.promemoria), .schermo { display: none !important; }
+    :global(main) { padding: 0 !important; }
+    .foglio { max-width: none !important; width: auto !important; font-family: Georgia, serif; font-size: 11pt; padding: 0; }
+    h1 { font-size: 18pt; margin: 2pt 0 6pt; }
+    h2 { font-size: 13pt; margin: 10pt 0 4pt; }
+    .marchio { color: #444; }
+    .intestazione { border-bottom: 1px solid #000; margin-bottom: 6pt; }
+    .voci li { break-inside: avoid; }
+    .spazio { display: block; height: 1.6cm; border-bottom: 1px dotted #aaa; }
+    .spazio.alto { height: 3cm; }
+    .soluzioni { break-before: page; border: 0; }
+    .sol { font-size: 10pt; }
+    :global(:root[data-a-leggibile]) .foglio { font-family: Verdana, Arial, sans-serif; font-size: 14pt; }
+  }
+</style>

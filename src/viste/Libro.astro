@@ -28,6 +28,7 @@ const sezioni = MACROARGOMENTI.map((m) => {
       <p class="pillola">📖 {t('Accesso libero', 'Open access')}</p>
       <h1>{t('Il Libro', 'The Book')}</h1>
       <p class="tenue" set:html={t('Tutti gli argomenti in ordine, come in un buon manuale. Nessun lucchetto: apri quello che ti serve, quando ti serve. Il colore indica il livello, dalla <b>Recluta</b> (elementari) al <b>Cavaliere alato</b> (matematica avanzata).', 'Every topic in order, as in a good textbook. No locks: open what you need, when you need it. The colour shows the level, from <b>Recruit</b> (primary school) to <b>Winged Knight</b> (advanced mathematics).')} />
+      <p><a class="btn vuoto" href={`${P}/esercizi/`}>📝 {t('Eserciziario: esercizi e problemi con soluzioni, anche in PDF', 'Exercise sheets: exercises and problems with solutions, PDF too')}</a></p>
       <div class="schede-vista" role="tablist" aria-label={t('Come vuoi sfogliare il Libro', 'How do you want to browse the Book')}>
         <button type="button" role="tab" aria-selected="true" data-vista="anno">🎒 {t('Per anno scolastico', 'By school year')}</button>
         <button type="button" role="tab" aria-selected="false" data-vista="argomento">🧩 {t('Per argomento', 'By topic')}</button>

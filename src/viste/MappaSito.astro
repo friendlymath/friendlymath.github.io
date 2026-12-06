@@ -4,6 +4,7 @@ import { sezioniL, aggiornatoL } from '../lib/sito';
 import { lezioniPubblicate, pubblicati } from '../lib/contenuti';
 import { macroargomentiL } from '../lib/mondo';
 import { formuleL } from '../lib/palestra';
+import { SCHEDE } from '../lib/esercizi';
 import { linguaDa, traduttore, href } from '../lib/lingua';
 const l = linguaDa(Astro.url);
 const t = traduttore(l);
@@ -27,6 +28,8 @@ const curiosita = await pubblicati('curiosita', l), storia = await pubblicati('s
         <div class="scheda"><h3>{m.nome}</h3><ul>{lezioni.filter((x) => x.data.macroargomento === m.slug).map((x) => <li><a href={`${P}/libro/${x.id}/`}>{x.data.titolo}</a></li>)}</ul></div>
       ))}
     </div>
+    <h2>📝 <a href={`${P}/esercizi/`}>{t('Eserciziario', 'Exercise sheets')}</a></h2>
+    <ul class="colonne">{Object.keys(SCHEDE).map((s) => <li><a href={`${P}/esercizi/${s}/`}>{lezioni.find((x) => x.id === s)?.data.titolo ?? s}</a></li>)}</ul>
     <h2>🏋️ {t('Palestra', 'Training Ground')}</h2>
     <ul class="colonne">{FORMULE.map((f) => <li><a href={`${P}/palestra/${f.slug}/`}>{f.titolo}</a></li>)}</ul>
     <div class="griglia g3">

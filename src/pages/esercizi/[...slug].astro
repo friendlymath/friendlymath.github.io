@@ -1,0 +1,6 @@
+---
+import EserciziScheda from '../../viste/EserciziScheda.astro';
+import { SCHEDE } from '../../lib/esercizi';
+export function getStaticPaths() { return Object.keys(SCHEDE).map((slug) => ({ params: { slug } })); }
+---
+<EserciziScheda slug={Astro.params.slug!} />

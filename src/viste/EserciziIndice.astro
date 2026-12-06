@@ -1,0 +1,40 @@
+---
+import Base from '../layouts/Base.astro';
+import { linguaDa, traduttore } from '../lib/lingua';
+import { SCHEDE, pdfDi } from '../lib/esercizi';
+import { lezioniPubblicate } from '../lib/contenuti';
+import { MACROARGOMENTI, macroL, gradoL } from '../lib/mondo';
+import { existsSync } from 'node:fs';
+const l = linguaDa(Astro.url);
+const t = traduttore(l);
+const P = l === 'en' ? '/en' : '';
+const lezioni = (await lezioniPubblicate(l)).filter((x) => SCHEDE[x.id]);
+const gruppi = MACROARGOMENTI.map((m) => ({ m: macroL(m.slug, l), voci: lezioni.filter((x) => x.data.macroargomento === m.slug) })).filter((g) => g.voci.length);
+const conta = (id: string) => SCHEDE[id][l].esercizi.length + SCHEDE[id][l].problemi.length;
+---
+<Base titolo={t('Eserciziario', 'Exercise sheets')} descrizione={t('Esercizi e problemi con soluzioni per ogni lezione del Libro, da fare online, stampare o scaricare in PDF.', 'Exercises and problems with solutions for every lesson in the Book, to do online, print or download as PDF.')}>
+  <div class="contenitore stretto pagina">
+    <h1>📝 {t('Eserciziario', 'Exercise sheets')}</h1>
+    <p class="tenue">{t('Per ogni lezione del Libro una scheda: esercizi dal più facile al più difficile, problemi di realtà e tutte le soluzioni. Il Cammino resta leggero, con le sue sfide; qui invece ci si allena sul serio.',
+      'One sheet for every lesson in the Book: exercises from easiest to hardest, real-life problems and all the solutions. The Quest stays light, with its challenges; here you train properly.')}</p>
+    {gruppi.map((gr) => (
+      <section>
+        <h2>{gr.m.nome}</h2>
+        <ul class="elenco">
+          {gr.voci.map((x) => (
+            <li>
+              <a href={`${P}/esercizi/${x.id}/`}><b>{x.data.titolo}</b></a>
+              <span class="tenue"> · {t('Grado', 'Grade')} {gradoL(x.data.grado, l).numero} · {conta(x.id)} {t('voci', 'items')}</span>
+              {existsSync(`public${pdfDi(x.id, l)}`) && <a class="pdf" href={pdfDi(x.id, l)} download>PDF</a>}
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+</Base>
+<style>
+  .pagina { padding-top: 1.2rem; }
+  .elenco { display: grid; gap: .5rem; padding-left: 1.2rem; }
+  .pdf { margin-left: .5rem; font-family: var(--font-ui); font-weight: 800; font-size: .85rem; border: 2px solid var(--oro); border-radius: 999px; padding: 0 .5rem; text-decoration: none; }
+</style>
