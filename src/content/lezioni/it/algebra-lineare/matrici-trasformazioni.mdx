@@ -1,0 +1,85 @@
+---
+titolo: "Le matrici come trasformazioni: una tabella che muove il piano"
+descrizione: "Una matrice non è solo una tabella di numeri: è una funzione che deforma il piano. Le colonne dicono dove finiscono gli assi, il prodotto è fare una trasformazione dopo l’altra."
+macroargomento: algebra-lineare
+sottoargomento: "Matrici"
+grado: 5
+prerequisiti:
+  - algebra/sistemi-lineari
+  - funzioni-analisi/funzioni
+fonti:
+  - titolo: "Matrices and determinants"
+    url: "https://mathshistory.st-andrews.ac.uk/HistTopics/Matrices_and_determinants/"
+    editore: "MacTutor History of Mathematics, University of St Andrews"
+    consultato: "2026-12-06"
+ispirazione:
+  - "https://www.youtube.com/@ClearMath1"
+essenziale:
+  idee:
+    - 'Una matrice $2 \times 2$ è una **funzione** che porta ogni vettore del piano in un altro vettore: $\vec v \mapsto A\vec v$.'
+    - 'Le **colonne** della matrice sono le immagini dei vettori $\vec i = (1, 0)$ e $\vec j = (0, 1)$: dicono dove finiscono gli assi.'
+    - 'Le trasformazioni **lineari** mandano rette in rette e lasciano ferma l’origine: la griglia si deforma ma resta una griglia.'
+    - 'Il **prodotto** $BA$ significa «prima $A$, poi $B$»: è la funzione composta, e **l’ordine conta**.'
+  esempio: '$A = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$ ruota di 90°: manda $(1, 0)$ in $(0, 1)$ e $(0, 1)$ in $(-1, 0)$.'
+---
+
+## Una tabella che è una funzione
+
+A scuola le funzioni prendono un numero e ne restituiscono un altro: $x \mapsto 2x + 1$. Una **matrice** fa la stessa cosa con i **vettori**: prende un punto del piano e lo sposta in un altro punto.
+
+$$\begin{pmatrix} a & b \\ c & d \end{pmatrix} \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} ax + by \\ cx + dy \end{pmatrix}$$
+
+Il «prodotto riga per colonna» non è una regola arbitraria: è solo un modo compatto di scrivere la funzione $(x, y) \mapsto (ax + by,\ cx + dy)$. Ogni coordinata nuova è una combinazione di primo grado delle vecchie, per questo la trasformazione si chiama **lineare**.
+
+## Le colonne dicono tutto
+
+Prova con $(x, y) = (1, 0)$: il risultato è $(a, c)$, la **prima colonna**. Con $(0, 1)$ ottieni $(b, d)$, la **seconda colonna**.
+
+Ora la parte bella: ogni vettore è una combinazione di questi due, $(x, y) = x\,\vec i + y\,\vec j$. Siccome la trasformazione è lineare,
+$$A\begin{pmatrix} x \\ y \end{pmatrix} = x \begin{pmatrix} a \\ c \end{pmatrix} + y \begin{pmatrix} b \\ d \end{pmatrix}$$
+Basta sapere dove vanno i due assi per sapere dove va **tutto** il piano. La griglia quadrettata diventa una griglia di parallelogrammi costruita sulle due colonne.
+
+<Interattivo tipo="matrice" titolo="La griglia che si deforma" didascalia="Scegli una trasformazione: la freccia verde è la prima colonna (dove va l’asse x), quella rossa la seconda (dove va l’asse y)." altezza={480} />
+
+## Il prodotto di matrici è fare una cosa dopo l’altra
+
+Se $A$ ruota e $B$ stira, applicare prima $A$ e poi $B$ al vettore $\vec v$ si scrive $B(A\vec v)$. Esiste un’unica matrice che fa tutto in un colpo: è il prodotto $BA$. Si legge **da destra**, come le funzioni composte $g(f(x))$.
+
+La regola «riga per colonna» del prodotto nasce proprio da qui: la prima colonna di $BA$ è dove finisce $\vec i$ dopo entrambe le trasformazioni, cioè $B$ applicata alla prima colonna di $A$.
+
+E come per le funzioni composte, **l’ordine conta**: in generale $AB \neq BA$.
+
+<Interattivo tipo="composizione" titolo="Prima ruota, poi stira (o viceversa)" didascalia="Applica le due trasformazioni nei due ordini possibili e confronta le figure finali." altezza={500} />
+
+<Esempio titolo="Caso svolto: rotazione e stiramento">
+$R = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$ ruota di 90°, $S = \begin{pmatrix} 2 & 0 \\ 0 & 1 \end{pmatrix}$ raddoppia le $x$.
+
+Prima $R$, poi $S$: $SR = \begin{pmatrix} 2 \cdot 0 + 0 \cdot 1 & 2 \cdot (-1) + 0 \cdot 0 \\ 0 \cdot 0 + 1 \cdot 1 & 0 \cdot (-1) + 1 \cdot 0 \end{pmatrix} = \begin{pmatrix} 0 & -2 \\ 1 & 0 \end{pmatrix}$
+
+Prima $S$, poi $R$: $RS = \begin{pmatrix} 0 \cdot 2 + (-1) \cdot 0 & 0 \cdot 0 + (-1) \cdot 1 \\ 1 \cdot 2 + 0 \cdot 0 & 1 \cdot 0 + 0 \cdot 1 \end{pmatrix} = \begin{pmatrix} 0 & -1 \\ 2 & 0 \end{pmatrix}$
+
+Due matrici diverse: nel primo caso la figura ruotata viene allungata in orizzontale, nel secondo viene allungata e poi messa in piedi, quindi risulta alta.
+</Esempio>
+
+<Attenzione>
+Errore tipico: moltiplicare le matrici «casella per casella». Il prodotto si fa **riga della prima per colonna della seconda**.
+Altro tranello: leggere $BA$ da sinistra. La prima trasformazione applicata è quella **più vicina al vettore**, cioè quella a destra.
+</Attenzione>
+
+<Storia titolo="Dalla Cina a Cayley">
+Secondo MacTutor, metodi molto simili a quelli matriciali per risolvere sistemi di equazioni compaiono già nei *Nove capitoli sull’arte matematica*, testo cinese dell’epoca Han.
+La matrice come oggetto a sé, da sommare e moltiplicare, arriva molto più tardi: si deve soprattutto ad Arthur Cayley, nell’Ottocento.
+</Storia>
+
+<Applicazioni voci={[
+  { ambito: "informatica", titolo: "Videogiochi e grafica", testo: "Ogni volta che un personaggio ruota, si avvicina o si deforma sullo schermo, la scheda grafica moltiplica milioni di punti per una matrice." },
+  { ambito: "ingegneria", titolo: "Robot e bracci meccanici", testo: "La posizione della mano di un robot si calcola componendo le trasformazioni di ogni giunto: un prodotto di matrici." },
+  { ambito: "quotidiano", titolo: "Ruotare una foto", testo: "Quando ruoti o ridimensioni una foto sul telefono, l’app applica una matrice a ogni pixel." }
+]} />
+
+<Sfida domande={[
+  { testo: "La matrice [ 3 0 ; 0 3 ] che cosa fa al piano?", opzioni: ["lo ruota", "lo ingrandisce di 3 volte", "lo ribalta"], risposta: 1, spiegazione: "Manda (1,0) in (3,0) e (0,1) in (0,3): tutto si allunga di 3." },
+  { testo: "Le colonne di una matrice indicano…", opzioni: ["dove finiscono i vettori (1,0) e (0,1)", "le soluzioni di un sistema", "l’area della figura"], risposta: 0, spiegazione: "La prima colonna è l’immagine di (1,0), la seconda di (0,1)." },
+  { testo: "Con A = [ 1 2 ; 3 4 ], qual è la prima coordinata di A·(1, 1)?", risposta: 3, spiegazione: "1·1 + 2·1 = 3." },
+  { testo: "In generale AB e BA sono uguali?", opzioni: ["Sì", "No"], risposta: 1, spiegazione: "Il prodotto di matrici non è commutativo, come le funzioni composte." }
+]} />

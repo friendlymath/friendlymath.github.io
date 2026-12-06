@@ -1,0 +1,95 @@
+---
+titolo: "La derivata: la pendenza in un punto"
+descrizione: "Dalla pendenza di una retta secante a quella della tangente: che cos’è la derivata, come si calcola con il limite del rapporto incrementale e che cosa dice il teorema di Lagrange."
+macroargomento: funzioni-analisi
+sottoargomento: "Derivate"
+grado: 4
+prerequisiti:
+  - funzioni-analisi/retta-piano-cartesiano
+  - funzioni-analisi/funzioni
+fonti:
+  - titolo: "Joseph-Louis Lagrange"
+    url: "https://mathshistory.st-andrews.ac.uk/Biographies/Lagrange/"
+    editore: "MacTutor History of Mathematics, University of St Andrews"
+    consultato: "2026-12-06"
+ispirazione:
+  - "https://www.youtube.com/@ClearMath1"
+essenziale:
+  idee:
+    - 'La **secante** per due punti del grafico ha pendenza $\dfrac{f(x+h) - f(x)}{h}$, il **rapporto incrementale**.'
+    - 'La **derivata** è il limite di quel rapporto quando $h \to 0$: la pendenza della **tangente**, $f''(x)$.'
+    - 'Derivata positiva: la funzione sale. Negativa: scende. Zero: tangente orizzontale (possibile massimo o minimo).'
+    - '**Teorema di Lagrange**: se $f$ è continua in $[a, b]$ e derivabile in $(a, b)$, esiste un punto $c$ in cui la tangente è parallela alla secante $AB$.'
+  esempio: '$f(x) = x^2$: $\dfrac{(x+h)^2 - x^2}{h} = 2x + h \to 2x$, quindi $f''(x) = 2x$; in $x = 3$ la pendenza è 6.'
+---
+
+## Dalla velocità media alla velocità istantanea
+
+Fai 120 km in 2 ore: la velocità **media** è $120 : 2 = 60$ km/h. Ma il tachimetro non segna la media: segna la velocità **in quell’istante**. Come si calcola una velocità in un istante, se in un istante non percorri strada?
+
+L’idea è calcolare la media su intervalli di tempo sempre più piccoli e guardare a che cosa si avvicina. È esattamente la **derivata**.
+
+## La secante e il rapporto incrementale
+
+Sul grafico di $f$ prendi due punti: $P = (x, f(x))$ e $Q = (x + h, f(x + h))$. La retta che li unisce si chiama **secante** e ha pendenza
+$$m_{PQ} = \frac{f(x + h) - f(x)}{h}$$
+Questo è il **rapporto incrementale**: quanto cresce $f$ diviso quanto cresce $x$.
+
+## Il limite: la tangente
+
+Ora avvicina $Q$ a $P$, cioè fai tendere $h$ a zero. La secante ruota e si avvicina alla **tangente** in $P$. La sua pendenza è la derivata:
+$$f'(x) = \lim_{h \to 0} \frac{f(x + h) - f(x)}{h}$$
+
+<Interattivo tipo="derivata" titolo="Dalla secante alla tangente" didascalia="Nella prima modalità rimpicciolisci h: la secante rossa si avvicina alla tangente verde. Nella seconda, sposta a e b e trova il punto c del teorema di Lagrange." altezza={600} />
+
+<Esempio titolo="Caso svolto: la derivata di x² con tutti i passaggi">
+$f(x) = x^2$
+
+1. Calcola $f(x + h) = (x + h)^2 = x^2 + 2xh + h^2$ (quadrato del binomio).
+2. Sottrai $f(x)$: $x^2 + 2xh + h^2 - x^2 = 2xh + h^2$.
+3. Dividi per $h$: $\dfrac{2xh + h^2}{h} = \dfrac{h(2x + h)}{h} = 2x + h$ (raccogli $h$ e semplifica; si può fare perché $h \neq 0$).
+4. Fai tendere $h \to 0$: $2x + h \to 2x$.
+
+Quindi $f'(x) = 2x$. In $x = 3$ la tangente ha pendenza $6$; in $x = 0$ ha pendenza $0$, ed è proprio il vertice della parabola.
+</Esempio>
+
+## Che cosa ti dice la derivata
+
+| segno di $f'(x)$ | la funzione… |
+|---|---|
+| positivo | cresce |
+| negativo | decresce |
+| zero | ha tangente orizzontale: può esserci un massimo, un minimo o un flesso |
+
+## Il teorema di Lagrange
+
+Fai un viaggio da $A$ a $B$ a 60 km/h di media. Allora, almeno in un istante, il tachimetro ha segnato **esattamente** 60. Non puoi essere andato sempre più piano o sempre più forte della media.
+
+In geometria: se $f$ è **continua** in $[a, b]$ e **derivabile** in $(a, b)$, esiste almeno un punto $c$ tra $a$ e $b$ con
+$$f'(c) = \frac{f(b) - f(a)}{b - a}$$
+cioè la tangente in $c$ è **parallela** alla secante $AB$.
+
+Le ipotesi servono: la funzione $|x|$ in $[-1, 1]$ ha secante orizzontale, ma nessuna tangente orizzontale, perché in $0$ ha una punta e non è derivabile.
+
+<Attenzione>
+Errore tipico: sostituire subito $h = 0$ nel rapporto incrementale. Ottieni $\frac{0}{0}$, che non significa nulla: prima si semplifica, poi si fa il limite.
+Altro tranello: pensare che $f'(x) = 0$ voglia dire per forza massimo o minimo. $f(x) = x^3$ ha derivata zero in $0$, ma lì continua a salire.
+</Attenzione>
+
+<Storia titolo="Newton, Leibniz e Lagrange">
+Il calcolo delle derivate nacque nel Seicento con Newton e Leibniz, in modo indipendente. Il simbolo $\frac{dy}{dx}$ è di Leibniz.
+Joseph-Louis Lagrange (1736–1813), nato a Torino, è il matematico a cui si deve la scrittura con l’apice, $f'(x)$, e il cui nome è legato al teorema del valor medio.
+</Storia>
+
+<Applicazioni voci={[
+  { ambito: "quotidiano", titolo: "Il tutor in autostrada", testo: "Il tutor misura la velocità media tra due portali. Per il teorema di Lagrange, se la media supera il limite, in almeno un istante l’hai superato davvero." },
+  { ambito: "ingegneria", titolo: "Pendenze e curve", testo: "La pendenza di una strada in ogni punto è la derivata del suo profilo: serve per progettare rampe, scivoli e drenaggi." },
+  { ambito: "informatica", titolo: "Intelligenza artificiale", testo: "Le reti neurali imparano seguendo le derivate dell’errore: correggono i pesi nella direzione in cui l’errore scende più in fretta." }
+]} />
+
+<Sfida domande={[
+  { testo: "La derivata di f(x) = x² è 2x. Quanto vale la pendenza in x = 5?", risposta: 10, spiegazione: "f′(5) = 2 · 5 = 10." },
+  { testo: "Se f′(x) è negativa in un intervallo, la funzione lì…", opzioni: ["cresce", "decresce", "è costante"], risposta: 1, spiegazione: "Tangenti con pendenza negativa: il grafico scende." },
+  { testo: "f(x) = x² tra a = 0 e b = 4: pendenza della secante?", risposta: 4, spiegazione: "(16 − 0) / (4 − 0) = 4. Per Lagrange esiste c con 2c = 4, cioè c = 2." },
+  { testo: "Nel rapporto incrementale si può porre subito h = 0?", opzioni: ["Sì", "No"], risposta: 1, spiegazione: "Si otterrebbe 0/0: prima si semplifica, poi si fa tendere h a zero." }
+]} />

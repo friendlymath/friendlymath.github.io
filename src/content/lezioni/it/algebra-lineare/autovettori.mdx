@@ -1,0 +1,85 @@
+---
+titolo: "Autovalori e autovettori: le direzioni che non girano"
+descrizione: "Quando una matrice deforma il piano, quasi tutte le frecce cambiano direzione. Alcune no: vengono solo allungate o accorciate. Sono gli autovettori, e il fattore di allungamento è l’autovalore."
+macroargomento: algebra-lineare
+sottoargomento: "Matrici"
+grado: 5
+prerequisiti:
+  - algebra-lineare/determinante
+  - algebra/equazioni-secondo-grado
+fonti:
+  - titolo: "Matrices and determinants"
+    url: "https://mathshistory.st-andrews.ac.uk/HistTopics/Matrices_and_determinants/"
+    editore: "MacTutor History of Mathematics, University of St Andrews"
+    consultato: "2026-12-06"
+ispirazione:
+  - "https://www.youtube.com/@ClearMath1"
+essenziale:
+  idee:
+    - 'Un **autovettore** di $A$ è un vettore non nullo che resta sulla **sua retta**: $A\vec v = \lambda \vec v$.'
+    - 'Il numero $\lambda$ è l’**autovalore**: di quanto la freccia viene allungata ($\lambda > 1$), accorciata ($0 < \lambda < 1$) o ribaltata ($\lambda < 0$).'
+    - 'Gli autovalori sono le soluzioni dell’**equazione caratteristica** $\det(A - \lambda I) = 0$.'
+    - 'Con abbastanza autovettori la matrice si **diagonalizza**: vista dagli autovettori, è solo un allungamento lungo gli assi.'
+  esempio: '$A = \begin{pmatrix} 3 & 1 \\ 0 & 2 \end{pmatrix}$: $A(1, 0) = (3, 0) = 3 \cdot (1, 0)$, quindi $(1, 0)$ è un autovettore con autovalore 3.'
+---
+
+## Le frecce che restano sulla loro retta
+
+Applica una matrice a tutte le frecce che partono dall’origine. Quasi tutte vengono **ruotate** fuori dalla retta su cui stavano. Alcune però restano lì: si allungano, si accorciano o si girano dall’altra parte, ma senza cambiare retta.
+
+Queste frecce speciali sono gli **autovettori**, e il fattore per cui vengono moltiplicate è l’**autovalore** $\lambda$:
+$$A\vec v = \lambda\,\vec v, \qquad \vec v \neq \vec 0$$
+
+Ogni multiplo di un autovettore è ancora un autovettore: conta la **retta**, non la singola freccia.
+
+<Interattivo tipo="autovettori" titolo="Caccia agli autovettori" didascalia="La freccia verde v gira; quella rossa è Av. Quando le due stanno sulla stessa retta (tratteggio giallo), hai trovato un autovettore. Prova anche la rotazione: non ne ha." altezza={560} />
+
+## Come si trovano
+
+Partiamo da $A\vec v = \lambda \vec v$. Non si può raccogliere $\vec v$ e scrivere $(A - \lambda)\vec v$: una matrice meno un numero non ha senso. Il trucco è scrivere $\lambda\vec v = \lambda I \vec v$, dove $I$ è la matrice identità (l’«uno» delle matrici):
+$$A\vec v - \lambda I\vec v = \vec 0 \quad\Longrightarrow\quad (A - \lambda I)\,\vec v = \vec 0$$
+
+La matrice $A - \lambda I$ manda un vettore **non nullo** in zero: schiaccia il piano. E una matrice che schiaccia il piano ha **determinante zero**. Ecco l’equazione degli autovalori:
+$$\det(A - \lambda I) = 0$$
+
+<Esempio titolo="Caso svolto: tutti i passaggi">
+$A = \begin{pmatrix} 3 & 1 \\ 0 & 2 \end{pmatrix}$
+
+1. Togli $\lambda$ dalla diagonale: $A - \lambda I = \begin{pmatrix} 3 - \lambda & 1 \\ 0 & 2 - \lambda \end{pmatrix}$
+2. Determinante: $(3 - \lambda)(2 - \lambda) - 1 \cdot 0 = (3 - \lambda)(2 - \lambda)$
+3. Poni uguale a zero: $(3 - \lambda)(2 - \lambda) = 0 \Rightarrow \lambda_1 = 3,\ \lambda_2 = 2$ (legge di annullamento del prodotto).
+4. Autovettori di $\lambda = 2$: risolvi $(A - 2I)\vec v = \vec 0$, cioè $\begin{pmatrix} 1 & 1 \\ 0 & 0 \end{pmatrix}\begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 0 \\ 0 \end{pmatrix}$: resta solo $x + y = 0$, quindi $\vec v = (1, -1)$ e tutti i suoi multipli.
+5. Verifica: $A(1, -1) = (3 - 1,\ 0 - 2) = (2, -2) = 2 \cdot (1, -1)$ ✔
+6. Allo stesso modo, per $\lambda = 3$ trovi $\vec v = (1, 0)$.
+
+Il sistema del punto 4 ha **infinite** soluzioni: è giusto così, perché tutta la retta è fatta di autovettori.
+</Esempio>
+
+## Perché sono così utili
+
+Se prendi gli autovettori come nuovi assi, la matrice diventa semplicissima: allunga il primo asse di $\lambda_1$ e il secondo di $\lambda_2$, nient’altro. In quella base la matrice è **diagonale**:
+$$D = \begin{pmatrix} \lambda_1 & 0 \\ 0 & \lambda_2 \end{pmatrix}$$
+E calcolare $D^{30}$ è facilissimo: basta elevare alla 30 i numeri sulla diagonale. È così che si calcolano in fretta le potenze di una matrice.
+
+<Attenzione>
+Errore tipico: dimenticare la matrice identità e scrivere $A - \lambda$. Il numero $\lambda$ si sottrae **solo sulla diagonale**.
+Altro tranello: dire che $\vec v = \vec 0$ è un autovettore. La definizione lo esclude, perché $A\vec 0 = \lambda\vec 0$ vale per qualunque $\lambda$ e non direbbe nulla.
+E attenzione alle rotazioni: l’equazione caratteristica può non avere soluzioni reali.
+</Attenzione>
+
+<Storia titolo="Un nome mezzo tedesco">
+Il prefisso «auto-» traduce il tedesco *eigen*, «proprio»: l’autovettore è un vettore «proprio» della matrice, una direzione che le appartiene. Per questo in inglese si dice *eigenvector*.
+</Storia>
+
+<Applicazioni voci={[
+  { ambito: "informatica", titolo: "I motori di ricerca", testo: "L’idea alla base di PageRank, il primo algoritmo di Google, è un autovettore: l’importanza di ogni pagina è la componente di un autovettore di una gigantesca matrice di link." },
+  { ambito: "ingegneria", titolo: "Ponti che vibrano", testo: "Le frequenze a cui vibra una struttura sono legate agli autovalori del suo modello: se il vento o i passi le eccitano, la struttura entra in risonanza." },
+  { ambito: "natura", titolo: "Popolazioni", testo: "In un modello di popolazione per fasce d’età, l’autovalore più grande dice se la popolazione nel tempo cresce (λ > 1) o si estingue (λ < 1)." }
+]} />
+
+<Sfida domande={[
+  { testo: "La matrice [ 5 0 ; 0 2 ] ha autovalori…", opzioni: ["5 e 2", "7 e 10", "0 e 1"], risposta: 0, spiegazione: "È diagonale: gli autovalori sono i numeri sulla diagonale." },
+  { testo: "Se Av = −v, quanto vale l’autovalore?", risposta: -1, spiegazione: "Av = λv con λ = −1: la freccia viene ribaltata." },
+  { testo: "Una rotazione di 90° ha autovettori reali?", opzioni: ["Sì", "No"], risposta: 1, spiegazione: "Ogni freccia cambia direzione: nessuna resta sulla sua retta." },
+  { testo: "Con A = [ 2 1 ; 1 2 ], calcola A·(1, 1): la prima coordinata è…", risposta: 3, spiegazione: "2 + 1 = 3. Infatti A(1,1) = (3,3) = 3·(1,1): autovettore con autovalore 3." }
+]} />

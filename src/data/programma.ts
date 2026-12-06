@@ -90,14 +90,14 @@ export const PROGRAMMA: Anno[] = [
     a('Probabilità condizionata e formula di Bayes', 'probabilita-statistica'),
   ] },
   { id: 'superiori-5', ciclo: 'Scuola superiore', classe: '5ª superiore', grado: 4, argomenti: [
-    a('Limiti e continuità', 'funzioni-analisi'), a('Derivate', 'funzioni-analisi'), a('Studio di funzione', 'funzioni-analisi'),
+    a('Limiti e continuità', 'funzioni-analisi'), a('Derivate', 'funzioni-analisi', 'funzioni-analisi/derivata'), a('Studio di funzione', 'funzioni-analisi'),
     a('Integrali', 'funzioni-analisi'), a('Equazioni differenziali', 'funzioni-analisi'), a('Distribuzioni di probabilità', 'probabilita-statistica'),
     a('Geometria analitica nello spazio', 'geometria'),
   ] },
   // ——— Università e oltre ———
   { id: 'universita', ciclo: 'Università', classe: 'Primi anni', grado: 5, nota: 'Corsi tipici di Analisi, Algebra lineare e Probabilità nelle lauree scientifiche e di ingegneria.', argomenti: [
     a('Successioni e serie', 'funzioni-analisi'), a('Limiti, derivate e integrali (rigore)', 'funzioni-analisi'), a('Vettori e spazi vettoriali', 'algebra-lineare'),
-    a('Matrici, determinanti e sistemi lineari', 'algebra-lineare'), a('Autovalori e autovettori', 'algebra-lineare'), a('Funzioni di più variabili', 'funzioni-analisi'),
+    a('Matrici, determinanti e sistemi lineari', 'algebra-lineare', 'algebra-lineare/determinante'), a('Autovalori e autovettori', 'algebra-lineare', 'algebra-lineare/autovettori'), a('Funzioni di più variabili', 'funzioni-analisi'),
     a('Probabilità e variabili aleatorie', 'probabilita-statistica'),
   ] },
   { id: 'avanzato', ciclo: 'Matematica avanzata', classe: 'Oltre', grado: 6, argomenti: [

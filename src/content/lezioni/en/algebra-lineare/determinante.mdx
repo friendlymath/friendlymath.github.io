@@ -1,0 +1,99 @@
+---
+titolo: "The determinant: how much areas change"
+descrizione: "The determinant of a 2×2 matrix is the area of the parallelogram built on its columns. It tells you how much the transformation enlarges areas, whether it flips the plane, and whether a system has exactly one solution."
+macroargomento: algebra-lineare
+sottoargomento: "Matrices"
+grado: 5
+prerequisiti:
+  - algebra-lineare/matrici-trasformazioni
+  - geometria/aree-poligoni
+fonti:
+  - titolo: "Matrices and determinants"
+    url: "https://mathshistory.st-andrews.ac.uk/HistTopics/Matrices_and_determinants/"
+    editore: "MacTutor History of Mathematics, University of St Andrews"
+    consultato: "2026-12-06"
+ispirazione:
+  - "https://www.youtube.com/@ClearMath1"
+essenziale:
+  idee:
+    - '$\det\begin{pmatrix} a & b \\ c & d \end{pmatrix} = ad - bc$ is the **signed area** of the parallelogram built on the two columns.'
+    - 'It’s the **area scale factor**: after the transformation, every shape has its area multiplied by $|\det A|$.'
+    - '**Negative** sign: the plane is also **flipped**. Determinant **zero**: the plane is squashed onto a line (or a point).'
+    - '$\det(AB) = \det A \cdot \det B$: if one matrix doubles areas and the other triples them, together they multiply them by 6.'
+  esempio: '$\det\begin{pmatrix} 3 & 1 \\ 1 & 2 \end{pmatrix} = 3 \cdot 2 - 1 \cdot 1 = 5$: the unit square becomes a parallelogram of area 5.'
+---
+
+## The area of the parallelogram
+
+You’ve seen that a matrix sends the unit square, built on $\vec i$ and $\vec j$, to the parallelogram built on its two **columns**. The area of that parallelogram is the **determinant**:
+$$\det\begin{pmatrix} a & b \\ c & d \end{pmatrix} = ad - bc$$
+
+Since the whole grid is transformed in the same way, every little square becomes a parallelogram with the same area. So **every** shape in the plane has its area multiplied by the determinant.
+
+<Interattivo tipo="determinante" titolo="The parallelogram of the columns" didascalia="Drag the two arrows: the coloured area is the determinant. Try putting them on the same line, or swapping their order." altezza={560} />
+
+## Where the formula $ad - bc$ comes from
+
+You don’t need to memorise it: it follows from three properties you can see on the parallelogram.
+
+1. **Swapping the two columns changes the sign.** Same parallelogram, but “turned the other way round”.
+2. **Multiplying a column by $k$ multiplies the determinant by $k$.** Double the base, double the area.
+3. **It splits over sums:** if a column is a sum of two vectors, the determinant is the sum of the two determinants.
+
+Now break up the columns: $(a, c) = a\,\vec i + c\,\vec j$ and $(b, d) = b\,\vec i + d\,\vec j$. With property 3 the determinant splits into four pieces:
+
+- $\vec i$ with $\vec i$ and $\vec j$ with $\vec j$: two arrows on the same line, area $0$;
+- $\vec i$ with $\vec j$: the unit square, area $1$, multiplied by $a \cdot d$ (property 2);
+- $\vec j$ with $\vec i$: the same square with the columns swapped, area $-1$ (property 1), multiplied by $c \cdot b$.
+
+Total: $ad \cdot 1 + cb \cdot (-1) = ad - bc$. ∎
+
+## What the determinant tells you
+
+| determinant | what happens to the plane |
+|---|---|
+| greater than 1 | areas get bigger |
+| between 0 and 1 | areas get smaller |
+| negative | the plane is also **flipped**, as in a mirror |
+| zero | the columns are lined up: the plane is **squashed** onto a line |
+
+When the determinant is zero, different points land on the same point: the transformation can no longer be “undone”. That’s why a system
+$$\begin{cases} ax + by = e \\ cx + dy = f \end{cases}$$
+has **exactly one solution** precisely when $ad - bc \neq 0$.
+
+<Esempio titolo="Worked case: Cramer’s rule">
+Solve $\begin{cases} 3x + y = 7 \\ x + 2y = 4 \end{cases}$
+
+Determinant of the system: $D = 3 \cdot 2 - 1 \cdot 1 = 5 \neq 0$, so there is exactly one solution.
+
+Replace the $x$ column with the constants: $D_x = 7 \cdot 2 - 1 \cdot 4 = 10$.
+
+Replace the $y$ column: $D_y = 3 \cdot 4 - 7 \cdot 1 = 5$.
+
+$x = \dfrac{D_x}{D} = \dfrac{10}{5} = 2 \qquad y = \dfrac{D_y}{D} = \dfrac{5}{5} = 1$
+
+Check: $3 \cdot 2 + 1 = 7$ ✔, $2 + 2 \cdot 1 = 4$ ✔.
+</Esempio>
+
+<Attenzione>
+Common mistake: writing $ad + bc$ or $ab - cd$. You multiply the **diagonals**: the main one ($a$ and $d$) minus the other ($b$ and $c$).
+Another trap: a negative determinant is **not** a negative area. The sign only says the plane was flipped; the enlargement is the absolute value.
+</Attenzione>
+
+<Storia titolo="Seki and Leibniz">
+According to MacTutor, the determinant appeared in Japan, with Seki, before it did in Europe. In Europe Leibniz introduced it in a letter of 1693.
+The name and the modern theory came with Cauchy, in a paper of 1812.
+</Storia>
+
+<Applicazioni voci={[
+  { ambito: "ingegneria", titolo: "Structures that won’t stand", testo: "Structural analysis solves large systems: a zero determinant signals a mechanism, a structure that can move without deforming." },
+  { ambito: "informatica", titolo: "Graphics and maps", testo: "When a map is projected or a texture is stretched over a 3D model, the determinant tells how much areas are dilated." },
+  { ambito: "natura", titolo: "Fluids", testo: "An incompressible fluid such as water moves through local transformations of determinant 1: shapes change but volumes don’t." }
+]} />
+
+<Sfida domande={[
+  { testo: "What is det [ 4 1 ; 2 3 ]?", risposta: 10, spiegazione: "4·3 − 1·2 = 12 − 2 = 10." },
+  { testo: "det [ 2 4 ; 1 2 ] = 0. What does it mean?", opzioni: ["the plane is flipped", "the columns are lined up and the plane is squashed onto a line", "areas double"], risposta: 1, spiegazione: "(4,2) is twice (2,1): no parallelogram, zero area." },
+  { testo: "One matrix has determinant 3 and another −2. What is the determinant of their product?", risposta: -6, spiegazione: "det(AB) = det A · det B = 3 · (−2) = −6." },
+  { testo: "A triangle of area 4 is transformed by a matrix with determinant −0.5. What is its area afterwards?", risposta: 2, spiegazione: "Use the absolute value: 4 · 0.5 = 2. The minus sign only says it’s flipped." }
+]} />

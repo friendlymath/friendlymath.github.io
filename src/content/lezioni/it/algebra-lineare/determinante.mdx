@@ -1,0 +1,99 @@
+---
+titolo: "Il determinante: di quanto cambiano le aree"
+descrizione: "Il determinante di una matrice 2×2 è l’area del parallelogramma costruito sulle sue colonne. Dice di quanto la trasformazione ingrandisce le aree, se ribalta il piano e se il sistema ha una sola soluzione."
+macroargomento: algebra-lineare
+sottoargomento: "Matrici"
+grado: 5
+prerequisiti:
+  - algebra-lineare/matrici-trasformazioni
+  - geometria/aree-poligoni
+fonti:
+  - titolo: "Matrices and determinants"
+    url: "https://mathshistory.st-andrews.ac.uk/HistTopics/Matrices_and_determinants/"
+    editore: "MacTutor History of Mathematics, University of St Andrews"
+    consultato: "2026-12-06"
+ispirazione:
+  - "https://www.youtube.com/@ClearMath1"
+essenziale:
+  idee:
+    - '$\det\begin{pmatrix} a & b \\ c & d \end{pmatrix} = ad - bc$ è l’**area (con segno)** del parallelogramma costruito sulle due colonne.'
+    - 'È il **fattore di scala delle aree**: ogni figura, dopo la trasformazione, ha area moltiplicata per $|\det A|$.'
+    - 'Segno **negativo**: il piano viene anche **ribaltato**. Determinante **zero**: il piano si schiaccia su una retta (o su un punto).'
+    - '$\det(AB) = \det A \cdot \det B$: se una matrice raddoppia le aree e l’altra le triplica, insieme le moltiplicano per 6.'
+  esempio: '$\det\begin{pmatrix} 3 & 1 \\ 1 & 2 \end{pmatrix} = 3 \cdot 2 - 1 \cdot 1 = 5$: il quadrato unitario diventa un parallelogramma di area 5.'
+---
+
+## L’area del parallelogramma
+
+Hai visto che una matrice manda il quadrato di lato 1, costruito su $\vec i$ e $\vec j$, nel parallelogramma costruito sulle sue due **colonne**. L’area di quel parallelogramma è il **determinante**:
+$$\det\begin{pmatrix} a & b \\ c & d \end{pmatrix} = ad - bc$$
+
+Siccome tutta la griglia si trasforma allo stesso modo, ogni quadratino diventa un parallelogramma con la stessa area. Quindi **ogni** figura del piano, dopo la trasformazione, ha l’area moltiplicata per il determinante.
+
+<Interattivo tipo="determinante" titolo="Il parallelogramma delle colonne" didascalia="Trascina le due frecce: l’area colorata è il determinante. Prova a metterle sulla stessa retta, oppure a scambiarne l’ordine." altezza={560} />
+
+## Da dove viene la formula $ad - bc$
+
+Non serve impararla a memoria: si ricava da tre proprietà che si vedono a occhio sul parallelogramma.
+
+1. **Scambiare le due colonne cambia il segno.** Il parallelogramma è lo stesso, ma «girato al contrario».
+2. **Moltiplicare una colonna per $k$ moltiplica il determinante per $k$.** Raddoppi la base, raddoppia l’area.
+3. **Si spezza sulle somme:** se una colonna è una somma di due vettori, il determinante è la somma dei due determinanti.
+
+Ora scomponi le colonne: $(a, c) = a\,\vec i + c\,\vec j$ e $(b, d) = b\,\vec i + d\,\vec j$. Con la proprietà 3 il determinante si divide in quattro pezzi:
+
+- $\vec i$ con $\vec i$ e $\vec j$ con $\vec j$: due frecce sulla stessa retta, area $0$;
+- $\vec i$ con $\vec j$: è il quadrato unitario, area $1$, moltiplicata per $a \cdot d$ (proprietà 2);
+- $\vec j$ con $\vec i$: lo stesso quadrato con le colonne scambiate, area $-1$ (proprietà 1), moltiplicata per $c \cdot b$.
+
+Totale: $ad \cdot 1 + cb \cdot (-1) = ad - bc$. ∎
+
+## Che cosa ti racconta il determinante
+
+| determinante | che cosa succede al piano |
+|---|---|
+| maggiore di 1 | le aree si ingrandiscono |
+| tra 0 e 1 | le aree si rimpiccioliscono |
+| negativo | il piano viene anche **ribaltato**, come in uno specchio |
+| zero | le colonne sono allineate: il piano si **schiaccia** su una retta |
+
+Quando il determinante è zero, punti diversi finiscono nello stesso punto: la trasformazione non si può più «disfare». Per questo un sistema
+$$\begin{cases} ax + by = e \\ cx + dy = f \end{cases}$$
+ha **una e una sola soluzione** esattamente quando $ad - bc \neq 0$.
+
+<Esempio titolo="Caso svolto: la regola di Cramer">
+Risolvi $\begin{cases} 3x + y = 7 \\ x + 2y = 4 \end{cases}$
+
+Determinante del sistema: $D = 3 \cdot 2 - 1 \cdot 1 = 5 \neq 0$, quindi c’è una sola soluzione.
+
+Sostituisci la colonna delle $x$ con i termini noti: $D_x = 7 \cdot 2 - 1 \cdot 4 = 10$.
+
+Sostituisci la colonna delle $y$: $D_y = 3 \cdot 4 - 7 \cdot 1 = 5$.
+
+$x = \dfrac{D_x}{D} = \dfrac{10}{5} = 2 \qquad y = \dfrac{D_y}{D} = \dfrac{5}{5} = 1$
+
+Verifica: $3 \cdot 2 + 1 = 7$ ✔, $2 + 2 \cdot 1 = 4$ ✔.
+</Esempio>
+
+<Attenzione>
+Errore tipico: scrivere $ad + bc$ o $ab - cd$. Si moltiplicano le **diagonali**: la principale ($a$ e $d$) meno l’altra ($b$ e $c$).
+Altro tranello: un determinante negativo **non** è un’area negativa. Il segno dice solo che il piano si è ribaltato; l’ingrandimento è il valore assoluto.
+</Attenzione>
+
+<Storia titolo="Seki e Leibniz">
+Secondo MacTutor, il determinante comparve in Giappone, con Seki, prima che in Europa. In Europa lo introdusse Leibniz in una lettera del 1693.
+Il nome e la teoria moderna arrivarono con Cauchy, in un lavoro del 1812.
+</Storia>
+
+<Applicazioni voci={[
+  { ambito: "ingegneria", titolo: "Strutture che non stanno in piedi", testo: "Nel calcolo delle strutture si risolvono grandi sistemi: un determinante nullo segnala che la struttura è labile, cioè si può muovere senza deformarsi." },
+  { ambito: "informatica", titolo: "Grafica e mappe", testo: "Quando una mappa viene proiettata o una texture stirata su un modello 3D, il determinante dice quanto si dilatano le aree." },
+  { ambito: "natura", titolo: "Fluidi", testo: "Un fluido incomprimibile, come l’acqua, si muove con trasformazioni locali di determinante 1: le forme cambiano ma i volumi no." }
+]} />
+
+<Sfida domande={[
+  { testo: "Quanto vale det [ 4 1 ; 2 3 ]?", risposta: 10, spiegazione: "4·3 − 1·2 = 12 − 2 = 10." },
+  { testo: "det [ 2 4 ; 1 2 ] = 0. Che cosa vuol dire?", opzioni: ["il piano si ribalta", "le colonne sono allineate e il piano si schiaccia su una retta", "le aree raddoppiano"], risposta: 1, spiegazione: "(4,2) è il doppio di (2,1): niente parallelogramma, area zero." },
+  { testo: "Una matrice ha determinante 3 e un’altra −2. Quanto vale il determinante del loro prodotto?", risposta: -6, spiegazione: "det(AB) = det A · det B = 3 · (−2) = −6." },
+  { testo: "Un triangolo di area 4 viene trasformato da una matrice con determinante −0,5. Che area ha dopo?", risposta: 2, spiegazione: "Si usa il valore assoluto: 4 · 0,5 = 2. Il segno meno dice solo che è ribaltato." }
+]} />

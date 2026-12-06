@@ -1,0 +1,85 @@
+---
+titolo: "Matrices as transformations: a table that moves the plane"
+descrizione: "A matrix isn’t just a table of numbers: it’s a function that reshapes the plane. Its columns say where the axes land, and the product means doing one transformation after another."
+macroargomento: algebra-lineare
+sottoargomento: "Matrices"
+grado: 5
+prerequisiti:
+  - algebra/sistemi-lineari
+  - funzioni-analisi/funzioni
+fonti:
+  - titolo: "Matrices and determinants"
+    url: "https://mathshistory.st-andrews.ac.uk/HistTopics/Matrices_and_determinants/"
+    editore: "MacTutor History of Mathematics, University of St Andrews"
+    consultato: "2026-12-06"
+ispirazione:
+  - "https://www.youtube.com/@ClearMath1"
+essenziale:
+  idee:
+    - 'A $2 \times 2$ matrix is a **function** that sends every vector of the plane to another vector: $\vec v \mapsto A\vec v$.'
+    - 'The **columns** of the matrix are the images of $\vec i = (1, 0)$ and $\vec j = (0, 1)$: they say where the axes land.'
+    - '**Linear** transformations send lines to lines and keep the origin fixed: the grid gets distorted but stays a grid.'
+    - 'The **product** $BA$ means “first $A$, then $B$”: it’s function composition, and **order matters**.'
+  esempio: '$A = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$ rotates by 90°: it sends $(1, 0)$ to $(0, 1)$ and $(0, 1)$ to $(-1, 0)$.'
+---
+
+## A table that is a function
+
+At school, functions take a number and give back another: $x \mapsto 2x + 1$. A **matrix** does the same with **vectors**: it takes a point of the plane and moves it to another point.
+
+$$\begin{pmatrix} a & b \\ c & d \end{pmatrix} \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} ax + by \\ cx + dy \end{pmatrix}$$
+
+The “row times column” rule isn’t arbitrary: it’s just a compact way of writing the function $(x, y) \mapsto (ax + by,\ cx + dy)$. Each new coordinate is a first-degree combination of the old ones, which is why the transformation is called **linear**.
+
+## The columns tell you everything
+
+Try $(x, y) = (1, 0)$: the result is $(a, c)$, the **first column**. With $(0, 1)$ you get $(b, d)$, the **second column**.
+
+Now the nice part: every vector is a combination of these two, $(x, y) = x\,\vec i + y\,\vec j$. Since the transformation is linear,
+$$A\begin{pmatrix} x \\ y \end{pmatrix} = x \begin{pmatrix} a \\ c \end{pmatrix} + y \begin{pmatrix} b \\ d \end{pmatrix}$$
+Knowing where the two axes go is enough to know where **the whole** plane goes. The square grid becomes a grid of parallelograms built on the two columns.
+
+<Interattivo tipo="matrice" titolo="The grid that bends" didascalia="Pick a transformation: the green arrow is the first column (where the x-axis goes), the red one the second (where the y-axis goes)." altezza={480} />
+
+## Multiplying matrices is doing one thing after another
+
+If $A$ rotates and $B$ stretches, applying first $A$ and then $B$ to the vector $\vec v$ is written $B(A\vec v)$. There is a single matrix that does it all in one go: the product $BA$. It is read **from the right**, like composite functions $g(f(x))$.
+
+The “row times column” rule for the product comes exactly from here: the first column of $BA$ is where $\vec i$ ends up after both transformations, that is, $B$ applied to the first column of $A$.
+
+And as with composite functions, **order matters**: in general $AB \neq BA$.
+
+<Interattivo tipo="composizione" titolo="Rotate then stretch (or the other way round)" didascalia="Apply the two transformations in both possible orders and compare the final shapes." altezza={500} />
+
+<Esempio titolo="Worked case: rotation and stretch">
+$R = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$ rotates by 90°, $S = \begin{pmatrix} 2 & 0 \\ 0 & 1 \end{pmatrix}$ doubles the $x$ values.
+
+First $R$, then $S$: $SR = \begin{pmatrix} 2 \cdot 0 + 0 \cdot 1 & 2 \cdot (-1) + 0 \cdot 0 \\ 0 \cdot 0 + 1 \cdot 1 & 0 \cdot (-1) + 1 \cdot 0 \end{pmatrix} = \begin{pmatrix} 0 & -2 \\ 1 & 0 \end{pmatrix}$
+
+First $S$, then $R$: $RS = \begin{pmatrix} 0 \cdot 2 + (-1) \cdot 0 & 0 \cdot 0 + (-1) \cdot 1 \\ 1 \cdot 2 + 0 \cdot 0 & 1 \cdot 0 + 0 \cdot 1 \end{pmatrix} = \begin{pmatrix} 0 & -1 \\ 2 & 0 \end{pmatrix}$
+
+Two different matrices: in the first case the rotated shape gets stretched sideways; in the second it gets stretched and then stood up, so it ends up tall.
+</Esempio>
+
+<Attenzione>
+Common mistake: multiplying matrices “cell by cell”. The product is **row of the first times column of the second**.
+Another trap: reading $BA$ from the left. The first transformation applied is the one **next to the vector**, on the right.
+</Attenzione>
+
+<Storia titolo="From China to Cayley">
+According to MacTutor, methods very close to matrix methods for solving systems of equations already appear in the *Nine Chapters on the Mathematical Art*, a Chinese text from the Han period.
+The matrix as an object in its own right, to add and multiply, came much later: it is mainly due to Arthur Cayley, in the nineteenth century.
+</Storia>
+
+<Applicazioni voci={[
+  { ambito: "informatica", titolo: "Video games and graphics", testo: "Whenever a character turns, comes closer or bends on screen, the graphics card multiplies millions of points by a matrix." },
+  { ambito: "ingegneria", titolo: "Robot arms", testo: "The position of a robot’s hand is found by composing the transformations of every joint: a product of matrices." },
+  { ambito: "quotidiano", titolo: "Rotating a photo", testo: "When you rotate or resize a photo on your phone, the app applies a matrix to every pixel." }
+]} />
+
+<Sfida domande={[
+  { testo: "What does the matrix [ 3 0 ; 0 3 ] do to the plane?", opzioni: ["rotates it", "enlarges it 3 times", "flips it"], risposta: 1, spiegazione: "It sends (1,0) to (3,0) and (0,1) to (0,3): everything is stretched by 3." },
+  { testo: "The columns of a matrix show…", opzioni: ["where the vectors (1,0) and (0,1) land", "the solutions of a system", "the area of the shape"], risposta: 0, spiegazione: "The first column is the image of (1,0), the second of (0,1)." },
+  { testo: "With A = [ 1 2 ; 3 4 ], what is the first coordinate of A·(1, 1)?", risposta: 3, spiegazione: "1·1 + 2·1 = 3." },
+  { testo: "In general, are AB and BA equal?", opzioni: ["Yes", "No"], risposta: 1, spiegazione: "Matrix multiplication isn’t commutative, just like composite functions." }
+]} />

@@ -1,0 +1,95 @@
+---
+titolo: "The derivative: the slope at a point"
+descrizione: "From the slope of a secant line to that of the tangent: what the derivative is, how to compute it as the limit of the difference quotient, and what the mean value theorem says."
+macroargomento: funzioni-analisi
+sottoargomento: "Derivatives"
+grado: 4
+prerequisiti:
+  - funzioni-analisi/retta-piano-cartesiano
+  - funzioni-analisi/funzioni
+fonti:
+  - titolo: "Joseph-Louis Lagrange"
+    url: "https://mathshistory.st-andrews.ac.uk/Biographies/Lagrange/"
+    editore: "MacTutor History of Mathematics, University of St Andrews"
+    consultato: "2026-12-06"
+ispirazione:
+  - "https://www.youtube.com/@ClearMath1"
+essenziale:
+  idee:
+    - 'The **secant** through two points of the graph has slope $\dfrac{f(x+h) - f(x)}{h}$, the **difference quotient**.'
+    - 'The **derivative** is the limit of that quotient as $h \to 0$: the slope of the **tangent**, $f''(x)$.'
+    - 'Positive derivative: the function goes up. Negative: it goes down. Zero: horizontal tangent (possible maximum or minimum).'
+    - '**Mean value theorem**: if $f$ is continuous on $[a, b]$ and differentiable on $(a, b)$, there is a point $c$ where the tangent is parallel to the secant $AB$.'
+  esempio: '$f(x) = x^2$: $\dfrac{(x+h)^2 - x^2}{h} = 2x + h \to 2x$, so $f''(x) = 2x$; at $x = 3$ the slope is 6.'
+---
+
+## From average speed to instantaneous speed
+
+You drive 120 km in 2 hours: the **average** speed is $120 : 2 = 60$ km/h. But the speedometer doesn’t show the average: it shows the speed **at that instant**. How do you work out a speed at an instant, if in an instant you cover no distance?
+
+The idea is to take the average over shorter and shorter time intervals and see what it gets close to. That’s exactly the **derivative**.
+
+## The secant and the difference quotient
+
+On the graph of $f$ take two points: $P = (x, f(x))$ and $Q = (x + h, f(x + h))$. The line joining them is called a **secant** and has slope
+$$m_{PQ} = \frac{f(x + h) - f(x)}{h}$$
+This is the **difference quotient**: how much $f$ grows divided by how much $x$ grows.
+
+## The limit: the tangent
+
+Now move $Q$ towards $P$, that is, let $h$ tend to zero. The secant turns and approaches the **tangent** at $P$. Its slope is the derivative:
+$$f'(x) = \lim_{h \to 0} \frac{f(x + h) - f(x)}{h}$$
+
+<Interattivo tipo="derivata" titolo="From secant to tangent" didascalia="In the first mode shrink h: the red secant approaches the green tangent. In the second, move a and b and find the point c of the mean value theorem." altezza={600} />
+
+<Esempio titolo="Worked case: the derivative of x² step by step">
+$f(x) = x^2$
+
+1. Compute $f(x + h) = (x + h)^2 = x^2 + 2xh + h^2$ (square of a binomial).
+2. Subtract $f(x)$: $x^2 + 2xh + h^2 - x^2 = 2xh + h^2$.
+3. Divide by $h$: $\dfrac{2xh + h^2}{h} = \dfrac{h(2x + h)}{h} = 2x + h$ (factor out $h$ and cancel; allowed because $h \neq 0$).
+4. Let $h \to 0$: $2x + h \to 2x$.
+
+So $f'(x) = 2x$. At $x = 3$ the tangent has slope $6$; at $x = 0$ its slope is $0$, and that is exactly the vertex of the parabola.
+</Esempio>
+
+## What the derivative tells you
+
+| sign of $f'(x)$ | the function… |
+|---|---|
+| positive | increases |
+| negative | decreases |
+| zero | has a horizontal tangent: there may be a maximum, a minimum or an inflection point |
+
+## The mean value theorem
+
+You travel from $A$ to $B$ at an average of 60 km/h. Then, at least at one instant, the speedometer showed **exactly** 60. You can’t have been always slower or always faster than the average.
+
+In geometry: if $f$ is **continuous** on $[a, b]$ and **differentiable** on $(a, b)$, there is at least one point $c$ between $a$ and $b$ with
+$$f'(c) = \frac{f(b) - f(a)}{b - a}$$
+that is, the tangent at $c$ is **parallel** to the secant $AB$.
+
+The hypotheses matter: the function $|x|$ on $[-1, 1]$ has a horizontal secant but no horizontal tangent, because at $0$ it has a corner and isn’t differentiable.
+
+<Attenzione>
+Common mistake: putting $h = 0$ straight into the difference quotient. You get $\frac{0}{0}$, which means nothing: first simplify, then take the limit.
+Another trap: thinking $f'(x) = 0$ must mean a maximum or minimum. $f(x) = x^3$ has derivative zero at $0$, but keeps rising there.
+</Attenzione>
+
+<Storia titolo="Newton, Leibniz and Lagrange">
+Differential calculus was born in the seventeenth century with Newton and Leibniz, independently. The symbol $\frac{dy}{dx}$ is Leibniz’s.
+Joseph-Louis Lagrange (1736–1813), born in Turin, is the mathematician behind the prime notation $f'(x)$, and his name is attached to the mean value theorem.
+</Storia>
+
+<Applicazioni voci={[
+  { ambito: "quotidiano", titolo: "Average speed cameras", testo: "Average speed cameras measure your average speed between two gantries. By the mean value theorem, if the average is over the limit, at some instant you really were speeding." },
+  { ambito: "ingegneria", titolo: "Slopes and bends", testo: "The gradient of a road at each point is the derivative of its profile: it’s used to design ramps, slides and drainage." },
+  { ambito: "informatica", titolo: "Artificial intelligence", testo: "Neural networks learn by following the derivatives of the error: they adjust their weights in the direction where the error falls fastest." }
+]} />
+
+<Sfida domande={[
+  { testo: "The derivative of f(x) = x² is 2x. What is the slope at x = 5?", risposta: 10, spiegazione: "f′(5) = 2 · 5 = 10." },
+  { testo: "If f′(x) is negative on an interval, the function there…", opzioni: ["increases", "decreases", "is constant"], risposta: 1, spiegazione: "Tangents with negative slope: the graph goes down." },
+  { testo: "f(x) = x² between a = 0 and b = 4: slope of the secant?", risposta: 4, spiegazione: "(16 − 0) / (4 − 0) = 4. By the mean value theorem there is c with 2c = 4, that is c = 2." },
+  { testo: "In the difference quotient, can you set h = 0 straight away?", opzioni: ["Yes", "No"], risposta: 1, spiegazione: "You’d get 0/0: first simplify, then let h tend to zero." }
+]} />
