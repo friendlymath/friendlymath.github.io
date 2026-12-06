@@ -3,7 +3,10 @@ import { bilingue } from '../../../lib/esercizi-bilingue';
 export default bilingue({
  "esercizi": [
   {
-   "t": "$(-3) + (-5)$",
+   "t": [
+    "Calcola $(-3) + (-5)$.",
+    "Compute $(-3) + (-5)$."
+   ],
    "r": "$-8$",
    "i": [
     "Segni **uguali**: sommi i valori assoluti e tieni il segno.",
@@ -11,7 +14,10 @@ export default bilingue({
    ]
   },
   {
-   "t": "$(-7) + (+4)$",
+   "t": [
+    "Calcola $(-7) + (+4)$.",
+    "Compute $(-7) + (+4)$."
+   ],
    "r": "$-3$",
    "i": [
     "Segni **diversi**: sottrai i valori assoluti e prendi il segno di quello più grande in valore assoluto.",
@@ -19,7 +25,10 @@ export default bilingue({
    ]
   },
   {
-   "t": "$(+6) - (+9)$",
+   "t": [
+    "Calcola $(+6) - (+9)$.",
+    "Compute $(+6) - (+9)$."
+   ],
    "r": "$-3$",
    "i": [
     "Sottrarre è sommare l’**opposto**: $6 + (-9)$.",
@@ -27,7 +36,10 @@ export default bilingue({
    ]
   },
   {
-   "t": "$(-4) - (-10)$",
+   "t": [
+    "Calcola $(-4) - (-10)$.",
+    "Compute $(-4) - (-10)$."
+   ],
    "r": "$+6$",
    "s": "$-4 + 10$",
    "i": [
@@ -36,7 +48,10 @@ export default bilingue({
    ]
   },
   {
-   "t": "$-5 - 3$",
+   "t": [
+    "Calcola $-5 - 3$.",
+    "Compute $-5 - 3$."
+   ],
    "r": "$-8$",
    "i": [
     "Tranello: qui non c’è «meno per meno»: è $-5$ e poi scendi di 3.",
@@ -44,7 +59,10 @@ export default bilingue({
    ]
   },
   {
-   "t": "$(-6) \\cdot (+3)$",
+   "t": [
+    "Calcola $(-6) \\cdot (+3)$.",
+    "Compute $(-6) \\cdot (+3)$."
+   ],
    "r": "$-18$",
    "i": [
     "Regola dei segni: segni diversi danno **meno**.",
@@ -52,7 +70,10 @@ export default bilingue({
    ]
   },
   {
-   "t": "$(-6) \\cdot (-3)$",
+   "t": [
+    "Calcola $(-6) \\cdot (-3)$.",
+    "Compute $(-6) \\cdot (-3)$."
+   ],
    "r": "$+18$",
    "i": [
     "Segni uguali danno **più**.",
@@ -60,7 +81,10 @@ export default bilingue({
    ]
   },
   {
-   "t": "$(-24) : (+8)$",
+   "t": [
+    "Calcola $(-24) : (+8)$.",
+    "Compute $(-24) : (+8)$."
+   ],
    "r": "$-3$",
    "i": [
     "La divisione segue la stessa regola dei segni.",
@@ -68,7 +92,10 @@ export default bilingue({
    ]
   },
   {
-   "t": "$(-2) \\cdot (-3) \\cdot (-4)$",
+   "t": [
+    "Calcola $(-2) \\cdot (-3) \\cdot (-4)$.",
+    "Compute $(-2) \\cdot (-3) \\cdot (-4)$."
+   ],
    "r": "$-24$",
    "i": [
     "Conta i segni meno: **dispari** → negativo, **pari** → positivo.",
@@ -76,7 +103,10 @@ export default bilingue({
    ]
   },
   {
-   "t": "$(-1)^{100}$",
+   "t": [
+    "Calcola $(-1)^{100}$.",
+    "Compute $(-1)^{100}$."
+   ],
    "r": "$1$",
    "i": [
     "Esponente pari: positivo.",
@@ -84,7 +114,10 @@ export default bilingue({
    ]
   },
   {
-   "t": "$(-2)^3$",
+   "t": [
+    "Calcola $(-2)^3$.",
+    "Compute $(-2)^3$."
+   ],
    "r": "$-8$",
    "i": [
     "Esponente dispari: il segno resta.",
@@ -106,7 +139,10 @@ export default bilingue({
    ]
   },
   {
-   "t": "$-2^4 + (-2)^4$",
+   "t": [
+    "Calcola $-2^4 + (-2)^4$.",
+    "Compute $-2^4 + (-2)^4$."
+   ],
    "r": "$0$",
    "s": "$-16 + 16$",
    "i": [
@@ -115,7 +151,10 @@ export default bilingue({
    ]
   },
   {
-   "t": "$|-7| + |3|$",
+   "t": [
+    "Calcola $|-7| + |3|$.",
+    "Compute $|-7| + |3|$."
+   ],
    "r": "$10$",
    "i": [
     "Il **valore assoluto** è la distanza da zero: mai negativo.",
@@ -123,7 +162,10 @@ export default bilingue({
    ]
   },
   {
-   "t": "$|3 - 8|$",
+   "t": [
+    "Calcola $|3 - 8|$.",
+    "Compute $|3 - 8|$."
+   ],
    "r": "$5$",
    "i": [
     "Prima calcola dentro, poi togli il segno.",
@@ -156,7 +198,10 @@ export default bilingue({
    ]
   },
   {
-   "t": "$-3 + 5 - 8 + 2$",
+   "t": [
+    "Calcola $-3 + 5 - 8 + 2$.",
+    "Compute $-3 + 5 - 8 + 2$."
+   ],
    "r": "$-4$",
    "s": [
     "$7 - 11$",
@@ -168,7 +213,10 @@ export default bilingue({
    ]
   },
   {
-   "t": "$-(4 - 9) + (-2)$",
+   "t": [
+    "Calcola $-(4 - 9) + (-2)$.",
+    "Compute $-(4 - 9) + (-2)$."
+   ],
    "r": "$3$",
    "s": "$5 - 2$",
    "i": [
@@ -177,7 +225,10 @@ export default bilingue({
    ]
   },
   {
-   "t": "$3 - 2 \\cdot (-4)$",
+   "t": [
+    "Calcola $3 - 2 \\cdot (-4)$.",
+    "Compute $3 - 2 \\cdot (-4)$."
+   ],
    "r": "$11$",
    "s": "$3 + 8$",
    "i": [
@@ -186,7 +237,10 @@ export default bilingue({
    ]
   },
   {
-   "t": "$(-12) : (-3) \\cdot (-2)$",
+   "t": [
+    "Calcola $(-12) : (-3) \\cdot (-2)$.",
+    "Compute $(-12) : (-3) \\cdot (-2)$."
+   ],
    "r": "$-8$",
    "s": "$4 \\cdot (-2)$",
    "i": [
@@ -195,7 +249,10 @@ export default bilingue({
    ]
   },
   {
-   "t": "$\\dfrac{-6 + 2}{-2}$",
+   "t": [
+    "Calcola $\\dfrac{-6 + 2}{-2}$.",
+    "Compute $\\dfrac{-6 + 2}{-2}$."
+   ],
    "r": "$2$",
    "s": "$\\dfrac{-4}{-2}$",
    "i": [
@@ -204,7 +261,10 @@ export default bilingue({
    ]
   },
   {
-   "t": "$[-2 - (3 - 7)] \\cdot (-1)^3$",
+   "t": [
+    "Calcola $[-2 - (3 - 7)] \\cdot (-1)^3$.",
+    "Compute $[-2 - (3 - 7)] \\cdot (-1)^3$."
+   ],
    "r": "$-2$",
    "s": "$[-2 + 4] \\cdot (-1)$",
    "i": [
@@ -289,7 +349,10 @@ export default bilingue({
    ]
   },
   {
-   "t": "$(-1) + (-1)^2 + (-1)^3 + \\ldots + (-1)^{99}$",
+   "t": [
+    "Calcola $(-1) + (-1)^2 + (-1)^3 + \\ldots + (-1)^{99}$.",
+    "Compute $(-1) + (-1)^2 + (-1)^3 + \\ldots + (-1)^{99}$."
+   ],
    "r": "$-1$",
    "s": [
     "le coppie si annullano, ne avanza una $-1$",

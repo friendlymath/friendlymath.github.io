@@ -3,7 +3,10 @@ import { bilingue } from '../../../lib/esercizi-bilingue';
 export default bilingue({
  "esercizi": [
   {
-   "t": "$\\sqrt{49}$",
+   "t": [
+    "Calcola $\\sqrt{49}$.",
+    "Compute $\\sqrt{49}$."
+   ],
    "r": "$7$",
    "i": [
     "$\\sqrt a$ è il numero **non negativo** che al quadrato dà $a$.",
@@ -53,7 +56,10 @@ export default bilingue({
    ]
   },
   {
-   "t": "$\\sqrt{144}$",
+   "t": [
+    "Calcola $\\sqrt{144}$.",
+    "Compute $\\sqrt{144}$."
+   ],
    "r": "$12$",
    "i": [
     "Impara i quadrati fino a $20^2 = 400$: velocizzano tutto.",
@@ -62,8 +68,8 @@ export default bilingue({
   },
   {
    "t": [
-    "$\\sqrt{0{,}25}$",
-    "$\\sqrt{0.25}$"
+    "Calcola $\\sqrt{0{,}25}$.",
+    "Compute $\\sqrt{0.25}$."
    ],
    "r": [
     "$0{,}5$",
@@ -75,7 +81,10 @@ export default bilingue({
    ]
   },
   {
-   "t": "$\\sqrt{\\dfrac{9}{16}}$",
+   "t": [
+    "Calcola $\\sqrt{\\dfrac{9}{16}}$.",
+    "Compute $\\sqrt{\\dfrac{9}{16}}$."
+   ],
    "r": "$\\dfrac34$",
    "i": [
     "Radice di una frazione = radice del numeratore su radice del denominatore.",
@@ -83,7 +92,10 @@ export default bilingue({
    ]
   },
   {
-   "t": "$\\sqrt{3600}$",
+   "t": [
+    "Calcola $\\sqrt{3600}$.",
+    "Compute $\\sqrt{3600}$."
+   ],
    "r": "$60$",
    "s": "$\\sqrt{36} \\cdot \\sqrt{100}$",
    "i": [
@@ -149,7 +161,10 @@ export default bilingue({
    ]
   },
   {
-   "t": "$\\sqrt{2} \\cdot \\sqrt{8}$",
+   "t": [
+    "Calcola $\\sqrt{2} \\cdot \\sqrt{8}$.",
+    "Compute $\\sqrt{2} \\cdot \\sqrt{8}$."
+   ],
    "r": "$4$",
    "s": "$\\sqrt{16}$",
    "i": [
@@ -158,7 +173,10 @@ export default bilingue({
    ]
   },
   {
-   "t": "$\\sqrt{9 + 16}$",
+   "t": [
+    "Calcola $\\sqrt{9 + 16}$.",
+    "Compute $\\sqrt{9 + 16}$."
+   ],
    "r": "$5$",
    "s": "$\\sqrt{25}$",
    "i": [
@@ -167,7 +185,10 @@ export default bilingue({
    ]
   },
   {
-   "t": "$3\\sqrt2 + 5\\sqrt2$",
+   "t": [
+    "Calcola $3\\sqrt2 + 5\\sqrt2$.",
+    "Compute $3\\sqrt2 + 5\\sqrt2$."
+   ],
    "r": "$8\\sqrt2$",
    "i": [
     "Radicali **simili** si sommano come monomi.",
@@ -175,7 +196,10 @@ export default bilingue({
    ]
   },
   {
-   "t": "$\\sqrt{2} + \\sqrt{3}$",
+   "t": [
+    "Calcola $\\sqrt{2} + \\sqrt{3}$.",
+    "Compute $\\sqrt{2} + \\sqrt{3}$."
+   ],
    "r": [
     "Non si semplifica (circa $3{,}15$)",
     "Doesn’t simplify (about $3.15$)"
@@ -186,7 +210,10 @@ export default bilingue({
    ]
   },
   {
-   "t": "$\\sqrt{18} + \\sqrt{8}$",
+   "t": [
+    "Calcola $\\sqrt{18} + \\sqrt{8}$.",
+    "Compute $\\sqrt{18} + \\sqrt{8}$."
+   ],
    "r": "$5\\sqrt2$",
    "s": "$3\\sqrt2 + 2\\sqrt2$",
    "i": [
@@ -195,7 +222,10 @@ export default bilingue({
    ]
   },
   {
-   "t": "$(\\sqrt{5})^2$",
+   "t": [
+    "Calcola $(\\sqrt{5})^2$.",
+    "Compute $(\\sqrt{5})^2$."
+   ],
    "r": "$5$",
    "i": [
     "Radice e quadrato si annullano (per numeri non negativi).",
@@ -254,7 +284,10 @@ export default bilingue({
    ]
   },
   {
-   "t": "$(1 + \\sqrt2)^2$",
+   "t": [
+    "Calcola $(1 + \\sqrt2)^2$.",
+    "Compute $(1 + \\sqrt2)^2$."
+   ],
    "r": "$3 + 2\\sqrt2$",
    "s": "$1 + 2\\sqrt2 + 2$",
    "i": [
@@ -305,7 +338,10 @@ export default bilingue({
    ]
   },
   {
-   "t": "$\\sqrt{\\sqrt{16}}$",
+   "t": [
+    "Calcola $\\sqrt{\\sqrt{16}}$.",
+    "Compute $\\sqrt{\\sqrt{16}}$."
+   ],
    "r": "$2$",
    "s": "$\\sqrt4$",
    "i": [
@@ -314,7 +350,10 @@ export default bilingue({
    ]
   },
   {
-   "t": "$16^{\\frac12}$",
+   "t": [
+    "Calcola $16^{\\frac12}$.",
+    "Compute $16^{\\frac12}$."
+   ],
    "r": "$4$",
    "i": [
     "**Esponente frazionario**: $a^{\\frac12} = \\sqrt a$.",
@@ -322,7 +361,10 @@ export default bilingue({
    ]
   },
   {
-   "t": "$8^{\\frac23}$",
+   "t": [
+    "Calcola $8^{\\frac23}$.",
+    "Compute $8^{\\frac23}$."
+   ],
    "r": "$4$",
    "s": "$(\\sqrt[3]{8})^2$",
    "i": [

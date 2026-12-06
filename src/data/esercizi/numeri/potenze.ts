@@ -3,7 +3,10 @@ import { bilingue } from '../../../lib/esercizi-bilingue';
 export default bilingue({
  "esercizi": [
   {
-   "t": "$2^5$",
+   "t": [
+    "Calcola $2^5$.",
+    "Compute $2^5$."
+   ],
    "r": "$32$",
    "s": "$2 \\cdot 2 \\cdot 2 \\cdot 2 \\cdot 2$",
    "i": [
@@ -12,7 +15,10 @@ export default bilingue({
    ]
   },
   {
-   "t": "$3^4$",
+   "t": [
+    "Calcola $3^4$.",
+    "Compute $3^4$."
+   ],
    "r": "$81$",
    "i": [
     "Tranello: $3^4$ non è $3 \\cdot 4 = 12$.",
@@ -20,7 +26,10 @@ export default bilingue({
    ]
   },
   {
-   "t": "$10^6$",
+   "t": [
+    "Calcola $10^6$.",
+    "Compute $10^6$."
+   ],
    "r": "$1\\,000\\,000$",
    "i": [
     "$10^n$: un 1 seguito da $n$ zeri.",
@@ -56,7 +65,10 @@ export default bilingue({
    ]
   },
   {
-   "t": "$2^3 \\cdot 2^4$",
+   "t": [
+    "Calcola $2^3 \\cdot 2^4$.",
+    "Compute $2^3 \\cdot 2^4$."
+   ],
    "r": "$2^7$",
    "i": [
     "Stessa base, prodotto: **somma** gli esponenti.",
@@ -64,7 +76,10 @@ export default bilingue({
    ]
   },
   {
-   "t": "$5^8 : 5^6$",
+   "t": [
+    "Calcola $5^8 : 5^6$.",
+    "Compute $5^8 : 5^6$."
+   ],
    "r": "$5^2 = 25$",
    "i": [
     "Stessa base, quoziente: **sottrai** gli esponenti.",
@@ -72,7 +87,10 @@ export default bilingue({
    ]
   },
   {
-   "t": "$(3^2)^3$",
+   "t": [
+    "Calcola $(3^2)^3$.",
+    "Compute $(3^2)^3$."
+   ],
    "r": "$3^6$",
    "i": [
     "Potenza di potenza: **moltiplica** gli esponenti.",
@@ -94,7 +112,10 @@ export default bilingue({
    ]
   },
   {
-   "t": "$2^3 \\cdot 5^3$",
+   "t": [
+    "Calcola $2^3 \\cdot 5^3$.",
+    "Compute $2^3 \\cdot 5^3$."
+   ],
    "r": "$1000$",
    "s": "$(2 \\cdot 5)^3$",
    "i": [
@@ -103,7 +124,10 @@ export default bilingue({
    ]
   },
   {
-   "t": "$12^4 : 4^4$",
+   "t": [
+    "Calcola $12^4 : 4^4$.",
+    "Compute $12^4 : 4^4$."
+   ],
    "r": "$81$",
    "s": "$3^4$",
    "i": [
@@ -137,7 +161,10 @@ export default bilingue({
    ]
   },
   {
-   "t": "$2^{-3}$",
+   "t": [
+    "Calcola $2^{-3}$.",
+    "Compute $2^{-3}$."
+   ],
    "r": "$\\dfrac{1}{8}$",
    "i": [
     "**Esponente negativo**: $a^{-n} = \\frac{1}{a^n}$. Elevare alla $-1$ vuol dire fare il **reciproco**, cioè passare a una frazione.",
@@ -145,7 +172,10 @@ export default bilingue({
    ]
   },
   {
-   "t": "$\\left(\\dfrac{2}{3}\\right)^{-2}$",
+   "t": [
+    "Calcola $\\left(\\dfrac{2}{3}\\right)^{-2}$.",
+    "Compute $\\left(\\dfrac{2}{3}\\right)^{-2}$."
+   ],
    "r": "$\\dfrac{9}{4}$",
    "s": "$\\left(\\frac32\\right)^2$",
    "i": [
@@ -168,7 +198,10 @@ export default bilingue({
    ]
   },
   {
-   "t": "$10^{-3}$",
+   "t": [
+    "Calcola $10^{-3}$.",
+    "Compute $10^{-3}$."
+   ],
    "r": [
     "$0{,}001$",
     "$0.001$"
@@ -193,7 +226,10 @@ export default bilingue({
    ]
   },
   {
-   "t": "$(-1)^{2025}$",
+   "t": [
+    "Calcola $(-1)^{2025}$.",
+    "Compute $(-1)^{2025}$."
+   ],
    "r": "$-1$",
    "i": [
     "Base $-1$: esponente dispari dà $-1$.",
@@ -201,7 +237,10 @@ export default bilingue({
    ]
   },
   {
-   "t": "$\\dfrac{3^5 \\cdot 3^{-2}}{3^4}$",
+   "t": [
+    "Calcola $\\dfrac{3^5 \\cdot 3^{-2}}{3^4}$.",
+    "Compute $\\dfrac{3^5 \\cdot 3^{-2}}{3^4}$."
+   ],
    "r": "$\\dfrac{1}{3}$",
    "s": "$3^{5 - 2 - 4} = 3^{-1}$",
    "i": [
@@ -210,7 +249,10 @@ export default bilingue({
    ]
   },
   {
-   "t": "$\\dfrac{4^3 \\cdot 8^2}{2^{10}}$",
+   "t": [
+    "Calcola $\\dfrac{4^3 \\cdot 8^2}{2^{10}}$.",
+    "Compute $\\dfrac{4^3 \\cdot 8^2}{2^{10}}$."
+   ],
    "r": "$4$",
    "s": "$\\dfrac{2^6 \\cdot 2^6}{2^{10}} = 2^2$",
    "i": [
@@ -219,7 +261,10 @@ export default bilingue({
    ]
   },
   {
-   "t": "$2^{10} + 2^{10}$",
+   "t": [
+    "Calcola $2^{10} + 2^{10}$.",
+    "Compute $2^{10} + 2^{10}$."
+   ],
    "r": "$2^{11}$",
    "s": "$2 \\cdot 2^{10}$",
    "i": [
@@ -228,7 +273,10 @@ export default bilingue({
    ]
   },
   {
-   "t": "$3^{n + 1} - 3^n$",
+   "t": [
+    "Calcola $3^{n + 1} - 3^n$.",
+    "Compute $3^{n + 1} - 3^n$."
+   ],
    "r": "$2 \\cdot 3^n$",
    "s": "$3^n(3 - 1)$",
    "i": [
@@ -281,7 +329,10 @@ export default bilingue({
    ]
   },
   {
-   "t": "$x^3 \\cdot x^{-5} \\cdot x^2$",
+   "t": [
+    "Calcola $x^3 \\cdot x^{-5} \\cdot x^2$.",
+    "Compute $x^3 \\cdot x^{-5} \\cdot x^2$."
+   ],
    "r": "$1$",
    "s": "$x^0$",
    "i": [

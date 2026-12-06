@@ -3,7 +3,10 @@ import { bilingue } from '../../../lib/esercizi-bilingue';
 export default bilingue({
  "esercizi": [
   {
-   "t": "$6 \\times 7$",
+   "t": [
+    "Calcola $6 \\times 7$.",
+    "Compute $6 \\times 7$."
+   ],
    "r": "42",
    "i": [
     "Se non la ricordi: $6 \\times 7 = 5 \\times 7 + 7 = 35 + 7$.",
@@ -11,7 +14,10 @@ export default bilingue({
    ]
   },
   {
-   "t": "$8 \\times 9$",
+   "t": [
+    "Calcola $8 \\times 9$.",
+    "Compute $8 \\times 9$."
+   ],
    "r": "72",
    "i": [
     "Trucco del 9: $8 \\times 9 = 8 \\times 10 - 8$.",
@@ -19,7 +25,10 @@ export default bilingue({
    ]
   },
   {
-   "t": "$7 \\times 8$",
+   "t": [
+    "Calcola $7 \\times 8$.",
+    "Compute $7 \\times 8$."
+   ],
    "r": "56",
    "i": [
     "«5, 6, 7, 8»: $56 = 7 \\times 8$.",
@@ -27,7 +36,10 @@ export default bilingue({
    ]
   },
   {
-   "t": "$9 \\times 6$",
+   "t": [
+    "Calcola $9 \\times 6$.",
+    "Compute $9 \\times 6$."
+   ],
    "r": "54",
    "i": [
     "**Proprietà commutativa**: $9 \\times 6 = 6 \\times 9$. Metà tabellina è già fatta.",
@@ -35,7 +47,10 @@ export default bilingue({
    ]
   },
   {
-   "t": "$0 \\times 8$",
+   "t": [
+    "Calcola $0 \\times 8$.",
+    "Compute $0 \\times 8$."
+   ],
    "r": "0",
    "i": [
     "Tranello: zero volte qualcosa è **zero**, non 8.",
@@ -43,7 +58,10 @@ export default bilingue({
    ]
   },
   {
-   "t": "$1 \\times 9$",
+   "t": [
+    "Calcola $1 \\times 9$.",
+    "Compute $1 \\times 9$."
+   ],
    "r": "9",
    "i": [
     "1 è l’**elemento neutro**: non cambia il numero.",
@@ -51,7 +69,10 @@ export default bilingue({
    ]
   },
   {
-   "t": "$12 \\times 4$",
+   "t": [
+    "Calcola $12 \\times 4$.",
+    "Compute $12 \\times 4$."
+   ],
    "r": "48",
    "s": "$10 \\times 4 + 2 \\times 4$",
    "i": [
@@ -60,7 +81,10 @@ export default bilingue({
    ]
   },
   {
-   "t": "$4 \\times 25$",
+   "t": [
+    "Calcola $4 \\times 25$.",
+    "Compute $4 \\times 25$."
+   ],
    "r": "100",
    "i": [
     "Il 25 è un quarto di 100.",
@@ -90,7 +114,10 @@ export default bilingue({
    ]
   },
   {
-   "t": "$56 : 8$",
+   "t": [
+    "Calcola $56 : 8$.",
+    "Compute $56 : 8$."
+   ],
    "r": "7",
    "i": [
     "La divisione è l’**inversa** della moltiplicazione: quale numero per 8 fa 56?",
@@ -98,7 +125,10 @@ export default bilingue({
    ]
   },
   {
-   "t": "$5 \\times 6 \\times 2$",
+   "t": [
+    "Calcola $5 \\times 6 \\times 2$.",
+    "Compute $5 \\times 6 \\times 2$."
+   ],
    "r": "60",
    "s": "$5 \\times 2 = 10$",
    "i": [
@@ -107,7 +137,10 @@ export default bilingue({
    ]
   },
   {
-   "t": "$3 \\times 4 + 2$",
+   "t": [
+    "Calcola $3 \\times 4 + 2$.",
+    "Compute $3 \\times 4 + 2$."
+   ],
    "r": "14",
    "i": [
     "Tranello: prima la moltiplicazione, poi l’addizione. Non è $3 \\times 6$.",
@@ -115,7 +148,10 @@ export default bilingue({
    ]
   },
   {
-   "t": "$3 \\times (4 + 2)$",
+   "t": [
+    "Calcola $3 \\times (4 + 2)$.",
+    "Compute $3 \\times (4 + 2)$."
+   ],
    "r": "18",
    "i": [
     "Le parentesi cambiano l’ordine: prima $4 + 2$.",
@@ -166,7 +202,10 @@ export default bilingue({
    ]
   },
   {
-   "t": "$11 \\times 7$",
+   "t": [
+    "Calcola $11 \\times 7$.",
+    "Compute $11 \\times 7$."
+   ],
    "r": "77",
    "i": [
     "Tabellina dell’11 fino a 9: la cifra si ripete.",
@@ -174,7 +213,10 @@ export default bilingue({
    ]
   },
   {
-   "t": "$11 \\times 13$",
+   "t": [
+    "Calcola $11 \\times 13$.",
+    "Compute $11 \\times 13$."
+   ],
    "r": "143",
    "s": [
     "$1 \\_ 3$ con in mezzo $1 + 3$",
@@ -186,7 +228,10 @@ export default bilingue({
    ]
   },
   {
-   "t": "$15 \\times 15$",
+   "t": [
+    "Calcola $15 \\times 15$.",
+    "Compute $15 \\times 15$."
+   ],
    "r": "225",
    "s": [
     "$1 \\cdot 2 = 2$, poi 25",
@@ -198,7 +243,10 @@ export default bilingue({
    ]
   },
   {
-   "t": "$9 \\times 9 - 8 \\times 8$",
+   "t": [
+    "Calcola $9 \\times 9 - 8 \\times 8$.",
+    "Compute $9 \\times 9 - 8 \\times 8$."
+   ],
    "r": "17",
    "s": "$81 - 64$",
    "i": [
@@ -235,7 +283,10 @@ export default bilingue({
    ]
   },
   {
-   "t": "$6 \\times 7 = 7 \\times \\_$",
+   "t": [
+    "Calcola $6 \\times 7 = 7 \\times \\_$.",
+    "Compute $6 \\times 7 = 7 \\times \\_$."
+   ],
    "r": "6",
    "i": [
     "Commutativa.",
@@ -243,7 +294,10 @@ export default bilingue({
    ]
   },
   {
-   "t": "$8 \\times 7 = 8 \\times 5 + 8 \\times \\_$",
+   "t": [
+    "Calcola $8 \\times 7 = 8 \\times 5 + 8 \\times \\_$.",
+    "Compute $8 \\times 7 = 8 \\times 5 + 8 \\times \\_$."
+   ],
    "r": "2",
    "i": [
     "Distributiva: $7 = 5 + 2$.",
@@ -262,7 +316,10 @@ export default bilingue({
    ]
   },
   {
-   "t": "$20 \\times 30$",
+   "t": [
+    "Calcola $20 \\times 30$.",
+    "Compute $20 \\times 30$."
+   ],
    "r": "600",
    "s": [
     "$2 \\times 3$ e due zeri",
@@ -274,7 +331,10 @@ export default bilingue({
    ]
   },
   {
-   "t": "$40 \\times 50$",
+   "t": [
+    "Calcola $40 \\times 50$.",
+    "Compute $40 \\times 50$."
+   ],
    "r": "2000",
    "s": [
     "$4 \\times 5 = 20$, più due zeri",
@@ -286,7 +346,10 @@ export default bilingue({
    ]
   },
   {
-   "t": "$99 \\times 6$",
+   "t": [
+    "Calcola $99 \\times 6$.",
+    "Compute $99 \\times 6$."
+   ],
    "r": "594",
    "s": "$100 \\times 6 - 6$",
    "i": [
