@@ -24,7 +24,7 @@ const TITOLI: Record<string, string> = {
   'I numeri fino a 100': 'Numbers up to 100', 'Unità e decine: il valore posizionale': 'Ones and tens: place value',
   'Addizioni e sottrazioni con il cambio': 'Adding and subtracting with carrying and borrowing', 'La moltiplicazione come addizione ripetuta': 'Multiplication as repeated addition',
   'Prime tabelline': 'First times tables', 'Linee aperte, chiuse, rette e curve': 'Open, closed, straight and curved lines', 'La simmetria': 'Symmetry',
-  'Tabelle e grafici semplici': 'Simple tables and charts', 'La notazione scientifica': 'Scientific notation', 'Prodotto cartesiano e relazioni': 'Cartesian product and relations', 'Certo, possibile, impossibile': 'Certain, possible, impossible',
+  'Tabelle e grafici semplici': 'Simple tables and charts', 'La notazione scientifica': 'Scientific notation', 'Prodotto cartesiano e relazioni': 'Cartesian product and relations', 'Come si costruisce una dimostrazione': 'How to build a proof', 'Certo, possibile, impossibile': 'Certain, possible, impossible',
   'Le migliaia': 'Thousands', 'Le quattro operazioni in colonna': 'The four operations in columns', 'Tutte le tabelline': 'All the times tables',
   'La divisione con il resto': 'Division with remainder', 'Prime frazioni': 'First fractions', 'Numeri decimali e euro': 'Decimal numbers and money',
   'Figure piane e solidi': 'Flat shapes and solids', 'Il perimetro': 'Perimeter', 'Misure: metro, litro, chilogrammo': 'Measures: metre, litre, kilogram',

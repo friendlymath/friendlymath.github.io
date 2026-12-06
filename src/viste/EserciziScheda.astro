@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import { mini } from '../lib/mini';
 import { linguaDa, traduttore } from '../lib/lingua';
-import { schedaDi, pdfDi } from '../lib/esercizi';
+import { schedaDi, pdfDi, livelloDi } from '../lib/esercizi';
 import { lezioniPubblicate } from '../lib/contenuti';
 import { macroL, gradoL } from '../lib/mondo';
 import { existsSync } from 'node:fs';
@@ -18,6 +18,7 @@ const g = gradoL(lez.data.grado, l);
 const pdf = pdfDi(slug, l);
 const haPdf = existsSync(`public${pdf}`);
 const tutte = [...s.esercizi.map((v) => ({ ...v, p: false })), ...s.problemi.map((v) => ({ ...v, p: true }))];
+const stelle = (n: number) => '★'.repeat(n) + '☆'.repeat(3 - n);
 ---
 <Base titolo={`${t('Esercizi', 'Exercises')}: ${lez.data.titolo}`} descrizione={t(`Esercizi e problemi con soluzioni su ${lez.data.titolo.toLowerCase()}, da stampare o scaricare in PDF.`, `Exercises and problems with solutions on ${lez.data.titolo.toLowerCase()}, to print or download as PDF.`)}>
   <article class="contenitore stretto foglio">
@@ -33,16 +34,35 @@ const tutte = [...s.esercizi.map((v) => ({ ...v, p: false })), ...s.problemi.map
       <a class="btn vuoto" href={`${P}/libro/${slug}/`}>📖 {t('Rileggi la lezione', 'Read the lesson again')}</a>
     </p>
 
+    {s.formulario && s.formulario.length > 0 && <section class="formulario">
+      <h2>{t('Formulario', 'Formula sheet')}</h2>
+      <dl>{s.formulario.map((f) => <div><dt>{f.f.split(' · ').map((x) => <span class="fx" set:html={mini(x)} />)}</dt><dd set:html={mini(f.d)} /></div>)}</dl>
+    </section>}
+
     <h2>{t('Esercizi', 'Exercises')}</h2>
-    <ol class="voci">{s.esercizi.map((v) => <li><p set:html={mini(v.t)} /><div class="spazio" /></li>)}</ol>
+    <ol class="voci">{s.esercizi.map((v, k) => <li><p><span class="liv">{stelle(livelloDi(v, k, s.esercizi.length))}</span> <span set:html={mini(v.t)} /></p><div class="spazio" /></li>)}</ol>
     {s.problemi.length > 0 && <>
       <h2>{t('Problemi', 'Problems')}</h2>
-      <ol class="voci" start={s.esercizi.length + 1}>{s.problemi.map((v) => <li><p set:html={mini(v.t)} /><div class="spazio alto" /></li>)}</ol>
+      <ol class="voci" start={s.esercizi.length + 1}>{s.problemi.map((v, k) => <li><p><span class="liv">{stelle(livelloDi(v, k, s.problemi.length))}</span> <span set:html={mini(v.t)} /></p><div class="spazio alto" /></li>)}</ol>
     </>}
+
+    {s.casi && s.casi.length > 0 && <section class="casi">
+      <h2>{t('Casi studio svolti', 'Worked case studies')}</h2>
+      {s.casi.map((c) => <div class="caso"><h3 set:html={mini(c.titolo)} /><p set:html={mini(c.testo)} />
+        <ol>{c.passi.map((p) => <li><span set:html={mini(p.p)} />{p.perche && <small class="perche" set:html={'↳ ' + mini(p.perche)} />}</li>)}</ol>
+        <p><b>{t('Risultato', 'Result')}:</b> <span set:html={mini(c.risultato)} /></p></div>)}
+    </section>}
+
+    {s.dimostrazioni && s.dimostrazioni.length > 0 && <section class="dims">
+      <h2>{t('Dimostrazioni', 'Proofs')}</h2>
+      {s.dimostrazioni.map((d) => <div class="caso"><h3><span set:html={mini(d.titolo)} /> <small>({d.tipo})</small></h3>
+        <p><b>{t('Enunciato', 'Statement')}:</b> <span set:html={mini(d.enunciato)} /></p>
+        <ol>{d.passi.map((p) => <li set:html={mini(p)} />)}</ol><p class="qed">∎</p></div>)}
+    </section>}
 
     <section class="soluzioni">
       <h2>{t('Soluzioni', 'Solutions')}</h2>
-      <ol class="sol">{tutte.map((v) => <li><b set:html={mini(v.r)} />{v.s && <> — <span set:html={mini(v.s)} /></>}</li>)}</ol>
+      <ol class="sol">{tutte.map((v) => <li><b set:html={mini(v.r)} />{v.s && <> — <span set:html={mini(v.s)} /></>}{v.i && <small class="perche"> ⓘ <span set:html={mini(v.i)} /></small>}</li>)}</ol>
     </section>
     <p class="piede-foglio">friendlymath.github.io{P}/libro/{slug}/ · {t('Esercizi originali, liberi per uso scolastico e personale.', 'Original exercises, free for school and personal use.')}</p>
   </article>
@@ -58,6 +78,14 @@ const tutte = [...s.esercizi.map((v) => ({ ...v, p: false })), ...s.problemi.map
   .spazio { display: none; }
   .soluzioni { margin-top: 2rem; border-top: 3px double var(--oro); }
   .sol { font-size: .95rem; display: grid; gap: .3rem; }
+  .liv { color: var(--oro); font-size: .8rem; }
+  .formulario dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: .4rem; margin: 0; }
+  .formulario dl > div { border-left: 3px solid var(--oro); padding: .2rem .6rem; }
+  .formulario dd { margin: 0; font-size: .9rem; }
+  .fx { display: inline-block; margin-right: 1rem; }
+  .caso { margin-bottom: .8rem; } .caso h3 { font-size: 1.05rem; margin: .6rem 0 .2rem; }
+  .perche { display: block; opacity: .8; font-style: italic; }
+  .qed { text-align: right; margin: 0; }
   .piede-foglio { font-size: .8rem; opacity: .7; margin-top: 1.5rem; }
   @media print {
     :global(body) { background: #fff !important; color: #000 !important; }
@@ -65,13 +93,16 @@ const tutte = [...s.esercizi.map((v) => ({ ...v, p: false })), ...s.problemi.map
     :global(main) { padding: 0 !important; }
     .foglio { max-width: none !important; width: auto !important; font-family: Georgia, serif; font-size: 11pt; padding: 0; }
     h1 { font-size: 18pt; margin: 2pt 0 6pt; }
-    h2 { font-size: 13pt; margin: 10pt 0 4pt; }
+    h2 { font-size: 13pt; margin: 10pt 0 4pt; break-after: avoid; }
+    .caso h3 { break-after: avoid; }
     .marchio { color: #444; }
     .intestazione { border-bottom: 1px solid #000; margin-bottom: 6pt; }
     .voci li { break-inside: avoid; }
     .spazio { display: block; height: 1.6cm; border-bottom: 1px dotted #aaa; }
     .spazio.alto { height: 3cm; }
-    .soluzioni { break-before: page; border: 0; }
+    .soluzioni, .casi { break-before: page; border: 0; }
+    .liv { color: #666; }
+    .formulario dl > div, .caso { break-inside: avoid; }
     .sol { font-size: 10pt; }
     :global(:root[data-a-leggibile]) .foglio { font-family: Verdana, Arial, sans-serif; font-size: 14pt; }
   }

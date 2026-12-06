@@ -24,10 +24,17 @@ describe('Eserciziario', () => {
       expect(sc.it.problemi.length).toBeGreaterThanOrEqual(2);
       expect(sc.en.esercizi.length).toBe(sc.it.esercizi.length);
       expect(sc.en.problemi.length).toBe(sc.it.problemi.length);
-      for (const v of [...sc.it.esercizi, ...sc.it.problemi, ...sc.en.esercizi, ...sc.en.problemi]) {
-        expect(v.t.length).toBeGreaterThan(5);
-        expect(v.r.length).toBeGreaterThan(0);
-        expect((v.t.match(/\$/g) || []).length % 2).toBe(0);
+      for (const k of ['formulario', 'casi', 'dimostrazioni'] as const) expect(sc.en[k]?.length ?? 0).toBe(sc.it[k]?.length ?? 0);
+      const pari = (x?: string) => expect(((x ?? '').match(/\$/g) || []).length % 2, x).toBe(0);
+      for (const lg of [sc.it, sc.en]) {
+        for (const v of [...lg.esercizi, ...lg.problemi]) {
+          expect(v.t.length).toBeGreaterThan(5);
+          expect(v.r.length).toBeGreaterThan(0);
+          [v.t, v.r, v.s, v.i].forEach(pari);
+        }
+        lg.formulario?.forEach((f) => { pari(f.f); pari(f.d); });
+        lg.casi?.forEach((c) => { pari(c.testo); pari(c.risultato); c.passi.forEach((p) => { pari(p.p); pari(p.perche); }); expect(c.passi.length).toBeGreaterThan(1); });
+        lg.dimostrazioni?.forEach((d) => { pari(d.enunciato); d.passi.forEach(pari); });
       }
     });
   }

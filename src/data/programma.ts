@@ -68,7 +68,7 @@ export const PROGRAMMA: Anno[] = [
   ] },
   // ——— Scuola secondaria di secondo grado (riferimento: liceo scientifico) ———
   { id: 'superiori-1', ciclo: 'Scuola superiore', classe: '1ª superiore', grado: 3, nota: 'Riferimento: liceo scientifico. Altri indirizzi trattano gli stessi temi con meno approfondimento.', argomenti: [
-    a('Insiemi e logica', 'logica-insiemi', 'logica-insiemi/connettivi'), a('Prodotto cartesiano e relazioni', 'logica-insiemi', 'logica-insiemi/relazioni'), a('Numeri naturali, interi, razionali', 'numeri'), a('Monomi e polinomi', 'algebra', 'algebra/monomi-polinomi'),
+    a('Insiemi e logica', 'logica-insiemi', 'logica-insiemi/connettivi'), a('Prodotto cartesiano e relazioni', 'logica-insiemi', 'logica-insiemi/relazioni'), a('Come si costruisce una dimostrazione', 'logica-insiemi', 'logica-insiemi/come-si-dimostra'), a('Numeri naturali, interi, razionali', 'numeri'), a('Monomi e polinomi', 'algebra', 'algebra/monomi-polinomi'),
     a('Prodotti notevoli', 'algebra', 'algebra/prodotti-notevoli'), a('Scomposizione in fattori', 'algebra', 'algebra/scomposizione'), a('Frazioni algebriche', 'algebra'),
     a('Equazioni di primo grado', 'algebra', 'algebra/equazioni-primo-grado'), a('Disequazioni di primo grado', 'algebra', 'algebra/disequazioni-primo-grado'),
     a('Geometria euclidea: triangoli e congruenza', 'geometria', 'geometria/triangoli-congruenza'), a('Rette parallele e perpendicolari', 'geometria'), a('Statistica descrittiva', 'probabilita-statistica', 'probabilita-statistica/tabelle-grafici'),

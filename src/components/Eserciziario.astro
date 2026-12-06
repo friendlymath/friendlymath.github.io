@@ -1,7 +1,7 @@
 ---
 import { mini } from '../lib/mini';
 import { linguaDa, traduttore } from '../lib/lingua';
-import { schedaDi, pdfDi } from '../lib/esercizi';
+import { schedaDi, pdfDi, livelloDi } from '../lib/esercizi';
 import { existsSync } from 'node:fs';
 interface Props { slug: string; }
 const { slug } = Astro.props;
@@ -15,41 +15,110 @@ const gruppi = s ? [
   { id: 'esercizi', titolo: t('Esercizi', 'Exercises'), voci: s.esercizi, inizio: 1 },
   { id: 'problemi', titolo: t('Problemi', 'Problems'), voci: s.problemi, inizio: s.esercizi.length + 1 },
 ] : [];
+const stelle = (n: number) => '★'.repeat(n) + '☆'.repeat(3 - n);
+const nomeLiv = (n: number) => [t('base', 'basic'), t('intermedio', 'intermediate'), t('avanzato', 'advanced')][n - 1];
 ---
 {s && (
   <section class="eserciziario solo-libro" id="eserciziario" aria-labelledby="titolo-eserciziario">
     <h2 id="titolo-eserciziario">📝 {t('Eserciziario', 'Exercise sheet')}</h2>
-    <p class="tenue">{t('Prova da solo, poi apri la soluzione. Gli esercizi vanno dal più facile al più difficile; i problemi mettono la lezione al lavoro nella realtà.',
-      'Try on your own, then open the solution. Exercises go from easiest to hardest; problems put the lesson to work in real life.')}</p>
+    <p class="tenue">{t('Prova da solo, poi apri la soluzione. Le stelle indicano la difficoltà; il tasto ⓘ spiega la teoria del passaggio chiave, senza darti la risposta.',
+      'Try on your own, then open the solution. Stars show the difficulty; the ⓘ button explains the theory behind the key step, without giving the answer away.')}</p>
     <p class="azioni">
       {haPdf && <a class="btn" href={pdf} download>⬇️ {t('Scarica il PDF', 'Download the PDF')}</a>}
       <a class="btn vuoto" href={`${P}/esercizi/${slug}/`}>🖨️ {t('Versione da stampare', 'Printable version')}</a>
     </p>
+
+    {s.formulario && s.formulario.length > 0 && (
+      <div class="formulario">
+        <h3>📜 {t('Formulario', 'Formula sheet')}</h3>
+        <dl>{s.formulario.map((f) => <div><dt>{f.f.split(' · ').map((x) => <span class="fx" set:html={mini(x)} />)}</dt><dd set:html={mini(f.d)} /></div>)}</dl>
+      </div>
+    )}
+
+    {s.casi && s.casi.length > 0 && (
+      <div class="casi">
+        <h3>🔎 {t('Casi studio svolti', 'Worked case studies')}</h3>
+        {s.casi.map((c) => (
+          <details class="caso">
+            <summary set:html={mini(c.titolo)} />
+            <p set:html={mini(c.testo)} />
+            <ol class="passi">{c.passi.map((p) => <li><span set:html={mini(p.p)} />{p.perche && <small class="perche" set:html={'↳ ' + mini(p.perche)} />}</li>)}</ol>
+            <p class="risultato"><b>{t('Risultato', 'Result')}:</b> <span set:html={mini(c.risultato)} /></p>
+          </details>
+        ))}
+      </div>
+    )}
+
     {gruppi.filter((g) => g.voci.length).map((g) => (
       <>
         <h3>{g.titolo}</h3>
         <ol class="voci" start={g.inizio}>
-          {g.voci.map((v) => (
-            <li>
-              <p set:html={mini(v.t)} />
-              <details>
-                <summary>{t('Soluzione', 'Solution')}</summary>
-                <p><b>{t('Risposta', 'Answer')}:</b> <span set:html={mini(v.r)} /></p>
-                {v.s && <p class="svolgimento" set:html={mini(v.s)} />}
-              </details>
-            </li>
-          ))}
+          {g.voci.map((v, k) => {
+            const n = livelloDi(v, k, g.voci.length);
+            return (
+              <li>
+                <p class="testo"><span class="liv" title={nomeLiv(n)} aria-label={`${t('livello', 'level')} ${nomeLiv(n)}`}>{stelle(n)}</span> <span set:html={mini(v.t)} /></p>
+                <div class="aiuti">
+                  {v.i && (
+                    <details class="info">
+                      <summary aria-label={t('Suggerimento teorico', 'Theory hint')} title={t('Suggerimento teorico', 'Theory hint')}>i</summary>
+                      <p set:html={mini(v.i)} />
+                    </details>
+                  )}
+                  <details class="sol">
+                    <summary>{t('Soluzione', 'Solution')}</summary>
+                    <p><b>{t('Risposta', 'Answer')}:</b> <span set:html={mini(v.r)} /></p>
+                    {v.s && <p class="svolgimento" set:html={mini(v.s)} />}
+                  </details>
+                </div>
+              </li>
+            );
+          })}
         </ol>
       </>
     ))}
+
+    {s.dimostrazioni && s.dimostrazioni.length > 0 && (
+      <div class="dimostrazioni">
+        <h3>∎ {t('Dimostrazioni', 'Proofs')}</h3>
+        <p class="tenue">{t('Come si costruisce una dimostrazione lo trovi nella', 'How to build a proof is explained in the')} <a href={`${P}/libro/logica-insiemi/come-si-dimostra/`}>{t('lezione dedicata', 'dedicated lesson')}</a>.</p>
+        {s.dimostrazioni.map((d) => (
+          <details class="dim">
+            <summary><span set:html={mini(d.titolo)} /> <span class="tipo">{d.tipo}</span></summary>
+            <p><b>{t('Enunciato', 'Statement')}:</b> <span set:html={mini(d.enunciato)} /></p>
+            <ol class="passi">{d.passi.map((p) => <li set:html={mini(p)} />)}</ol>
+            <p class="qed">∎</p>
+          </details>
+        ))}
+      </div>
+    )}
   </section>
 )}
 <style>
   .eserciziario { margin-top: 2.5rem; border-top: 3px double var(--oro); padding-top: 1rem; }
   .azioni { display: flex; flex-wrap: wrap; gap: .5rem; }
-  .voci { display: grid; gap: .7rem; padding-left: 1.6rem; }
+  .voci { display: grid; gap: .8rem; padding-left: 1.6rem; }
   .voci li p { margin: 0 0 .3rem; }
+  .liv { color: var(--oro); font-size: .85rem; letter-spacing: .05em; white-space: nowrap; }
+  .aiuti { display: flex; flex-wrap: wrap; gap: .4rem; align-items: flex-start; }
+  .aiuti .sol { flex: 1 1 16rem; }
   details { background: var(--superficie-2); border-radius: var(--raggio-s); padding: .3rem .7rem; }
   summary { cursor: pointer; font-weight: 800; font-family: var(--font-ui); }
+  .info { padding: 0; background: none; flex: 0 1 auto; max-width: 100%; }
+  .info summary { list-style: none; width: 1.8rem; height: 1.8rem; border-radius: 50%; display: grid; place-items: center; font-family: Georgia, serif; font-style: italic;
+    background: var(--magia, #5b3fa8); color: #fff; }
+  .info summary::-webkit-details-marker { display: none; }
+  .info[open] { flex-basis: 100%; background: color-mix(in srgb, var(--magia, #5b3fa8) 10%, transparent); border-left: 4px solid var(--magia, #5b3fa8); padding: .3rem .7rem .5rem; }
+  .info[open] summary { margin-bottom: .3rem; }
   .svolgimento { color: var(--testo-tenue, inherit); }
+  .formulario dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: .5rem; margin: 0; }
+  .formulario dl > div { background: var(--superficie-2); border-radius: var(--raggio-s); padding: .5rem .7rem; border-left: 4px solid var(--oro); }
+  .formulario dt { font-size: 1.05rem; overflow-x: auto; }
+  .formulario dd { margin: .2rem 0 0; font-size: .92rem; }
+  .fx { display: inline-block; margin-right: 1.2rem; }
+  .casi, .dimostrazioni { display: grid; gap: .5rem; }
+  .passi { display: grid; gap: .35rem; }
+  .perche { display: block; opacity: .8; font-style: italic; }
+  .tipo { font-size: .8rem; font-weight: 700; padding: .05rem .5rem; border-radius: 999px; border: 1px solid currentColor; margin-left: .3rem; }
+  .qed { text-align: right; font-size: 1.2rem; margin: 0; }
 </style>

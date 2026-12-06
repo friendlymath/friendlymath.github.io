@@ -1,0 +1,153 @@
+---
+titolo: "Come si costruisce una dimostrazione: strumenti e strategie"
+descrizione: "Ipotesi, tesi, definizioni e regole logiche; poi le grandi strategie: dimostrazione diretta, per contrapposizione, per assurdo, per casi, per induzione, il controesempio e le dimostrazioni di esistenza."
+macroargomento: logica-insiemi
+sottoargomento: "Logica"
+grado: 3
+prerequisiti:
+  - logica-insiemi/connettivi
+  - logica-insiemi/dimostrazione-per-assurdo
+fonti:
+  - titolo: "Euclid of Alexandria"
+    url: "https://mathshistory.st-andrews.ac.uk/Biographies/Euclid/"
+    editore: "MacTutor History of Mathematics, University of St Andrews"
+    consultato: "2026-12-06"
+essenziale:
+  idee:
+    - 'Una **dimostrazione** è una catena di passaggi, ognuno giustificato da un’ipotesi, una definizione, un assioma o un teorema già dimostrato, che porta dall’**ipotesi** alla **tesi**.'
+    - 'Gli esempi **non dimostrano** un’affermazione generale; un solo **controesempio** basta invece a smentirla.'
+    - 'Strategie principali: **diretta**, **per contrapposizione**, **per assurdo**, **per casi**, **per induzione**, **costruttiva**.'
+    - 'Prima di scrivere: separa ipotesi e tesi, prova qualche esempio, scegli la strategia, poi giustifica **ogni** passaggio.'
+  esempio: '«La somma di due numeri pari è pari»: $2a + 2b = 2(a + b)$, che è pari per definizione. ∎'
+---
+
+## Che cos’è una dimostrazione
+
+Un **teorema** è un’affermazione del tipo «se… allora…». La parte dopo il «se» è l’**ipotesi** (ciò che sai), quella dopo l’«allora» è la **tesi** (ciò che devi far vedere).
+
+**Dimostrare** vuol dire costruire una catena di passaggi in cui ognuno è giustificato da una di queste cose:
+
+| strumento | che cos’è | esempio |
+|---|---|---|
+| **ipotesi** | ciò che l’enunciato ti dà | «sia $n$ un numero pari» |
+| **definizione** | il significato preciso di una parola | «pari» vuol dire $n = 2k$ con $k$ intero |
+| **assioma** | una regola di partenza accettata senza dimostrazione | per due punti passa una sola retta |
+| **teorema già dimostrato** | un risultato che puoi riusare | il teorema di Pitagora |
+| **regola logica** | un modo valido di ragionare | se $P \Rightarrow Q$ e vale $P$, allora vale $Q$ |
+
+Alcuni nomi utili: un **lemma** è un piccolo teorema che serve a dimostrarne uno più grande; un **corollario** è una conseguenza immediata di un teorema.
+
+## Il controllo più importante: gli esempi non bastano
+
+Prova l’affermazione «$n^2 + n + 41$ è sempre un numero primo». Per $n = 0, 1, 2, \dots, 39$ funziona: escono tutti primi. Sembra vero. Ma per $n = 40$:
+$$40^2 + 40 + 41 = 1600 + 40 + 41 = 1681 = 41 \cdot 41$$
+Non è primo. Quaranta esempi giusti non dimostravano nulla; **un controesempio** basta per smentire.
+
+## Le strategie
+
+### 1. Dimostrazione diretta
+
+Parti dall’ipotesi e, passo dopo passo, arrivi alla tesi.
+
+*Teorema.* Se $a$ e $b$ sono pari, $a + b$ è pari.
+*Dimostrazione.* Per definizione $a = 2h$ e $b = 2k$. Allora $a + b = 2h + 2k = 2(h + k)$, che è il doppio di un intero, quindi pari. ∎
+
+### 2. Per contrapposizione (contronominale)
+
+«Se $P$ allora $Q$» è **equivalente** a «se non $Q$, allora non $P$». A volte la seconda è molto più facile.
+
+*Teorema.* Se $n^2$ è pari, allora $n$ è pari.
+*Dimostrazione.* Dimostro la contronominale: se $n$ è dispari, allora $n^2$ è dispari. Se $n = 2k + 1$, allora $n^2 = 4k^2 + 4k + 1 = 2(2k^2 + 2k) + 1$, che è dispari. ∎
+
+Attenzione: la contronominale è equivalente, l’**inversa** («se $Q$ allora $P$») **no**.
+
+### 3. Per assurdo
+
+Supponi che la tesi sia **falsa** e mostri che si arriva a una contraddizione. Allora la tesi non può essere falsa. È il metodo della <a href="/libro/logica-insiemi/dimostrazione-per-assurdo/">lezione dedicata</a>, con la dimostrazione che $\sqrt 2$ non è una frazione.
+
+*Teorema.* I numeri primi sono infiniti.
+*Idea della dimostrazione.* Supponi che siano finiti: $p_1, p_2, \dots, p_k$. Considera $N = p_1 \cdot p_2 \cdots p_k + 1$. Diviso per qualunque $p_i$ dà resto $1$, quindi nessuno dei primi elencati lo divide. Ma ogni numero maggiore di 1 ha almeno un divisore primo: ce n’è uno fuori dall’elenco. Contraddizione. ∎
+
+### 4. Per casi
+
+Dividi tutte le possibilità in un numero finito di casi e dimostri la tesi in ognuno.
+
+*Teorema.* Per ogni intero $n$, il numero $n(n + 1)$ è pari.
+*Dimostrazione.* Caso 1: $n$ pari, allora il fattore $n$ è pari e il prodotto è pari. Caso 2: $n$ dispari, allora $n + 1$ è pari e il prodotto è pari. I casi coprono tutti gli interi. ∎
+
+### 5. Per induzione
+
+Per dimostrare una proprietà per **ogni** numero naturale $n \geq 1$ bastano due cose, come in una fila di domino:
+
+- **base**: la proprietà vale per $n = 1$ (cade il primo domino);
+- **passo induttivo**: se vale per un certo $n$, allora vale anche per $n + 1$ (ogni domino spinge il successivo).
+
+<Interattivo tipo="induzione" titolo="Il domino dell’induzione" didascalia="Togli la base, togli il passo o rompilo in un punto: guarda quali tessere cadono." altezza={320} />
+
+*Teorema.* $1 + 2 + \cdots + n = \dfrac{n(n + 1)}{2}$.
+*Dimostrazione.* Base: per $n = 1$ entrambi i lati valgono $1$. Passo: supponi che valga per $n$. Allora
+$$1 + \cdots + n + (n + 1) = \frac{n(n + 1)}{2} + (n + 1) = \frac{n(n + 1) + 2(n + 1)}{2} = \frac{(n + 1)(n + 2)}{2}$$
+che è proprio la formula con $n + 1$ al posto di $n$. ∎
+
+### 6. Dimostrazioni di esistenza
+
+Per dimostrare che **esiste** qualcosa, il modo più convincente è **costruirlo**: «esiste un numero pari primo? Sì: $2$». A volte però si dimostra che esiste senza sapere quale sia.
+
+*Teorema.* Esistono due numeri irrazionali $a$ e $b$ tali che $a^b$ è razionale.
+*Dimostrazione (non costruttiva).* Considera $\sqrt2^{\sqrt2}$. Se è razionale, prendi $a = b = \sqrt 2$ e hai finito. Se è irrazionale, prendi $a = \sqrt2^{\sqrt2}$ e $b = \sqrt 2$: allora $a^b = \sqrt2^{\sqrt2 \cdot \sqrt2} = \sqrt2^{2} = 2$, razionale. In entrambi i casi la coppia esiste. ∎
+
+### 7. «Se e solo se»
+
+Un enunciato «$P$ se e solo se $Q$» contiene **due** teoremi: $P \Rightarrow Q$ e $Q \Rightarrow P$. Vanno dimostrati entrambi. Allo stesso modo, per dimostrare che due insiemi sono uguali si mostra che ognuno è contenuto nell’altro (**doppia inclusione**).
+
+## Quantificatori e negazioni
+
+| enunciato | per dimostrarlo | per smentirlo |
+|---|---|---|
+| «**per ogni** $x$ vale $P(x)$» | un ragionamento generale, valido per un $x$ qualunque | **un** controesempio |
+| «**esiste** un $x$ per cui vale $P(x)$» | **un** esempio (o una dimostrazione di esistenza) | un ragionamento che lo escluda per tutti |
+
+La negazione di «tutti i cigni sono bianchi» non è «tutti i cigni sono neri», ma «**esiste** un cigno non bianco».
+
+## La ricetta in sei passi
+
+1. **Leggi** l’enunciato e separa ipotesi e tesi. Riscrivile con le definizioni.
+2. **Prova** con qualche esempio, per capire perché dovrebbe essere vero (e se per caso è falso).
+3. **Scegli la strategia**: diretta se c’è una strada; per contrapposizione o per assurdo se la tesi è una negazione («non è», «non esiste», «infiniti»); per induzione se c’è un $n$ naturale; per casi se ci sono poche situazioni diverse.
+4. **Scrivi** i passaggi, uno per riga, ognuno con la sua giustificazione.
+5. **Controlla** di aver usato tutte le ipotesi: se una non serve, o c’è un errore o il teorema vale più in generale.
+6. **Chiudi** con ∎ (o «c.v.d.», come volevasi dimostrare).
+
+<Esempio titolo="Esempio pratico: la somma di tre numeri consecutivi">
+*Tesi:* la somma di tre interi consecutivi è sempre divisibile per 3.
+1. Esempi: $4 + 5 + 6 = 15$, $10 + 11 + 12 = 33$: funziona.
+2. Strategia: diretta, scrivendo un numero generico.
+3. Tre consecutivi sono $n$, $n + 1$, $n + 2$. Somma: $3n + 3 = 3(n + 1)$.
+4. È il triplo di un intero, quindi divisibile per 3. ∎
+</Esempio>
+
+<Attenzione>
+Errori tipici:
+- **dimostrare con gli esempi**: dieci, cento casi giusti non sono una dimostrazione;
+- **ragionamento circolare**: usare la tesi come se fosse già vera;
+- **scambiare un teorema con il suo inverso**: «se piove la strada è bagnata» non dice che, se la strada è bagnata, ha piovuto;
+- **dividere per qualcosa che può essere zero** senza averlo escluso.
+</Attenzione>
+
+<Storia titolo="Euclide e il metodo assiomatico">
+Gli *Elementi* di Euclide (circa 300 a.C.) sono il modello di tutte le dimostrazioni successive. Come ricorda MacTutor, l’opera parte da definizioni, postulati e nozioni comuni e ne ricava, uno dopo l’altro, centinaia di teoremi.
+Tra questi c’è anche la dimostrazione che i numeri primi sono più di qualunque quantità assegnata: l’argomento che hai visto sopra.
+</Storia>
+
+<Applicazioni voci={[
+  { ambito: "informatica", titolo: "Programmi verificati", testo: "Per i software critici (aerei, treni, crittografia) si dimostra matematicamente che il programma fa ciò che deve, invece di limitarsi a provarlo su qualche esempio." },
+  { ambito: "quotidiano", titolo: "Argomentare bene", testo: "Separare ciò che sai da ciò che vuoi concludere, e accorgerti quando qualcuno scambia un’implicazione con la sua inversa, serve in ogni discussione." },
+  { ambito: "ingegneria", titolo: "Le verifiche di sicurezza", testo: "Una verifica strutturale è una piccola dimostrazione: dalle ipotesi sui carichi e sui materiali si deduce che la struttura resiste." }
+]} />
+
+<Sfida domande={[
+  { testo: "Per smentire «tutti i numeri dispari sono primi» serve…", opzioni: ["una dimostrazione per induzione", "un controesempio, come 9", "provare cento numeri dispari"], risposta: 1, spiegazione: "Un solo controesempio basta: 9 è dispari ma non è primo." },
+  { testo: "Qual è la contronominale di «se n è multiplo di 4, allora n è pari»?", opzioni: ["se n è pari, allora è multiplo di 4", "se n non è pari, allora non è multiplo di 4", "se n non è multiplo di 4, allora non è pari"], risposta: 1, spiegazione: "Si negano e si scambiano ipotesi e tesi." },
+  { testo: "In una dimostrazione per induzione, oltre alla base serve…", opzioni: ["il passo induttivo", "un controesempio", "un caso particolare in più"], risposta: 0, spiegazione: "Base e passo: il primo domino cade e ognuno spinge il successivo." },
+  { testo: "Per n = 40, quanto vale n² + n + 41?", risposta: 1681, spiegazione: "1600 + 40 + 41 = 1681 = 41²: non è primo." }
+]} />

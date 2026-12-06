@@ -1,0 +1,153 @@
+---
+titolo: "How to build a proof: tools and strategies"
+descrizione: "Hypotheses, conclusions, definitions and logical rules; then the big strategies: direct proof, contrapositive, contradiction, cases, induction, counterexamples and existence proofs."
+macroargomento: logica-insiemi
+sottoargomento: "Logic"
+grado: 3
+prerequisiti:
+  - logica-insiemi/connettivi
+  - logica-insiemi/dimostrazione-per-assurdo
+fonti:
+  - titolo: "Euclid of Alexandria"
+    url: "https://mathshistory.st-andrews.ac.uk/Biographies/Euclid/"
+    editore: "MacTutor History of Mathematics, University of St Andrews"
+    consultato: "2026-12-06"
+essenziale:
+  idee:
+    - 'A **proof** is a chain of steps, each justified by a hypothesis, a definition, an axiom or an already proved theorem, leading from the **hypothesis** to the **conclusion**.'
+    - 'Examples **don’t prove** a general statement; a single **counterexample** is enough to disprove it.'
+    - 'Main strategies: **direct**, **contrapositive**, **contradiction**, **cases**, **induction**, **constructive**.'
+    - 'Before writing: separate hypothesis and conclusion, try a few examples, pick the strategy, then justify **every** step.'
+  esempio: '“The sum of two even numbers is even”: $2a + 2b = 2(a + b)$, which is even by definition. ∎'
+---
+
+## What a proof is
+
+A **theorem** is a statement of the form “if… then…”. The part after “if” is the **hypothesis** (what you know), the part after “then” is the **conclusion** (what you must show).
+
+To **prove** means to build a chain of steps where each one is justified by one of these:
+
+| tool | what it is | example |
+|---|---|---|
+| **hypothesis** | what the statement gives you | “let $n$ be an even number” |
+| **definition** | the exact meaning of a word | “even” means $n = 2k$ with $k$ an integer |
+| **axiom** | a starting rule accepted without proof | through two points there is exactly one line |
+| **proved theorem** | a result you can reuse | Pythagoras’ theorem |
+| **logical rule** | a valid way of reasoning | if $P \Rightarrow Q$ and $P$ holds, then $Q$ holds |
+
+Some useful names: a **lemma** is a small theorem used to prove a bigger one; a **corollary** is an immediate consequence of a theorem.
+
+## The most important check: examples aren’t enough
+
+Try the claim “$n^2 + n + 41$ is always a prime number”. For $n = 0, 1, 2, \dots, 39$ it works: they all come out prime. It looks true. But for $n = 40$:
+$$40^2 + 40 + 41 = 1600 + 40 + 41 = 1681 = 41 \cdot 41$$
+Not prime. Forty good examples proved nothing; **one counterexample** is enough to disprove it.
+
+## The strategies
+
+### 1. Direct proof
+
+Start from the hypothesis and, step by step, reach the conclusion.
+
+*Theorem.* If $a$ and $b$ are even, $a + b$ is even.
+*Proof.* By definition $a = 2h$ and $b = 2k$. Then $a + b = 2h + 2k = 2(h + k)$, which is twice an integer, so even. ∎
+
+### 2. Contrapositive
+
+“If $P$ then $Q$” is **equivalent** to “if not $Q$, then not $P$”. Sometimes the second is much easier.
+
+*Theorem.* If $n^2$ is even, then $n$ is even.
+*Proof.* I prove the contrapositive: if $n$ is odd, then $n^2$ is odd. If $n = 2k + 1$, then $n^2 = 4k^2 + 4k + 1 = 2(2k^2 + 2k) + 1$, which is odd. ∎
+
+Careful: the contrapositive is equivalent, the **converse** (“if $Q$ then $P$”) is **not**.
+
+### 3. Contradiction
+
+Assume the conclusion is **false** and show that this leads to a contradiction. So the conclusion can’t be false. It’s the method of the <a href="/en/libro/logica-insiemi/dimostrazione-per-assurdo/">dedicated lesson</a>, with the proof that $\sqrt 2$ is not a fraction.
+
+*Theorem.* There are infinitely many prime numbers.
+*Proof idea.* Suppose there are finitely many: $p_1, p_2, \dots, p_k$. Consider $N = p_1 \cdot p_2 \cdots p_k + 1$. Divided by any $p_i$ it leaves remainder $1$, so none of the listed primes divides it. But every number greater than 1 has at least one prime divisor: there is one outside the list. Contradiction. ∎
+
+### 4. Proof by cases
+
+Split all possibilities into finitely many cases and prove the conclusion in each.
+
+*Theorem.* For every integer $n$, the number $n(n + 1)$ is even.
+*Proof.* Case 1: $n$ even, then the factor $n$ is even and so is the product. Case 2: $n$ odd, then $n + 1$ is even and so is the product. The cases cover all integers. ∎
+
+### 5. Induction
+
+To prove a property for **every** natural number $n \geq 1$ you need two things, like a row of dominoes:
+
+- **base case**: the property holds for $n = 1$ (the first domino falls);
+- **inductive step**: if it holds for some $n$, it also holds for $n + 1$ (each domino knocks over the next).
+
+<Interattivo tipo="induzione" titolo="The induction dominoes" didascalia="Remove the base, remove the step or break it somewhere: see which tiles fall." altezza={320} />
+
+*Theorem.* $1 + 2 + \cdots + n = \dfrac{n(n + 1)}{2}$.
+*Proof.* Base: for $n = 1$ both sides equal $1$. Step: assume it holds for $n$. Then
+$$1 + \cdots + n + (n + 1) = \frac{n(n + 1)}{2} + (n + 1) = \frac{n(n + 1) + 2(n + 1)}{2} = \frac{(n + 1)(n + 2)}{2}$$
+which is exactly the formula with $n + 1$ in place of $n$. ∎
+
+### 6. Existence proofs
+
+To prove that something **exists**, the most convincing way is to **build** it: “is there an even prime? Yes: $2$”. Sometimes, though, you prove it exists without knowing which one it is.
+
+*Theorem.* There are two irrational numbers $a$ and $b$ such that $a^b$ is rational.
+*Proof (non-constructive).* Consider $\sqrt2^{\sqrt2}$. If it is rational, take $a = b = \sqrt 2$ and you’re done. If it is irrational, take $a = \sqrt2^{\sqrt2}$ and $b = \sqrt 2$: then $a^b = \sqrt2^{\sqrt2 \cdot \sqrt2} = \sqrt2^{2} = 2$, rational. Either way the pair exists. ∎
+
+### 7. “If and only if”
+
+A statement “$P$ if and only if $Q$” contains **two** theorems: $P \Rightarrow Q$ and $Q \Rightarrow P$. Both must be proved. Likewise, to prove two sets are equal you show each is contained in the other (**double inclusion**).
+
+## Quantifiers and negations
+
+| statement | to prove it | to disprove it |
+|---|---|---|
+| “**for every** $x$, $P(x)$ holds” | a general argument, valid for any $x$ | **one** counterexample |
+| “**there exists** an $x$ with $P(x)$” | **one** example (or an existence proof) | an argument ruling it out for all $x$ |
+
+The negation of “all swans are white” is not “all swans are black”, but “**there is** a swan that isn’t white”.
+
+## The six-step recipe
+
+1. **Read** the statement and separate hypothesis and conclusion. Rewrite them using the definitions.
+2. **Try** a few examples, to see why it should be true (and whether it might be false).
+3. **Pick the strategy**: direct if there’s a path; contrapositive or contradiction if the conclusion is a negation (“is not”, “there is no”, “infinitely many”); induction if there’s a natural number $n$; cases if there are a few different situations.
+4. **Write** the steps, one per line, each with its justification.
+5. **Check** you used every hypothesis: if one isn’t needed, either there’s a mistake or the theorem holds more generally.
+6. **Close** with ∎ (or “QED”, quod erat demonstrandum).
+
+<Esempio titolo="Worked example: the sum of three consecutive numbers">
+*Claim:* the sum of three consecutive integers is always divisible by 3.
+1. Examples: $4 + 5 + 6 = 15$, $10 + 11 + 12 = 33$: it works.
+2. Strategy: direct, writing a generic number.
+3. Three consecutive numbers are $n$, $n + 1$, $n + 2$. Sum: $3n + 3 = 3(n + 1)$.
+4. It’s three times an integer, so divisible by 3. ∎
+</Esempio>
+
+<Attenzione>
+Common mistakes:
+- **proving by examples**: ten or a hundred correct cases are not a proof;
+- **circular reasoning**: using the conclusion as if it were already true;
+- **confusing a theorem with its converse**: “if it rains the road is wet” doesn’t say that if the road is wet it rained;
+- **dividing by something that might be zero** without ruling it out.
+</Attenzione>
+
+<Storia titolo="Euclid and the axiomatic method">
+Euclid’s *Elements* (about 300 BC) are the model for every later proof. As MacTutor recalls, the work starts from definitions, postulates and common notions and derives, one after another, hundreds of theorems.
+Among them is the proof that there are more primes than any given number of them: the argument you saw above.
+</Storia>
+
+<Applicazioni voci={[
+  { ambito: "informatica", titolo: "Verified programs", testo: "For critical software (planes, trains, cryptography) people prove mathematically that the program does what it should, instead of just testing it on a few examples." },
+  { ambito: "quotidiano", titolo: "Arguing well", testo: "Separating what you know from what you want to conclude, and noticing when someone swaps an implication for its converse, helps in every discussion." },
+  { ambito: "ingegneria", titolo: "Safety checks", testo: "A structural check is a small proof: from assumptions about loads and materials you deduce that the structure holds." }
+]} />
+
+<Sfida domande={[
+  { testo: "To disprove “all odd numbers are prime” you need…", opzioni: ["a proof by induction", "a counterexample, like 9", "to try a hundred odd numbers"], risposta: 1, spiegazione: "One counterexample is enough: 9 is odd but not prime." },
+  { testo: "What is the contrapositive of “if n is a multiple of 4, then n is even”?", opzioni: ["if n is even, then it’s a multiple of 4", "if n isn’t even, then it isn’t a multiple of 4", "if n isn’t a multiple of 4, then it isn’t even"], risposta: 1, spiegazione: "Negate and swap hypothesis and conclusion." },
+  { testo: "In a proof by induction, besides the base case you need…", opzioni: ["the inductive step", "a counterexample", "one more special case"], risposta: 0, spiegazione: "Base and step: the first domino falls and each knocks over the next." },
+  { testo: "For n = 40, what is n² + n + 41?", risposta: 1681, spiegazione: "1600 + 40 + 41 = 1681 = 41²: not prime." }
+]} />
