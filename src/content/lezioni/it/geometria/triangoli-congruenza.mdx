@@ -1,0 +1,91 @@
+---
+titolo: "Triangoli e criteri di congruenza: quando due figure sono uguali"
+descrizione: "Lati, angoli e i tre criteri che bastano per dire che due triangoli sono identici. La prima vera palestra di dimostrazioni."
+macroargomento: geometria
+sottoargomento: "Triangoli"
+grado: 3
+prerequisiti:
+  - geometria/aree-poligoni
+fonti:
+  - titolo: "Euclid's Elements, Book I, Proposition 4"
+    url: "https://mathcs.clarku.edu/~djoyce/elements/bookI/propI4.html"
+    editore: "D. E. Joyce, Clark University"
+    consultato: "2026-12-06"
+essenziale:
+  idee:
+    - 'Due figure sono **congruenti** se si possono sovrapporre perfettamente spostandole (ed eventualmente capovolgendole).'
+    - 'Per i triangoli bastano **tre** dati, scelti bene: non serve controllare tutti e sei.'
+    - '**1° criterio (LAL)**: due lati e l’angolo **compreso**. **2° (ALA)**: un lato e i due angoli **adiacenti**. **3° (LLL)**: i tre lati.'
+    - 'La somma degli angoli interni di un triangolo è sempre $180°$.'
+  esempio: 'Due triangoli hanno lati 5 cm e 7 cm con un angolo di 40° fra loro: per il criterio LAL sono congruenti.'
+---
+
+## Classificare i triangoli
+
+Per **lati**: equilatero (tre lati uguali), isoscele (due uguali), scaleno (tutti diversi).
+Per **angoli**: acutangolo (tutti minori di 90°), rettangolo (uno di 90°), ottusangolo (uno maggiore di 90°).
+
+Due proprietà valgono sempre:
+
+- la **somma degli angoli interni** è $180°$;
+- **disuguaglianza triangolare**: ogni lato è minore della somma degli altri due. Con 2 cm, 3 cm e 7 cm un triangolo non si chiude.
+
+## Che cosa vuol dire «congruenti»
+
+Due figure sono **congruenti** se, spostandole senza deformarle, combaciano perfettamente. Due triangoli congruenti hanno tutti e sei gli elementi uguali: tre lati e tre angoli.
+
+La buona notizia: per esserne sicuri **non serve misurarli tutti**. Bastano tre dati, scelti in uno di questi modi.
+
+## I tre criteri
+
+| criterio | servono | sigla |
+|---|---|---|
+| 1° | due lati e l’angolo **fra** essi | LAL |
+| 2° | un lato e i due angoli **ad esso adiacenti** | ALA |
+| 3° | tutti e tre i lati | LLL |
+
+Attenzione all’ordine: nel 1° criterio l’angolo deve essere **compreso** fra i due lati. Due lati e un angolo qualsiasi non bastano.
+
+E tre angoli uguali? **Non bastano**: un triangolo equilatero di lato 1 cm e uno di lato 1 km hanno gli stessi angoli, ma sono diversissimi. Hanno la stessa forma: sono **simili**, come vedrai con <a href="/libro/geometria/talete-similitudine/">Talete</a>.
+
+## La prima dimostrazione
+
+**Teorema.** In un triangolo isoscele gli angoli alla base sono uguali.
+
+*Ipotesi:* $AB = AC$. *Tesi:* $\hat{B} = \hat{C}$.
+
+1. Traccia la bisettrice dell’angolo $\hat{A}$: incontra $BC$ nel punto $H$.
+2. Confronta i triangoli $ABH$ e $ACH$: $AB = AC$ (ipotesi), $AH$ è in comune, $\widehat{BAH} = \widehat{CAH}$ (bisettrice).
+3. Due lati e l’angolo compreso: sono congruenti per il **1° criterio**.
+4. Allora anche gli angoli corrispondenti sono uguali: $\hat{B} = \hat{C}$. ∎
+
+È lo schema di ogni dimostrazione: ipotesi, passaggi giustificati, tesi.
+
+<Esempio titolo="Esempio pratico: il cancello che non si deforma">
+Un cancello rettangolare di legno tende a «sedersi» e diventare un parallelogramma. Se inchiodi una traversa in diagonale, formi due triangoli.
+Un triangolo con tre lati fissati non può cambiare forma (criterio LLL): ecco perché i tralicci e i ponti sono pieni di triangoli.
+</Esempio>
+
+<Attenzione>
+Errore tipico: usare «due lati e un angolo» senza controllare che l’angolo sia **compreso** fra i due lati. Esistono triangoli diversi con due lati e un angolo non compreso uguali.
+E ricordati che «congruenti» richiede **tutti** i dati corrispondenti nell’ordine giusto: il lato opposto a un angolo uguale deve corrispondere al lato opposto nell’altro triangolo.
+</Attenzione>
+
+<Storia titolo="Euclide e il metodo della sovrapposizione">
+Il primo criterio è la Proposizione 4 del Libro I degli **Elementi** di Euclide (circa 300 a.C.).
+Come nota il commento di D. E. Joyce, Euclide lo dimostra «sovrapponendo» un triangolo all’altro, un metodo che usa raramente e che i matematici successivi hanno discusso a lungo.
+Oggi molti testi assumono il primo criterio come **assioma**, cioè come punto di partenza non dimostrato.
+</Storia>
+
+<Applicazioni voci={[
+  { ambito: "ingegneria", titolo: "Tralicci e gru", testo: "Le strutture reticolari sono fatte di triangoli perché un triangolo con i lati fissati è rigido: non si può deformare senza allungare un lato." },
+  { ambito: "quotidiano", titolo: "Le mensole", testo: "La staffa a triangolo sotto una mensola la rende stabile: senza il terzo lato, il peso la farebbe ruotare." },
+  { ambito: "informatica", titolo: "La grafica 3D", testo: "I videogiochi disegnano ogni superficie con milioni di triangoli: sono la figura più semplice che resta piana e rigida." }
+]} />
+
+<Sfida domande={[
+  { testo: "Due angoli di un triangolo misurano 50° e 60°. Quanto misura il terzo?", risposta: 70, spiegazione: "180 − 50 − 60 = 70." },
+  { testo: "Esiste un triangolo con lati 3, 4 e 8?", opzioni: ["Sì", "No"], risposta: 1, spiegazione: "3 + 4 = 7 è minore di 8: i lati non si chiudono." },
+  { testo: "Tre angoli uguali bastano per dire che due triangoli sono congruenti?", opzioni: ["Sì", "No"], risposta: 1, spiegazione: "Garantiscono la stessa forma, non la stessa grandezza." },
+  { testo: "Quale criterio usa due lati e l’angolo compreso?", opzioni: ["LAL", "ALA", "LLL"], risposta: 0, spiegazione: "Lato, Angolo, Lato." }
+]} />

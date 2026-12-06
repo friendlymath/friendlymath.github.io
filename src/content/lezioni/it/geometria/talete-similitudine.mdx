@@ -1,0 +1,84 @@
+---
+titolo: "Talete e la similitudine: misurare una piramide con un bastone"
+descrizione: "Figure con la stessa forma ma grandezza diversa, il rapporto di similitudine e il teorema di Talete sulle rette parallele."
+macroargomento: geometria
+sottoargomento: "Triangoli"
+grado: 3
+prerequisiti:
+  - geometria/triangoli-congruenza
+  - numeri/proporzioni
+fonti:
+  - titolo: "Thales of Miletus"
+    url: "https://mathshistory.st-andrews.ac.uk/Biographies/Thales/"
+    editore: "MacTutor History of Mathematics, University of St Andrews"
+    consultato: "2026-12-06"
+essenziale:
+  idee:
+    - 'Due figure sono **simili** se hanno la stessa forma: angoli uguali e lati **proporzionali**.'
+    - 'Il **rapporto di similitudine** $k$ moltiplica le lunghezze; le aree vengono moltiplicate per $k^2$.'
+    - 'Per i triangoli basta avere **due angoli uguali** per essere simili.'
+    - '**Teorema di Talete**: rette parallele tagliate da due trasversali staccano segmenti proporzionali.'
+  esempio: 'Un bastone di 2 m fa un’ombra di 3 m; nello stesso istante un albero fa un’ombra di 15 m: l’albero è alto $2 \cdot 15 / 3 = 10$ m.'
+---
+
+## Stessa forma, grandezza diversa
+
+Una foto ingrandita, una mappa, il modellino di un edificio: tutte copie con la **stessa forma** dell’originale ma con un’altra grandezza.
+In geometria si chiamano figure **simili**: hanno gli **angoli uguali** e i **lati proporzionali**.
+
+Il numero per cui moltiplichi le lunghezze si chiama **rapporto di similitudine** $k$. Una mappa in scala 1:25 000 ha $k = \frac{1}{25\,000}$.
+
+## Lunghezze per $k$, aree per $k^2$
+
+Se raddoppi i lati di un quadrato ($k = 2$), il perimetro raddoppia, ma l’area **quadruplica**: $k^2 = 4$.
+Vale per ogni figura: le lunghezze si moltiplicano per $k$, le aree per $k^2$ (e i volumi dei solidi per $k^3$).
+
+## Quando due triangoli sono simili
+
+Bastano meno dati che per la congruenza:
+
+| criterio | servono |
+|---|---|
+| AA | **due angoli** uguali (il terzo viene di conseguenza: la somma è 180°) |
+| LAL | due lati proporzionali e l’angolo compreso uguale |
+| LLL | i tre lati proporzionali |
+
+## Il teorema di Talete
+
+Se un fascio di **rette parallele** è tagliato da due trasversali, i segmenti staccati su una trasversale sono **proporzionali** ai segmenti corrispondenti sull’altra:
+
+$$\frac{AB}{BC} = \frac{A'B'}{B'C'}$$
+
+Una conseguenza importante: una retta parallela a un lato di un triangolo stacca un triangolo più piccolo **simile** a quello di partenza.
+
+<Interattivo tipo="talete" titolo="Le ombre di Talete" didascalia="Cambia l’altezza del Sole: le ombre cambiano, ma il rapporto altezza/ombra resta lo stesso per il bastone e per la piramide." altezza={460} />
+
+<Esempio titolo="Esempio pratico: l’altezza dell’albero">
+Alle 10 di mattina un bastone alto 1,5 m proietta un’ombra di 2 m. Nello stesso momento l’ombra di un albero è lunga 12 m.
+I raggi del Sole sono paralleli, quindi i due triangoli (oggetto, ombra, raggio) hanno gli angoli uguali: sono simili.
+$$\frac{h}{12} = \frac{1{,}5}{2} \quad\Rightarrow\quad h = 12 \cdot 0{,}75 = 9 \text{ m}$$
+</Esempio>
+
+<Attenzione distrattore="barone">
+Errore tipico: pensare che, raddoppiando le dimensioni, raddoppi anche l’area. Una pizza con diametro doppio ha **quattro volte** la superficie.
+Altro errore: scrivere la proporzione mescolando i lati. Metti sempre in rapporto lati **corrispondenti**: altezza con altezza, ombra con ombra.
+</Attenzione>
+
+<Storia titolo="Talete e la piramide">
+Talete di Mileto visse circa dal 624 al 547 a.C. Secondo la biografia di MacTutor, la tradizione racconta che misurò l’altezza di una piramide dalla sua ombra, nel momento in cui l’ombra di un corpo è lunga quanto il corpo stesso.
+Plutarco riporta un’altra versione: Talete piantò un bastone all’estremità dell’ombra della piramide e confrontò i due triangoli formati dai raggi del Sole.
+Quello che sappiamo di Talete ci arriva da autori vissuti molto dopo di lui: per questo gli storici trattano questi racconti con cautela.
+</Storia>
+
+<Applicazioni voci={[
+  { ambito: "quotidiano", titolo: "Mappe e piante", testo: "Ogni pianta di casa o mappa in scala è una figura simile al terreno reale: con il rapporto di scala ricavi le distanze vere." },
+  { ambito: "ingegneria", titolo: "Modelli in galleria del vento", testo: "Si provano modellini in scala di auto e aerei; bisogna però ricordare che superfici e volumi non scalano come le lunghezze." },
+  { ambito: "natura", titolo: "Perché le formiche non sono giganti", testo: "Se un animale fosse 10 volte più grande, il peso crescerebbe di 1000 volte ma la sezione delle zampe solo di 100: non le reggerebbe." }
+]} />
+
+<Sfida domande={[
+  { testo: "Un triangolo ha lati 3, 4, 5. Un triangolo simile ha il lato minore lungo 6. Quanto misura il lato maggiore?", risposta: 10, spiegazione: "k = 6/3 = 2, quindi 5 · 2 = 10." },
+  { testo: "Raddoppi il lato di un quadrato. L’area diventa…", opzioni: ["il doppio", "il triplo", "il quadruplo"], risposta: 2, spiegazione: "Le aree si moltiplicano per k² = 4." },
+  { testo: "Due triangoli con due angoli uguali sono…", opzioni: ["sempre congruenti", "sempre simili", "né l’uno né l’altro"], risposta: 1, spiegazione: "Criterio AA: stessa forma, non necessariamente stessa grandezza." },
+  { testo: "Un palo di 2 m fa un’ombra di 1 m. Un campanile fa un’ombra di 15 m. Quanto è alto (in metri)?", risposta: 30, spiegazione: "Rapporto altezza/ombra = 2, quindi 15 · 2 = 30." }
+]} />

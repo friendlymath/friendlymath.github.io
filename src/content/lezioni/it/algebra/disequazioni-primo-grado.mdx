@@ -1,0 +1,104 @@
+---
+titolo: "Le disequazioni di primo grado: quando la bilancia pende"
+descrizione: "Non un valore solo, ma un intervallo di soluzioni: le regole delle disequazioni e la trappola del segno che si gira."
+macroargomento: algebra
+sottoargomento: "Equazioni"
+grado: 3
+regione: 3
+stanza: 5
+nomeStanza: "Il Ponte delle Disuguaglianze"
+distrattore: sirena
+scenaStanza:
+  ambiente: rifugio
+  loci:
+    - { oggetto: mappa, concetto: "Non un numero, ma tanti", ancora: "Non un numero, ma tanti" }
+    - { oggetto: bilancia, concetto: "Le regole: per un negativo il verso si gira", ancora: "Le regole" }
+    - { oggetto: cannocchiale, concetto: "La retta delle soluzioni", ancora: "interattivo" }
+    - { oggetto: clessidra, concetto: "Quale abbonamento conviene?", ancora: "esempio" }
+prerequisiti:
+  - algebra/equazioni-primo-grado
+  - numeri/numeri-relativi
+fonti:
+  - titolo: "Thomas Harriot - Biography"
+    url: "https://mathshistory.st-andrews.ac.uk/Biographies/Harriot/"
+    editore: "MacTutor History of Mathematics, University of St Andrews"
+    consultato: "2026-12-06"
+essenziale:
+  idee:
+    - 'Una **disequazione** confronta due espressioni con $<$, $>$, $\le$ o $\ge$.'
+    - 'Si risolve come un’equazione: si può **sommare o sottrarre** lo stesso numero a entrambi i lati.'
+    - 'Se **moltiplichi o dividi per un numero negativo**, il verso si **gira**: $-2x < 6 \Rightarrow x > -3$.'
+    - 'Le soluzioni sono di solito **infinite**: un intervallo sulla retta dei numeri.'
+  esempio: '$3x - 4 > 5 \Rightarrow 3x > 9 \Rightarrow x > 3$: vanno bene 3,1; 4; 100…, ma non 3.'
+---
+
+## Non un numero, ma tanti
+
+Un’<a href="/libro/algebra/equazioni-primo-grado/">equazione</a> è una bilancia in equilibrio: cerca **il** valore che la pareggia.
+Una **disequazione** è una bilancia che pende: chiede **quali** valori la fanno pendere da una parte.
+
+$$
+2x + 1 > 7
+$$
+
+Prova: $x = 3$ dà $7 > 7$, falso. $x = 4$ dà $9 > 7$, vero. In realtà vanno bene **tutti** i numeri maggiori di 3: $x > 3$.
+
+## I simboli
+
+| simbolo | si legge | esempio vero |
+|---|---|---|
+| $<$ | minore di | $2 < 5$ |
+| $>$ | maggiore di | $5 > 2$ |
+| $\le$ | minore o uguale | $5 \le 5$ |
+| $\ge$ | maggiore o uguale | $7 \ge 5$ |
+
+## Le regole
+
+1. Puoi **sommare o sottrarre** lo stesso numero a entrambi i lati: il verso non cambia.
+2. Puoi **moltiplicare o dividere** per un numero **positivo**: il verso non cambia.
+3. Se **moltiplichi o dividi per un numero negativo**, il verso **si gira**.
+
+Perché la terza regola? Guarda: $2 < 5$ è vero. Moltiplica per $-1$: $-2$ e $-5$. Ma $-2$ è **più grande** di $-5$, quindi $-2 > -5$. Il verso si è girato.
+
+$$
+-3x \ge 12 \;\Rightarrow\; x \le -4 \qquad \text{(diviso per } -3\text{: il verso si gira)}
+$$
+
+<Interattivo tipo="disequazione" titolo="La retta delle soluzioni" didascalia="Muovi x e guarda se la disequazione è vera: la parte colorata della retta contiene tutte le soluzioni. Cambia anche il segno del coefficiente." altezza={300} />
+
+## Rappresentare le soluzioni
+
+Le soluzioni si disegnano sulla retta dei numeri:
+
+- $x > 3$: una semiretta che parte da 3 **senza** prenderlo (pallino vuoto ○);
+- $x \le -4$: una semiretta fino a $-4$, **compreso** (pallino pieno ●).
+
+**Sistemi di disequazioni.** Se le condizioni devono valere insieme, prendi la parte comune: $x > 1$ e $x \le 5$ danno $1 < x \le 5$.
+
+<Esempio titolo="Esempio pratico: quale abbonamento?">
+Il cellulare A costa 10 € al mese più 0,05 € al minuto; il B costa 15 € al mese con minuti illimitati. Quando conviene il B?
+Il B conviene se $15 < 10 + 0{,}05x$, cioè $5 < 0{,}05x$, cioè $x > 100$. Oltre i 100 minuti al mese, meglio il B.
+</Esempio>
+
+<Attenzione distrattore="sirena">
+La Sirena del Dopo sussurra: «Il segno? Lo controlli alla fine…». Alla fine è tardi: girare il verso va fatto **nel momento** in cui dividi per un negativo.
+Un trucco per evitarlo: porta la $x$ dalla parte dove ha coefficiente positivo. $-3x \ge 12$ diventa $-12 \ge 3x$, cioè $x \le -4$.
+</Attenzione>
+
+<Curiosita titolo="Chi ha inventato < e >?">
+Spesso si legge che i simboli $<$ e $>$ sono dell’inglese **Thomas Harriot** (1560–1621). Secondo MacTutor non è così:
+li introdusse l’editore del suo libro *Artis analyticae praxis*, pubblicato nel 1631, dieci anni dopo la sua morte.
+</Curiosita>
+
+<Applicazioni voci={[
+  { ambito: "quotidiano", titolo: "Il budget", testo: "Hai 50 € e un biglietto costa 12 €: quanti biglietti puoi comprare? 12n ≤ 50, cioè n ≤ 4,16…: al massimo 4." },
+  { ambito: "ingegneria", titolo: "I margini di sicurezza", testo: "Un ponte deve reggere un carico ≤ di un valore massimo: i progetti sono pieni di disequazioni, non di uguaglianze." },
+  { ambito: "informatica", titolo: "I controlli nei programmi", testo: "if (età >= 18): i programmi decidono continuamente con disequazioni, per esempio chi può iscriversi a un servizio." }
+]} />
+
+<Sfida domande={[
+  { testo: "Risolvi x + 5 > 9:", opzioni: ["x > 4", "x < 4", "x > 14"], risposta: 0, spiegazione: "Togli 5 da entrambi i lati." },
+  { testo: "Risolvi −2x < 8:", opzioni: ["x < −4", "x > −4", "x > 4"], risposta: 1, spiegazione: "Dividi per −2 e gira il verso." },
+  { testo: "Qual è il più piccolo numero intero che risolve 3x > 10?", risposta: 4, spiegazione: "x > 3,33…: il primo intero è 4." },
+  { testo: "x = 5 è soluzione di x ≤ 5?", opzioni: ["Sì", "No"], risposta: 0, spiegazione: "≤ comprende l’uguale." }
+]} />

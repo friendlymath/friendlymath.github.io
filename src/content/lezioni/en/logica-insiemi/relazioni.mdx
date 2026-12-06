@@ -1,0 +1,100 @@
+---
+titolo: "Cartesian product and relations: putting things in pairs"
+descrizione: "Ordered pairs, the Cartesian product A × B, relations and their properties: reflexive, symmetric, transitive. Up to equivalence relations."
+macroargomento: logica-insiemi
+sottoargomento: "Sets"
+grado: 3
+regione: 4
+stanza: 5
+nomeStanza: "The Hall of Pairs"
+distrattore: menestrello
+scenaStanza:
+  ambiente: biblioteca
+  loci:
+    - { oggetto: scacchiera, concetto: "The Cartesian product: a grid of pairs", ancora: "The Cartesian product" }
+    - { oggetto: specchio, concetto: "Reflexive, symmetric, transitive", ancora: "Properties of relations" }
+    - { oggetto: scaffale, concetto: "Equivalence: splitting into classes", ancora: "Equivalence relations" }
+    - { oggetto: cannocchiale, concetto: "Descartes and coordinates", ancora: "storia" }
+prerequisiti:
+  - logica-insiemi/insiemi
+fonti:
+  - titolo: "René Descartes"
+    url: "https://mathshistory.st-andrews.ac.uk/Biographies/Descartes/"
+    editore: "MacTutor History of Mathematics, University of St Andrews"
+    consultato: "2026-12-06"
+essenziale:
+  idee:
+    - 'An **ordered pair** $(a, b)$ takes order into account: $(1, 2) \neq (2, 1)$.'
+    - 'The **Cartesian product** $A \times B$ is the set of all pairs $(a, b)$ with $a \in A$ and $b \in B$; it has $|A| \cdot |B|$ elements.'
+    - 'A **relation** from $A$ to $B$ is a subset of $A \times B$: the pairs that are “related”.'
+    - 'A **reflexive, symmetric and transitive** relation is an **equivalence** relation and splits the set into classes.'
+  esempio: '$A = \{1, 2\}$, $B = \{x, y, z\}$: $A \times B$ has $2 \cdot 3 = 6$ pairs, from $(1, x)$ to $(2, z)$.'
+---
+
+## Ordered pairs
+
+In the set $\{1, 2\}$ order doesn’t matter: $\{1, 2\} = \{2, 1\}$. In an **ordered pair** it does: $(1, 2)$ and $(2, 1)$ are different.
+You know this already from the coordinate plane: the point $(3, 1)$ is not the point $(1, 3)$.
+
+## The Cartesian product
+
+Given two sets $A$ and $B$, the **Cartesian product** is
+$$A \times B = \{(a, b) \mid a \in A,\ b \in B\}$$
+Example: T-shirts $A = \{\text{red}, \text{blue}\}$ and trousers $B = \{\text{jeans}, \text{black}, \text{shorts}\}$. The pairs (T-shirt, trousers) are all $2 \cdot 3 = 6$ possible outfits. It’s the multiplication principle seen through sets.
+
+Careful: in general $A \times B \neq B \times A$, because the order inside the pairs changes. The coordinate plane is $\mathbb{R} \times \mathbb{R}$.
+
+## Relations
+
+A **relation** $R$ from $A$ to $B$ is a **subset** of $A \times B$: you choose which pairs “go together”. If $(a, b) \in R$ you write $a\,R\,b$.
+
+It can be shown in three ways: listing the pairs, with a two-way table, or with an **arrow diagram** from $A$ to $B$.
+
+A **function** is a special relation: every element of $A$ is linked to **exactly one** element of $B$.
+
+<Interattivo tipo="relazioni" titolo="Who does what" didascalia="Click the cells of the grid A × B: build a relation and find out when it becomes a function." altezza={460} />
+
+## Properties of relations
+
+When the relation goes from a set $A$ to itself, you ask whether it is:
+
+| property | meaning | example |
+|---|---|---|
+| **reflexive** | every element is related to itself | “is the same age as” |
+| **symmetric** | if $a\,R\,b$ then $b\,R\,a$ | “is a sibling of” |
+| **antisymmetric** | if $a\,R\,b$ and $b\,R\,a$ then $a = b$ | “is less than or equal to” |
+| **transitive** | if $a\,R\,b$ and $b\,R\,c$ then $a\,R\,c$ | “is taller than” |
+
+## Equivalence relations
+
+A **reflexive, symmetric and transitive** relation is called an **equivalence** relation. It splits the set into separate **classes**: every element sits in exactly one class.
+Example: among the integers, “leaves the same remainder when divided by 2” splits everything into two classes, even and odd. Equivalent fractions like $\frac{1}{2}$, $\frac{2}{4}$, $\frac{3}{6}$ form an equivalence class that stands for the same number.
+
+<Esempio titolo="Worked example: the relation “divides”">
+In $A = \{1, 2, 3, 4, 6\}$ consider “$a$ divides $b$”.
+It is **reflexive** (every number divides itself), **not symmetric** (2 divides 4 but 4 doesn’t divide 2), **antisymmetric** and **transitive** (1 divides 2 and 2 divides 6, so 1 divides 6; 3 divides 3 and 3 divides 6, and so on).
+It is not an equivalence: it’s an example of an **order** relation.
+</Esempio>
+
+<Attenzione distrattore="menestrello">
+Common mistake: confusing $A \times B$ with $B \times A$, or writing pairs with curly brackets. $\{1, 2\}$ is a set, $(1, 2)$ is a pair.
+Another trap: “symmetric” and “antisymmetric” are not opposites. The relation “=” is both.
+</Attenzione>
+
+<Storia titolo="Descartes and coordinates">
+René Descartes (1596–1650) published *La Géométrie* in 1637, as an appendix to the *Discourse on Method*. According to MacTutor, in it he applies algebra to geometry, the idea from which analytic geometry grew.
+The name “Cartesian”, for the plane and for the product $A \times B$, comes from him, even though perpendicular axes as we draw them today became standard later.
+</Storia>
+
+<Applicazioni voci={[
+  { ambito: "informatica", titolo: "Databases", testo: "A database table is exactly a relation: a set of rows, each a tuple of values. The SQL language even has an operation that builds the Cartesian product." },
+  { ambito: "quotidiano", titolo: "Rotas and timetables", testo: "A rota (person, day) is a subset of the Cartesian product people × days." },
+  { ambito: "natura", titolo: "Species", testo: "The classification of living things uses order and equivalence relations: “belongs to the same genus as” splits organisms into classes." }
+]} />
+
+<Sfida domande={[
+  { testo: "If A has 4 elements and B has 5, how many elements does A × B have?", risposta: 20, spiegazione: "4 · 5 = 20 pairs." },
+  { testo: "Are (2, 5) and (5, 2) the same ordered pair?", opzioni: ["Yes", "No"], risposta: 1, spiegazione: "In ordered pairs, order matters." },
+  { testo: "The relation “is taller than” is…", opzioni: ["reflexive", "symmetric", "transitive"], risposta: 2, spiegazione: "If A is taller than B and B than C, then A is taller than C. It’s neither reflexive nor symmetric." },
+  { testo: "An equivalence relation must be reflexive, symmetric and…", opzioni: ["antisymmetric", "transitive", "a function"], risposta: 1, spiegazione: "The three properties: reflexive, symmetric, transitive." }
+]} />

@@ -1,0 +1,81 @@
+---
+titolo: "Calcolo combinatorio: contare senza elencare"
+descrizione: "Principio della moltiplicazione, permutazioni, disposizioni e combinazioni: quante sono le password, le formazioni, le mani di carte."
+macroargomento: probabilita-statistica
+sottoargomento: "Probabilità"
+grado: 4
+prerequisiti:
+  - probabilita-statistica/probabilita-classica
+  - numeri/potenze
+fonti:
+  - titolo: "Blaise Pascal"
+    url: "https://mathshistory.st-andrews.ac.uk/Biographies/Pascal/"
+    editore: "MacTutor History of Mathematics, University of St Andrews"
+    consultato: "2026-12-06"
+essenziale:
+  idee:
+    - '**Principio della moltiplicazione**: se una scelta si fa in $a$ modi e una seconda in $b$ modi, insieme si fanno in $a \cdot b$ modi.'
+    - '**Permutazioni**: modi di mettere in fila $n$ oggetti, $n! = n \cdot (n-1) \cdots 2 \cdot 1$.'
+    - '**Disposizioni** (l’ordine conta): $D_{n,k} = \dfrac{n!}{(n-k)!}$. **Combinazioni** (l’ordine non conta): $C_{n,k} = \dbinom{n}{k} = \dfrac{n!}{k!\,(n-k)!}$.'
+    - 'Domanda chiave: **l’ordine conta?** E si può **ripetere** lo stesso elemento?'
+  esempio: 'Podio di 8 corridori: $8 \cdot 7 \cdot 6 = 336$ modi. Scegliere 3 rappresentanti su 8 (senza ordine): $336 : 3! = 56$ modi.'
+---
+
+## Il principio della moltiplicazione
+
+Hai 3 magliette e 2 paia di pantaloni. Quanti abbinamenti? Per ogni maglietta scegli uno dei 2 pantaloni: $3 \cdot 2 = 6$.
+
+È il principio su cui si regge tutto il calcolo combinatorio: **scelte successive e indipendenti si moltiplicano**. Un lucchetto a 4 rotelle con le cifre da 0 a 9 ha $10 \cdot 10 \cdot 10 \cdot 10 = 10^4 = 10\,000$ combinazioni.
+
+## Permutazioni: tutti in fila
+
+In quanti modi si mettono in fila 4 amici? Il primo posto si sceglie in 4 modi, il secondo in 3, il terzo in 2, l’ultimo in 1:
+$$P_4 = 4 \cdot 3 \cdot 2 \cdot 1 = 4! = 24$$
+Il simbolo $n!$ si legge «$n$ fattoriale». Per convenzione $0! = 1$. Il fattoriale cresce velocissimo: $10! = 3\,628\,800$.
+
+## Disposizioni: l’ordine conta
+
+Su 8 corridori, quanti podi diversi (oro, argento, bronzo)? Non metti in fila tutti, solo 3:
+$$D_{8,3} = 8 \cdot 7 \cdot 6 = \frac{8!}{5!} = 336$$
+Se gli elementi si possono **ripetere** (come le cifre di un PIN), ogni posto ha sempre $n$ possibilità: $n^k$.
+
+## Combinazioni: l’ordine non conta
+
+Ora scegli 3 rappresentanti su 8, tutti con lo stesso ruolo. Le terne «Anna, Bruno, Carla» e «Carla, Anna, Bruno» sono **la stessa scelta**. Ogni terna è stata contata $3! = 6$ volte nelle disposizioni, quindi dividi:
+$$C_{8,3} = \frac{D_{8,3}}{3!} = \frac{336}{6} = 56 \qquad \binom{n}{k} = \frac{n!}{k!\,(n-k)!}$$
+
+| | l’ordine conta | l’ordine non conta |
+|---|---|---|
+| **senza ripetizione** | disposizioni $\frac{n!}{(n-k)!}$ | combinazioni $\binom{n}{k}$ |
+| **con ripetizione** | $n^k$ | (caso più avanzato) |
+
+<Interattivo tipo="combinatoria" titolo="Elenca e conta" didascalia="Scegli quanti oggetti e quanti posti; attiva o disattiva l’ordine e confronta l’elenco con la formula." altezza={460} />
+
+<Esempio titolo="Esempio pratico: le strette di mano">
+A una festa ci sono 10 persone e ognuna stringe la mano a tutte le altre. Quante strette di mano?
+Una stretta di mano è una **coppia** di persone, e «Anna stringe Bruno» è la stessa stretta di «Bruno stringe Anna»: l’ordine non conta.
+$$\binom{10}{2} = \frac{10 \cdot 9}{2} = 45$$
+</Esempio>
+
+<Attenzione distrattore="gnomo">
+L’errore più comune è usare la formula sbagliata perché non ci si chiede se **l’ordine conta**. Un comitato non ha ordine; una classifica sì.
+Altro errore: dimenticare che $0! = 1$. Senza questa convenzione la formula $\binom{n}{n}$ non darebbe 1.
+</Attenzione>
+
+<Storia titolo="Pascal e il triangolo aritmetico">
+Blaise Pascal (1623–1662) scrisse il *Trattato del triangolo aritmetico*, dove studia la tabella di numeri in cui ognuno è la somma dei due sopra di esso. I numeri di quel triangolo sono proprio i coefficienti $\binom{n}{k}$.
+Come sottolinea MacTutor, Pascal non fu il primo a studiare il triangolo: era già noto a matematici cinesi, indiani e persiani secoli prima. Il suo merito fu un trattamento sistematico, usato anche nella corrispondenza con Fermat sui giochi d’azzardo, da cui nacque il calcolo delle probabilità.
+</Storia>
+
+<Applicazioni voci={[
+  { ambito: "informatica", titolo: "La forza di una password", testo: "Con 26 lettere minuscole e 8 caratteri ci sono 26⁸ ≈ 2 · 10¹¹ password: aggiungere maiuscole, cifre e simboli fa crescere moltissimo la base." },
+  { ambito: "quotidiano", titolo: "Il lotto e le lotterie", testo: "Il calcolo combinatorio dice quante sono le giocate possibili, e quindi quanto è piccola la probabilità di vincere." },
+  { ambito: "natura", titolo: "Il DNA", testo: "Con 4 basi azotate, una sequenza di 10 basi può assumere 4¹⁰ = 1 048 576 forme diverse." }
+]} />
+
+<Sfida domande={[
+  { testo: "Quanto vale 5! ?", risposta: 120, spiegazione: "5 · 4 · 3 · 2 · 1 = 120." },
+  { testo: "Quanti PIN di 3 cifre (da 0 a 9, ripetizioni ammesse) esistono?", risposta: 1000, spiegazione: "10 · 10 · 10 = 1000." },
+  { testo: "In quanti modi scegli 2 gusti di gelato su 5 (senza ordine)?", risposta: 10, spiegazione: "C(5,2) = 5 · 4 / 2 = 10." },
+  { testo: "Per una classifica dei primi 3 su 10 si usano…", opzioni: ["combinazioni", "disposizioni", "permutazioni di 10"], risposta: 1, spiegazione: "Si scelgono 3 posti su 10 e l’ordine conta." }
+]} />

@@ -1,0 +1,83 @@
+---
+titolo: "Tabelle e grafici: far parlare i dati"
+descrizione: "Frequenze assolute, relative e percentuali, e come scegliere il grafico giusto: istogramma, aerogramma, linea. Senza farsi ingannare."
+macroargomento: probabilita-statistica
+sottoargomento: "Statistica"
+grado: 2
+prerequisiti:
+  - numeri/percentuali
+  - probabilita-statistica/media-moda-mediana
+fonti:
+  - titolo: "Florence Nightingale"
+    url: "https://mathshistory.st-andrews.ac.uk/Biographies/Nightingale/"
+    editore: "MacTutor History of Mathematics, University of St Andrews"
+    consultato: "2026-12-06"
+essenziale:
+  idee:
+    - 'La **frequenza assoluta** conta quante volte compare un valore; la **frequenza relativa** la divide per il totale.'
+    - 'Le frequenze relative sommano sempre a $1$ (cioè al $100\%$).'
+    - '**Istogramma** per confrontare quantità, **aerogramma** per le parti di un tutto, **linea** per l’andamento nel tempo.'
+    - 'Un grafico può ingannare: controlla sempre da dove parte l’asse verticale.'
+  esempio: 'Su 20 alunni, 5 vengono in bici: frequenza relativa $5/20 = 0{,}25 = 25\%$; nell’aerogramma il settore è di $0{,}25 \cdot 360° = 90°$.'
+---
+
+## Dalla lista alla tabella
+
+Chiedi a 28 compagni come vengono a scuola. Ottieni una lunga lista: «bus, piedi, auto, bus, bici…». Per capirci qualcosa la riassumi in una **tabella di frequenza**:
+
+| mezzo | frequenza assoluta | frequenza relativa | percentuale |
+|---|---|---|---|
+| a piedi | 8 | $8/28 \approx 0{,}29$ | 29% |
+| bici | 4 | $4/28 \approx 0{,}14$ | 14% |
+| bus | 10 | $10/28 \approx 0{,}36$ | 36% |
+| auto | 6 | $6/28 \approx 0{,}21$ | 21% |
+| **totale** | **28** | **1** | **100%** |
+
+- **Frequenza assoluta**: quante volte compare quel valore.
+- **Frequenza relativa**: frequenza assoluta diviso il totale. Serve per confrontare gruppi di grandezza diversa.
+- **Percentuale**: frequenza relativa per 100.
+
+Controllo rapido: la colonna delle assolute somma al totale, quella delle relative somma a 1. Con gli arrotondamenti può venire 99% o 101%: è normale.
+
+## Scegliere il grafico
+
+| grafico | quando usarlo |
+|---|---|
+| **istogramma** (a barre) | confrontare quantità tra categorie |
+| **aerogramma** (a torta) | mostrare come un **tutto** si divide in parti |
+| **diagramma a linea** | seguire un dato che cambia **nel tempo** |
+| **ideogramma** | come l’istogramma, ma con simboli (ogni omino = 10 persone) |
+
+Per l’aerogramma, l’ampiezza di ogni settore è $\text{angolo} = 360° \cdot \dfrac{\text{frequenza}}{\text{totale}}$.
+
+<Interattivo tipo="grafici" titolo="Tre grafici, gli stessi dati" didascalia="Muovi i cursori e cambia tipo di grafico: osserva che cosa ciascuno mette in evidenza." altezza={520} />
+
+<Esempio titolo="Esempio pratico: i gusti del gelato">
+In una gelateria, in un pomeriggio, si vendono 30 coni al cioccolato, 15 alla fragola e 15 al limone. Totale 60.
+Le frequenze relative sono $\frac{30}{60} = 0{,}5$, $\frac{15}{60} = 0{,}25$ e $0{,}25$.
+Nell’aerogramma il cioccolato occupa $0{,}5 \cdot 360° = 180°$ (mezza torta), fragola e limone $90°$ ciascuno.
+</Esempio>
+
+<Attenzione distrattore="menestrello">
+I grafici possono ingannare anche senza dire bugie. Il trucco più comune: far partire l’asse verticale da un numero diverso da zero. Una differenza tra 50 e 52 sembra enorme se l’asse parte da 49.
+Altri tranelli: aerogrammi le cui percentuali non sommano a 100, e linee che uniscono categorie senza un ordine (come i mezzi di trasporto).
+</Attenzione>
+
+<Storia titolo="Florence Nightingale, infermiera e statistica">
+Florence Nightingale (1820–1910), nata a Firenze, è famosa come infermiera nella guerra di Crimea, ma era anche un’abile statistica.
+Secondo la biografia di MacTutor, raccolse i dati sulle cause di morte dei soldati e li mostrò con un grafico circolare a settori di sua invenzione, il **diagramma ad area polare**, per convincere il governo che la maggior parte dei soldati moriva di malattie evitabili, non per le ferite.
+Dopo le riforme sanitarie la mortalità scese, sempre secondo MacTutor, dal 42,7% al 2,2%. Nel 1858 fu la prima donna eletta nella Royal Statistical Society.
+</Storia>
+
+<Applicazioni voci={[
+  { ambito: "quotidiano", titolo: "Le bollette", testo: "Molte bollette mostrano i consumi mese per mese con un istogramma: a colpo d’occhio vedi quando hai consumato di più." },
+  { ambito: "informatica", titolo: "Dashboard", testo: "Le app di fitness e i pannelli di controllo dei siti trasformano migliaia di numeri in pochi grafici leggibili." },
+  { ambito: "natura", titolo: "Il meteo", testo: "Le temperature di un mese si leggono meglio su una linea, perché seguono il tempo giorno dopo giorno." }
+]} />
+
+<Sfida domande={[
+  { testo: "Su 50 persone, 20 preferiscono il mare. Qual è la percentuale?", risposta: 40, spiegazione: "20/50 = 0,4 = 40%." },
+  { testo: "In un aerogramma, un settore rappresenta il 25%. Quanti gradi misura?", risposta: 90, spiegazione: "0,25 · 360° = 90°." },
+  { testo: "Quale grafico è più adatto per la temperatura giorno per giorno?", opzioni: ["Aerogramma", "Diagramma a linea", "Ideogramma"], risposta: 1, spiegazione: "La linea mostra l’andamento nel tempo." },
+  { testo: "Quanto fa la somma di tutte le frequenze relative?", risposta: 1, spiegazione: "Ogni frequenza relativa è una parte del totale: insieme fanno l’intero." }
+]} />

@@ -1,0 +1,100 @@
+---
+titolo: "Prodotto cartesiano e relazioni: mettere le cose in coppia"
+descrizione: "Coppie ordinate, il prodotto cartesiano A × B, le relazioni e le loro proprietà: riflessiva, simmetrica, transitiva. Fino alle relazioni d’equivalenza."
+macroargomento: logica-insiemi
+sottoargomento: "Insiemi"
+grado: 3
+regione: 4
+stanza: 5
+nomeStanza: "La Sala delle Coppie"
+distrattore: menestrello
+scenaStanza:
+  ambiente: biblioteca
+  loci:
+    - { oggetto: scacchiera, concetto: "Il prodotto cartesiano: una griglia di coppie", ancora: "Il prodotto cartesiano" }
+    - { oggetto: specchio, concetto: "Riflessiva, simmetrica, transitiva", ancora: "Le proprietà delle relazioni" }
+    - { oggetto: scaffale, concetto: "Equivalenza: dividere in classi", ancora: "Relazioni di equivalenza" }
+    - { oggetto: cannocchiale, concetto: "Cartesio e le coordinate", ancora: "storia" }
+prerequisiti:
+  - logica-insiemi/insiemi
+fonti:
+  - titolo: "René Descartes"
+    url: "https://mathshistory.st-andrews.ac.uk/Biographies/Descartes/"
+    editore: "MacTutor History of Mathematics, University of St Andrews"
+    consultato: "2026-12-06"
+essenziale:
+  idee:
+    - 'Una **coppia ordinata** $(a, b)$ tiene conto dell’ordine: $(1, 2) \neq (2, 1)$.'
+    - 'Il **prodotto cartesiano** $A \times B$ è l’insieme di tutte le coppie $(a, b)$ con $a \in A$ e $b \in B$; ha $|A| \cdot |B|$ elementi.'
+    - 'Una **relazione** da $A$ a $B$ è un sottoinsieme di $A \times B$: le coppie che «stanno in relazione».'
+    - 'Una relazione **riflessiva, simmetrica e transitiva** è d’**equivalenza** e divide l’insieme in classi.'
+  esempio: '$A = \{1, 2\}$, $B = \{x, y, z\}$: $A \times B$ ha $2 \cdot 3 = 6$ coppie, da $(1, x)$ a $(2, z)$.'
+---
+
+## Le coppie ordinate
+
+Nell’insieme $\{1, 2\}$ l’ordine non conta: $\{1, 2\} = \{2, 1\}$. In una **coppia ordinata** invece sì: $(1, 2)$ e $(2, 1)$ sono diverse.
+Lo sai già dal piano cartesiano: il punto $(3, 1)$ non è il punto $(1, 3)$.
+
+## Il prodotto cartesiano
+
+Dati due insiemi $A$ e $B$, il **prodotto cartesiano** è
+$$A \times B = \{(a, b) \mid a \in A,\ b \in B\}$$
+Esempio: magliette $A = \{\text{rossa}, \text{blu}\}$ e pantaloni $B = \{\text{jeans}, \text{neri}, \text{corti}\}$. Le coppie (maglietta, pantaloni) sono tutti i $2 \cdot 3 = 6$ abbinamenti possibili. È il principio della moltiplicazione visto con gli insiemi.
+
+Attenzione: in generale $A \times B \neq B \times A$, perché cambia l’ordine dentro le coppie. Il piano cartesiano è $\mathbb{R} \times \mathbb{R}$.
+
+## Le relazioni
+
+Una **relazione** $R$ da $A$ a $B$ è un **sottoinsieme** di $A \times B$: scegli quali coppie «stanno insieme». Se $(a, b) \in R$ si scrive $a\,R\,b$.
+
+Si può rappresentare in tre modi: elencando le coppie, con una tabella a doppia entrata, o con un **diagramma a frecce** da $A$ verso $B$.
+
+Una **funzione** è una relazione speciale: ogni elemento di $A$ è collegato a **esattamente un** elemento di $B$.
+
+<Interattivo tipo="relazioni" titolo="Chi fa che cosa" didascalia="Clicca le caselle della griglia A × B: costruisci una relazione e scopri quando diventa una funzione." altezza={460} />
+
+## Le proprietà delle relazioni
+
+Quando la relazione va da un insieme $A$ a se stesso, ci si chiede se è:
+
+| proprietà | significa | esempio |
+|---|---|---|
+| **riflessiva** | ogni elemento è in relazione con se stesso | «ha la stessa età di» |
+| **simmetrica** | se $a\,R\,b$ allora $b\,R\,a$ | «è fratello o sorella di» |
+| **antisimmetrica** | se $a\,R\,b$ e $b\,R\,a$ allora $a = b$ | «è minore o uguale a» |
+| **transitiva** | se $a\,R\,b$ e $b\,R\,c$ allora $a\,R\,c$ | «è più alto di» |
+
+## Relazioni di equivalenza
+
+Una relazione **riflessiva, simmetrica e transitiva** si chiama **d’equivalenza**. Divide l’insieme in **classi** separate: ogni elemento sta in una sola classe.
+Esempio: tra i numeri interi, «dà lo stesso resto nella divisione per 2» divide tutto in due classi, i pari e i dispari. Le frazioni equivalenti come $\frac{1}{2}$, $\frac{2}{4}$, $\frac{3}{6}$ sono una classe di equivalenza che rappresenta lo stesso numero.
+
+<Esempio titolo="Esempio pratico: la relazione «è divisore di»">
+In $A = \{1, 2, 3, 4, 6\}$ considera «$a$ divide $b$».
+È **riflessiva** (ogni numero divide se stesso), **non simmetrica** (2 divide 4 ma 4 non divide 2), **antisimmetrica** e **transitiva** (1 divide 2 e 2 divide 6, quindi 1 divide 6; 3 divide 3 e 3 divide 6, e così via).
+Non è d’equivalenza: è un esempio di relazione **d’ordine**.
+</Esempio>
+
+<Attenzione distrattore="menestrello">
+Errore tipico: confondere $A \times B$ con $B \times A$, o scrivere le coppie con le graffe. $\{1, 2\}$ è un insieme, $(1, 2)$ è una coppia.
+Altro tranello: «simmetrica» e «antisimmetrica» non sono contrari. La relazione «=» le ha entrambe.
+</Attenzione>
+
+<Storia titolo="Cartesio e le coordinate">
+René Descartes, in italiano Cartesio (1596–1650), pubblicò nel 1637 *La Géométrie*, appendice al *Discorso sul metodo*. Secondo MacTutor, vi applica l’algebra alla geometria, l’idea da cui nasce la geometria analitica.
+Il nome «cartesiano», per il piano e per il prodotto $A \times B$, viene da lui, anche se gli assi perpendicolari come li disegniamo oggi si sono affermati dopo.
+</Storia>
+
+<Applicazioni voci={[
+  { ambito: "informatica", titolo: "Le basi di dati", testo: "Una tabella di un database è proprio una relazione: un insieme di righe, ognuna una n-upla di valori. Il linguaggio SQL ha anche un’operazione che fa il prodotto cartesiano." },
+  { ambito: "quotidiano", titolo: "Orari e turni", testo: "Una tabella dei turni (persona, giorno) è un sottoinsieme del prodotto cartesiano persone × giorni." },
+  { ambito: "natura", titolo: "Le specie", testo: "La classificazione dei viventi usa relazioni d’ordine e d’equivalenza: «appartiene allo stesso genere di» divide gli organismi in classi." }
+]} />
+
+<Sfida domande={[
+  { testo: "Se A ha 4 elementi e B ne ha 5, quanti elementi ha A × B?", risposta: 20, spiegazione: "4 · 5 = 20 coppie." },
+  { testo: "(2, 5) e (5, 2) sono la stessa coppia ordinata?", opzioni: ["Sì", "No"], risposta: 1, spiegazione: "Nelle coppie ordinate l’ordine conta." },
+  { testo: "La relazione «è più alto di» è…", opzioni: ["riflessiva", "simmetrica", "transitiva"], risposta: 2, spiegazione: "Se A è più alto di B e B di C, allora A è più alto di C. Non è riflessiva né simmetrica." },
+  { testo: "Una relazione d’equivalenza deve essere riflessiva, simmetrica e…", opzioni: ["antisimmetrica", "transitiva", "una funzione"], risposta: 1, spiegazione: "Le tre proprietà: riflessiva, simmetrica, transitiva." }
+]} />

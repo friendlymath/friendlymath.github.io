@@ -1,0 +1,91 @@
+---
+titolo: "Scientific notation: huge and tiny numbers"
+descrizione: "How to write the distance to a star or the mass of a bacterium without getting lost among the zeros, and how to tell at a glance which number is bigger."
+macroargomento: numeri
+sottoargomento: "Operations"
+grado: 2
+prerequisiti:
+  - numeri/potenze
+  - numeri/numeri-decimali
+fonti:
+  - titolo: "Archimedes of Syracuse - Biography"
+    url: "https://mathshistory.st-andrews.ac.uk/Biographies/Archimedes/"
+    editore: "MacTutor History of Mathematics, University of St Andrews"
+    consultato: "2026-12-06"
+essenziale:
+  idee:
+    - 'A number in **scientific notation** is written $a \cdot 10^n$, with $1 \le a < 10$.'
+    - 'For **large** numbers the exponent is positive: $3{,}000 = 3 \cdot 10^3$.'
+    - 'For **small** numbers the exponent is negative: $0.002 = 2 \cdot 10^{-3}$.'
+    - 'The exponent is the **order of magnitude**: it tells you straight away how big a number is.'
+  esempio: '$45{,}000{,}000 = 4.5 \cdot 10^7$: you move the decimal point 7 places to the left.'
+---
+
+## Too many zeros
+
+Light travels about 300,000,000 metres every second. A hair is about 0.00007 metres thick.
+Written like that, these numbers are awkward: you have to count the zeros, and getting one wrong makes you 10 times out.
+
+**Scientific notation** solves the problem with <a href="/en/libro/numeri/potenze/">powers</a> of 10:
+
+$$
+300{,}000{,}000 = 3 \cdot 10^8 \qquad 0.00007 = 7 \cdot 10^{-5}
+$$
+
+## How to write it
+
+A number in scientific notation has two parts:
+
+$$
+a \cdot 10^n \qquad \text{with } 1 \le a < 10
+$$
+
+- $a$ has **a single digit** (not zero) before the decimal point;
+- $n$ says how many places the decimal point moves.
+
+**Large numbers.** Move the decimal point left until a single digit is left in front, and count the places: $52{,}000 = 5.2 \cdot 10^4$ (4 places).
+
+**Small numbers.** Move the decimal point right to the first non-zero digit: $0.0036 = 3.6 \cdot 10^{-3}$ (3 places, negative exponent).
+
+Remember that $10^{-3} = \dfrac{1}{10^3} = \dfrac{1}{1000}$: a negative exponent means “divided by”.
+
+<Interattivo tipo="notazione" titolo="The ladder of powers of 10" didascalia="Move the slider: each step multiplies or divides by 10. Watch how the number changes and what is roughly that size." altezza={300} />
+
+## Orders of magnitude and calculations
+
+The exponent is the **order of magnitude**. To compare two numbers, just look at it: $2 \cdot 10^9$ is bigger than $9 \cdot 10^8$, because $10^9$ beats $10^8$.
+
+Multiplying and dividing become easy: you work on the numbers and on the powers separately.
+
+$$
+(3 \cdot 10^4) \cdot (2 \cdot 10^5) = 6 \cdot 10^9 \qquad \frac{8 \cdot 10^6}{4 \cdot 10^2} = 2 \cdot 10^4
+$$
+
+<Esempio titolo="Worked example: how many seconds in a year?">
+A year has about $365 \cdot 24 \cdot 60 \cdot 60 = 31{,}536{,}000$ seconds, that is about $3.2 \cdot 10^7$.
+Remembering “a year ≈ 30 million seconds” is enough for quick estimates: in a year light travels about $3 \cdot 10^8 \cdot 3.2 \cdot 10^7 \approx 10^{16}$ metres.
+</Esempio>
+
+<Attenzione>
+Common mistake: writing $45 \cdot 10^3$ and thinking you’re done. The number in front must be between 1 and 10: the correct form is $4.5 \cdot 10^4$.
+And watch the sign: $10^{-3}$ is a small but **positive** number ($0.001$), not a negative one.
+</Attenzione>
+
+<Storia titolo="Archimedes counts the grains of sand">
+In the third century BC **Archimedes** of Syracuse wrote a work called *The Sand Reckoner*, in which he invents a system for expressing enormous numbers.
+According to MacTutor his system reached numbers we would now write as $8 \cdot 10^{63}$: enough, he argued, to count the grains of sand that could fill the universe.
+It was an idea like ours: grouping digits into “orders” instead of writing zeros for ever.
+</Storia>
+
+<Applicazioni voci={[
+  { ambito: "natura", titolo: "From atoms to galaxies", testo: "An atom is about 10⁻¹⁰ m across, the Milky Way about 10²¹ m: 31 orders of magnitude apart. Without scientific notation you’d need pages of zeros." },
+  { ambito: "informatica", titolo: "Bytes, kilo, mega, giga", testo: "A gigabyte is about 10⁹ bytes. The prefixes kilo (10³), mega (10⁶), giga (10⁹) and tera (10¹²) are scientific notation with a name." },
+  { ambito: "ingegneria", titolo: "Calculators and spreadsheets", testo: "When a number is too long, a calculator shows 3.2E7: that’s the short way of writing 3.2 · 10⁷." }
+]} />
+
+<Sfida domande={[
+  { testo: "Write 7,000,000 in scientific notation: 7 · 10^? (write the exponent)", risposta: 6, spiegazione: "The decimal point moves 6 places." },
+  { testo: "Which is 0.004 in scientific notation?", opzioni: ["4 · 10³", "4 · 10⁻³", "0.4 · 10⁻²"], risposta: 1, spiegazione: "The decimal point moves 3 places to the right: exponent −3." },
+  { testo: "Which is bigger?", opzioni: ["9 · 10⁵", "1 · 10⁶"], risposta: 1, spiegazione: "10⁶ = 1,000,000 beats 900,000." },
+  { testo: "(2 · 10³) · (4 · 10²) = 8 · 10^? (write the exponent)", risposta: 5, spiegazione: "2 · 4 = 8 and the exponents add: 3 + 2 = 5." }
+]} />

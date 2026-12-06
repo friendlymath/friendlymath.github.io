@@ -1,0 +1,83 @@
+---
+titolo: "Tables and charts: making data talk"
+descrizione: "Absolute, relative and percentage frequencies, and how to pick the right chart: bar, pie, line. Without being fooled."
+macroargomento: probabilita-statistica
+sottoargomento: "Statistics"
+grado: 2
+prerequisiti:
+  - numeri/percentuali
+  - probabilita-statistica/media-moda-mediana
+fonti:
+  - titolo: "Florence Nightingale"
+    url: "https://mathshistory.st-andrews.ac.uk/Biographies/Nightingale/"
+    editore: "MacTutor History of Mathematics, University of St Andrews"
+    consultato: "2026-12-06"
+essenziale:
+  idee:
+    - 'The **absolute frequency** counts how many times a value appears; the **relative frequency** divides it by the total.'
+    - 'Relative frequencies always add up to $1$ (that is, $100\%$).'
+    - '**Bar chart** to compare amounts, **pie chart** for the parts of a whole, **line** for change over time.'
+    - 'A chart can mislead: always check where the vertical axis starts.'
+  esempio: 'Out of 20 pupils, 5 come by bike: relative frequency $5/20 = 0.25 = 25\%$; in the pie chart the slice is $0.25 \cdot 360° = 90°$.'
+---
+
+## From a list to a table
+
+Ask 28 classmates how they get to school. You get a long list: “bus, walk, car, bus, bike…”. To make sense of it you sum it up in a **frequency table**:
+
+| transport | absolute frequency | relative frequency | percentage |
+|---|---|---|---|
+| walk | 8 | $8/28 \approx 0.29$ | 29% |
+| bike | 4 | $4/28 \approx 0.14$ | 14% |
+| bus | 10 | $10/28 \approx 0.36$ | 36% |
+| car | 6 | $6/28 \approx 0.21$ | 21% |
+| **total** | **28** | **1** | **100%** |
+
+- **Absolute frequency**: how many times that value appears.
+- **Relative frequency**: absolute frequency divided by the total. Useful for comparing groups of different sizes.
+- **Percentage**: relative frequency times 100.
+
+Quick check: the absolute column adds up to the total, the relative column adds up to 1. With rounding you may get 99% or 101%: that’s normal.
+
+## Choosing the chart
+
+| chart | when to use it |
+|---|---|
+| **bar chart** | comparing amounts between categories |
+| **pie chart** | showing how a **whole** splits into parts |
+| **line graph** | following something that changes **over time** |
+| **pictogram** | like a bar chart, but with symbols (each figure = 10 people) |
+
+For a pie chart, the size of each slice is $\text{angle} = 360° \cdot \dfrac{\text{frequency}}{\text{total}}$.
+
+<Interattivo tipo="grafici" titolo="Three charts, the same data" didascalia="Move the sliders and switch chart type: see what each one highlights." altezza={520} />
+
+<Esempio titolo="Worked example: ice-cream flavours">
+In one afternoon an ice-cream shop sells 30 chocolate cones, 15 strawberry and 15 lemon. Total 60.
+The relative frequencies are $\frac{30}{60} = 0.5$, $\frac{15}{60} = 0.25$ and $0.25$.
+In the pie chart chocolate takes $0.5 \cdot 360° = 180°$ (half the pie), strawberry and lemon $90°$ each.
+</Esempio>
+
+<Attenzione distrattore="menestrello">
+Charts can mislead without telling lies. The most common trick: starting the vertical axis at a number other than zero. A difference between 50 and 52 looks huge if the axis starts at 49.
+Other traps: pie charts whose percentages don’t add up to 100, and lines joining categories that have no order (like means of transport).
+</Attenzione>
+
+<Storia titolo="Florence Nightingale, nurse and statistician">
+Florence Nightingale (1820–1910), born in Florence, is famous as a nurse in the Crimean War, but she was also a skilled statistician.
+According to the MacTutor biography, she collected data on the causes of soldiers’ deaths and showed them with a circular chart of her own design, the **polar area diagram**, to convince the government that most soldiers were dying of preventable diseases, not of their wounds.
+After the sanitary reforms the death rate fell, again according to MacTutor, from 42.7% to 2.2%. In 1858 she became the first woman elected to the Royal Statistical Society.
+</Storia>
+
+<Applicazioni voci={[
+  { ambito: "quotidiano", titolo: "Bills", testo: "Many energy bills show your usage month by month with a bar chart: at a glance you see when you used the most." },
+  { ambito: "informatica", titolo: "Dashboards", testo: "Fitness apps and website control panels turn thousands of numbers into a few readable charts." },
+  { ambito: "natura", titolo: "The weather", testo: "A month’s temperatures read better on a line, because they follow time day after day." }
+]} />
+
+<Sfida domande={[
+  { testo: "Out of 50 people, 20 prefer the seaside. What percentage is that?", risposta: 40, spiegazione: "20/50 = 0.4 = 40%." },
+  { testo: "In a pie chart, a slice stands for 25%. How many degrees is it?", risposta: 90, spiegazione: "0.25 · 360° = 90°." },
+  { testo: "Which chart best suits the temperature day by day?", opzioni: ["Pie chart", "Line graph", "Pictogram"], risposta: 1, spiegazione: "The line shows change over time." },
+  { testo: "What do all the relative frequencies add up to?", risposta: 1, spiegazione: "Each relative frequency is a part of the total: together they make the whole." }
+]} />

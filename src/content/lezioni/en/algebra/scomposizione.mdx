@@ -1,0 +1,111 @@
+---
+titolo: "Factorising: taking polynomials apart"
+descrizione: "The reverse of multiplication: common factors, special products and trinomials, to simplify and to solve equations."
+macroargomento: algebra
+sottoargomento: "Algebraic expressions"
+grado: 3
+regione: 3
+stanza: 3
+nomeStanza: "The Forge of Factors"
+scenaStanza:
+  ambiente: fortezza
+  loci:
+    - { oggetto: forziere, concetto: "Take out the common factor", ancora: "1. Taking out a common factor" }
+    - { oggetto: specchio, concetto: "Special products in the mirror", ancora: "2. Special products backwards" }
+    - { oggetto: dadi, concetto: "Sum and product: find the two numbers", ancora: "3. The sum-and-product trinomial" }
+    - { oggetto: pergamena, concetto: "Al-jabr: putting things back", ancora: "storia" }
+prerequisiti:
+  - algebra/monomi-polinomi
+  - algebra/prodotti-notevoli
+fonti:
+  - titolo: "Al-Khwarizmi - Biography"
+    url: "https://mathshistory.st-andrews.ac.uk/Biographies/Al-Khwarizmi/"
+    editore: "MacTutor History of Mathematics, University of St Andrews"
+    consultato: "2026-12-06"
+essenziale:
+  idee:
+    - '**Factorising** means writing a polynomial as a **product** of factors, as with $12 = 2^2 \cdot 3$ for numbers.'
+    - 'First try, always: take out a **common factor**, $6x^2 + 9x = 3x(2x + 3)$.'
+    - 'Then the **special products** backwards: $a^2 - b^2 = (a - b)(a + b)$.'
+    - 'The **trinomial** $x^2 + sx + p$ factorises as $(x + m)(x + n)$ if $m + n = s$ and $m \cdot n = p$.'
+  esempio: '$x^2 + 7x + 12 = (x + 3)(x + 4)$, because $3 + 4 = 7$ and $3 \cdot 4 = 12$.'
+---
+
+## Taking apart instead of putting together
+
+Multiplying is like assembling furniture: from the pieces $(x + 3)$ and $(x + 4)$ you get $x^2 + 7x + 12$.
+**Factorising** is the opposite: from the assembled furniture you work back to the pieces. It’s used to simplify algebraic fractions and, above all, to solve equations.
+
+It’s the same idea as the <a href="/en/libro/numeri/numeri-primi/">prime factorisation</a> of numbers: $60 = 2^2 \cdot 3 \cdot 5$.
+
+## 1. Taking out a common factor
+
+Look for what **all** the terms have in common and put it outside a bracket:
+
+$$
+6x^2 + 9x = 3x \cdot 2x + 3x \cdot 3 = 3x(2x + 3)
+$$
+
+Always check by multiplying out: $3x(2x + 3) = 6x^2 + 9x$. ✔️
+
+**Grouping.** With four terms, take out factors in pairs:
+
+$$
+ax + ay + 2x + 2y = a(x + y) + 2(x + y) = (x + y)(a + 2)
+$$
+
+## 2. Special products backwards
+
+| spot | factorise |
+|---|---|
+| difference of squares $a^2 - b^2$ | $(a - b)(a + b)$ |
+| perfect square $a^2 + 2ab + b^2$ | $(a + b)^2$ |
+| perfect square $a^2 - 2ab + b^2$ | $(a - b)^2$ |
+
+Examples: $x^2 - 49 = (x - 7)(x + 7)$; $\;9x^2 - 12x + 4 = (3x - 2)^2$.
+
+## 3. The sum-and-product trinomial
+
+For $x^2 + sx + p$ look for two numbers $m$ and $n$ with **sum** $s$ and **product** $p$:
+
+$$
+x^2 - 5x + 6 = (x - 2)(x - 3) \qquad \text{because } (-2) + (-3) = -5,\; (-2)(-3) = 6
+$$
+
+## What it’s for: equations
+
+If a product equals zero, at least one of the factors is zero. So:
+
+$$
+x^2 - 5x + 6 = 0 \;\Rightarrow\; (x - 2)(x - 3) = 0 \;\Rightarrow\; x = 2 \text{ or } x = 3
+$$
+
+It’s a quick way to solve many <a href="/en/libro/algebra/equazioni-secondo-grado/">quadratic equations</a> without the formula.
+
+<Esempio titolo="Worked example: mental arithmetic">
+What is $53^2 - 47^2$? Instead of working out two squares, factorise: $(53 - 47)(53 + 47) = 6 \cdot 100 = 600$.
+</Esempio>
+
+<Attenzione>
+Common mistake: stopping halfway. $2x^2 - 8 = 2(x^2 - 4)$ is right but not finished: $x^2 - 4$ factorises further, so $2x^2 - 8 = 2(x - 2)(x + 2)$.
+And the **sum** of squares $x^2 + 4$ doesn’t factorise with real numbers: don’t mix it up with the difference.
+</Attenzione>
+
+<Storia titolo="Al-jabr: putting things back">
+In the ninth century, in Baghdad, **al-Khwarizmi** wrote a treatise whose title contains the word *al-jabr*, which gives us “algebra”.
+According to MacTutor he showed how to multiply out expressions like $(a + bx)(c + dx)$, but **all in words**, with no symbols.
+The factorisations we now write in one line, he explained with sentences and geometric figures.
+</Storia>
+
+<Applicazioni voci={[
+  { ambito: "informatica", titolo: "Calculating less", testo: "x² − y² costs two multiplications; (x − y)(x + y) just one. In programs that repeat a calculation millions of times, the factorised form saves time." },
+  { ambito: "ingegneria", titolo: "Finding the zeros", testo: "To know when a quantity becomes zero (a force, a speed) engineers factorise the polynomial that describes it and read the zeros from the factors." },
+  { ambito: "quotidiano", titolo: "Clever multiplications", testo: "98 · 102 = (100 − 2)(100 + 2) = 10,000 − 4 = 9,996: the difference of squares as a mental arithmetic trick." }
+]} />
+
+<Sfida domande={[
+  { testo: "Factorise 5x + 10:", opzioni: ["5(x + 2)", "5(x + 10)", "x(5 + 10)"], risposta: 0, spiegazione: "Take out 5: 5 · x + 5 · 2." },
+  { testo: "x² − 16 = ?", opzioni: ["(x − 4)²", "(x − 4)(x + 4)", "(x − 8)(x + 8)"], risposta: 1, spiegazione: "Difference of squares: 16 = 4²." },
+  { testo: "x² + 5x + 6 = (x + 2)(x + ?) — write the missing number", risposta: 3, spiegazione: "2 + 3 = 5 and 2 · 3 = 6." },
+  { testo: "Solve (x − 1)(x − 7) = 0: the larger solution is…", risposta: 7, spiegazione: "A product is zero if one factor is: x = 1 or x = 7." }
+]} />

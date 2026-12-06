@@ -1,0 +1,92 @@
+---
+titolo: "Il concetto di funzione: la macchina dei numeri"
+descrizione: "Un ingresso, una regola, un’uscita: che cos’è una funzione, come si legge un grafico e quando una relazione non è una funzione."
+macroargomento: funzioni-analisi
+sottoargomento: "Funzioni e grafici"
+grado: 3
+prerequisiti:
+  - funzioni-analisi/retta-piano-cartesiano
+  - algebra/monomi-polinomi
+fonti:
+  - titolo: "The function concept"
+    url: "https://mathshistory.st-andrews.ac.uk/HistTopics/Functions/"
+    editore: "MacTutor History of Mathematics, University of St Andrews"
+    consultato: "2026-12-06"
+essenziale:
+  idee:
+    - 'Una **funzione** associa a **ogni** elemento di partenza **uno e un solo** elemento di arrivo.'
+    - 'Si scrive $y = f(x)$: $x$ è l’ingresso (variabile indipendente), $y$ l’uscita.'
+    - 'Il **dominio** è l’insieme degli ingressi permessi: in $f(x) = \tfrac{1}{x}$ non si può mettere $x = 0$.'
+    - 'Test della retta verticale: un grafico è una funzione se ogni retta verticale lo tocca **al massimo una volta**.'
+  esempio: '$f(x) = 2x + 1$: $f(3) = 7$, $f(0) = 1$, $f(-2) = -3$.'
+---
+
+## Una macchina con una regola
+
+Immagina una macchina: ci metti dentro un numero, lei applica una regola e ne esce un altro numero.
+Con la regola «raddoppia e aggiungi 1», dal 3 esce 7, dallo 0 esce 1. Questa macchina è una **funzione**:
+
+$$
+f(x) = 2x + 1 \qquad f(3) = 7
+$$
+
+Si legge «effe di x». La $x$ è l’**ingresso** (variabile indipendente), $f(x)$ o $y$ è l’**uscita** (variabile dipendente).
+
+<Interattivo tipo="funzione" titolo="La macchina delle funzioni" didascalia="Scegli una regola e un ingresso: guarda il numero che esce e il punto che si accende sul grafico." altezza={340} />
+
+## Uno e un solo
+
+La parola chiave è: a **ogni** ingresso corrisponde **una sola** uscita.
+
+- «A ogni persona la sua data di nascita» è una funzione: nessuno ha due date di nascita.
+- «A ogni data le persone nate quel giorno» **non** lo è: a una data corrispondono molte persone.
+
+Due ingressi diversi possono però dare la stessa uscita: $f(x) = x^2$ manda sia $2$ sia $-2$ in $4$, ed è comunque una funzione.
+
+## Dominio e immagine
+
+Il **dominio** è l’insieme degli ingressi che si possono usare. Di solito si escludono i valori «vietati»:
+
+- $f(x) = \dfrac{1}{x - 3}$: non si divide per zero, quindi $x \neq 3$;
+- $f(x) = \sqrt{x}$: (nei numeri reali) serve $x \ge 0$.
+
+L’**immagine** è l’insieme delle uscite ottenute. Per $f(x) = x^2$ l’immagine sono i numeri $\ge 0$.
+
+## Il grafico
+
+Ogni coppia (ingresso, uscita) è un punto $(x, f(x))$ del <a href="/libro/funzioni-analisi/retta-piano-cartesiano/">piano cartesiano</a>. Tutti insieme formano il **grafico**.
+
+- $f(x) = 2x + 1$ ha per grafico una **retta**;
+- $f(x) = x^2$ una **parabola**;
+- $f(x) = \dfrac{1}{x}$ un’**iperbole** (proporzionalità inversa).
+
+**Test della retta verticale.** Se una retta verticale incontra il disegno in due punti, a quell’$x$ corrispondono due uscite: non è una funzione. Una circonferenza, per esempio, non è il grafico di una funzione.
+
+<Esempio titolo="Esempio pratico: la bolletta">
+L’acqua costa 1,50 € al metro cubo più 20 € fissi. La spesa è $f(x) = 1{,}5x + 20$, con $x$ metri cubi consumati.
+$f(40) = 80$ €. Il dominio sono i numeri $\ge 0$ (non si consumano metri cubi negativi).
+</Esempio>
+
+<Attenzione distrattore="gnomo">
+Lo Gnomo Copione suggerisce: «$f(x + 1)$ è uguale a $f(x) + 1$, copia e vai!». Non è vero in generale.
+Con $f(x) = x^2$: $f(x + 1) = (x + 1)^2 = x^2 + 2x + 1$, mentre $f(x) + 1 = x^2 + 1$. Sostituisci **tutto** l’ingresso al posto di $x$.
+</Attenzione>
+
+<Storia titolo="Una parola, tre secoli">
+Secondo MacTutor la parola «funzione» in senso matematico compare con **Leibniz**, in uno scritto dell’agosto 1673.
+Fu però **Eulero**, nel 1748, a mettere il concetto al centro dell’analisi con il libro *Introductio in analysin infinitorum*.
+La definizione di oggi, «a ogni elemento uno e un solo elemento», è arrivata ancora più tardi, quando i matematici hanno capito che una funzione non deve per forza essere una formula.
+</Storia>
+
+<Applicazioni voci={[
+  { ambito: "informatica", titolo: "Le funzioni nei programmi", testo: "In programmazione una funzione riceve dei dati e restituisce un risultato: la stessa idea della macchina dei numeri." },
+  { ambito: "natura", titolo: "La temperatura nel tempo", testo: "A ogni istante corrisponde una sola temperatura: il grafico del termometro durante il giorno è il grafico di una funzione." },
+  { ambito: "quotidiano", titolo: "Il navigatore", testo: "Il tempo di viaggio è funzione della distanza e della velocità media: cambi un ingresso e il navigatore ricalcola l’uscita." }
+]} />
+
+<Sfida domande={[
+  { testo: "Se f(x) = 3x − 2, quanto vale f(4)?", risposta: 10, spiegazione: "3 · 4 − 2 = 10." },
+  { testo: "Quale valore è escluso dal dominio di f(x) = 1/(x − 5)?", risposta: 5, spiegazione: "Per x = 5 il denominatore vale zero." },
+  { testo: "Una circonferenza è il grafico di una funzione?", opzioni: ["Sì", "No"], risposta: 1, spiegazione: "Molte rette verticali la incontrano in due punti." },
+  { testo: "Con f(x) = x², quanti ingressi danno uscita 9?", risposta: 2, spiegazione: "3 e −3." }
+]} />

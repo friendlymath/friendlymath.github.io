@@ -1,0 +1,104 @@
+---
+titolo: "Linear inequalities: when the scales tip"
+descrizione: "Not just one value but a whole range of solutions: the rules for inequalities and the trap of the sign that flips."
+macroargomento: algebra
+sottoargomento: "Equations"
+grado: 3
+regione: 3
+stanza: 5
+nomeStanza: "The Bridge of Inequalities"
+distrattore: sirena
+scenaStanza:
+  ambiente: rifugio
+  loci:
+    - { oggetto: mappa, concetto: "Not one number but many", ancora: "Not one number but many" }
+    - { oggetto: bilancia, concetto: "The rules: a negative flips the sign", ancora: "The rules" }
+    - { oggetto: cannocchiale, concetto: "The line of solutions", ancora: "interattivo" }
+    - { oggetto: clessidra, concetto: "Which plan is cheaper?", ancora: "esempio" }
+prerequisiti:
+  - algebra/equazioni-primo-grado
+  - numeri/numeri-relativi
+fonti:
+  - titolo: "Thomas Harriot - Biography"
+    url: "https://mathshistory.st-andrews.ac.uk/Biographies/Harriot/"
+    editore: "MacTutor History of Mathematics, University of St Andrews"
+    consultato: "2026-12-06"
+essenziale:
+  idee:
+    - 'An **inequality** compares two expressions with $<$, $>$, $\le$ or $\ge$.'
+    - 'You solve it like an equation: you can **add or subtract** the same number on both sides.'
+    - 'If you **multiply or divide by a negative number**, the sign **flips**: $-2x < 6 \Rightarrow x > -3$.'
+    - 'There are usually **infinitely many** solutions: an interval on the number line.'
+  esempio: '$3x - 4 > 5 \Rightarrow 3x > 9 \Rightarrow x > 3$: 3.1, 4, 100… all work, but not 3.'
+---
+
+## Not one number but many
+
+An <a href="/en/libro/algebra/equazioni-primo-grado/">equation</a> is a balance in equilibrium: it looks for **the** value that evens it.
+An **inequality** is a balance that tips: it asks **which** values make it tip one way.
+
+$$
+2x + 1 > 7
+$$
+
+Try: $x = 3$ gives $7 > 7$, false. $x = 4$ gives $9 > 7$, true. In fact **every** number greater than 3 works: $x > 3$.
+
+## The symbols
+
+| symbol | read as | true example |
+|---|---|---|
+| $<$ | less than | $2 < 5$ |
+| $>$ | greater than | $5 > 2$ |
+| $\le$ | less than or equal to | $5 \le 5$ |
+| $\ge$ | greater than or equal to | $7 \ge 5$ |
+
+## The rules
+
+1. You can **add or subtract** the same number on both sides: the sign doesn’t change.
+2. You can **multiply or divide** by a **positive** number: the sign doesn’t change.
+3. If you **multiply or divide by a negative number**, the sign **flips**.
+
+Why the third rule? Look: $2 < 5$ is true. Multiply by $-1$: $-2$ and $-5$. But $-2$ is **bigger** than $-5$, so $-2 > -5$. The sign has flipped.
+
+$$
+-3x \ge 12 \;\Rightarrow\; x \le -4 \qquad \text{(divided by } -3\text{: the sign flips)}
+$$
+
+<Interattivo tipo="disequazione" titolo="The line of solutions" didascalia="Move x and see whether the inequality is true: the coloured part of the line holds every solution. Try changing the sign of the coefficient too." altezza={300} />
+
+## Showing the solutions
+
+Solutions are drawn on the number line:
+
+- $x > 3$: a ray starting at 3 **without** including it (open circle ○);
+- $x \le -4$: a ray up to $-4$, **included** (filled circle ●).
+
+**Systems of inequalities.** If the conditions must hold together, take the overlap: $x > 1$ and $x \le 5$ give $1 < x \le 5$.
+
+<Esempio titolo="Worked example: which phone plan?">
+Plan A costs €10 a month plus €0.05 a minute; plan B costs €15 a month with unlimited minutes. When is B better?
+B is better if $15 < 10 + 0.05x$, that is $5 < 0.05x$, that is $x > 100$. Above 100 minutes a month, B wins.
+</Esempio>
+
+<Attenzione distrattore="sirena">
+The Siren of Later whispers: “The sign? Check it at the end…”. At the end it’s too late: the sign must be flipped **at the moment** you divide by a negative.
+A trick to avoid it: move $x$ to the side where its coefficient is positive. $-3x \ge 12$ becomes $-12 \ge 3x$, that is $x \le -4$.
+</Attenzione>
+
+<Curiosita titolo="Who invented < and >?">
+You often read that the symbols $<$ and $>$ are due to the Englishman **Thomas Harriot** (1560–1621). According to MacTutor that isn’t so:
+they were introduced by the editor of his book *Artis analyticae praxis*, published in 1631, ten years after his death.
+</Curiosita>
+
+<Applicazioni voci={[
+  { ambito: "quotidiano", titolo: "The budget", testo: "You have €50 and a ticket costs €12: how many tickets can you buy? 12n ≤ 50, that is n ≤ 4.16…: at most 4." },
+  { ambito: "ingegneria", titolo: "Safety margins", testo: "A bridge must carry a load ≤ a maximum value: designs are full of inequalities, not equalities." },
+  { ambito: "informatica", titolo: "Checks in programs", testo: "if (age >= 18): programs decide all the time with inequalities, for example who can sign up for a service." }
+]} />
+
+<Sfida domande={[
+  { testo: "Solve x + 5 > 9:", opzioni: ["x > 4", "x < 4", "x > 14"], risposta: 0, spiegazione: "Subtract 5 from both sides." },
+  { testo: "Solve −2x < 8:", opzioni: ["x < −4", "x > −4", "x > 4"], risposta: 1, spiegazione: "Divide by −2 and flip the sign." },
+  { testo: "What is the smallest whole number that solves 3x > 10?", risposta: 4, spiegazione: "x > 3.33…: the first whole number is 4." },
+  { testo: "Is x = 5 a solution of x ≤ 5?", opzioni: ["Yes", "No"], risposta: 0, spiegazione: "≤ includes equality." }
+]} />

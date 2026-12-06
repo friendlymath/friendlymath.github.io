@@ -1,0 +1,91 @@
+---
+titolo: "Triangles and congruence: when two shapes are the same"
+descrizione: "Sides, angles and the three criteria that are enough to say two triangles are identical. The first real training ground for proofs."
+macroargomento: geometria
+sottoargomento: "Triangles"
+grado: 3
+prerequisiti:
+  - geometria/aree-poligoni
+fonti:
+  - titolo: "Euclid's Elements, Book I, Proposition 4"
+    url: "https://mathcs.clarku.edu/~djoyce/elements/bookI/propI4.html"
+    editore: "D. E. Joyce, Clark University"
+    consultato: "2026-12-06"
+essenziale:
+  idee:
+    - 'Two shapes are **congruent** if you can place one exactly on top of the other by moving it (and possibly flipping it over).'
+    - 'For triangles **three** well-chosen facts are enough: you don’t need to check all six.'
+    - '**SAS**: two sides and the **included** angle. **ASA**: one side and the two **adjacent** angles. **SSS**: the three sides.'
+    - 'The angles inside a triangle always add up to $180°$.'
+  esempio: 'Two triangles have sides 5 cm and 7 cm with a 40° angle between them: by SAS they are congruent.'
+---
+
+## Classifying triangles
+
+By **sides**: equilateral (three equal sides), isosceles (two equal), scalene (all different).
+By **angles**: acute (all less than 90°), right-angled (one of 90°), obtuse (one greater than 90°).
+
+Two properties always hold:
+
+- the **interior angles add up** to $180°$;
+- **triangle inequality**: each side is shorter than the sum of the other two. With 2 cm, 3 cm and 7 cm a triangle won’t close.
+
+## What “congruent” means
+
+Two shapes are **congruent** if, moved without being distorted, they match exactly. Two congruent triangles have all six parts equal: three sides and three angles.
+
+The good news: to be sure, you **don’t have to measure them all**. Three facts are enough, chosen in one of these ways.
+
+## The three criteria
+
+| criterion | you need | short name |
+|---|---|---|
+| 1st | two sides and the angle **between** them | SAS |
+| 2nd | one side and the two angles **next to it** | ASA |
+| 3rd | all three sides | SSS |
+
+Watch the order: in SAS the angle must be **included** between the two sides. Two sides and any angle are not enough.
+
+And three equal angles? **Not enough**: an equilateral triangle with 1 cm sides and one with 1 km sides have the same angles but are very different. They have the same shape: they are **similar**, as you’ll see with <a href="/en/libro/geometria/talete-similitudine/">Thales</a>.
+
+## The first proof
+
+**Theorem.** In an isosceles triangle the base angles are equal.
+
+*Hypothesis:* $AB = AC$. *Conclusion:* $\hat{B} = \hat{C}$.
+
+1. Draw the bisector of angle $\hat{A}$: it meets $BC$ at the point $H$.
+2. Compare triangles $ABH$ and $ACH$: $AB = AC$ (hypothesis), $AH$ is shared, $\widehat{BAH} = \widehat{CAH}$ (bisector).
+3. Two sides and the included angle: they are congruent by **SAS**.
+4. So the corresponding angles are equal too: $\hat{B} = \hat{C}$. ∎
+
+That is the pattern of every proof: hypothesis, justified steps, conclusion.
+
+<Esempio titolo="Worked example: the gate that doesn’t sag">
+A rectangular wooden gate tends to “sag” into a parallelogram. If you nail a brace across the diagonal, you make two triangles.
+A triangle with three fixed sides can’t change shape (SSS): that’s why pylons and bridges are full of triangles.
+</Esempio>
+
+<Attenzione>
+Common mistake: using “two sides and an angle” without checking that the angle is **included** between the two sides. Different triangles exist with two sides and a non-included angle equal.
+And remember that “congruent” needs **all** the corresponding parts in the right order: the side opposite an equal angle must match the side opposite it in the other triangle.
+</Attenzione>
+
+<Storia titolo="Euclid and the method of superposition">
+The first criterion is Proposition 4 of Book I of Euclid’s **Elements** (about 300 BC).
+As D. E. Joyce’s commentary notes, Euclid proves it by “superposing” one triangle on the other, a method he rarely uses and which later mathematicians discussed at length.
+Today many textbooks take SAS as an **axiom**, that is, as an unproved starting point.
+</Storia>
+
+<Applicazioni voci={[
+  { ambito: "ingegneria", titolo: "Pylons and cranes", testo: "Truss structures are made of triangles because a triangle with fixed sides is rigid: it can’t be distorted without stretching a side." },
+  { ambito: "quotidiano", titolo: "Shelves", testo: "The triangular bracket under a shelf keeps it steady: without the third side, the weight would make it rotate." },
+  { ambito: "informatica", titolo: "3D graphics", testo: "Video games draw every surface with millions of triangles: they are the simplest shape that stays flat and rigid." }
+]} />
+
+<Sfida domande={[
+  { testo: "Two angles of a triangle measure 50° and 60°. What is the third?", risposta: 70, spiegazione: "180 − 50 − 60 = 70." },
+  { testo: "Is there a triangle with sides 3, 4 and 8?", opzioni: ["Yes", "No"], risposta: 1, spiegazione: "3 + 4 = 7 is less than 8: the sides won’t meet." },
+  { testo: "Are three equal angles enough to say two triangles are congruent?", opzioni: ["Yes", "No"], risposta: 1, spiegazione: "They guarantee the same shape, not the same size." },
+  { testo: "Which criterion uses two sides and the included angle?", opzioni: ["SAS", "ASA", "SSS"], risposta: 0, spiegazione: "Side, Angle, Side." }
+]} />

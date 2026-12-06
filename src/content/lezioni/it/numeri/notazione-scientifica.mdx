@@ -1,0 +1,91 @@
+---
+titolo: "La notazione scientifica: numeri enormi e minuscoli"
+descrizione: "Come scrivere la distanza di una stella o la massa di un batterio senza perdersi tra gli zeri, e come capire al volo quale numero è più grande."
+macroargomento: numeri
+sottoargomento: "Le operazioni"
+grado: 2
+prerequisiti:
+  - numeri/potenze
+  - numeri/numeri-decimali
+fonti:
+  - titolo: "Archimedes of Syracuse - Biography"
+    url: "https://mathshistory.st-andrews.ac.uk/Biographies/Archimedes/"
+    editore: "MacTutor History of Mathematics, University of St Andrews"
+    consultato: "2026-12-06"
+essenziale:
+  idee:
+    - 'Un numero in **notazione scientifica** si scrive $a \cdot 10^n$, con $1 \le a < 10$.'
+    - 'Per i numeri **grandi** l’esponente è positivo: $3\,000 = 3 \cdot 10^3$.'
+    - 'Per i numeri **piccoli** l’esponente è negativo: $0{,}002 = 2 \cdot 10^{-3}$.'
+    - 'L’esponente è l’**ordine di grandezza**: dice subito quanto è grande un numero.'
+  esempio: '$45\,000\,000 = 4{,}5 \cdot 10^7$: sposti la virgola di 7 posti a sinistra.'
+---
+
+## Troppi zeri
+
+La luce percorre circa 300 000 000 metri al secondo. Un capello è spesso circa 0,00007 metri.
+Scritti così, questi numeri sono scomodi: bisogna contare gli zeri e basta sbagliarne uno per sbagliare di 10 volte.
+
+La **notazione scientifica** risolve il problema con le <a href="/libro/numeri/potenze/">potenze</a> di 10:
+
+$$
+300\,000\,000 = 3 \cdot 10^8 \qquad 0{,}00007 = 7 \cdot 10^{-5}
+$$
+
+## Come si scrive
+
+Un numero in notazione scientifica ha due parti:
+
+$$
+a \cdot 10^n \qquad \text{con } 1 \le a < 10
+$$
+
+- $a$ ha **una sola cifra** (diversa da zero) prima della virgola;
+- $n$ dice di quanti posti si sposta la virgola.
+
+**Numeri grandi.** Sposta la virgola verso sinistra finché resta una cifra sola, e conta i posti: $52\,000 = 5{,}2 \cdot 10^4$ (4 posti).
+
+**Numeri piccoli.** Sposta la virgola verso destra fino alla prima cifra diversa da zero: $0{,}0036 = 3{,}6 \cdot 10^{-3}$ (3 posti, esponente negativo).
+
+Ricorda che $10^{-3} = \dfrac{1}{10^3} = \dfrac{1}{1000}$: l’esponente negativo significa «diviso».
+
+<Interattivo tipo="notazione" titolo="La scala delle potenze di 10" didascalia="Sposta il cursore: ogni passo moltiplica o divide per 10. Guarda come cambia il numero e che cosa ha più o meno quella misura." altezza={300} />
+
+## Ordini di grandezza e calcoli
+
+L’esponente è l’**ordine di grandezza**. Per confrontare due numeri basta guardarlo: $2 \cdot 10^9$ è più grande di $9 \cdot 10^8$, perché $10^9$ batte $10^8$.
+
+Moltiplicare e dividere diventa facile: si lavora separatamente sui numeri e sulle potenze.
+
+$$
+(3 \cdot 10^4) \cdot (2 \cdot 10^5) = 6 \cdot 10^9 \qquad \frac{8 \cdot 10^6}{4 \cdot 10^2} = 2 \cdot 10^4
+$$
+
+<Esempio titolo="Esempio pratico: quanti secondi in un anno?">
+Un anno ha circa $365 \cdot 24 \cdot 60 \cdot 60 = 31\,536\,000$ secondi, cioè circa $3{,}2 \cdot 10^7$.
+Basta ricordare «un anno ≈ 30 milioni di secondi» per fare stime veloci: la luce in un anno percorre circa $3 \cdot 10^8 \cdot 3{,}2 \cdot 10^7 \approx 10^{16}$ metri.
+</Esempio>
+
+<Attenzione>
+Errore tipico: scrivere $45 \cdot 10^3$ e pensare di aver finito. Il numero davanti deve stare fra 1 e 10: la forma giusta è $4{,}5 \cdot 10^4$.
+E occhio al segno: $10^{-3}$ è un numero piccolo ma **positivo** ($0{,}001$), non negativo.
+</Attenzione>
+
+<Storia titolo="Archimede conta i granelli di sabbia">
+Nel III secolo a.C. **Archimede** di Siracusa scrisse un’opera chiamata *Arenario*, in cui inventa un sistema per esprimere numeri enormi.
+Secondo MacTutor il suo sistema arrivava fino a numeri che oggi scriveremmo $8 \cdot 10^{63}$: abbastanza, sosteneva, per contare i granelli di sabbia che potrebbero riempire l’universo.
+Era un’idea simile alla nostra: raggruppare le cifre per «ordini», invece di scrivere zeri all’infinito.
+</Storia>
+
+<Applicazioni voci={[
+  { ambito: "natura", titolo: "Dall’atomo alle galassie", testo: "Un atomo misura circa 10⁻¹⁰ m, la Via Lattea circa 10²¹ m: 31 ordini di grandezza di differenza. Senza notazione scientifica servirebbero pagine di zeri." },
+  { ambito: "informatica", titolo: "Byte, kilo, mega, giga", testo: "Un gigabyte sono circa 10⁹ byte. I prefissi kilo (10³), mega (10⁶), giga (10⁹) e tera (10¹²) sono notazione scientifica con un nome." },
+  { ambito: "ingegneria", titolo: "Calcolatrici e fogli di calcolo", testo: "Quando un numero è troppo lungo, la calcolatrice mostra 3.2E7: è il modo abbreviato di scrivere 3,2 · 10⁷." }
+]} />
+
+<Sfida domande={[
+  { testo: "Scrivi 7 000 000 in notazione scientifica: 7 · 10^? (scrivi l’esponente)", risposta: 6, spiegazione: "La virgola si sposta di 6 posti." },
+  { testo: "Quale numero è 0,004 in notazione scientifica?", opzioni: ["4 · 10³", "4 · 10⁻³", "0,4 · 10⁻²"], risposta: 1, spiegazione: "La virgola si sposta di 3 posti verso destra: esponente −3." },
+  { testo: "Qual è più grande?", opzioni: ["9 · 10⁵", "1 · 10⁶"], risposta: 1, spiegazione: "10⁶ = 1 000 000 supera 900 000." },
+  { testo: "(2 · 10³) · (4 · 10²) = 8 · 10^? (scrivi l’esponente)", risposta: 5, spiegazione: "2 · 4 = 8 e gli esponenti si sommano: 3 + 2 = 5." }
+]} />

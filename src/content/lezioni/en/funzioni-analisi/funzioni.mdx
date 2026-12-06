@@ -1,0 +1,92 @@
+---
+titolo: "The idea of a function: the number machine"
+descrizione: "An input, a rule, an output: what a function is, how to read a graph, and when a relation is not a function."
+macroargomento: funzioni-analisi
+sottoargomento: "Functions and graphs"
+grado: 3
+prerequisiti:
+  - funzioni-analisi/retta-piano-cartesiano
+  - algebra/monomi-polinomi
+fonti:
+  - titolo: "The function concept"
+    url: "https://mathshistory.st-andrews.ac.uk/HistTopics/Functions/"
+    editore: "MacTutor History of Mathematics, University of St Andrews"
+    consultato: "2026-12-06"
+essenziale:
+  idee:
+    - 'A **function** assigns to **every** starting element **exactly one** target element.'
+    - 'You write $y = f(x)$: $x$ is the input (independent variable), $y$ the output.'
+    - 'The **domain** is the set of allowed inputs: in $f(x) = \tfrac{1}{x}$ you can’t put $x = 0$.'
+    - 'Vertical line test: a graph is a function if every vertical line meets it **at most once**.'
+  esempio: '$f(x) = 2x + 1$: $f(3) = 7$, $f(0) = 1$, $f(-2) = -3$.'
+---
+
+## A machine with a rule
+
+Imagine a machine: you put a number in, it applies a rule and another number comes out.
+With the rule “double and add 1”, 3 gives 7 and 0 gives 1. This machine is a **function**:
+
+$$
+f(x) = 2x + 1 \qquad f(3) = 7
+$$
+
+You read it “f of x”. $x$ is the **input** (independent variable), $f(x)$ or $y$ is the **output** (dependent variable).
+
+<Interattivo tipo="funzione" titolo="The function machine" didascalia="Choose a rule and an input: see the number that comes out and the point that lights up on the graph." altezza={340} />
+
+## Exactly one
+
+The key phrase is: **every** input has **exactly one** output.
+
+- “Each person’s date of birth” is a function: nobody has two dates of birth.
+- “Each date’s people born that day” is **not**: one date corresponds to many people.
+
+Two different inputs can give the same output, though: $f(x) = x^2$ sends both $2$ and $-2$ to $4$, and it is still a function.
+
+## Domain and range
+
+The **domain** is the set of inputs you may use. You usually leave out “forbidden” values:
+
+- $f(x) = \dfrac{1}{x - 3}$: you can’t divide by zero, so $x \neq 3$;
+- $f(x) = \sqrt{x}$: (in the real numbers) you need $x \ge 0$.
+
+The **range** is the set of outputs you get. For $f(x) = x^2$ the range is the numbers $\ge 0$.
+
+## The graph
+
+Each (input, output) pair is a point $(x, f(x))$ of the <a href="/en/libro/funzioni-analisi/retta-piano-cartesiano/">coordinate plane</a>. All together they form the **graph**.
+
+- $f(x) = 2x + 1$ has a straight **line** as its graph;
+- $f(x) = x^2$ a **parabola**;
+- $f(x) = \dfrac{1}{x}$ a **hyperbola** (inverse proportion).
+
+**Vertical line test.** If a vertical line meets the drawing at two points, that $x$ has two outputs: it isn’t a function. A circle, for example, is not the graph of a function.
+
+<Esempio titolo="Worked example: the water bill">
+Water costs €1.50 per cubic metre plus €20 fixed. The cost is $f(x) = 1.5x + 20$, with $x$ cubic metres used.
+$f(40) = €80$. The domain is the numbers $\ge 0$ (you can’t use negative cubic metres).
+</Esempio>
+
+<Attenzione distrattore="gnomo">
+The Copycat Gnome suggests: “$f(x + 1)$ equals $f(x) + 1$, copy it and move on!”. Not in general.
+With $f(x) = x^2$: $f(x + 1) = (x + 1)^2 = x^2 + 2x + 1$, while $f(x) + 1 = x^2 + 1$. Substitute the **whole** input for $x$.
+</Attenzione>
+
+<Storia titolo="One word, three centuries">
+According to MacTutor the word “function” in the mathematical sense appears with **Leibniz**, in a manuscript of August 1673.
+But it was **Euler**, in 1748, who put the concept at the centre of analysis with his book *Introductio in analysin infinitorum*.
+Today’s definition, “to every element exactly one element”, came even later, when mathematicians realised a function doesn’t have to be a formula.
+</Storia>
+
+<Applicazioni voci={[
+  { ambito: "informatica", titolo: "Functions in programs", testo: "In programming a function takes some data and returns a result: the same idea as the number machine." },
+  { ambito: "natura", titolo: "Temperature over time", testo: "Each instant has just one temperature: the graph of a thermometer through the day is the graph of a function." },
+  { ambito: "quotidiano", titolo: "Satnav", testo: "Travel time is a function of distance and average speed: change an input and the satnav recalculates the output." }
+]} />
+
+<Sfida domande={[
+  { testo: "If f(x) = 3x − 2, what is f(4)?", risposta: 10, spiegazione: "3 · 4 − 2 = 10." },
+  { testo: "Which value is left out of the domain of f(x) = 1/(x − 5)?", risposta: 5, spiegazione: "For x = 5 the denominator is zero." },
+  { testo: "Is a circle the graph of a function?", opzioni: ["Yes", "No"], risposta: 1, spiegazione: "Many vertical lines meet it at two points." },
+  { testo: "With f(x) = x², how many inputs give the output 9?", risposta: 2, spiegazione: "3 and −3." }
+]} />

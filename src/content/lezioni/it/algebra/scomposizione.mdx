@@ -1,0 +1,111 @@
+---
+titolo: "La scomposizione in fattori: smontare i polinomi"
+descrizione: "Il cammino inverso della moltiplicazione: raccoglimento, prodotti notevoli e trinomi, per semplificare e risolvere equazioni."
+macroargomento: algebra
+sottoargomento: "Calcolo letterale"
+grado: 3
+regione: 3
+stanza: 3
+nomeStanza: "La Forgia dei Fattori"
+scenaStanza:
+  ambiente: fortezza
+  loci:
+    - { oggetto: forziere, concetto: "Raccogliere il fattore comune", ancora: "1. Raccoglimento a fattor comune" }
+    - { oggetto: specchio, concetto: "I prodotti notevoli allo specchio", ancora: "2. Prodotti notevoli al contrario" }
+    - { oggetto: dadi, concetto: "Somma e prodotto: trova i due numeri", ancora: "3. Il trinomio somma-prodotto" }
+    - { oggetto: pergamena, concetto: "Al-jabr: rimettere a posto", ancora: "storia" }
+prerequisiti:
+  - algebra/monomi-polinomi
+  - algebra/prodotti-notevoli
+fonti:
+  - titolo: "Al-Khwarizmi - Biography"
+    url: "https://mathshistory.st-andrews.ac.uk/Biographies/Al-Khwarizmi/"
+    editore: "MacTutor History of Mathematics, University of St Andrews"
+    consultato: "2026-12-06"
+essenziale:
+  idee:
+    - '**Scomporre** significa scrivere un polinomio come **prodotto** di fattori, come $12 = 2^2 \cdot 3$ per i numeri.'
+    - 'Primo tentativo, sempre: il **raccoglimento** a fattor comune, $6x^2 + 9x = 3x(2x + 3)$.'
+    - 'Poi i **prodotti notevoli** al contrario: $a^2 - b^2 = (a - b)(a + b)$.'
+    - 'Il **trinomio** $x^2 + sx + p$ si scompone in $(x + m)(x + n)$ se $m + n = s$ e $m \cdot n = p$.'
+  esempio: '$x^2 + 7x + 12 = (x + 3)(x + 4)$, perché $3 + 4 = 7$ e $3 \cdot 4 = 12$.'
+---
+
+## Smontare invece di montare
+
+Moltiplicare è come montare un mobile: dai pezzi $(x + 3)$ e $(x + 4)$ ottieni $x^2 + 7x + 12$.
+**Scomporre** è il contrario: dal mobile montato risali ai pezzi. Serve per semplificare le frazioni algebriche e, soprattutto, per risolvere equazioni.
+
+È la stessa idea della <a href="/libro/numeri/numeri-primi/">scomposizione in fattori primi</a> dei numeri: $60 = 2^2 \cdot 3 \cdot 5$.
+
+## 1. Raccoglimento a fattor comune
+
+Cerca che cosa hanno in comune **tutti** i termini e mettilo fuori da una parentesi:
+
+$$
+6x^2 + 9x = 3x \cdot 2x + 3x \cdot 3 = 3x(2x + 3)
+$$
+
+Controlla sempre moltiplicando: $3x(2x + 3) = 6x^2 + 9x$. ✔️
+
+**Raccoglimento parziale.** Con quattro termini, raccogli a coppie:
+
+$$
+ax + ay + 2x + 2y = a(x + y) + 2(x + y) = (x + y)(a + 2)
+$$
+
+## 2. Prodotti notevoli al contrario
+
+| riconosci | scomponi |
+|---|---|
+| differenza di quadrati $a^2 - b^2$ | $(a - b)(a + b)$ |
+| quadrato di binomio $a^2 + 2ab + b^2$ | $(a + b)^2$ |
+| quadrato di binomio $a^2 - 2ab + b^2$ | $(a - b)^2$ |
+
+Esempi: $x^2 - 49 = (x - 7)(x + 7)$; $\;9x^2 - 12x + 4 = (3x - 2)^2$.
+
+## 3. Il trinomio somma-prodotto
+
+Per $x^2 + sx + p$ cerca due numeri $m$ e $n$ con **somma** $s$ e **prodotto** $p$:
+
+$$
+x^2 - 5x + 6 = (x - 2)(x - 3) \qquad \text{perché } (-2) + (-3) = -5,\; (-2)(-3) = 6
+$$
+
+## A che cosa serve: le equazioni
+
+Se un prodotto vale zero, almeno uno dei fattori è zero. Quindi:
+
+$$
+x^2 - 5x + 6 = 0 \;\Rightarrow\; (x - 2)(x - 3) = 0 \;\Rightarrow\; x = 2 \text{ oppure } x = 3
+$$
+
+È un modo veloce per risolvere molte <a href="/libro/algebra/equazioni-secondo-grado/">equazioni di secondo grado</a> senza la formula.
+
+<Esempio titolo="Esempio pratico: calcolo a mente">
+Quanto fa $53^2 - 47^2$? Invece di calcolare due quadrati, scomponi: $(53 - 47)(53 + 47) = 6 \cdot 100 = 600$.
+</Esempio>
+
+<Attenzione>
+Errore tipico: fermarsi a metà. $2x^2 - 8 = 2(x^2 - 4)$ è giusto ma non finito: $x^2 - 4$ si scompone ancora, quindi $2x^2 - 8 = 2(x - 2)(x + 2)$.
+E la **somma** di quadrati $x^2 + 4$ non si scompone con numeri reali: non confonderla con la differenza.
+</Attenzione>
+
+<Storia titolo="Al-jabr: rimettere a posto">
+Nel IX secolo, a Baghdad, **al-Khwarizmi** scrisse un trattato il cui titolo contiene la parola *al-jabr*, da cui viene «algebra».
+Secondo MacTutor mostrava come moltiplicare espressioni come $(a + bx)(c + dx)$, ma **tutto a parole**, senza simboli.
+Le scomposizioni che oggi scriviamo in una riga, lui le spiegava con frasi e figure geometriche.
+</Storia>
+
+<Applicazioni voci={[
+  { ambito: "informatica", titolo: "Calcolare meno", testo: "x² − y² costa due moltiplicazioni; (x − y)(x + y) una sola. Nei programmi che ripetono un calcolo milioni di volte, la forma scomposta fa risparmiare tempo." },
+  { ambito: "ingegneria", titolo: "Trovare gli zeri", testo: "Per sapere quando una grandezza si annulla (una forza, una velocità) gli ingegneri scompongono il polinomio che la descrive e leggono gli zeri nei fattori." },
+  { ambito: "quotidiano", titolo: "Moltiplicazioni furbe", testo: "98 · 102 = (100 − 2)(100 + 2) = 10 000 − 4 = 9 996: la differenza di quadrati come trucco di calcolo mentale." }
+]} />
+
+<Sfida domande={[
+  { testo: "Scomponi 5x + 10:", opzioni: ["5(x + 2)", "5(x + 10)", "x(5 + 10)"], risposta: 0, spiegazione: "Raccogli 5: 5 · x + 5 · 2." },
+  { testo: "x² − 16 = ?", opzioni: ["(x − 4)²", "(x − 4)(x + 4)", "(x − 8)(x + 8)"], risposta: 1, spiegazione: "Differenza di quadrati: 16 = 4²." },
+  { testo: "x² + 5x + 6 = (x + 2)(x + ?) — scrivi il numero mancante", risposta: 3, spiegazione: "2 + 3 = 5 e 2 · 3 = 6." },
+  { testo: "Risolvi (x − 1)(x − 7) = 0: la soluzione più grande è…", risposta: 7, spiegazione: "Un prodotto è zero se lo è un fattore: x = 1 o x = 7." }
+]} />

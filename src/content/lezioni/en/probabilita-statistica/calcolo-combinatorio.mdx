@@ -1,0 +1,81 @@
+---
+titolo: "Combinatorics: counting without listing"
+descrizione: "The multiplication principle, permutations, arrangements and combinations: how many passwords, line-ups and card hands there are."
+macroargomento: probabilita-statistica
+sottoargomento: "Probability"
+grado: 4
+prerequisiti:
+  - probabilita-statistica/probabilita-classica
+  - numeri/potenze
+fonti:
+  - titolo: "Blaise Pascal"
+    url: "https://mathshistory.st-andrews.ac.uk/Biographies/Pascal/"
+    editore: "MacTutor History of Mathematics, University of St Andrews"
+    consultato: "2026-12-06"
+essenziale:
+  idee:
+    - '**Multiplication principle**: if one choice can be made in $a$ ways and a second in $b$ ways, together they can be made in $a \cdot b$ ways.'
+    - '**Permutations**: ways to line up $n$ objects, $n! = n \cdot (n-1) \cdots 2 \cdot 1$.'
+    - '**Arrangements** (order matters): $P(n,k) = \dfrac{n!}{(n-k)!}$. **Combinations** (order doesn’t matter): $\dbinom{n}{k} = \dfrac{n!}{k!\,(n-k)!}$.'
+    - 'Key question: **does order matter?** And can the same item be **repeated**?'
+  esempio: 'A podium for 8 runners: $8 \cdot 7 \cdot 6 = 336$ ways. Choosing 3 representatives out of 8 (no order): $336 : 3! = 56$ ways.'
+---
+
+## The multiplication principle
+
+You have 3 T-shirts and 2 pairs of trousers. How many outfits? For each T-shirt you pick one of the 2 trousers: $3 \cdot 2 = 6$.
+
+All of combinatorics rests on this principle: **successive, independent choices multiply**. A padlock with 4 wheels with digits 0 to 9 has $10 \cdot 10 \cdot 10 \cdot 10 = 10^4 = 10\,000$ combinations.
+
+## Permutations: everyone in a row
+
+How many ways can 4 friends line up? The first place can be filled in 4 ways, the second in 3, the third in 2, the last in 1:
+$$4 \cdot 3 \cdot 2 \cdot 1 = 4! = 24$$
+The symbol $n!$ is read “$n$ factorial”. By convention $0! = 1$. Factorials grow very fast: $10! = 3\,628\,800$.
+
+## Arrangements: order matters
+
+Out of 8 runners, how many different podiums (gold, silver, bronze)? You don’t line up everyone, only 3:
+$$P(8,3) = 8 \cdot 7 \cdot 6 = \frac{8!}{5!} = 336$$
+If items can be **repeated** (like the digits of a PIN), every place always has $n$ options: $n^k$.
+
+## Combinations: order doesn’t matter
+
+Now choose 3 representatives out of 8, all with the same role. The trios “Anna, Ben, Clara” and “Clara, Anna, Ben” are **the same choice**. Each trio was counted $3! = 6$ times among the arrangements, so divide:
+$$\binom{8}{3} = \frac{P(8,3)}{3!} = \frac{336}{6} = 56 \qquad \binom{n}{k} = \frac{n!}{k!\,(n-k)!}$$
+
+| | order matters | order doesn’t matter |
+|---|---|---|
+| **no repetition** | arrangements $\frac{n!}{(n-k)!}$ | combinations $\binom{n}{k}$ |
+| **with repetition** | $n^k$ | (more advanced case) |
+
+<Interattivo tipo="combinatoria" titolo="List and count" didascalia="Choose how many objects and how many places; switch order on or off and compare the list with the formula." altezza={460} />
+
+<Esempio titolo="Worked example: handshakes">
+There are 10 people at a party and each shakes hands with all the others. How many handshakes?
+A handshake is a **pair** of people, and “Anna shakes Ben’s hand” is the same as “Ben shakes Anna’s hand”: order doesn’t matter.
+$$\binom{10}{2} = \frac{10 \cdot 9}{2} = 45$$
+</Esempio>
+
+<Attenzione distrattore="gnomo">
+The most common mistake is using the wrong formula because you didn’t ask whether **order matters**. A committee has no order; a ranking does.
+Another mistake: forgetting that $0! = 1$. Without this convention $\binom{n}{n}$ wouldn’t come out as 1.
+</Attenzione>
+
+<Storia titolo="Pascal and the arithmetical triangle">
+Blaise Pascal (1623–1662) wrote the *Treatise on the Arithmetical Triangle*, studying the table of numbers in which each is the sum of the two above it. The numbers in that triangle are exactly the coefficients $\binom{n}{k}$.
+As MacTutor stresses, Pascal was not the first to study the triangle: Chinese, Indian and Persian mathematicians knew it centuries earlier. His merit was a systematic treatment, also used in his correspondence with Fermat on games of chance, from which probability theory was born.
+</Storia>
+
+<Applicazioni voci={[
+  { ambito: "informatica", titolo: "Password strength", testo: "With 26 lowercase letters and 8 characters there are 26⁸ ≈ 2 · 10¹¹ passwords: adding capitals, digits and symbols makes the base grow enormously." },
+  { ambito: "quotidiano", titolo: "Lotteries", testo: "Combinatorics tells you how many possible tickets there are, and so how tiny the chance of winning is." },
+  { ambito: "natura", titolo: "DNA", testo: "With 4 bases, a sequence of 10 bases can take 4¹⁰ = 1,048,576 different forms." }
+]} />
+
+<Sfida domande={[
+  { testo: "What is 5! ?", risposta: 120, spiegazione: "5 · 4 · 3 · 2 · 1 = 120." },
+  { testo: "How many 3-digit PINs (0 to 9, repeats allowed) are there?", risposta: 1000, spiegazione: "10 · 10 · 10 = 1000." },
+  { testo: "In how many ways can you choose 2 ice-cream flavours out of 5 (no order)?", risposta: 10, spiegazione: "C(5,2) = 5 · 4 / 2 = 10." },
+  { testo: "For a top-3 ranking out of 10 you use…", opzioni: ["combinations", "arrangements", "permutations of 10"], risposta: 1, spiegazione: "You pick 3 places out of 10 and order matters." }
+]} />

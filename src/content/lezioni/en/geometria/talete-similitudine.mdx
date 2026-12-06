@@ -1,0 +1,84 @@
+---
+titolo: "Thales and similarity: measuring a pyramid with a stick"
+descrizione: "Shapes with the same form but a different size, the scale factor, and the intercept theorem on parallel lines."
+macroargomento: geometria
+sottoargomento: "Triangles"
+grado: 3
+prerequisiti:
+  - geometria/triangoli-congruenza
+  - numeri/proporzioni
+fonti:
+  - titolo: "Thales of Miletus"
+    url: "https://mathshistory.st-andrews.ac.uk/Biographies/Thales/"
+    editore: "MacTutor History of Mathematics, University of St Andrews"
+    consultato: "2026-12-06"
+essenziale:
+  idee:
+    - 'Two shapes are **similar** if they have the same form: equal angles and **proportional** sides.'
+    - 'The **scale factor** $k$ multiplies lengths; areas get multiplied by $k^2$.'
+    - 'For triangles, **two equal angles** are enough to make them similar.'
+    - '**Intercept theorem** (called Thales’ theorem in Italy): parallel lines cut by two transversals cut off proportional segments.'
+  esempio: 'A 2 m stick casts a 3 m shadow; at the same moment a tree casts a 15 m shadow: the tree is $2 \cdot 15 / 3 = 10$ m tall.'
+---
+
+## Same shape, different size
+
+An enlarged photo, a map, a scale model of a building: all copies with the **same shape** as the original but a different size.
+In geometry they are called **similar** shapes: they have **equal angles** and **proportional sides**.
+
+The number you multiply lengths by is called the **scale factor** $k$. A 1:25,000 map has $k = \frac{1}{25\,000}$.
+
+## Lengths times $k$, areas times $k^2$
+
+If you double the sides of a square ($k = 2$), the perimeter doubles, but the area **quadruples**: $k^2 = 4$.
+This holds for every shape: lengths are multiplied by $k$, areas by $k^2$ (and the volumes of solids by $k^3$).
+
+## When two triangles are similar
+
+You need fewer facts than for congruence:
+
+| criterion | you need |
+|---|---|
+| AA | **two angles** equal (the third follows: they add up to 180°) |
+| SAS | two proportional sides and the included angle equal |
+| SSS | all three sides proportional |
+
+## The intercept theorem
+
+If a set of **parallel lines** is cut by two transversals, the segments cut off on one transversal are **proportional** to the corresponding segments on the other:
+
+$$\frac{AB}{BC} = \frac{A'B'}{B'C'}$$
+
+An important consequence: a line parallel to one side of a triangle cuts off a smaller triangle **similar** to the original one.
+
+<Interattivo tipo="talete" titolo="Thales’ shadows" didascalia="Change the height of the Sun: the shadows change, but the height/shadow ratio stays the same for the stick and for the pyramid." altezza={460} />
+
+<Esempio titolo="Worked example: how tall is the tree">
+At 10 in the morning a 1.5 m stick casts a 2 m shadow. At the same moment a tree’s shadow is 12 m long.
+The Sun’s rays are parallel, so the two triangles (object, shadow, ray) have equal angles: they are similar.
+$$\frac{h}{12} = \frac{1.5}{2} \quad\Rightarrow\quad h = 12 \cdot 0.75 = 9 \text{ m}$$
+</Esempio>
+
+<Attenzione distrattore="barone">
+Common mistake: thinking that doubling the dimensions also doubles the area. A pizza with twice the diameter has **four times** the surface.
+Another mistake: mixing up sides in the proportion. Always compare **corresponding** sides: height with height, shadow with shadow.
+</Attenzione>
+
+<Storia titolo="Thales and the pyramid">
+Thales of Miletus lived from about 624 to 547 BC. According to the MacTutor biography, tradition says he measured the height of a pyramid from its shadow, at the moment when a body’s shadow is as long as the body itself.
+Plutarch gives another version: Thales planted a stick at the end of the pyramid’s shadow and compared the two triangles formed by the Sun’s rays.
+What we know about Thales comes from writers who lived long after him: that’s why historians treat these stories with caution.
+</Storia>
+
+<Applicazioni voci={[
+  { ambito: "quotidiano", titolo: "Maps and floor plans", testo: "Every floor plan or scale map is a shape similar to the real ground: the scale factor gives you the real distances." },
+  { ambito: "ingegneria", titolo: "Wind-tunnel models", testo: "Scale models of cars and planes are tested; but surfaces and volumes don’t scale like lengths." },
+  { ambito: "natura", titolo: "Why ants aren’t giants", testo: "If an animal were 10 times bigger, its weight would grow 1000 times but the cross-section of its legs only 100 times: they couldn’t hold it up." }
+]} />
+
+<Sfida domande={[
+  { testo: "A triangle has sides 3, 4, 5. A similar triangle has its shortest side 6 long. How long is its longest side?", risposta: 10, spiegazione: "k = 6/3 = 2, so 5 · 2 = 10." },
+  { testo: "You double the side of a square. The area becomes…", opzioni: ["twice as big", "three times as big", "four times as big"], risposta: 2, spiegazione: "Areas are multiplied by k² = 4." },
+  { testo: "Two triangles with two equal angles are…", opzioni: ["always congruent", "always similar", "neither"], risposta: 1, spiegazione: "AA criterion: same shape, not necessarily the same size." },
+  { testo: "A 2 m pole casts a 1 m shadow. A bell tower casts a 15 m shadow. How tall is it (in metres)?", risposta: 30, spiegazione: "Height/shadow ratio = 2, so 15 · 2 = 30." }
+]} />

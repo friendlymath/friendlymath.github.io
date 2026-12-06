@@ -27,7 +27,7 @@ export const PROGRAMMA: Anno[] = [
     a('I numeri fino a 100', 'numeri'), a('Unità e decine: il valore posizionale', 'numeri', 'numeri/valore-posizionale'),
     a('Addizioni e sottrazioni con il cambio', 'numeri', 'numeri/guardiano-villaggio'), a('La moltiplicazione come addizione ripetuta', 'numeri', 'numeri/tabelline'),
     a('Prime tabelline', 'numeri', 'numeri/tabelline'), a('Linee aperte, chiuse, rette e curve', 'geometria'), a('La simmetria', 'geometria'),
-    a('Tabelle e grafici semplici', 'probabilita-statistica'), a('Certo, possibile, impossibile', 'probabilita-statistica'),
+    a('Tabelle e grafici semplici', 'probabilita-statistica', 'probabilita-statistica/tabelle-grafici'), a('Certo, possibile, impossibile', 'probabilita-statistica'),
   ] },
   { id: 'primaria-3', ciclo: 'Scuola primaria', classe: '3ª elementare', grado: 1, argomenti: [
     a('Le migliaia', 'numeri', 'numeri/valore-posizionale'), a('Le quattro operazioni in colonna', 'numeri', 'numeri/guardiano-villaggio'),
@@ -50,43 +50,43 @@ export const PROGRAMMA: Anno[] = [
   // ——— Scuola secondaria di primo grado ———
   { id: 'medie-1', ciclo: 'Scuola media', classe: '1ª media', grado: 2, argomenti: [
     a('Insiemi', 'logica-insiemi', 'logica-insiemi/insiemi'), a('Il sistema di numerazione decimale', 'numeri', 'numeri/valore-posizionale'), a('Le quattro operazioni e le espressioni', 'numeri'),
-    a('Le potenze e le loro proprietà', 'numeri', 'numeri/potenze'), a('Criteri di divisibilità', 'numeri', 'numeri/numeri-primi'), a('Numeri primi e scomposizione', 'numeri', 'numeri/numeri-primi'),
+    a('Le potenze e le loro proprietà', 'numeri', 'numeri/potenze'), a('La notazione scientifica', 'numeri', 'numeri/notazione-scientifica'), a('Criteri di divisibilità', 'numeri', 'numeri/numeri-primi'), a('Numeri primi e scomposizione', 'numeri', 'numeri/numeri-primi'),
     a('MCD e mcm', 'numeri', 'numeri/mcd-mcm'), a('Le frazioni e le loro operazioni', 'numeri', 'numeri/frazioni-equivalenti'),
-    a('Punti, rette, piani, segmenti, angoli', 'geometria'), a('Triangoli e quadrilateri', 'geometria'), a('Indagini statistiche', 'probabilita-statistica'),
+    a('Punti, rette, piani, segmenti, angoli', 'geometria'), a('Triangoli e quadrilateri', 'geometria', 'geometria/triangoli-congruenza'), a('Indagini statistiche', 'probabilita-statistica', 'probabilita-statistica/tabelle-grafici'),
   ] },
   { id: 'medie-2', ciclo: 'Scuola media', classe: '2ª media', grado: 2, argomenti: [
     a('Dalle frazioni ai numeri decimali', 'numeri', 'numeri/numeri-decimali'), a('La radice quadrata', 'numeri', 'numeri/radice-quadrata'), a('Rapporti e proporzioni', 'numeri', 'numeri/proporzioni'),
     a('Proporzionalità diretta e inversa', 'funzioni-analisi', 'numeri/proporzioni'), a('Percentuali, sconti e interessi', 'numeri', 'numeri/percentuali'),
     a('Le aree dei poligoni', 'geometria', 'geometria/aree-poligoni'), a('Il teorema di Pitagora', 'geometria', 'geometria/teorema-di-pitagora'),
-    a('Similitudine e teorema di Talete', 'geometria'), a('Le trasformazioni geometriche', 'geometria'),
+    a('Similitudine e teorema di Talete', 'geometria', 'geometria/talete-similitudine'), a('Le trasformazioni geometriche', 'geometria'),
   ] },
   { id: 'medie-3', ciclo: 'Scuola media', classe: '3ª media', grado: 2, argomenti: [
-    a('I numeri relativi', 'numeri', 'numeri/numeri-relativi'), a('Il calcolo letterale: monomi e polinomi', 'algebra'), a('Equazioni di primo grado', 'algebra', 'algebra/equazioni-primo-grado'),
-    a('Funzioni e piano cartesiano: y = ax e y = a/x', 'funzioni-analisi'), a('Circonferenza e cerchio: lunghezza e area', 'geometria', 'geometria/cerchio-e-pi'),
+    a('I numeri relativi', 'numeri', 'numeri/numeri-relativi'), a('Il calcolo letterale: monomi e polinomi', 'algebra', 'algebra/monomi-polinomi'), a('Equazioni di primo grado', 'algebra', 'algebra/equazioni-primo-grado'),
+    a('Funzioni e piano cartesiano: y = ax e y = a/x', 'funzioni-analisi', 'funzioni-analisi/funzioni'), a('Circonferenza e cerchio: lunghezza e area', 'geometria', 'geometria/cerchio-e-pi'),
     a('Solidi: superfici e volumi', 'geometria'), a('Probabilità', 'probabilita-statistica', 'probabilita-statistica/probabilita-classica'),
     a('Media, moda, mediana', 'probabilita-statistica', 'probabilita-statistica/media-moda-mediana'),
   ] },
   // ——— Scuola secondaria di secondo grado (riferimento: liceo scientifico) ———
   { id: 'superiori-1', ciclo: 'Scuola superiore', classe: '1ª superiore', grado: 3, nota: 'Riferimento: liceo scientifico. Altri indirizzi trattano gli stessi temi con meno approfondimento.', argomenti: [
-    a('Insiemi e logica', 'logica-insiemi', 'logica-insiemi/connettivi'), a('Numeri naturali, interi, razionali', 'numeri'), a('Monomi e polinomi', 'algebra'),
-    a('Prodotti notevoli', 'algebra', 'algebra/prodotti-notevoli'), a('Scomposizione in fattori', 'algebra'), a('Frazioni algebriche', 'algebra'),
-    a('Equazioni di primo grado', 'algebra', 'algebra/equazioni-primo-grado'), a('Disequazioni di primo grado', 'algebra'),
-    a('Geometria euclidea: triangoli e congruenza', 'geometria'), a('Rette parallele e perpendicolari', 'geometria'), a('Statistica descrittiva', 'probabilita-statistica'),
+    a('Insiemi e logica', 'logica-insiemi', 'logica-insiemi/connettivi'), a('Prodotto cartesiano e relazioni', 'logica-insiemi', 'logica-insiemi/relazioni'), a('Numeri naturali, interi, razionali', 'numeri'), a('Monomi e polinomi', 'algebra', 'algebra/monomi-polinomi'),
+    a('Prodotti notevoli', 'algebra', 'algebra/prodotti-notevoli'), a('Scomposizione in fattori', 'algebra', 'algebra/scomposizione'), a('Frazioni algebriche', 'algebra'),
+    a('Equazioni di primo grado', 'algebra', 'algebra/equazioni-primo-grado'), a('Disequazioni di primo grado', 'algebra', 'algebra/disequazioni-primo-grado'),
+    a('Geometria euclidea: triangoli e congruenza', 'geometria', 'geometria/triangoli-congruenza'), a('Rette parallele e perpendicolari', 'geometria'), a('Statistica descrittiva', 'probabilita-statistica', 'probabilita-statistica/tabelle-grafici'),
   ] },
   { id: 'superiori-2', ciclo: 'Scuola superiore', classe: '2ª superiore', grado: 3, argomenti: [
     a('Sistemi lineari', 'algebra', 'algebra/sistemi-lineari'), a('La retta nel piano cartesiano', 'funzioni-analisi', 'funzioni-analisi/retta-piano-cartesiano'), a('I radicali', 'numeri'),
     a('Equazioni di secondo grado', 'algebra', 'algebra/equazioni-secondo-grado'), a('Disequazioni di secondo grado', 'algebra'), a('La parabola', 'funzioni-analisi'),
     a('Circonferenza e poligoni inscritti', 'geometria'), a('Equivalenza, teoremi di Pitagora ed Euclide', 'geometria', 'geometria/teorema-di-pitagora'),
-    a('Similitudine e Talete', 'geometria'), a('Probabilità classica', 'probabilita-statistica', 'probabilita-statistica/probabilita-classica'),
+    a('Similitudine e Talete', 'geometria', 'geometria/talete-similitudine'), a('Probabilità classica', 'probabilita-statistica', 'probabilita-statistica/probabilita-classica'),
   ] },
   { id: 'superiori-3', ciclo: 'Scuola superiore', classe: '3ª superiore', grado: 4, argomenti: [
-    a('Equazioni e disequazioni con modulo e irrazionali', 'algebra'), a('Le funzioni e le loro proprietà', 'funzioni-analisi'),
+    a('Equazioni e disequazioni con modulo e irrazionali', 'algebra'), a('Le funzioni e le loro proprietà', 'funzioni-analisi', 'funzioni-analisi/funzioni'),
     a('Geometria analitica: retta e parabola', 'funzioni-analisi'), a('Circonferenza, ellisse, iperbole', 'geometria'),
     a('Successioni e progressioni', 'funzioni-analisi'), a('Statistica: correlazione e regressione', 'probabilita-statistica'),
   ] },
   { id: 'superiori-4', ciclo: 'Scuola superiore', classe: '4ª superiore', grado: 4, argomenti: [
     a('Esponenziali e logaritmi', 'funzioni-analisi'), a('Goniometria', 'geometria'), a('Trigonometria', 'geometria'),
-    a('Numeri complessi', 'strutture-avanzate'), a('Geometria nello spazio', 'geometria'), a('Calcolo combinatorio', 'probabilita-statistica'),
+    a('Numeri complessi', 'strutture-avanzate'), a('Geometria nello spazio', 'geometria'), a('Calcolo combinatorio', 'probabilita-statistica', 'probabilita-statistica/calcolo-combinatorio'),
     a('Probabilità condizionata e formula di Bayes', 'probabilita-statistica'),
   ] },
   { id: 'superiori-5', ciclo: 'Scuola superiore', classe: '5ª superiore', grado: 4, argomenti: [

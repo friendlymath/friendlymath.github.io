@@ -1,0 +1,100 @@
+---
+titolo: "Monomi e polinomi: fare i conti con le lettere"
+descrizione: "Le lettere al posto dei numeri: come si sommano, si moltiplicano e perché 3a + 2b non fa 5ab."
+macroargomento: algebra
+sottoargomento: "Calcolo letterale"
+grado: 3
+regione: 3
+stanza: 1
+nomeStanza: "La Bottega delle Lettere"
+distrattore: mercante
+scenaStanza:
+  ambiente: bottega
+  loci:
+    - { oggetto: pergamena, concetto: "Le lettere al posto dei numeri", ancora: "Perché le lettere" }
+    - { oggetto: bilancia, concetto: "Monomi simili: stessa parte letterale", ancora: "I monomi" }
+    - { oggetto: incudine, concetto: "Moltiplicare: coefficienti per coefficienti, esponenti sommati", ancora: "Operazioni con i monomi" }
+    - { oggetto: cesto, concetto: "Il polinomio: una somma di monomi", ancora: "I polinomi" }
+prerequisiti:
+  - numeri/potenze
+  - numeri/numeri-relativi
+fonti:
+  - titolo: "François Viète - Biography"
+    url: "https://mathshistory.st-andrews.ac.uk/Biographies/Viete/"
+    editore: "MacTutor History of Mathematics, University of St Andrews"
+    consultato: "2026-12-06"
+essenziale:
+  idee:
+    - 'Un **monomio** è un prodotto di numeri e lettere: $5a^2b$ ha **coefficiente** 5 e **parte letterale** $a^2b$.'
+    - 'Si possono **sommare** solo monomi **simili** (stessa parte letterale): $3x + 4x = 7x$.'
+    - 'Nel **prodotto** si moltiplicano i coefficienti e si sommano gli esponenti: $2x^2 \cdot 3x = 6x^3$.'
+    - 'Un **polinomio** è una somma di monomi; per moltiplicare due polinomi, ogni termine moltiplica ogni termine.'
+  esempio: '$(x + 2)(x + 3) = x^2 + 3x + 2x + 6 = x^2 + 5x + 6$.'
+---
+
+## Perché le lettere
+
+Se un biglietto costa 8 € e ne compri $n$, spendi $8n$ euro. La lettera $n$ sta al posto di un numero che ancora non conosci, o che può cambiare.
+Il **calcolo letterale** è l’aritmetica fatta con queste lettere: le regole sono le stesse dei numeri, solo scritte in generale.
+
+## I monomi
+
+Un **monomio** è un prodotto di un numero e di lettere con esponente naturale:
+
+$$
+-4a^2b \qquad \text{coefficiente } -4, \quad \text{parte letterale } a^2b
+$$
+
+Il **grado** del monomio è la somma degli esponenti delle lettere: $-4a^2b$ ha grado $2 + 1 = 3$.
+
+Due monomi sono **simili** se hanno la stessa parte letterale: $3xy^2$ e $-7xy^2$ sono simili; $3xy^2$ e $3x^2y$ no.
+
+## Operazioni con i monomi
+
+| operazione | regola | esempio |
+|---|---|---|
+| somma | solo fra simili: si sommano i coefficienti | $5a + 2a = 7a$ |
+| prodotto | coefficienti per coefficienti, esponenti sommati | $3a^2 \cdot 4a^3 = 12a^5$ |
+| quoziente | coefficienti divisi, esponenti sottratti | $10x^5 : 2x^2 = 5x^3$ |
+| potenza | ogni fattore alla potenza | $(2a^3)^2 = 4a^6$ |
+
+## I polinomi
+
+Un **polinomio** è una somma di monomi non simili, per esempio $x^2 - 3x + 5$. Il suo grado è quello del monomio di grado più alto (qui 2).
+
+Per **moltiplicare** due polinomi si usa la proprietà distributiva: ogni termine del primo moltiplica ogni termine del secondo, poi si sommano i termini simili.
+
+$$
+(2x - 1)(x + 4) = 2x^2 + 8x - x - 4 = 2x^2 + 7x - 4
+$$
+
+Alcuni prodotti tornano così spesso che hanno un nome: sono i <a href="/libro/algebra/prodotti-notevoli/">prodotti notevoli</a>.
+
+<Esempio titolo="Esempio pratico: il perimetro del giardino">
+Un giardino rettangolare è lungo $x + 5$ metri e largo $x$ metri. Il perimetro è $2(x + 5) + 2x = 4x + 10$ metri; l’area è $x(x + 5) = x^2 + 5x$ metri quadrati.
+Se $x = 3$: perimetro 22 m, area 24 m². Con la formula letterale li calcoli per **qualsiasi** larghezza.
+</Esempio>
+
+<Attenzione distrattore="mercante">
+Il Mercante di Scorciatoie propone: «$3a + 2b = 5ab$, così è più corto!». No: $a$ e $b$ non sono simili, come 3 mele e 2 banane non fanno 5 «mele-banane».
+$3a + 2b$ resta così. E attenzione anche a $x^2 + x^3$: non fa $x^5$, perché gli esponenti si sommano solo nel **prodotto**.
+</Attenzione>
+
+<Storia titolo="Chi ha messo le lettere nella matematica">
+Per secoli i problemi di algebra si scrivevano a parole. Il francese **François Viète** (1540–1603) fu tra i primi a usare le lettere in modo sistematico:
+secondo MacTutor usava le **vocali** per le incognite e le **consonanti** per i numeri noti.
+L’abitudine di oggi, le prime lettere ($a, b, c$) per i dati e le ultime ($x, y, z$) per le incognite, arrivò più tardi con **Cartesio**.
+</Storia>
+
+<Applicazioni voci={[
+  { ambito: "informatica", titolo: "Le variabili nei programmi", testo: "In un foglio di calcolo o in un programma scrivi prezzo * quantità: è un monomio con due lettere, che il computer calcola per ogni riga." },
+  { ambito: "ingegneria", titolo: "Formule di progetto", testo: "Il peso di una trave è densità × lunghezza × sezione: una formula letterale che vale per ogni trave, non solo per una." },
+  { ambito: "quotidiano", titolo: "Il conto del ristorante", testo: "Se in 4 prendete una pizza da p euro e una bibita da b euro, il conto è 4p + 4b = 4(p + b): due modi di scrivere la stessa cosa." }
+]} />
+
+<Sfida domande={[
+  { testo: "Quanto fa 5x + 3x?", opzioni: ["8x", "8x²", "15x"], risposta: 0, spiegazione: "Monomi simili: si sommano i coefficienti." },
+  { testo: "2a² · 3a³ = 6a^? (scrivi l’esponente)", risposta: 5, spiegazione: "Nel prodotto gli esponenti si sommano: 2 + 3." },
+  { testo: "Qual è il grado del monomio 7x²y³?", risposta: 5, spiegazione: "2 + 3 = 5." },
+  { testo: "(x + 1)(x + 2) = ?", opzioni: ["x² + 2", "x² + 3x + 2", "x² + 2x + 3"], risposta: 1, spiegazione: "x² + 2x + x + 2." }
+]} />
