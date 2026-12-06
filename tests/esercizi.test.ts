@@ -20,8 +20,10 @@ describe('Eserciziario', () => {
       expect(existsSync(`src/content/lezioni/en/${s}.mdx`)).toBe(true);
       const sc = SCHEDE[s];
       expect(sc).toBeDefined();
-      expect(sc.it.esercizi.length).toBeGreaterThanOrEqual(10);
-      expect(sc.it.problemi.length).toBeGreaterThanOrEqual(2);
+      expect(sc.it.esercizi.length).toBeGreaterThanOrEqual(30);
+      expect(sc.it.problemi.length).toBeGreaterThanOrEqual(3);
+      for (const k of ['formulario', 'casi', 'dimostrazioni'] as const) expect(sc.it[k]?.length ?? 0, k).toBeGreaterThan(0);
+      expect(sc.it.esercizi.every((v) => (v.i ?? '').length > 0), 'suggerimento i').toBe(true);
       expect(sc.en.esercizi.length).toBe(sc.it.esercizi.length);
       expect(sc.en.problemi.length).toBe(sc.it.problemi.length);
       for (const k of ['formulario', 'casi', 'dimostrazioni'] as const) expect(sc.en[k]?.length ?? 0).toBe(sc.it[k]?.length ?? 0);

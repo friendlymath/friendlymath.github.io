@@ -435,8 +435,8 @@ export default bilingue({
     "You buy 3 pens at €1.35 and a notebook at €2.40. You pay €10. Change?"
    ],
    "r": [
-    "$3{,}55 €$",
-    "$3.55 €$"
+    "$3{,}55$ €",
+    "€$3.55$"
    ],
    "s": [
     "$10 - (4{,}05 + 2{,}40)$",
@@ -454,8 +454,8 @@ export default bilingue({
     "Petrol costs €1.859/L. How much for 40 L?"
    ],
    "r": [
-    "$74{,}36 €$",
-    "$74.36 €$"
+    "$74{,}36$ €",
+    "€$74.36$"
    ],
    "i": [
     "Arrotonda solo alla fine, ai centesimi.",
