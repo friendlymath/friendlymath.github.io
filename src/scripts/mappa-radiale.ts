@@ -82,7 +82,8 @@ export function montaMappa(svg: SVGSVGElement, dati: Mappa, opz: { coloreCentro:
     const y = r.y + r.h * 0.78;
     const entrambi = n.figli.length > 0 && !!n.link;
     const g = el('g', { class: `parola liv${Math.min(n.livello, 3)}${nuovo ? ' nuovo' : ''}` });
-    const t = el('text', { x, y, 'text-anchor': anchor, 'font-size': f, fill: n.livello === 1 ? c : 'currentColor' });
+    const t = el('text', { x, y, 'text-anchor': anchor, 'font-size': f, fill: 'currentColor' });
+    if (n.livello === 1) t.style.fill = `color-mix(in srgb, ${c} 65%, var(--testo))`;
     t.textContent = entrambi ? testoVisibile(n).replace(' 🔗', '') : testoVisibile(n);
     const etic = n.testo + (n.figli.length ? (n.aperto ? (opz.lingua === 'en' ? ', open' : ', aperto') : (opz.lingua === 'en' ? ', closed' : ', chiuso')) : '');
     if (n.link && !n.figli.length) {

@@ -8,7 +8,7 @@ const l = linguaDa(Astro.url);
 const t = traduttore(l);
 const P = l === 'en' ? '/en' : '';
 const mappe = elencoMappe(l);
-const W = 900, H = altezzaGrafo();
+const W = 960, H = altezzaGrafo();
 const pos = disponiGrafo(W);
 const per = new Map(GRAFO.nodi.map((n) => [n.id, n]));
 const colore = (id: string) => macroL(per.get(id)!.slug, l).colore;
@@ -24,6 +24,13 @@ const arco = (da: string, a: string) => {
   }
   const y0 = p.y - raggio(da), y1 = q.y + raggio(a) + 6;
   return `M ${p.x} ${y0} C ${p.x} ${(y0 + y1) / 2}, ${q.x} ${(y0 + y1) / 2}, ${q.x} ${y1}`;
+};
+/** Nomi lunghi su due righe, spezzati allo spazio più vicino al centro. */
+const righe = (testo: string) => {
+  if (testo.length <= 16) return [testo];
+  const spazi = [...testo.matchAll(/ /g)].map((m) => m.index!);
+  const k = spazi.reduce((a, b) => (Math.abs(b - testo.length / 2) < Math.abs(a - testo.length / 2) ? b : a), spazi[0]);
+  return [testo.slice(0, k), testo.slice(k + 1)];
 };
 const colori = [...new Set(GRAFO.nodi.map((n) => colore(n.id)))];
 const nome = (id: string) => per.get(id)!.nome[l];
@@ -61,14 +68,16 @@ const dati = JSON.stringify({
             <a href={`${P}/mappe/${n.slug}/`} class:list={['nodo', { ponte: n.ponte }]} data-id={n.id} aria-label={n.nome[l]}>
               <circle cx={pos[n.id].x} cy={pos[n.id].y} r={raggio(n.id)} fill={colore(n.id)} />
               <text x={pos[n.id].x} y={pos[n.id].y + (n.ponte ? 6 : 9)} class="ico" font-size={n.ponte ? 16 : 24}>{icona(n.id)}</text>
-              <text x={pos[n.id].x} y={pos[n.id].y + raggio(n.id) + 16} class="etichetta" font-size={n.ponte ? 13 : 15}>{n.nome[l]}</text>
+              <text x={pos[n.id].x} y={pos[n.id].y + raggio(n.id) + 16} class="etichetta" font-size={n.ponte ? 13 : 15}>
+                {righe(n.nome[l]).map((r, i) => <tspan x={pos[n.id].x} dy={i ? 16 : 0}>{r}</tspan>)}
+              </text>
             </a>
           ))}
         </g>
       </svg>
     </div>
 
-    <div class="pannello scheda" data-pannello hidden aria-live="polite">
+    <div class="pannello scheda" data-pannello-grafo hidden aria-live="polite">
       <h2 data-titolo></h2>
       <div class="colonne">
         <div><h3>⬇️ {t('Gli serve', 'It needs')}</h3><ul data-serve></ul></div>
@@ -101,7 +110,7 @@ const dati = JSON.stringify({
 <script>
   const svg = document.getElementById('grafo')!;
   const d = JSON.parse(svg.dataset.grafo!) as { archi: { da: string; a: string; perche: string }[]; nomi: Record<string, string>; link: Record<string, string> };
-  const pannello = document.querySelector<HTMLElement>('[data-pannello]')!;
+  const pannello = document.querySelector<HTMLElement>('[data-pannello-grafo]')!;
   const chiusura = (id: string, giu: boolean) => {
     const out = new Set<string>(); const coda = [id];
     while (coda.length) { const x = coda.pop()!; for (const a of d.archi) { const [p, q] = giu ? [a.a, a.da] : [a.da, a.a]; if (p === x && !out.has(q)) { out.add(q); coda.push(q); } } }
@@ -150,7 +159,7 @@ const dati = JSON.stringify({
   .fascia rect.pari { fill: color-mix(in srgb, var(--oro) 10%, transparent); }
   .fascia text { fill: var(--testo-tenue); font: 700 13px var(--font); letter-spacing: .04em; }
   .archi path { fill: none; stroke-width: 3; opacity: .8; transition: opacity .2s; }
-  .nodo { cursor: pointer; outline: none; }
+  .nodo { cursor: pointer; outline: none; -webkit-tap-highlight-color: transparent; }
   .nodo circle { stroke: var(--oro); stroke-width: 3; transition: opacity .2s; }
   .nodo.ponte circle { stroke-dasharray: 4 3; stroke-width: 2; }
   .nodo text { text-anchor: middle; font-family: var(--font); font-weight: 700; transition: opacity .2s; }
