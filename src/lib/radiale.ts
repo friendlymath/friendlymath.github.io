@@ -38,48 +38,46 @@ export function riquadro(nodi: NodoPosto[]): Rett {
   return { x: x0, y: y0, w: x1 - x0, h: y1 - y0 };
 }
 
-/** Visibili: la radice e i suoi figli sempre; i figli di un nodo solo se il nodo è aperto. */
-function piazza(radice: NodoMappa, aperti: Set<string>, raggi: number[]): NodoPosto[] {
+/** Visibili: la radice e i suoi figli sempre; i figli di un nodo solo se il nodo è aperto.
+ * Ogni figlio sta oltre l'etichetta del padre: il raggio cresce ramo per ramo, non per livello. */
+function piazza(radice: NodoMappa, aperti: Set<string>, r0: number, passo: number): NodoPosto[] {
   const foglie = (n: NodoMappa, liv: number): number =>
     (liv === 0 || aperti.has(n.id)) && n.children?.length ? n.children.reduce((s, c) => s + foglie(c, liv + 1), 0) : 1;
   const out: NodoPosto[] = [];
-  const visita = (n: NodoMappa, liv: number, a0: number, a1: number, ramo: number, padre?: string) => {
+  const visita = (n: NodoMappa, liv: number, a0: number, a1: number, ramo: number, r: number, padre?: string) => {
     const ang = liv === 0 ? 0 : (a0 + a1) / 2;
-    const r = liv === 0 ? 0 : raggi[liv - 1];
     const aperto = liv === 0 || aperti.has(n.id);
-    out.push({
+    const nodo: NodoPosto = {
       id: n.id, testo: n.topic, icona: n.icona, link: n.link, livello: liv, ramo, padre, aperto,
       x: r * Math.cos((ang * Math.PI) / 180), y: r * Math.sin((ang * Math.PI) / 180), angolo: ang,
       figli: (n.children ?? []).map((c) => c.id),
-    });
+    };
+    out.push(nodo);
     if (!aperto || !n.children?.length) return;
+    const e = etichetta(nodo);
+    const rad = (ang * Math.PI) / 180;
+    const sporge = liv === 0 ? 0 : Math.abs(Math.cos(rad)) * e.w + Math.abs(Math.sin(rad)) * e.h;
+    const rFigli = liv === 0 ? r0 : r + passo + sporge;
     const tot = foglie(n, liv);
     let a = a0;
     n.children.forEach((c, i) => {
       const quota = ((a1 - a0) * foglie(c, liv + 1)) / tot;
-      visita(c, liv + 1, a, a + quota, liv === 0 ? i : ramo, n.id);
+      visita(c, liv + 1, a, a + quota, liv === 0 ? i : ramo, rFigli, n.id);
       a += quota;
     });
   };
-  visita(radice, 0, -60, 300, -1);
+  visita(radice, 0, -60, 300, -1, 0);
   return out;
 }
 
 /** Raggi crescenti finché nessuna etichetta si sovrappone a un'altra. */
 export function disponi(radice: NodoMappa, aperti: Set<string>, opz: { raggio0?: number; passo?: number } = {}): NodoPosto[] {
-  let r0 = opz.raggio0 ?? 150, passo = opz.passo ?? 70;
+  let r0 = opz.raggio0 ?? 130, passo = opz.passo ?? 40;
   let nodi: NodoPosto[] = [];
-  for (let giro = 0; giro < 80; giro++) {
-    const prova = piazza(radice, aperti, [r0]);
-    const prof = Math.max(...prova.map((n) => n.livello));
-    const raggi = [r0];
-    for (let l = 2; l <= prof; l++) {
-      const largo = Math.max(0, ...prova.filter((n) => n.livello === l - 1).map((n) => etichetta(n).w));
-      raggi.push(raggi[l - 2] + passo + largo * 0.6);
-    }
-    nodi = piazza(radice, aperti, raggi);
+  for (let giro = 0; giro < 120; giro++) {
+    nodi = piazza(radice, aperti, r0, passo);
     if (!sovrapposti(nodi)) return nodi;
-    r0 *= 1.12; passo *= 1.12;
+    r0 *= 1.06; passo *= 1.06;
   }
   return nodi;
 }
