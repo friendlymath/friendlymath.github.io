@@ -69,7 +69,7 @@ const dati = JSON.stringify({
               <circle cx={pos[n.id].x} cy={pos[n.id].y} r={raggio(n.id)} fill={colore(n.id)} />
               <text x={pos[n.id].x} y={pos[n.id].y + (n.ponte ? 6 : 9)} class="ico" font-size={n.ponte ? 16 : 24}>{icona(n.id)}</text>
               <text x={pos[n.id].x} y={pos[n.id].y + raggio(n.id) + 16} class="etichetta" font-size={n.ponte ? 13 : 15}>
-                {righe(n.nome[l]).map((r, i) => <tspan x={pos[n.id].x} dy={i ? 16 : 0}>{r}</tspan>)}
+                {righe(n.nome[l]).map((r, i) => <tspan x={pos[n.id].x} dy={i ? '1.1em' : 0}>{r}</tspan>)}
               </text>
             </a>
           ))}
@@ -155,6 +155,8 @@ const dati = JSON.stringify({
 <style>
   .scorri { padding: 0; overflow-x: auto; }
   #grafo { display: block; width: 100%; min-width: 620px; height: auto; color: var(--testo); }
+  /* telefono: il grafo è rimpicciolito (~0,65), quindi i nomi crescono per restare ≥12 px a schermo */
+  @media (max-width: 700px) { #grafo .etichetta { font-size: 19px; } }
   .fascia rect { fill: transparent; }
   .fascia rect.pari { fill: color-mix(in srgb, var(--oro) 10%, transparent); }
   .fascia text { fill: var(--testo-tenue); font: 700 13px var(--font); letter-spacing: .04em; }

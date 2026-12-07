@@ -240,8 +240,8 @@
    "da": "equazioni",
    "a": "algebra-lineare",
    "perche": {
-    "it": "Un sistema lineare è una matrice che agisce su un vettore di incognite.",
-    "en": "A linear system is a matrix acting on a vector of unknowns."
+    "it": "Un sistema lineare si scrive come una matrice che agisce su un vettore di incognite.",
+    "en": "A linear system can be written as a matrix acting on a vector of unknowns."
    }
   },
   {
