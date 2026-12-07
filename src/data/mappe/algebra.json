@@ -1,0 +1,135 @@
+{
+ "meta": {
+  "name": "Algebra",
+  "author": "FriendlyMath",
+  "version": "2"
+ },
+ "format": "node_tree",
+ "data": {
+  "id": "root",
+  "topic": "🧮 Algebra",
+  "children": [
+   {
+    "id": "letterale",
+    "topic": "Calcolo letterale",
+    "icona": "🔤",
+    "expanded": true,
+    "children": [
+     {
+      "id": "monomi",
+      "topic": "Monomi e polinomi",
+      "link": "/libro/algebra/monomi-polinomi/"
+     },
+     {
+      "id": "prodnot",
+      "topic": "Prodotti notevoli",
+      "link": "/libro/algebra/prodotti-notevoli/"
+     },
+     {
+      "id": "scomp",
+      "topic": "Scomposizione",
+      "link": "/libro/algebra/scomposizione/"
+     },
+     {
+      "id": "fraz-alg",
+      "topic": "Frazioni algebriche"
+     }
+    ]
+   },
+   {
+    "id": "equazioni",
+    "topic": "Equazioni",
+    "icona": "⚖️",
+    "expanded": true,
+    "children": [
+     {
+      "id": "eq1",
+      "topic": "Primo grado",
+      "link": "/libro/algebra/equazioni-primo-grado/"
+     },
+     {
+      "id": "eq2",
+      "topic": "Secondo grado",
+      "link": "/libro/algebra/equazioni-secondo-grado/"
+     },
+     {
+      "id": "eq-sup",
+      "topic": "Grado superiore"
+     }
+    ]
+   },
+   {
+    "id": "disequazioni",
+    "topic": "Disequazioni",
+    "icona": "↔️",
+    "children": [
+     {
+      "id": "dis1",
+      "topic": "Primo grado",
+      "link": "/libro/algebra/disequazioni-primo-grado/"
+     },
+     {
+      "id": "dis2",
+      "topic": "Secondo grado"
+     },
+     {
+      "id": "sist-dis",
+      "topic": "Sistemi di disequazioni"
+     }
+    ]
+   },
+   {
+    "id": "sistemi",
+    "topic": "Sistemi",
+    "icona": "🔗",
+    "children": [
+     {
+      "id": "sist-lin",
+      "topic": "Sistemi lineari",
+      "link": "/libro/algebra/sistemi-lineari/"
+     },
+     {
+      "id": "cramer",
+      "topic": "Regola di Cramer",
+      "link": "/libro/algebra-lineare/determinante/"
+     }
+    ]
+   },
+   {
+    "id": "regole",
+    "topic": "Le regole del gioco",
+    "icona": "📜",
+    "children": [
+     {
+      "id": "prop-op",
+      "topic": "Proprietà delle operazioni"
+     },
+     {
+      "id": "principi",
+      "topic": "Principi di equivalenza"
+     },
+     {
+      "id": "identita",
+      "topic": "Identità ed equazioni"
+     }
+    ]
+   },
+   {
+    "id": "storia-alg",
+    "topic": "Da dove viene",
+    "icona": "🏛️",
+    "children": [
+     {
+      "id": "khwarizmi",
+      "topic": "al-Khwarizmi",
+      "link": "/storia/al-khwarizmi/"
+     },
+     {
+      "id": "viete",
+      "topic": "Viète: le lettere al posto dei numeri"
+     }
+    ]
+   }
+  ]
+ }
+}

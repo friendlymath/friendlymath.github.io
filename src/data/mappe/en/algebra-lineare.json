@@ -1,0 +1,122 @@
+{
+ "meta": {
+  "name": "Linear algebra",
+  "author": "FriendlyMath",
+  "version": "2"
+ },
+ "format": "node_tree",
+ "data": {
+  "id": "root",
+  "topic": "🧊 Linear algebra",
+  "children": [
+   {
+    "id": "vettori",
+    "topic": "Vectors",
+    "icona": "➡️",
+    "expanded": true,
+    "children": [
+     {
+      "id": "somma-v",
+      "topic": "Addition and scaling"
+     },
+     {
+      "id": "scalare",
+      "topic": "Dot product"
+     },
+     {
+      "id": "lunghezza",
+      "topic": "Length and angles"
+     }
+    ]
+   },
+   {
+    "id": "matrici",
+    "topic": "Matrices",
+    "icona": "🧊",
+    "expanded": true,
+    "children": [
+     {
+      "id": "trasf",
+      "topic": "Matrices as transformations",
+      "link": "/en/libro/algebra-lineare/matrici-trasformazioni/"
+     },
+     {
+      "id": "prodotto",
+      "topic": "Product = composition"
+     },
+     {
+      "id": "inversa",
+      "topic": "Inverse matrix"
+     }
+    ]
+   },
+   {
+    "id": "determinante",
+    "topic": "Determinant",
+    "icona": "📏",
+    "children": [
+     {
+      "id": "det-l",
+      "topic": "How area scales",
+      "link": "/en/libro/algebra-lineare/determinante/"
+     },
+     {
+      "id": "invertibile",
+      "topic": "Invertibility"
+     }
+    ]
+   },
+   {
+    "id": "autovettori",
+    "topic": "Eigenvectors",
+    "icona": "🎯",
+    "children": [
+     {
+      "id": "auto-l",
+      "topic": "Arrows that stay on their line",
+      "link": "/en/libro/algebra-lineare/autovettori/"
+     },
+     {
+      "id": "diagonale",
+      "topic": "Diagonalisation"
+     }
+    ]
+   },
+   {
+    "id": "sistemi",
+    "topic": "Linear systems",
+    "icona": "🔗",
+    "children": [
+     {
+      "id": "sist-l",
+      "topic": "Solving a system",
+      "link": "/en/libro/algebra/sistemi-lineari/"
+     },
+     {
+      "id": "gauss",
+      "topic": "Gaussian elimination"
+     }
+    ]
+   },
+   {
+    "id": "applicazioni",
+    "topic": "Applications",
+    "icona": "🌍",
+    "children": [
+     {
+      "id": "grafica",
+      "topic": "3D graphics and games"
+     },
+     {
+      "id": "pagerank",
+      "topic": "Search engines (PageRank)"
+     },
+     {
+      "id": "markov",
+      "topic": "Markov chains"
+     }
+    ]
+   }
+  ]
+ }
+}

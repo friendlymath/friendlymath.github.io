@@ -1,0 +1,143 @@
+{
+ "meta": {
+  "name": "Logic and sets",
+  "author": "FriendlyMath",
+  "version": "2"
+ },
+ "format": "node_tree",
+ "data": {
+  "id": "root",
+  "topic": "🧠 Logic and sets",
+  "children": [
+   {
+    "id": "proposizionale",
+    "topic": "Propositional logic",
+    "icona": "💬",
+    "expanded": true,
+    "children": [
+     {
+      "id": "proposizioni",
+      "topic": "Propositions",
+      "link": "/en/libro/logica-insiemi/proposizioni/"
+     },
+     {
+      "id": "connettivi",
+      "topic": "Connectives",
+      "link": "/en/libro/logica-insiemi/connettivi/"
+     },
+     {
+      "id": "tavole",
+      "topic": "Truth tables"
+     }
+    ]
+   },
+   {
+    "id": "boole",
+    "topic": "Boolean algebra",
+    "icona": "💡",
+    "expanded": true,
+    "children": [
+     {
+      "id": "boole-l",
+      "topic": "Boole’s laws",
+      "link": "/en/libro/logica-insiemi/algebra-di-boole/"
+     },
+     {
+      "id": "porte",
+      "topic": "Logic gates and circuits"
+     }
+    ]
+   },
+   {
+    "id": "insiemi",
+    "topic": "Sets",
+    "icona": "📦",
+    "children": [
+     {
+      "id": "insiemi-l",
+      "topic": "Operations and Venn diagrams",
+      "link": "/en/libro/logica-insiemi/insiemi/"
+     },
+     {
+      "id": "parti",
+      "topic": "Power set"
+     }
+    ]
+   },
+   {
+    "id": "relazioni",
+    "topic": "Relations",
+    "icona": "🔗",
+    "children": [
+     {
+      "id": "relazioni-l",
+      "topic": "Equivalence and order",
+      "link": "/en/libro/logica-insiemi/relazioni/"
+     },
+     {
+      "id": "funz",
+      "topic": "Functions are relations",
+      "link": "/en/libro/funzioni-analisi/funzioni/"
+     }
+    ]
+   },
+   {
+    "id": "ragionare",
+    "topic": "Reasoning",
+    "icona": "🏛️",
+    "children": [
+     {
+      "id": "sillogismo",
+      "topic": "Syllogism",
+      "link": "/en/libro/logica-insiemi/sillogismo/"
+     },
+     {
+      "id": "quantificatori",
+      "topic": "Quantifiers: for all, there exists"
+     }
+    ]
+   },
+   {
+    "id": "dimostrare",
+    "topic": "Proving",
+    "icona": "✍️",
+    "children": [
+     {
+      "id": "come",
+      "topic": "How to prove",
+      "link": "/en/libro/logica-insiemi/come-si-dimostra/"
+     },
+     {
+      "id": "assurdo",
+      "topic": "By contradiction",
+      "link": "/en/libro/logica-insiemi/dimostrazione-per-assurdo/"
+     },
+     {
+      "id": "induzione",
+      "topic": "By induction"
+     }
+    ]
+   },
+   {
+    "id": "infinito",
+    "topic": "Infinity and paradoxes",
+    "icona": "♾️",
+    "children": [
+     {
+      "id": "zenone",
+      "topic": "Zeno",
+      "link": "/en/libro/logica-insiemi/paradossi-di-zenone/"
+     },
+     {
+      "id": "russell",
+      "topic": "Russell’s paradox"
+     },
+     {
+      "id": "cantor",
+      "topic": "Cantor: different infinities"
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,146 @@
+{
+ "meta": {
+  "name": "Probabilità e statistica",
+  "author": "FriendlyMath",
+  "version": "2"
+ },
+ "format": "node_tree",
+ "data": {
+  "id": "root",
+  "topic": "🎲 Probabilità e statistica",
+  "children": [
+   {
+    "id": "descrittiva",
+    "topic": "Statistica descrittiva",
+    "icona": "📊",
+    "expanded": true,
+    "children": [
+     {
+      "id": "tabelle",
+      "topic": "Tabelle e grafici",
+      "link": "/libro/probabilita-statistica/tabelle-grafici/"
+     },
+     {
+      "id": "medie",
+      "topic": "Media, moda, mediana",
+      "link": "/libro/probabilita-statistica/media-moda-mediana/"
+     },
+     {
+      "id": "variabilita",
+      "topic": "Variabilità",
+      "children": [
+       {
+        "id": "campo",
+        "topic": "Campo di variazione"
+       },
+       {
+        "id": "dev-std",
+        "topic": "Deviazione standard"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "probabilita",
+    "topic": "Probabilità",
+    "icona": "🎲",
+    "expanded": true,
+    "children": [
+     {
+      "id": "classica",
+      "topic": "Probabilità classica",
+      "link": "/libro/probabilita-statistica/probabilita-classica/"
+     },
+     {
+      "id": "frequentista",
+      "topic": "Frequentista"
+     },
+     {
+      "id": "eventi",
+      "topic": "Eventi",
+      "children": [
+       {
+        "id": "unione",
+        "topic": "Unione e intersezione"
+       },
+       {
+        "id": "indip",
+        "topic": "Indipendenza"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "combinatoria",
+    "topic": "Calcolo combinatorio",
+    "icona": "🔢",
+    "children": [
+     {
+      "id": "comb-l",
+      "topic": "Contare senza elencare",
+      "link": "/libro/probabilita-statistica/calcolo-combinatorio/"
+     },
+     {
+      "id": "perm",
+      "topic": "Permutazioni"
+     },
+     {
+      "id": "combinazioni",
+      "topic": "Combinazioni"
+     }
+    ]
+   },
+   {
+    "id": "distribuzioni",
+    "topic": "Distribuzioni",
+    "icona": "🔔",
+    "children": [
+     {
+      "id": "binomiale",
+      "topic": "Binomiale"
+     },
+     {
+      "id": "normale",
+      "topic": "Normale (gaussiana)"
+     }
+    ]
+   },
+   {
+    "id": "inferenza",
+    "topic": "Dai dati alle conclusioni",
+    "icona": "🔍",
+    "children": [
+     {
+      "id": "campioni",
+      "topic": "Campioni"
+     },
+     {
+      "id": "regressione",
+      "topic": "Correlazione e regressione"
+     }
+    ]
+   },
+   {
+    "id": "tranelli",
+    "topic": "Tranelli",
+    "icona": "⚠️",
+    "children": [
+     {
+      "id": "compleanno",
+      "topic": "Paradosso del compleanno"
+     },
+     {
+      "id": "giocatore",
+      "topic": "Fallacia del giocatore"
+     },
+     {
+      "id": "causa",
+      "topic": "Correlazione non è causa"
+     }
+    ]
+   }
+  ]
+ }
+}

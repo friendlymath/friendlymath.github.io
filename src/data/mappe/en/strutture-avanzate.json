@@ -1,0 +1,116 @@
+{
+ "meta": {
+  "name": "Advanced structures",
+  "author": "FriendlyMath",
+  "version": "2"
+ },
+ "format": "node_tree",
+ "data": {
+  "id": "root",
+  "topic": "🌌 Advanced structures",
+  "children": [
+   {
+    "id": "complessi",
+    "topic": "Complex numbers",
+    "icona": "🌀",
+    "expanded": true,
+    "children": [
+     {
+      "id": "i",
+      "topic": "The imaginary unit i"
+     },
+     {
+      "id": "gauss-piano",
+      "topic": "The complex plane"
+     },
+     {
+      "id": "eulero",
+      "topic": "Euler’s formula"
+     }
+    ]
+   },
+   {
+    "id": "quaternioni",
+    "topic": "Quaternions",
+    "icona": "🧭",
+    "expanded": true,
+    "children": [
+     {
+      "id": "hamilton",
+      "topic": "Hamilton and the Dublin bridge",
+      "link": "/en/storia/hamilton-quaternioni/"
+     },
+     {
+      "id": "rot3d",
+      "topic": "3D rotations"
+     }
+    ]
+   },
+   {
+    "id": "gruppi",
+    "topic": "Groups",
+    "icona": "🔄",
+    "children": [
+     {
+      "id": "simmetrie",
+      "topic": "Symmetries"
+     },
+     {
+      "id": "ciclici",
+      "topic": "Cyclic groups"
+     }
+    ]
+   },
+   {
+    "id": "anelli",
+    "topic": "Rings and fields",
+    "icona": "💍",
+    "children": [
+     {
+      "id": "modulo",
+      "topic": "Integers mod n",
+      "link": "/en/libro/logica-insiemi/relazioni/"
+     },
+     {
+      "id": "finiti",
+      "topic": "Finite fields"
+     }
+    ]
+   },
+   {
+    "id": "topologia",
+    "topic": "Topology",
+    "icona": "🍩",
+    "children": [
+     {
+      "id": "tazza",
+      "topic": "Mug = doughnut"
+     },
+     {
+      "id": "mobius",
+      "topic": "Möbius strip"
+     },
+     {
+      "id": "eulero-poliedri",
+      "topic": "V − E + F = 2"
+     }
+    ]
+   },
+   {
+    "id": "infiniti",
+    "topic": "Infinities",
+    "icona": "♾️",
+    "children": [
+     {
+      "id": "cardinalita",
+      "topic": "Cardinality"
+     },
+     {
+      "id": "cantor",
+      "topic": "Cantor’s diagonal"
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,135 @@
+{
+ "meta": {
+  "name": "Algebra",
+  "author": "FriendlyMath",
+  "version": "2"
+ },
+ "format": "node_tree",
+ "data": {
+  "id": "root",
+  "topic": "🧮 Algebra",
+  "children": [
+   {
+    "id": "letterale",
+    "topic": "Algebraic expressions",
+    "icona": "🔤",
+    "expanded": true,
+    "children": [
+     {
+      "id": "monomi",
+      "topic": "Monomials and polynomials",
+      "link": "/en/libro/algebra/monomi-polinomi/"
+     },
+     {
+      "id": "prodnot",
+      "topic": "Special products",
+      "link": "/en/libro/algebra/prodotti-notevoli/"
+     },
+     {
+      "id": "scomp",
+      "topic": "Factorisation",
+      "link": "/en/libro/algebra/scomposizione/"
+     },
+     {
+      "id": "fraz-alg",
+      "topic": "Algebraic fractions"
+     }
+    ]
+   },
+   {
+    "id": "equazioni",
+    "topic": "Equations",
+    "icona": "⚖️",
+    "expanded": true,
+    "children": [
+     {
+      "id": "eq1",
+      "topic": "Linear",
+      "link": "/en/libro/algebra/equazioni-primo-grado/"
+     },
+     {
+      "id": "eq2",
+      "topic": "Quadratic",
+      "link": "/en/libro/algebra/equazioni-secondo-grado/"
+     },
+     {
+      "id": "eq-sup",
+      "topic": "Higher degree"
+     }
+    ]
+   },
+   {
+    "id": "disequazioni",
+    "topic": "Inequalities",
+    "icona": "↔️",
+    "children": [
+     {
+      "id": "dis1",
+      "topic": "Linear",
+      "link": "/en/libro/algebra/disequazioni-primo-grado/"
+     },
+     {
+      "id": "dis2",
+      "topic": "Quadratic"
+     },
+     {
+      "id": "sist-dis",
+      "topic": "Systems of inequalities"
+     }
+    ]
+   },
+   {
+    "id": "sistemi",
+    "topic": "Systems",
+    "icona": "🔗",
+    "children": [
+     {
+      "id": "sist-lin",
+      "topic": "Linear systems",
+      "link": "/en/libro/algebra/sistemi-lineari/"
+     },
+     {
+      "id": "cramer",
+      "topic": "Cramer’s rule",
+      "link": "/en/libro/algebra-lineare/determinante/"
+     }
+    ]
+   },
+   {
+    "id": "regole",
+    "topic": "The rules of the game",
+    "icona": "📜",
+    "children": [
+     {
+      "id": "prop-op",
+      "topic": "Properties of operations"
+     },
+     {
+      "id": "principi",
+      "topic": "Equivalence principles"
+     },
+     {
+      "id": "identita",
+      "topic": "Identities and equations"
+     }
+    ]
+   },
+   {
+    "id": "storia-alg",
+    "topic": "Where it comes from",
+    "icona": "🏛️",
+    "children": [
+     {
+      "id": "khwarizmi",
+      "topic": "al-Khwarizmi",
+      "link": "/en/storia/al-khwarizmi/"
+     },
+     {
+      "id": "viete",
+      "topic": "Viète: letters for numbers"
+     }
+    ]
+   }
+  ]
+ }
+}

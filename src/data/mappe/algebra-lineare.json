@@ -1,0 +1,122 @@
+{
+ "meta": {
+  "name": "Algebra lineare",
+  "author": "FriendlyMath",
+  "version": "2"
+ },
+ "format": "node_tree",
+ "data": {
+  "id": "root",
+  "topic": "🧊 Algebra lineare",
+  "children": [
+   {
+    "id": "vettori",
+    "topic": "Vettori",
+    "icona": "➡️",
+    "expanded": true,
+    "children": [
+     {
+      "id": "somma-v",
+      "topic": "Somma e prodotto per un numero"
+     },
+     {
+      "id": "scalare",
+      "topic": "Prodotto scalare"
+     },
+     {
+      "id": "lunghezza",
+      "topic": "Lunghezza e angoli"
+     }
+    ]
+   },
+   {
+    "id": "matrici",
+    "topic": "Matrici",
+    "icona": "🧊",
+    "expanded": true,
+    "children": [
+     {
+      "id": "trasf",
+      "topic": "Matrici come trasformazioni",
+      "link": "/libro/algebra-lineare/matrici-trasformazioni/"
+     },
+     {
+      "id": "prodotto",
+      "topic": "Prodotto = composizione"
+     },
+     {
+      "id": "inversa",
+      "topic": "Matrice inversa"
+     }
+    ]
+   },
+   {
+    "id": "determinante",
+    "topic": "Determinante",
+    "icona": "📏",
+    "children": [
+     {
+      "id": "det-l",
+      "topic": "Area che si dilata",
+      "link": "/libro/algebra-lineare/determinante/"
+     },
+     {
+      "id": "invertibile",
+      "topic": "Invertibilità"
+     }
+    ]
+   },
+   {
+    "id": "autovettori",
+    "topic": "Autovettori",
+    "icona": "🎯",
+    "children": [
+     {
+      "id": "auto-l",
+      "topic": "Frecce che restano sulla loro retta",
+      "link": "/libro/algebra-lineare/autovettori/"
+     },
+     {
+      "id": "diagonale",
+      "topic": "Diagonalizzazione"
+     }
+    ]
+   },
+   {
+    "id": "sistemi",
+    "topic": "Sistemi lineari",
+    "icona": "🔗",
+    "children": [
+     {
+      "id": "sist-l",
+      "topic": "Risolvere un sistema",
+      "link": "/libro/algebra/sistemi-lineari/"
+     },
+     {
+      "id": "gauss",
+      "topic": "Metodo di Gauss"
+     }
+    ]
+   },
+   {
+    "id": "applicazioni",
+    "topic": "Applicazioni",
+    "icona": "🌍",
+    "children": [
+     {
+      "id": "grafica",
+      "topic": "Grafica 3D e videogiochi"
+     },
+     {
+      "id": "pagerank",
+      "topic": "Motori di ricerca (PageRank)"
+     },
+     {
+      "id": "markov",
+      "topic": "Catene di Markov"
+     }
+    ]
+   }
+  ]
+ }
+}

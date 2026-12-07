@@ -1,25 +1,157 @@
 {
-  "meta": { "name": "Geometria", "author": "FriendlyMath", "version": "1" },
-  "format": "node_tree",
-  "data": {
-    "id": "root", "topic": "📐 Geometria",
+ "meta": {
+  "name": "Geometria",
+  "author": "FriendlyMath",
+  "version": "2"
+ },
+ "format": "node_tree",
+ "data": {
+  "id": "root",
+  "topic": "📐 Geometria",
+  "children": [
+   {
+    "id": "enti",
+    "topic": "Enti fondamentali",
+    "icona": "📍",
+    "expanded": true,
     "children": [
-      { "id": "enti", "topic": "Enti fondamentali", "direction": "right", "expanded": true, "children": [
-        { "id": "punto", "topic": "Punto, retta, piano" }, { "id": "angoli", "topic": "Angoli" }, { "id": "segmenti", "topic": "Segmenti e misure" } ] },
-      { "id": "piana", "topic": "Figure piane", "direction": "right", "expanded": true, "children": [
-        { "id": "triangoli", "topic": "Triangoli", "children": [
-          { "id": "pitagora", "topic": "Teorema di Pitagora", "link": "/libro/geometria/teorema-di-pitagora/" },
-          { "id": "simili", "topic": "Triangoli simili" } ] },
-        { "id": "quadrilateri", "topic": "Quadrilateri" },
-        { "id": "cerchio", "topic": "Cerchio e π" },
-        { "id": "aree", "topic": "Perimetri e aree" } ] },
-      { "id": "solida", "topic": "Geometria solida", "direction": "left", "expanded": false, "children": [
-        { "id": "poliedri", "topic": "Poliedri" }, { "id": "rotondi", "topic": "Solidi di rotazione" }, { "id": "volumi", "topic": "Volumi" } ] },
-      { "id": "analitica", "topic": "Geometria analitica", "direction": "left", "expanded": false, "children": [
-        { "id": "piano-cart", "topic": "Piano cartesiano" }, { "id": "retta", "topic": "La retta y = mx + q" }, { "id": "coniche", "topic": "Coniche" } ] },
-      { "id": "trasf", "topic": "Trasformazioni", "direction": "left", "expanded": false, "children": [
-        { "id": "isometrie", "topic": "Isometrie" }, { "id": "omotetie", "topic": "Omotetie" },
-        { "id": "rotazioni3d", "topic": "Rotazioni nello spazio (quaternioni!)", "link": "/storia/hamilton-quaternioni/" } ] }
+     {
+      "id": "punto",
+      "topic": "Punto, retta, piano"
+     },
+     {
+      "id": "angoli",
+      "topic": "Angoli"
+     },
+     {
+      "id": "segmenti",
+      "topic": "Segmenti e misure"
+     }
     ]
-  }
+   },
+   {
+    "id": "triangoli",
+    "topic": "Triangoli",
+    "icona": "🔺",
+    "expanded": true,
+    "children": [
+     {
+      "id": "congruenza",
+      "topic": "Criteri di congruenza",
+      "link": "/libro/geometria/triangoli-congruenza/"
+     },
+     {
+      "id": "pitagora",
+      "topic": "Teorema di Pitagora",
+      "link": "/libro/geometria/teorema-di-pitagora/"
+     },
+     {
+      "id": "talete",
+      "topic": "Talete e similitudine",
+      "link": "/libro/geometria/talete-similitudine/"
+     },
+     {
+      "id": "notevoli",
+      "topic": "Punti notevoli"
+     }
+    ]
+   },
+   {
+    "id": "poligoni",
+    "topic": "Poligoni e aree",
+    "icona": "⬛",
+    "children": [
+     {
+      "id": "aree",
+      "topic": "Aree dei poligoni",
+      "link": "/libro/geometria/aree-poligoni/"
+     },
+     {
+      "id": "quadrilateri",
+      "topic": "Quadrilateri"
+     },
+     {
+      "id": "perimetri",
+      "topic": "Perimetri"
+     }
+    ]
+   },
+   {
+    "id": "cerchio",
+    "topic": "Cerchio",
+    "icona": "⭕",
+    "children": [
+     {
+      "id": "pi",
+      "topic": "Cerchio e π",
+      "link": "/libro/geometria/cerchio-e-pi/"
+     },
+     {
+      "id": "angoli-circ",
+      "topic": "Angoli al centro e alla circonferenza"
+     }
+    ]
+   },
+   {
+    "id": "solidi",
+    "topic": "Solidi",
+    "icona": "🧊",
+    "children": [
+     {
+      "id": "poliedri",
+      "topic": "Poliedri"
+     },
+     {
+      "id": "rotondi",
+      "topic": "Solidi di rotazione"
+     },
+     {
+      "id": "volumi",
+      "topic": "Volumi"
+     }
+    ]
+   },
+   {
+    "id": "analitica",
+    "topic": "Geometria analitica",
+    "icona": "📈",
+    "children": [
+     {
+      "id": "piano-cart",
+      "topic": "Piano cartesiano e retta",
+      "link": "/libro/funzioni-analisi/retta-piano-cartesiano/"
+     },
+     {
+      "id": "coniche",
+      "topic": "Coniche"
+     }
+    ]
+   },
+   {
+    "id": "trasf",
+    "topic": "Trasformazioni",
+    "icona": "🔄",
+    "children": [
+     {
+      "id": "isometrie",
+      "topic": "Isometrie"
+     },
+     {
+      "id": "omotetie",
+      "topic": "Omotetie"
+     },
+     {
+      "id": "matrici",
+      "topic": "Trasformazioni come matrici",
+      "link": "/libro/algebra-lineare/matrici-trasformazioni/"
+     },
+     {
+      "id": "rotazioni3d",
+      "topic": "Rotazioni nello spazio (quaternioni)",
+      "link": "/storia/hamilton-quaternioni/"
+     }
+    ]
+   }
+  ]
+ }
 }

@@ -1,0 +1,146 @@
+{
+ "meta": {
+  "name": "Probability and statistics",
+  "author": "FriendlyMath",
+  "version": "2"
+ },
+ "format": "node_tree",
+ "data": {
+  "id": "root",
+  "topic": "🎲 Probability and statistics",
+  "children": [
+   {
+    "id": "descrittiva",
+    "topic": "Descriptive statistics",
+    "icona": "📊",
+    "expanded": true,
+    "children": [
+     {
+      "id": "tabelle",
+      "topic": "Tables and charts",
+      "link": "/en/libro/probabilita-statistica/tabelle-grafici/"
+     },
+     {
+      "id": "medie",
+      "topic": "Mean, mode, median",
+      "link": "/en/libro/probabilita-statistica/media-moda-mediana/"
+     },
+     {
+      "id": "variabilita",
+      "topic": "Spread",
+      "children": [
+       {
+        "id": "campo",
+        "topic": "Range"
+       },
+       {
+        "id": "dev-std",
+        "topic": "Standard deviation"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "probabilita",
+    "topic": "Probability",
+    "icona": "🎲",
+    "expanded": true,
+    "children": [
+     {
+      "id": "classica",
+      "topic": "Classical probability",
+      "link": "/en/libro/probabilita-statistica/probabilita-classica/"
+     },
+     {
+      "id": "frequentista",
+      "topic": "Frequentist"
+     },
+     {
+      "id": "eventi",
+      "topic": "Events",
+      "children": [
+       {
+        "id": "unione",
+        "topic": "Union and intersection"
+       },
+       {
+        "id": "indip",
+        "topic": "Independence"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "combinatoria",
+    "topic": "Combinatorics",
+    "icona": "🔢",
+    "children": [
+     {
+      "id": "comb-l",
+      "topic": "Counting without listing",
+      "link": "/en/libro/probabilita-statistica/calcolo-combinatorio/"
+     },
+     {
+      "id": "perm",
+      "topic": "Permutations"
+     },
+     {
+      "id": "combinazioni",
+      "topic": "Combinations"
+     }
+    ]
+   },
+   {
+    "id": "distribuzioni",
+    "topic": "Distributions",
+    "icona": "🔔",
+    "children": [
+     {
+      "id": "binomiale",
+      "topic": "Binomial"
+     },
+     {
+      "id": "normale",
+      "topic": "Normal (Gaussian)"
+     }
+    ]
+   },
+   {
+    "id": "inferenza",
+    "topic": "From data to conclusions",
+    "icona": "🔍",
+    "children": [
+     {
+      "id": "campioni",
+      "topic": "Samples"
+     },
+     {
+      "id": "regressione",
+      "topic": "Correlation and regression"
+     }
+    ]
+   },
+   {
+    "id": "tranelli",
+    "topic": "Traps",
+    "icona": "⚠️",
+    "children": [
+     {
+      "id": "compleanno",
+      "topic": "Birthday paradox"
+     },
+     {
+      "id": "giocatore",
+      "topic": "Gambler’s fallacy"
+     },
+     {
+      "id": "causa",
+      "topic": "Correlation is not causation"
+     }
+    ]
+   }
+  ]
+ }
+}

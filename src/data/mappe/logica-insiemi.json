@@ -1,0 +1,143 @@
+{
+ "meta": {
+  "name": "Logica e insiemi",
+  "author": "FriendlyMath",
+  "version": "2"
+ },
+ "format": "node_tree",
+ "data": {
+  "id": "root",
+  "topic": "🧠 Logica e insiemi",
+  "children": [
+   {
+    "id": "proposizionale",
+    "topic": "Logica delle proposizioni",
+    "icona": "💬",
+    "expanded": true,
+    "children": [
+     {
+      "id": "proposizioni",
+      "topic": "Proposizioni",
+      "link": "/libro/logica-insiemi/proposizioni/"
+     },
+     {
+      "id": "connettivi",
+      "topic": "Connettivi",
+      "link": "/libro/logica-insiemi/connettivi/"
+     },
+     {
+      "id": "tavole",
+      "topic": "Tavole di verità"
+     }
+    ]
+   },
+   {
+    "id": "boole",
+    "topic": "Algebra di Boole",
+    "icona": "💡",
+    "expanded": true,
+    "children": [
+     {
+      "id": "boole-l",
+      "topic": "Le leggi di Boole",
+      "link": "/libro/logica-insiemi/algebra-di-boole/"
+     },
+     {
+      "id": "porte",
+      "topic": "Porte logiche e circuiti"
+     }
+    ]
+   },
+   {
+    "id": "insiemi",
+    "topic": "Insiemi",
+    "icona": "📦",
+    "children": [
+     {
+      "id": "insiemi-l",
+      "topic": "Operazioni e diagrammi di Venn",
+      "link": "/libro/logica-insiemi/insiemi/"
+     },
+     {
+      "id": "parti",
+      "topic": "Insieme delle parti"
+     }
+    ]
+   },
+   {
+    "id": "relazioni",
+    "topic": "Relazioni",
+    "icona": "🔗",
+    "children": [
+     {
+      "id": "relazioni-l",
+      "topic": "Equivalenza e ordine",
+      "link": "/libro/logica-insiemi/relazioni/"
+     },
+     {
+      "id": "funz",
+      "topic": "Le funzioni sono relazioni",
+      "link": "/libro/funzioni-analisi/funzioni/"
+     }
+    ]
+   },
+   {
+    "id": "ragionare",
+    "topic": "Ragionare",
+    "icona": "🏛️",
+    "children": [
+     {
+      "id": "sillogismo",
+      "topic": "Sillogismo",
+      "link": "/libro/logica-insiemi/sillogismo/"
+     },
+     {
+      "id": "quantificatori",
+      "topic": "Quantificatori: per ogni, esiste"
+     }
+    ]
+   },
+   {
+    "id": "dimostrare",
+    "topic": "Dimostrare",
+    "icona": "✍️",
+    "children": [
+     {
+      "id": "come",
+      "topic": "Come si dimostra",
+      "link": "/libro/logica-insiemi/come-si-dimostra/"
+     },
+     {
+      "id": "assurdo",
+      "topic": "Per assurdo",
+      "link": "/libro/logica-insiemi/dimostrazione-per-assurdo/"
+     },
+     {
+      "id": "induzione",
+      "topic": "Per induzione"
+     }
+    ]
+   },
+   {
+    "id": "infinito",
+    "topic": "Infinito e paradossi",
+    "icona": "♾️",
+    "children": [
+     {
+      "id": "zenone",
+      "topic": "Zenone",
+      "link": "/libro/logica-insiemi/paradossi-di-zenone/"
+     },
+     {
+      "id": "russell",
+      "topic": "Paradosso di Russell"
+     },
+     {
+      "id": "cantor",
+      "topic": "Cantor: infiniti diversi"
+     }
+    ]
+   }
+  ]
+ }
+}

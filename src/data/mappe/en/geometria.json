@@ -1,25 +1,157 @@
 {
-  "meta": { "name": "Geometry", "author": "FriendlyMath", "version": "1" },
-  "format": "node_tree",
-  "data": {
-    "id": "root", "topic": "📐 Geometry",
+ "meta": {
+  "name": "Geometry",
+  "author": "FriendlyMath",
+  "version": "2"
+ },
+ "format": "node_tree",
+ "data": {
+  "id": "root",
+  "topic": "📐 Geometry",
+  "children": [
+   {
+    "id": "enti",
+    "topic": "Basic objects",
+    "icona": "📍",
+    "expanded": true,
     "children": [
-      { "id": "enti", "topic": "Basic elements", "direction": "right", "expanded": true, "children": [
-        { "id": "punto", "topic": "Point, line, plane" }, { "id": "angoli", "topic": "Angles" }, { "id": "segmenti", "topic": "Segments and measures" } ] },
-      { "id": "piana", "topic": "Plane shapes", "direction": "right", "expanded": true, "children": [
-        { "id": "triangoli", "topic": "Triangles", "children": [
-          { "id": "pitagora", "topic": "Pythagoras’ theorem", "link": "/en/libro/geometria/teorema-di-pitagora/" },
-          { "id": "simili", "topic": "Similar triangles" } ] },
-        { "id": "quadrilateri", "topic": "Quadrilaterals" },
-        { "id": "cerchio", "topic": "Circle and π" },
-        { "id": "aree", "topic": "Perimeters and areas" } ] },
-      { "id": "solida", "topic": "Solid geometry", "direction": "left", "expanded": false, "children": [
-        { "id": "poliedri", "topic": "Polyhedra" }, { "id": "rotondi", "topic": "Solids of revolution" }, { "id": "volumi", "topic": "Volumes" } ] },
-      { "id": "analitica", "topic": "Coordinate geometry", "direction": "left", "expanded": false, "children": [
-        { "id": "piano-cart", "topic": "Cartesian plane" }, { "id": "retta", "topic": "The line y = mx + c" }, { "id": "coniche", "topic": "Conic sections" } ] },
-      { "id": "trasf", "topic": "Transformations", "direction": "left", "expanded": false, "children": [
-        { "id": "isometrie", "topic": "Isometries" }, { "id": "omotetie", "topic": "Dilations" },
-        { "id": "rotazioni3d", "topic": "Rotations in space (quaternions!)", "link": "/en/storia/hamilton-quaternioni/" } ] }
+     {
+      "id": "punto",
+      "topic": "Point, line, plane"
+     },
+     {
+      "id": "angoli",
+      "topic": "Angles"
+     },
+     {
+      "id": "segmenti",
+      "topic": "Segments and measures"
+     }
     ]
-  }
+   },
+   {
+    "id": "triangoli",
+    "topic": "Triangles",
+    "icona": "🔺",
+    "expanded": true,
+    "children": [
+     {
+      "id": "congruenza",
+      "topic": "Congruence criteria",
+      "link": "/en/libro/geometria/triangoli-congruenza/"
+     },
+     {
+      "id": "pitagora",
+      "topic": "Pythagorean theorem",
+      "link": "/en/libro/geometria/teorema-di-pitagora/"
+     },
+     {
+      "id": "talete",
+      "topic": "Thales and similarity",
+      "link": "/en/libro/geometria/talete-similitudine/"
+     },
+     {
+      "id": "notevoli",
+      "topic": "Triangle centres"
+     }
+    ]
+   },
+   {
+    "id": "poligoni",
+    "topic": "Polygons and areas",
+    "icona": "⬛",
+    "children": [
+     {
+      "id": "aree",
+      "topic": "Areas of polygons",
+      "link": "/en/libro/geometria/aree-poligoni/"
+     },
+     {
+      "id": "quadrilateri",
+      "topic": "Quadrilaterals"
+     },
+     {
+      "id": "perimetri",
+      "topic": "Perimeters"
+     }
+    ]
+   },
+   {
+    "id": "cerchio",
+    "topic": "Circle",
+    "icona": "⭕",
+    "children": [
+     {
+      "id": "pi",
+      "topic": "Circle and π",
+      "link": "/en/libro/geometria/cerchio-e-pi/"
+     },
+     {
+      "id": "angoli-circ",
+      "topic": "Central and inscribed angles"
+     }
+    ]
+   },
+   {
+    "id": "solidi",
+    "topic": "Solids",
+    "icona": "🧊",
+    "children": [
+     {
+      "id": "poliedri",
+      "topic": "Polyhedra"
+     },
+     {
+      "id": "rotondi",
+      "topic": "Solids of revolution"
+     },
+     {
+      "id": "volumi",
+      "topic": "Volumes"
+     }
+    ]
+   },
+   {
+    "id": "analitica",
+    "topic": "Coordinate geometry",
+    "icona": "📈",
+    "children": [
+     {
+      "id": "piano-cart",
+      "topic": "Cartesian plane and line",
+      "link": "/en/libro/funzioni-analisi/retta-piano-cartesiano/"
+     },
+     {
+      "id": "coniche",
+      "topic": "Conic sections"
+     }
+    ]
+   },
+   {
+    "id": "trasf",
+    "topic": "Transformations",
+    "icona": "🔄",
+    "children": [
+     {
+      "id": "isometrie",
+      "topic": "Isometries"
+     },
+     {
+      "id": "omotetie",
+      "topic": "Dilations"
+     },
+     {
+      "id": "matrici",
+      "topic": "Transformations as matrices",
+      "link": "/en/libro/algebra-lineare/matrici-trasformazioni/"
+     },
+     {
+      "id": "rotazioni3d",
+      "topic": "Rotations in space (quaternions)",
+      "link": "/en/storia/hamilton-quaternioni/"
+     }
+    ]
+   }
+  ]
+ }
 }

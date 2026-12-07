@@ -1,0 +1,116 @@
+{
+ "meta": {
+  "name": "Strutture avanzate",
+  "author": "FriendlyMath",
+  "version": "2"
+ },
+ "format": "node_tree",
+ "data": {
+  "id": "root",
+  "topic": "🌌 Strutture avanzate",
+  "children": [
+   {
+    "id": "complessi",
+    "topic": "Numeri complessi",
+    "icona": "🌀",
+    "expanded": true,
+    "children": [
+     {
+      "id": "i",
+      "topic": "L’unità immaginaria i"
+     },
+     {
+      "id": "gauss-piano",
+      "topic": "Il piano di Gauss"
+     },
+     {
+      "id": "eulero",
+      "topic": "Formula di Eulero"
+     }
+    ]
+   },
+   {
+    "id": "quaternioni",
+    "topic": "Quaternioni",
+    "icona": "🧭",
+    "expanded": true,
+    "children": [
+     {
+      "id": "hamilton",
+      "topic": "Hamilton e il ponte di Dublino",
+      "link": "/storia/hamilton-quaternioni/"
+     },
+     {
+      "id": "rot3d",
+      "topic": "Rotazioni 3D"
+     }
+    ]
+   },
+   {
+    "id": "gruppi",
+    "topic": "Gruppi",
+    "icona": "🔄",
+    "children": [
+     {
+      "id": "simmetrie",
+      "topic": "Simmetrie"
+     },
+     {
+      "id": "ciclici",
+      "topic": "Gruppi ciclici"
+     }
+    ]
+   },
+   {
+    "id": "anelli",
+    "topic": "Anelli e campi",
+    "icona": "💍",
+    "children": [
+     {
+      "id": "modulo",
+      "topic": "Interi modulo n",
+      "link": "/libro/logica-insiemi/relazioni/"
+     },
+     {
+      "id": "finiti",
+      "topic": "Campi finiti"
+     }
+    ]
+   },
+   {
+    "id": "topologia",
+    "topic": "Topologia",
+    "icona": "🍩",
+    "children": [
+     {
+      "id": "tazza",
+      "topic": "Tazza = ciambella"
+     },
+     {
+      "id": "mobius",
+      "topic": "Nastro di Möbius"
+     },
+     {
+      "id": "eulero-poliedri",
+      "topic": "V − S + F = 2"
+     }
+    ]
+   },
+   {
+    "id": "infiniti",
+    "topic": "Infiniti",
+    "icona": "♾️",
+    "children": [
+     {
+      "id": "cardinalita",
+      "topic": "Cardinalità"
+     },
+     {
+      "id": "cantor",
+      "topic": "La diagonale di Cantor"
+     }
+    ]
+   }
+  ]
+ }
+}

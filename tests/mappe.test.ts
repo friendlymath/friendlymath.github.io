@@ -28,3 +28,55 @@ describe('identità dei macroargomenti', () => {
     expect((macroL('algebra', 'en') as { colore?: string }).colore).toBeDefined();
   });
 });
+
+import { existsSync, readFileSync } from 'node:fs';
+import { SLUG_MACRO } from '../src/lib/mondo';
+import type { NodoMappa } from '../src/lib/mappe';
+
+const leggi = (slug: string, en = false) => {
+  const f = `src/data/mappe/${en ? 'en/' : ''}${slug}.json`;
+  return existsSync(f) ? (JSON.parse(readFileSync(f, 'utf8')).data as NodoMappa) : undefined;
+};
+const visita = (n: NodoMappa, f: (n: NodoMappa, p: number) => void, p = 0) => { f(n, p); n.children?.forEach((c) => visita(c, f, p + 1)); };
+const forma = (n: NodoMappa): unknown => [n.id, (n.children ?? []).map(forma)];
+const profondita = (n: NodoMappa): number => (n.children?.length ? 1 + Math.max(...n.children.map(profondita)) : 0);
+const esiste = (link: string) => {
+  const m = link.match(/^\/(?:en\/)?(libro|storia)\/(.+?)\/$/);
+  if (!m) return false;
+  const lingua = link.startsWith('/en/') ? 'en' : 'it';
+  return m[1] === 'libro' ? existsSync(`src/content/lezioni/${lingua}/${m[2]}.mdx`) : existsSync(`src/content/storia/${lingua}/${m[2]}.mdx`);
+};
+
+describe.each(SLUG_MACRO)('mappa %s', (slug) => {
+  const it_ = leggi(slug), en = leggi(slug, true);
+  it('ogni macroargomento ha la mappa IT ed EN', () => { expect(it_).toBeDefined(); expect(en).toBeDefined(); });
+  it('IT ed EN hanno la stessa struttura', () => expect(forma(en!)).toEqual(forma(it_!)));
+  it('ogni mappa rispetta la struttura', () => {
+    expect(it_!.children!.length).toBeGreaterThanOrEqual(5);
+    expect(it_!.children!.length).toBeLessThanOrEqual(8);
+    expect(profondita(it_!)).toBeGreaterThanOrEqual(2);
+    expect(profondita(it_!)).toBeLessThanOrEqual(4);
+  });
+  it('i link esistono', () => {
+    const coppie: [string | undefined, string | undefined][] = [];
+    const ids = new Map<string, string | undefined>();
+    visita(en!, (n) => ids.set(n.id, n.link));
+    visita(it_!, (n) => coppie.push([n.link, ids.get(n.id)]));
+    for (const [a, b] of coppie) {
+      if (!a) { expect(b).toBeUndefined(); continue; }
+      expect(esiste(a), a).toBe(true);
+      expect(b).toBe(`/en${a}`);
+      expect(esiste(b!), b).toBe(true);
+    }
+  });
+  it('ogni lezione del macroargomento compare nella mappa', () => {
+    const link = new Set<string>();
+    visita(it_!, (n) => n.link && link.add(n.link));
+    const dir = `src/content/lezioni/it/${slug}`;
+    if (!existsSync(dir)) return;
+    for (const f of require('node:fs').readdirSync(dir) as string[]) {
+      if (f.startsWith('guardiano')) continue;
+      expect(link.has(`/libro/${slug}/${f.replace('.mdx', '')}/`), f).toBe(true);
+    }
+  });
+});

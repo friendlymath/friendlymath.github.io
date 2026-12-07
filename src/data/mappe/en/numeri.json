@@ -1,32 +1,175 @@
 {
-  "meta": { "name": "Numbers and arithmetic", "author": "FriendlyMath", "version": "1" },
-  "format": "node_tree",
-  "data": {
-    "id": "root", "topic": "🔢 Numbers and arithmetic",
+ "meta": {
+  "name": "Numbers and arithmetic",
+  "author": "FriendlyMath",
+  "version": "2"
+ },
+ "format": "node_tree",
+ "data": {
+  "id": "root",
+  "topic": "🔢 Numbers and arithmetic",
+  "children": [
+   {
+    "id": "naturali",
+    "topic": "Natural numbers ℕ",
+    "icona": "🔢",
+    "expanded": true,
     "children": [
-      { "id": "naturali", "topic": "Natural numbers ℕ", "direction": "right", "expanded": true, "children": [
-        { "id": "posizionale", "topic": "Place value", "link": "/en/libro/numeri/valore-posizionale/" },
-        { "id": "operazioni", "topic": "The four operations", "children": [
-          { "id": "add", "topic": "Addition" }, { "id": "sot", "topic": "Subtraction" },
-          { "id": "mol", "topic": "Multiplication" }, { "id": "div", "topic": "Division" } ] },
-        { "id": "proprieta", "topic": "Properties (commutative, associative, distributive)" },
-        { "id": "potenze", "topic": "Powers" }
-      ]},
-      { "id": "divisibilita", "topic": "Divisibility", "direction": "right", "expanded": false, "children": [
-        { "id": "multipli", "topic": "Multiples and divisors" },
-        { "id": "primi", "topic": "Prime numbers" },
-        { "id": "mcd", "topic": "GCD and LCM" },
-        { "id": "criteri", "topic": "Divisibility rules" } ] },
-      { "id": "frazioni", "topic": "Fractions", "direction": "left", "expanded": true, "children": [
-        { "id": "equivalenti", "topic": "Equivalent fractions", "link": "/en/libro/numeri/frazioni-equivalenti/" },
-        { "id": "opfraz", "topic": "Operations with fractions" },
-        { "id": "decimali", "topic": "Decimal numbers" },
-        { "id": "percentuali", "topic": "Percentages" } ] },
-      { "id": "insiemi", "topic": "Number sets", "direction": "left", "expanded": false, "children": [
-        { "id": "interi", "topic": "Integers ℤ" },
-        { "id": "razionali", "topic": "Rationals ℚ" },
-        { "id": "reali", "topic": "Reals ℝ (√2, π…)" },
-        { "id": "complessi", "topic": "Complex numbers ℂ", "children": [ { "id": "quaternioni", "topic": "…and beyond: quaternions ℍ", "link": "/en/storia/hamilton-quaternioni/" } ] } ] }
+     {
+      "id": "posizionale",
+      "topic": "Place value",
+      "link": "/en/libro/numeri/valore-posizionale/"
+     },
+     {
+      "id": "operazioni",
+      "topic": "The four operations",
+      "children": [
+       {
+        "id": "tabelline",
+        "topic": "Times tables",
+        "link": "/en/libro/numeri/tabelline/"
+       },
+       {
+        "id": "div-resto",
+        "topic": "Division with remainder",
+        "link": "/en/libro/numeri/divisione-con-resto/"
+       }
+      ]
+     },
+     {
+      "id": "proprieta",
+      "topic": "Properties of operations"
+     }
     ]
-  }
+   },
+   {
+    "id": "divisibilita",
+    "topic": "Divisibility",
+    "icona": "🧩",
+    "expanded": true,
+    "children": [
+     {
+      "id": "primi",
+      "topic": "Prime numbers",
+      "link": "/en/libro/numeri/numeri-primi/"
+     },
+     {
+      "id": "mcd",
+      "topic": "GCD and LCM",
+      "link": "/en/libro/numeri/mcd-mcm/"
+     },
+     {
+      "id": "criteri",
+      "topic": "Divisibility rules"
+     }
+    ]
+   },
+   {
+    "id": "frazioni",
+    "topic": "Fractions",
+    "icona": "🍕",
+    "children": [
+     {
+      "id": "equivalenti",
+      "topic": "Equivalent fractions",
+      "link": "/en/libro/numeri/frazioni-equivalenti/"
+     },
+     {
+      "id": "op-fraz",
+      "topic": "Operations with fractions"
+     },
+     {
+      "id": "decimali",
+      "topic": "Decimal numbers",
+      "link": "/en/libro/numeri/numeri-decimali/"
+     },
+     {
+      "id": "percentuali",
+      "topic": "Percentages",
+      "link": "/en/libro/numeri/percentuali/"
+     }
+    ]
+   },
+   {
+    "id": "rapporti",
+    "topic": "Ratios and proportions",
+    "icona": "⚖️",
+    "children": [
+     {
+      "id": "proporzioni",
+      "topic": "Proportions",
+      "link": "/en/libro/numeri/proporzioni/"
+     },
+     {
+      "id": "grandezze",
+      "topic": "Direct and inverse proportion"
+     }
+    ]
+   },
+   {
+    "id": "potenze-radici",
+    "topic": "Powers and roots",
+    "icona": "⚡",
+    "children": [
+     {
+      "id": "potenze",
+      "topic": "Powers",
+      "link": "/en/libro/numeri/potenze/"
+     },
+     {
+      "id": "radice",
+      "topic": "Square root",
+      "link": "/en/libro/numeri/radice-quadrata/"
+     },
+     {
+      "id": "scientifica",
+      "topic": "Scientific notation",
+      "link": "/en/libro/numeri/notazione-scientifica/"
+     }
+    ]
+   },
+   {
+    "id": "relativi",
+    "topic": "Integers ℤ",
+    "icona": "➖",
+    "children": [
+     {
+      "id": "relativi-l",
+      "topic": "Positive and negative",
+      "link": "/en/libro/numeri/numeri-relativi/"
+     },
+     {
+      "id": "retta-num",
+      "topic": "The number line"
+     }
+    ]
+   },
+   {
+    "id": "insiemi-num",
+    "topic": "Number sets",
+    "icona": "🌐",
+    "children": [
+     {
+      "id": "razionali",
+      "topic": "Rationals ℚ"
+     },
+     {
+      "id": "reali",
+      "topic": "Reals ℝ (√2, π…)"
+     },
+     {
+      "id": "complessi",
+      "topic": "Complex numbers ℂ",
+      "children": [
+       {
+        "id": "quaternioni",
+        "topic": "…and beyond: quaternions ℍ",
+        "link": "/en/storia/hamilton-quaternioni/"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
 }

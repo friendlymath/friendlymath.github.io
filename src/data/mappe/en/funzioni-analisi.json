@@ -1,0 +1,136 @@
+{
+ "meta": {
+  "name": "Functions and calculus",
+  "author": "FriendlyMath",
+  "version": "2"
+ },
+ "format": "node_tree",
+ "data": {
+  "id": "root",
+  "topic": "📈 Functions and calculus",
+  "children": [
+   {
+    "id": "piano",
+    "topic": "Cartesian plane",
+    "icona": "📍",
+    "expanded": true,
+    "children": [
+     {
+      "id": "retta",
+      "topic": "The straight line",
+      "link": "/en/libro/funzioni-analisi/retta-piano-cartesiano/"
+     },
+     {
+      "id": "distanza",
+      "topic": "Distance and midpoint"
+     }
+    ]
+   },
+   {
+    "id": "funzioni",
+    "topic": "Functions",
+    "icona": "🔀",
+    "expanded": true,
+    "children": [
+     {
+      "id": "def",
+      "topic": "Definition and domain",
+      "link": "/en/libro/funzioni-analisi/funzioni/"
+     },
+     {
+      "id": "elementari",
+      "topic": "Elementary functions",
+      "children": [
+       {
+        "id": "lineari",
+        "topic": "Linear and quadratic"
+       },
+       {
+        "id": "esp",
+        "topic": "Exponentials and logarithms"
+       },
+       {
+        "id": "gonio",
+        "topic": "Trigonometric"
+       }
+      ]
+     },
+     {
+      "id": "grafici",
+      "topic": "Reading a graph"
+     }
+    ]
+   },
+   {
+    "id": "limiti",
+    "topic": "Limits",
+    "icona": "♾️",
+    "children": [
+     {
+      "id": "continuita",
+      "topic": "Continuity"
+     },
+     {
+      "id": "asintoti",
+      "topic": "Asymptotes"
+     }
+    ]
+   },
+   {
+    "id": "derivate",
+    "topic": "Derivatives",
+    "icona": "📉",
+    "children": [
+     {
+      "id": "derivata",
+      "topic": "The derivative",
+      "link": "/en/libro/funzioni-analisi/derivata/"
+     },
+     {
+      "id": "tangente",
+      "topic": "Tangent line"
+     },
+     {
+      "id": "max-min",
+      "topic": "Maxima and minima"
+     }
+    ]
+   },
+   {
+    "id": "integrali",
+    "topic": "Integrals",
+    "icona": "∫",
+    "children": [
+     {
+      "id": "area",
+      "topic": "Area under a curve"
+     },
+     {
+      "id": "fondamentale",
+      "topic": "Fundamental theorem"
+     },
+     {
+      "id": "primitive",
+      "topic": "Antiderivatives"
+     }
+    ]
+   },
+   {
+    "id": "successioni",
+    "topic": "Sequences and series",
+    "icona": "🔁",
+    "children": [
+     {
+      "id": "progressioni",
+      "topic": "Progressions"
+     },
+     {
+      "id": "geometrica",
+      "topic": "Geometric series and Zeno",
+      "link": "/en/libro/logica-insiemi/paradossi-di-zenone/"
+     }
+    ]
+   }
+  ]
+ }
+}

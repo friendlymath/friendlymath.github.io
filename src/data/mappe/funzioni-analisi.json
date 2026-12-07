@@ -1,0 +1,136 @@
+{
+ "meta": {
+  "name": "Funzioni e analisi",
+  "author": "FriendlyMath",
+  "version": "2"
+ },
+ "format": "node_tree",
+ "data": {
+  "id": "root",
+  "topic": "📈 Funzioni e analisi",
+  "children": [
+   {
+    "id": "piano",
+    "topic": "Piano cartesiano",
+    "icona": "📍",
+    "expanded": true,
+    "children": [
+     {
+      "id": "retta",
+      "topic": "La retta",
+      "link": "/libro/funzioni-analisi/retta-piano-cartesiano/"
+     },
+     {
+      "id": "distanza",
+      "topic": "Distanza e punto medio"
+     }
+    ]
+   },
+   {
+    "id": "funzioni",
+    "topic": "Funzioni",
+    "icona": "🔀",
+    "expanded": true,
+    "children": [
+     {
+      "id": "def",
+      "topic": "Definizione e dominio",
+      "link": "/libro/funzioni-analisi/funzioni/"
+     },
+     {
+      "id": "elementari",
+      "topic": "Funzioni elementari",
+      "children": [
+       {
+        "id": "lineari",
+        "topic": "Lineari e quadratiche"
+       },
+       {
+        "id": "esp",
+        "topic": "Esponenziali e logaritmi"
+       },
+       {
+        "id": "gonio",
+        "topic": "Goniometriche"
+       }
+      ]
+     },
+     {
+      "id": "grafici",
+      "topic": "Leggere un grafico"
+     }
+    ]
+   },
+   {
+    "id": "limiti",
+    "topic": "Limiti",
+    "icona": "♾️",
+    "children": [
+     {
+      "id": "continuita",
+      "topic": "Continuità"
+     },
+     {
+      "id": "asintoti",
+      "topic": "Asintoti"
+     }
+    ]
+   },
+   {
+    "id": "derivate",
+    "topic": "Derivate",
+    "icona": "📉",
+    "children": [
+     {
+      "id": "derivata",
+      "topic": "La derivata",
+      "link": "/libro/funzioni-analisi/derivata/"
+     },
+     {
+      "id": "tangente",
+      "topic": "Retta tangente"
+     },
+     {
+      "id": "max-min",
+      "topic": "Massimi e minimi"
+     }
+    ]
+   },
+   {
+    "id": "integrali",
+    "topic": "Integrali",
+    "icona": "∫",
+    "children": [
+     {
+      "id": "area",
+      "topic": "Area sotto una curva"
+     },
+     {
+      "id": "fondamentale",
+      "topic": "Teorema fondamentale"
+     },
+     {
+      "id": "primitive",
+      "topic": "Primitive"
+     }
+    ]
+   },
+   {
+    "id": "successioni",
+    "topic": "Successioni e serie",
+    "icona": "🔁",
+    "children": [
+     {
+      "id": "progressioni",
+      "topic": "Progressioni"
+     },
+     {
+      "id": "geometrica",
+      "topic": "Serie geometrica e Zenone",
+      "link": "/libro/logica-insiemi/paradossi-di-zenone/"
+     }
+    ]
+   }
+  ]
+ }
+}

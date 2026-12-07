@@ -1,32 +1,175 @@
 {
-  "meta": { "name": "Numeri e aritmetica", "author": "FriendlyMath", "version": "1" },
-  "format": "node_tree",
-  "data": {
-    "id": "root", "topic": "🔢 Numeri e aritmetica",
+ "meta": {
+  "name": "Numeri e aritmetica",
+  "author": "FriendlyMath",
+  "version": "2"
+ },
+ "format": "node_tree",
+ "data": {
+  "id": "root",
+  "topic": "🔢 Numeri e aritmetica",
+  "children": [
+   {
+    "id": "naturali",
+    "topic": "Numeri naturali ℕ",
+    "icona": "🔢",
+    "expanded": true,
     "children": [
-      { "id": "naturali", "topic": "Numeri naturali ℕ", "direction": "right", "expanded": true, "children": [
-        { "id": "posizionale", "topic": "Valore posizionale", "link": "/libro/numeri/valore-posizionale/" },
-        { "id": "operazioni", "topic": "Le quattro operazioni", "children": [
-          { "id": "add", "topic": "Addizione" }, { "id": "sot", "topic": "Sottrazione" },
-          { "id": "mol", "topic": "Moltiplicazione" }, { "id": "div", "topic": "Divisione" } ] },
-        { "id": "proprieta", "topic": "Proprietà (commutativa, associativa, distributiva)" },
-        { "id": "potenze", "topic": "Potenze" }
-      ]},
-      { "id": "divisibilita", "topic": "Divisibilità", "direction": "right", "expanded": false, "children": [
-        { "id": "multipli", "topic": "Multipli e divisori" },
-        { "id": "primi", "topic": "Numeri primi" },
-        { "id": "mcd", "topic": "MCD e mcm" },
-        { "id": "criteri", "topic": "Criteri di divisibilità" } ] },
-      { "id": "frazioni", "topic": "Frazioni", "direction": "left", "expanded": true, "children": [
-        { "id": "equivalenti", "topic": "Frazioni equivalenti", "link": "/libro/numeri/frazioni-equivalenti/" },
-        { "id": "opfraz", "topic": "Operazioni con le frazioni" },
-        { "id": "decimali", "topic": "Numeri decimali" },
-        { "id": "percentuali", "topic": "Percentuali" } ] },
-      { "id": "insiemi", "topic": "Insiemi numerici", "direction": "left", "expanded": false, "children": [
-        { "id": "interi", "topic": "Interi relativi ℤ" },
-        { "id": "razionali", "topic": "Razionali ℚ" },
-        { "id": "reali", "topic": "Reali ℝ (√2, π…)" },
-        { "id": "complessi", "topic": "Complessi ℂ", "children": [ { "id": "quaternioni", "topic": "…e oltre: quaternioni ℍ", "link": "/storia/hamilton-quaternioni/" } ] } ] }
+     {
+      "id": "posizionale",
+      "topic": "Valore posizionale",
+      "link": "/libro/numeri/valore-posizionale/"
+     },
+     {
+      "id": "operazioni",
+      "topic": "Le quattro operazioni",
+      "children": [
+       {
+        "id": "tabelline",
+        "topic": "Tabelline",
+        "link": "/libro/numeri/tabelline/"
+       },
+       {
+        "id": "div-resto",
+        "topic": "Divisione con resto",
+        "link": "/libro/numeri/divisione-con-resto/"
+       }
+      ]
+     },
+     {
+      "id": "proprieta",
+      "topic": "Proprietà delle operazioni"
+     }
     ]
-  }
+   },
+   {
+    "id": "divisibilita",
+    "topic": "Divisibilità",
+    "icona": "🧩",
+    "expanded": true,
+    "children": [
+     {
+      "id": "primi",
+      "topic": "Numeri primi",
+      "link": "/libro/numeri/numeri-primi/"
+     },
+     {
+      "id": "mcd",
+      "topic": "MCD e mcm",
+      "link": "/libro/numeri/mcd-mcm/"
+     },
+     {
+      "id": "criteri",
+      "topic": "Criteri di divisibilità"
+     }
+    ]
+   },
+   {
+    "id": "frazioni",
+    "topic": "Frazioni",
+    "icona": "🍕",
+    "children": [
+     {
+      "id": "equivalenti",
+      "topic": "Frazioni equivalenti",
+      "link": "/libro/numeri/frazioni-equivalenti/"
+     },
+     {
+      "id": "op-fraz",
+      "topic": "Operazioni con le frazioni"
+     },
+     {
+      "id": "decimali",
+      "topic": "Numeri decimali",
+      "link": "/libro/numeri/numeri-decimali/"
+     },
+     {
+      "id": "percentuali",
+      "topic": "Percentuali",
+      "link": "/libro/numeri/percentuali/"
+     }
+    ]
+   },
+   {
+    "id": "rapporti",
+    "topic": "Rapporti e proporzioni",
+    "icona": "⚖️",
+    "children": [
+     {
+      "id": "proporzioni",
+      "topic": "Proporzioni",
+      "link": "/libro/numeri/proporzioni/"
+     },
+     {
+      "id": "grandezze",
+      "topic": "Proporzionalità diretta e inversa"
+     }
+    ]
+   },
+   {
+    "id": "potenze-radici",
+    "topic": "Potenze e radici",
+    "icona": "⚡",
+    "children": [
+     {
+      "id": "potenze",
+      "topic": "Potenze",
+      "link": "/libro/numeri/potenze/"
+     },
+     {
+      "id": "radice",
+      "topic": "Radice quadrata",
+      "link": "/libro/numeri/radice-quadrata/"
+     },
+     {
+      "id": "scientifica",
+      "topic": "Notazione scientifica",
+      "link": "/libro/numeri/notazione-scientifica/"
+     }
+    ]
+   },
+   {
+    "id": "relativi",
+    "topic": "Numeri relativi ℤ",
+    "icona": "➖",
+    "children": [
+     {
+      "id": "relativi-l",
+      "topic": "Positivi e negativi",
+      "link": "/libro/numeri/numeri-relativi/"
+     },
+     {
+      "id": "retta-num",
+      "topic": "La retta dei numeri"
+     }
+    ]
+   },
+   {
+    "id": "insiemi-num",
+    "topic": "Insiemi numerici",
+    "icona": "🌐",
+    "children": [
+     {
+      "id": "razionali",
+      "topic": "Razionali ℚ"
+     },
+     {
+      "id": "reali",
+      "topic": "Reali ℝ (√2, π…)"
+     },
+     {
+      "id": "complessi",
+      "topic": "Complessi ℂ",
+      "children": [
+       {
+        "id": "quaternioni",
+        "topic": "…e oltre: quaternioni ℍ",
+        "link": "/storia/hamilton-quaternioni/"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
 }
