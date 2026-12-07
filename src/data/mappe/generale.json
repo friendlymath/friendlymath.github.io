@@ -1,0 +1,296 @@
+{
+ "nodi": [
+  {
+   "id": "logica-insiemi",
+   "slug": "logica-insiemi",
+   "livello": 0,
+   "nome": {
+    "it": "Logica e insiemi",
+    "en": "Logic and sets"
+   }
+  },
+  {
+   "id": "numeri",
+   "slug": "numeri",
+   "livello": 1,
+   "nome": {
+    "it": "Numeri e aritmetica",
+    "en": "Numbers and arithmetic"
+   }
+  },
+  {
+   "id": "algebra",
+   "slug": "algebra",
+   "livello": 2,
+   "nome": {
+    "it": "Algebra",
+    "en": "Algebra"
+   }
+  },
+  {
+   "id": "geometria",
+   "slug": "geometria",
+   "livello": 2,
+   "nome": {
+    "it": "Geometria",
+    "en": "Geometry"
+   }
+  },
+  {
+   "id": "funzioni-analisi",
+   "slug": "funzioni-analisi",
+   "livello": 3,
+   "nome": {
+    "it": "Funzioni e analisi",
+    "en": "Functions and calculus"
+   }
+  },
+  {
+   "id": "algebra-lineare",
+   "slug": "algebra-lineare",
+   "livello": 3,
+   "nome": {
+    "it": "Algebra lineare",
+    "en": "Linear algebra"
+   }
+  },
+  {
+   "id": "probabilita-statistica",
+   "slug": "probabilita-statistica",
+   "livello": 3,
+   "nome": {
+    "it": "Probabilità e statistica",
+    "en": "Probability and statistics"
+   }
+  },
+  {
+   "id": "strutture-avanzate",
+   "slug": "strutture-avanzate",
+   "livello": 4,
+   "nome": {
+    "it": "Strutture avanzate",
+    "en": "Advanced structures"
+   }
+  },
+  {
+   "id": "dimostrazione",
+   "slug": "logica-insiemi",
+   "livello": 0,
+   "nome": {
+    "it": "Dimostrazione",
+    "en": "Proof"
+   },
+   "ponte": true
+  },
+  {
+   "id": "reali",
+   "slug": "numeri",
+   "livello": 1,
+   "nome": {
+    "it": "Numeri reali",
+    "en": "Real numbers"
+   },
+   "ponte": true
+  },
+  {
+   "id": "equazioni",
+   "slug": "algebra",
+   "livello": 2,
+   "nome": {
+    "it": "Equazioni",
+    "en": "Equations"
+   },
+   "ponte": true
+  },
+  {
+   "id": "vettori",
+   "slug": "algebra-lineare",
+   "livello": 3,
+   "nome": {
+    "it": "Vettori",
+    "en": "Vectors"
+   },
+   "ponte": true
+  },
+  {
+   "id": "limiti",
+   "slug": "funzioni-analisi",
+   "livello": 3,
+   "nome": {
+    "it": "Limiti",
+    "en": "Limits"
+   },
+   "ponte": true
+  }
+ ],
+ "archi": [
+  {
+   "da": "logica-insiemi",
+   "a": "dimostrazione",
+   "perche": {
+    "it": "Una dimostrazione è una catena di passaggi logici, ciascuno giustificato.",
+    "en": "A proof is a chain of logical steps, each one justified."
+   }
+  },
+  {
+   "da": "logica-insiemi",
+   "a": "numeri",
+   "perche": {
+    "it": "I numeri si costruiscono con insiemi e regole logiche: ℕ, poi ℤ, poi ℚ.",
+    "en": "Numbers are built from sets and logical rules: ℕ, then ℤ, then ℚ."
+   }
+  },
+  {
+   "da": "logica-insiemi",
+   "a": "probabilita-statistica",
+   "perche": {
+    "it": "Gli eventi sono insiemi: «o» è l’unione, «e» è l’intersezione.",
+    "en": "Events are sets: “or” is the union, “and” is the intersection."
+   }
+  },
+  {
+   "da": "dimostrazione",
+   "a": "geometria",
+   "perche": {
+    "it": "Euclide costruì la geometria come teoremi dimostrati a partire da pochi assiomi.",
+    "en": "Euclid built geometry as theorems proved from a few axioms."
+   }
+  },
+  {
+   "da": "numeri",
+   "a": "reali",
+   "perche": {
+    "it": "Le frazioni non bastano: per riempire la retta servono numeri come √2 e π, i reali.",
+    "en": "Fractions are not enough: filling the line takes numbers like √2 and π, the reals."
+   }
+  },
+  {
+   "da": "numeri",
+   "a": "algebra",
+   "perche": {
+    "it": "L’algebra generalizza l’aritmetica: lettere al posto dei numeri, stesse regole.",
+    "en": "Algebra generalises arithmetic: letters instead of numbers, same rules."
+   }
+  },
+  {
+   "da": "numeri",
+   "a": "geometria",
+   "perche": {
+    "it": "Per misurare lunghezze, aree e angoli servono i numeri.",
+    "en": "Measuring lengths, areas and angles needs numbers."
+   }
+  },
+  {
+   "da": "numeri",
+   "a": "probabilita-statistica",
+   "perche": {
+    "it": "Probabilità e statistica sono fatte di frazioni, percentuali e conteggi.",
+    "en": "Probability and statistics are made of fractions, percentages and counting."
+   }
+  },
+  {
+   "da": "algebra",
+   "a": "equazioni",
+   "perche": {
+    "it": "Un’equazione è un’uguaglianza tra due espressioni algebriche.",
+    "en": "An equation is an equality between two algebraic expressions."
+   }
+  },
+  {
+   "da": "algebra",
+   "a": "funzioni-analisi",
+   "perche": {
+    "it": "Una funzione si scrive come un’espressione algebrica: y = f(x).",
+    "en": "A function is written as an algebraic expression: y = f(x)."
+   }
+  },
+  {
+   "da": "algebra",
+   "a": "strutture-avanzate",
+   "perche": {
+    "it": "Gruppi, anelli e campi astraggono le regole dell’algebra.",
+    "en": "Groups, rings and fields abstract the rules of algebra."
+   }
+  },
+  {
+   "da": "geometria",
+   "a": "funzioni-analisi",
+   "perche": {
+    "it": "Il grafico di una funzione vive nel piano cartesiano.",
+    "en": "The graph of a function lives in the Cartesian plane."
+   }
+  },
+  {
+   "da": "geometria",
+   "a": "vettori",
+   "perche": {
+    "it": "Un vettore è una freccia: lunghezza, direzione e verso.",
+    "en": "A vector is an arrow: length, direction and sense."
+   }
+  },
+  {
+   "da": "equazioni",
+   "a": "funzioni-analisi",
+   "perche": {
+    "it": "Studiare una funzione vuol dire spesso risolvere equazioni e disequazioni.",
+    "en": "Studying a function often means solving equations and inequalities."
+   }
+  },
+  {
+   "da": "equazioni",
+   "a": "algebra-lineare",
+   "perche": {
+    "it": "Un sistema lineare è una matrice che agisce su un vettore di incognite.",
+    "en": "A linear system is a matrix acting on a vector of unknowns."
+   }
+  },
+  {
+   "da": "reali",
+   "a": "limiti",
+   "perche": {
+    "it": "I limiti funzionano perché la retta reale non ha buchi.",
+    "en": "Limits work because the real line has no gaps."
+   }
+  },
+  {
+   "da": "reali",
+   "a": "strutture-avanzate",
+   "perche": {
+    "it": "Aggiungendo i, con i² = −1, ai reali nascono i numeri complessi.",
+    "en": "Adding i, with i² = −1, to the reals gives the complex numbers."
+   }
+  },
+  {
+   "da": "limiti",
+   "a": "funzioni-analisi",
+   "perche": {
+    "it": "Derivate e integrali sono definiti come limiti.",
+    "en": "Derivatives and integrals are defined as limits."
+   }
+  },
+  {
+   "da": "vettori",
+   "a": "algebra-lineare",
+   "perche": {
+    "it": "Le matrici trasformano i vettori: è il cuore dell’algebra lineare.",
+    "en": "Matrices transform vectors: that is the heart of linear algebra."
+   }
+  },
+  {
+   "da": "algebra-lineare",
+   "a": "strutture-avanzate",
+   "perche": {
+    "it": "Gruppi di matrici descrivono simmetrie e rotazioni.",
+    "en": "Groups of matrices describe symmetries and rotations."
+   }
+  },
+  {
+   "da": "funzioni-analisi",
+   "a": "strutture-avanzate",
+   "perche": {
+    "it": "La topologia nasce dall’idea di continuità.",
+    "en": "Topology grows out of the idea of continuity."
+   }
+  }
+ ]
+}
