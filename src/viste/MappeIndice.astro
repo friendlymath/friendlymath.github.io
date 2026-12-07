@@ -1,29 +1,174 @@
 ---
 import Base from '../layouts/Base.astro';
 import { elencoMappe } from '../lib/mappe';
+import { macroL } from '../lib/mondo';
+import { GRAFO, disponiGrafo, altezzaGrafo, LIVELLI, MARGINE, PASSO_Y } from '../lib/grafo';
 import { linguaDa, traduttore } from '../lib/lingua';
 const l = linguaDa(Astro.url);
 const t = traduttore(l);
 const P = l === 'en' ? '/en' : '';
 const mappe = elencoMappe(l);
+const W = 900, H = altezzaGrafo();
+const pos = disponiGrafo(W);
+const per = new Map(GRAFO.nodi.map((n) => [n.id, n]));
+const colore = (id: string) => macroL(per.get(id)!.slug, l).colore;
+const icona = (id: string) => macroL(per.get(id)!.slug, l).icona;
+const raggio = (id: string) => (per.get(id)!.ponte ? 22 : 32);
+const fasce = l === 'en' ? ['Foundations', 'Numbers', 'Constructions', 'Tools', 'Structures'] : ['Fondamenti', 'Numeri', 'Costruzioni', 'Strumenti', 'Strutture'];
+const arco = (da: string, a: string) => {
+  const p = pos[da], q = pos[a];
+  const stessoLivello = per.get(da)!.livello === per.get(a)!.livello;
+  if (stessoLivello) {
+    const dir = Math.sign(q.x - p.x);
+    return `M ${p.x + dir * raggio(da)} ${p.y} C ${(p.x + q.x) / 2} ${p.y - 40}, ${(p.x + q.x) / 2} ${q.y - 40}, ${q.x - dir * (raggio(a) + 6)} ${q.y}`;
+  }
+  const y0 = p.y - raggio(da), y1 = q.y + raggio(a) + 6;
+  return `M ${p.x} ${y0} C ${p.x} ${(y0 + y1) / 2}, ${q.x} ${(y0 + y1) / 2}, ${q.x} ${y1}`;
+};
+const colori = [...new Set(GRAFO.nodi.map((n) => colore(n.id)))];
+const nome = (id: string) => per.get(id)!.nome[l];
+const dati = JSON.stringify({
+  archi: GRAFO.archi.map((a) => ({ da: a.da, a: a.a, perche: a.perche[l] })),
+  nomi: Object.fromEntries(GRAFO.nodi.map((n) => [n.id, n.nome[l]])),
+  link: Object.fromEntries(GRAFO.nodi.map((n) => [n.id, `${P}/mappe/${n.slug}/`])),
+});
 ---
-<Base titolo={t('Mappe mentali', 'Mind maps')} descrizione={t('Mappe mentali esplorabili dei grandi argomenti della matematica, anche in formato JSON.', 'Explorable mind maps of the big topics in mathematics, also in JSON format.')}>
+<Base titolo={t('Mappa della matematica', 'Map of mathematics')} descrizione={t('La mappa generale della matematica: come gli argomenti poggiano l’uno sull’altro, dalla logica alle strutture avanzate. Più le mappe mentali di ogni macroargomento.', 'The big map of mathematics: how topics rest on each other, from logic to advanced structures. Plus a mind map for every big topic.')}>
   <section class="contenitore">
-    <h1>🧠 {t('Mappe mentali', 'Mind maps')}</h1>
-    <p class="tenue stretto" set:html={t('Ogni grande argomento ha la sua mappa: apri i rami, chiudili, segui i collegamenti alle lezioni. Sono anche file <b>JSON</b> (formato jsMind) che puoi scaricare e riaprire con altri strumenti.', 'Every big topic has its own map: open the branches, close them, follow the links to the lessons. They are also <b>JSON</b> files (jsMind format) you can download and open with other tools.')} />
+    <h1>🧠 {t('Mappa della matematica', 'Map of mathematics')}</h1>
+    <p class="tenue stretto">{t('La matematica è un edificio: in basso le fondamenta, in alto gli argomenti che le usano. Ogni freccia vuol dire «serve per». Tocca un argomento per vedere che cosa gli serve e che cosa sblocca; toccalo di nuovo per aprire la sua mappa mentale.', 'Mathematics is a building: foundations at the bottom, the topics that use them on top. Each arrow means “is needed for”. Tap a topic to see what it needs and what it unlocks; tap it again to open its mind map.')}</p>
+
+    <div class="scorri scheda">
+      <svg id="grafo" viewBox={`0 0 ${W} ${H}`} role="group" aria-label={t('Grafo delle dipendenze tra gli argomenti', 'Dependency graph of the topics')} data-grafo={dati}>
+        <defs>
+          {colori.map((c, i) => (
+            <marker id={`freccia${i}`} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill={c} /></marker>
+          ))}
+        </defs>
+        {fasce.map((f, i) => (
+          <g class="fascia">
+            <rect x="0" y={H - MARGINE - i * PASSO_Y - PASSO_Y / 2} width={W} height={PASSO_Y} class={i % 2 ? 'pari' : ''} />
+            <text x="8" y={H - MARGINE - i * PASSO_Y - PASSO_Y / 2 + 16}>{i} · {f}</text>
+          </g>
+        ))}
+        <g class="archi">
+          {GRAFO.archi.map((a) => (
+            <path d={arco(a.da, a.a)} stroke={colore(a.da)} marker-end={`url(#freccia${colori.indexOf(colore(a.da))})`} data-da={a.da} data-a={a.a}><title>{nome(a.da)} → {nome(a.a)}: {a.perche[l]}</title></path>
+          ))}
+        </g>
+        <g class="nodi">
+          {GRAFO.nodi.map((n) => (
+            <a href={`${P}/mappe/${n.slug}/`} class:list={['nodo', { ponte: n.ponte }]} data-id={n.id} aria-label={n.nome[l]}>
+              <circle cx={pos[n.id].x} cy={pos[n.id].y} r={raggio(n.id)} fill={colore(n.id)} />
+              <text x={pos[n.id].x} y={pos[n.id].y + (n.ponte ? 6 : 9)} class="ico" font-size={n.ponte ? 16 : 24}>{icona(n.id)}</text>
+              <text x={pos[n.id].x} y={pos[n.id].y + raggio(n.id) + 16} class="etichetta" font-size={n.ponte ? 13 : 15}>{n.nome[l]}</text>
+            </a>
+          ))}
+        </g>
+      </svg>
+    </div>
+
+    <div class="pannello scheda" data-pannello hidden aria-live="polite">
+      <h2 data-titolo></h2>
+      <div class="colonne">
+        <div><h3>⬇️ {t('Gli serve', 'It needs')}</h3><ul data-serve></ul></div>
+        <div><h3>⬆️ {t('Sblocca', 'It unlocks')}</h3><ul data-sblocca></ul></div>
+      </div>
+      <a class="btn" data-apri href="#">{t('Apri la mappa →', 'Open the map →')}</a>
+    </div>
+
+    <details class="perche scheda" open>
+      <summary><h2>{t('Perché una cosa viene prima dell’altra', 'Why one thing comes before another')}</h2></summary>
+      <ul>
+        {GRAFO.archi.map((a) => (
+          <li><b>{nome(a.da)}</b> {t('serve per', 'is needed for')} <b>{nome(a.a)}</b>: {a.perche[l]}</li>
+        ))}
+      </ul>
+    </details>
+
+    <h2>{t('Le mappe mentali dei macroargomenti', 'Mind maps of the big topics')}</h2>
+    <p class="tenue stretto" set:html={t('Ogni macroargomento ha la sua mappa radiale: apri i rami, chiudili, segui i collegamenti alle lezioni. Sono anche file <b>JSON</b> (formato jsMind) che puoi scaricare.', 'Every big topic has its own radial map: open the branches, close them, follow the links to the lessons. They are also <b>JSON</b> files (jsMind format) you can download.')} />
     <div class="griglia g4">
       {mappe.map((m) => (
         m.mappa
-          ? <a class="scheda voce" href={`${P}/mappe/${m.slug}/`}><h2>{m.nome}</h2><p class="tenue">{m.descrizione}</p><span class="pillola">{t('Apri la mappa →', 'Open the map →')}</span></a>
-          : <div class="scheda voce nebbia"><h2>{m.nome}</h2><p class="tenue">🌫️ {t('Mappa in arrivo.', 'Map coming soon.')}</p></div>
+          ? <a class="scheda voce" href={`${P}/mappe/${m.slug}/`} style={`--c:${m.colore}`}><h3>{m.icona} {m.nome}</h3><p class="tenue">{m.descrizione}</p><span class="pillola">{t('Apri la mappa →', 'Open the map →')}</span></a>
+          : <div class="scheda voce nebbia"><h3>{m.nome}</h3><p class="tenue">🌫️ {t('Mappa in arrivo.', 'Map coming soon.')}</p></div>
       ))}
     </div>
   </section>
 </Base>
+
+<script>
+  const svg = document.getElementById('grafo')!;
+  const d = JSON.parse(svg.dataset.grafo!) as { archi: { da: string; a: string; perche: string }[]; nomi: Record<string, string>; link: Record<string, string> };
+  const pannello = document.querySelector<HTMLElement>('[data-pannello]')!;
+  const chiusura = (id: string, giu: boolean) => {
+    const out = new Set<string>(); const coda = [id];
+    while (coda.length) { const x = coda.pop()!; for (const a of d.archi) { const [p, q] = giu ? [a.a, a.da] : [a.da, a.a]; if (p === x && !out.has(q)) { out.add(q); coda.push(q); } } }
+    return out;
+  };
+  let scelto: string | null = null;
+  function evidenzia(id: string | null) {
+    const vivi = id ? new Set([id, ...chiusura(id, true), ...chiusura(id, false)]) : null;
+    svg.querySelectorAll<SVGElement>('.nodo').forEach((n) => n.classList.toggle('spento', !!vivi && !vivi.has(n.dataset.id!)));
+    svg.querySelectorAll<SVGElement>('.archi path').forEach((p) => p.classList.toggle('spento', !!vivi && !(vivi.has(p.dataset.da!) && vivi.has(p.dataset.a!))));
+  }
+  function scegli(id: string | null) {
+    scelto = id;
+    evidenzia(id);
+    pannello.hidden = !id;
+    if (!id) return;
+    pannello.querySelector('[data-titolo]')!.textContent = d.nomi[id];
+    const voci = (lista: { altro: string; perche: string }[]) => lista.length
+      ? lista.map((x) => `<li><b>${d.nomi[x.altro]}</b>: ${x.perche}</li>`).join('')
+      : `<li class="tenue">—</li>`;
+    pannello.querySelector('[data-serve]')!.innerHTML = voci(d.archi.filter((a) => a.a === id).map((a) => ({ altro: a.da, perche: a.perche })));
+    pannello.querySelector('[data-sblocca]')!.innerHTML = voci(d.archi.filter((a) => a.da === id).map((a) => ({ altro: a.a, perche: a.perche })));
+    (pannello.querySelector('[data-apri]') as HTMLAnchorElement).href = d.link[id];
+  }
+  /* puntatore: 'mouse' | 'touch' | 'pen' durante un tocco o clic; null con la tastiera */
+  let puntatore: string | null = null;
+  svg.querySelectorAll<SVGAElement>('.nodo').forEach((n) => {
+    const id = n.dataset.id!;
+    n.addEventListener('pointerdown', (e) => { puntatore = e.pointerType; });
+    n.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') evidenzia(id); });
+    n.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') evidenzia(scelto); });
+    n.addEventListener('focus', () => { if (!puntatore) scegli(id); });
+    n.addEventListener('click', (e) => {
+      const touch = puntatore && puntatore !== 'mouse';
+      puntatore = null;
+      if (touch && scelto !== id) { e.preventDefault(); scegli(id); }
+    });
+  });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') scegli(null); });
+</script>
+
 <style>
-  .voce { text-decoration: none; color: var(--testo); display: flex; flex-direction: column; gap: .3rem; align-items: flex-start; }
+  .scorri { padding: 0; overflow-x: auto; }
+  #grafo { display: block; width: 100%; min-width: 620px; height: auto; color: var(--testo); }
+  .fascia rect { fill: transparent; }
+  .fascia rect.pari { fill: color-mix(in srgb, var(--oro) 10%, transparent); }
+  .fascia text { fill: var(--testo-tenue); font: 700 13px var(--font); letter-spacing: .04em; }
+  .archi path { fill: none; stroke-width: 3; opacity: .8; transition: opacity .2s; }
+  .nodo { cursor: pointer; outline: none; }
+  .nodo circle { stroke: var(--oro); stroke-width: 3; transition: opacity .2s; }
+  .nodo.ponte circle { stroke-dasharray: 4 3; stroke-width: 2; }
+  .nodo text { text-anchor: middle; font-family: var(--font); font-weight: 700; transition: opacity .2s; }
+  .nodo .etichetta { fill: currentColor; paint-order: stroke; stroke: var(--superficie); stroke-width: 4px; }
+  .nodo:hover circle, .nodo:focus-visible circle { stroke: var(--sole); stroke-width: 5; }
+  .nodo:focus-visible .etichetta { text-decoration: underline; }
+  .spento, .nodo.spento circle, .nodo.spento text { opacity: .2; }
+  @media (prefers-reduced-motion: reduce) { .archi path, .nodo circle, .nodo text { transition: none; } }
+  .pannello { margin-top: 1rem; }
+  .pannello h2 { margin-top: 0; }
+  .pannello .colonne { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1rem; }
+  .pannello h3 { font-size: 1rem; margin: .2rem 0; }
+  .perche { margin: 1.5rem 0; }
+  .perche summary h2 { display: inline; font-size: 1.15rem; }
+  .perche li { margin: .3rem 0; }
+  .voce { text-decoration: none; color: var(--testo); display: flex; flex-direction: column; gap: .3rem; align-items: flex-start; border-top: 6px solid var(--c, var(--oro)); }
   .voce .pillola { margin-top: auto; }
-  .voce h2 { margin: 0 0 .3rem; font-size: 1.2rem; }
+  .voce h3 { margin: 0 0 .3rem; font-size: 1.15rem; }
   a.voce:hover { border-color: var(--magia); }
   .nebbia { opacity: .65; border-style: dashed; }
 </style>
