@@ -22,14 +22,14 @@ export const GRADI: Grado[] = [
 ];
 
 export const MACROARGOMENTI = [
-  { slug: 'numeri', nome: 'Numeri e aritmetica', descrizione: 'Contare, operare, frazioni, potenze, divisibilità.' },
-  { slug: 'geometria', nome: 'Geometria', descrizione: 'Forme, misure, teoremi, trasformazioni.' },
-  { slug: 'algebra', nome: 'Algebra', descrizione: 'Lettere al posto dei numeri: espressioni, equazioni, sistemi.' },
-  { slug: 'funzioni-analisi', nome: 'Funzioni e analisi', descrizione: 'Grafici, limiti, derivate, integrali.' },
-  { slug: 'probabilita-statistica', nome: 'Probabilità e statistica', descrizione: 'Caso, dati, previsioni.' },
-  { slug: 'logica-insiemi', nome: 'Logica e insiemi', descrizione: 'Ragionare con precisione.' },
-  { slug: 'algebra-lineare', nome: 'Algebra lineare', descrizione: 'Vettori, matrici, trasformazioni.' },
-  { slug: 'strutture-avanzate', nome: 'Strutture avanzate', descrizione: 'Numeri complessi, quaternioni, gruppi, topologia.' },
+  { slug: 'numeri', colore: '#c0632d', icona: '🔢', nome: 'Numeri e aritmetica', descrizione: 'Contare, operare, frazioni, potenze, divisibilità.' },
+  { slug: 'geometria', colore: '#3a7fc4', icona: '📐', nome: 'Geometria', descrizione: 'Forme, misure, teoremi, trasformazioni.' },
+  { slug: 'algebra', colore: '#7b5cd6', icona: '🧮', nome: 'Algebra', descrizione: 'Lettere al posto dei numeri: espressioni, equazioni, sistemi.' },
+  { slug: 'funzioni-analisi', colore: '#d0503c', icona: '📈', nome: 'Funzioni e analisi', descrizione: 'Grafici, limiti, derivate, integrali.' },
+  { slug: 'probabilita-statistica', colore: '#4f8a3c', icona: '🎲', nome: 'Probabilità e statistica', descrizione: 'Caso, dati, previsioni.' },
+  { slug: 'logica-insiemi', colore: '#8a7a1f', icona: '🧠', nome: 'Logica e insiemi', descrizione: 'Ragionare con precisione.' },
+  { slug: 'algebra-lineare', colore: '#2f8f83', icona: '🧊', nome: 'Algebra lineare', descrizione: 'Vettori, matrici, trasformazioni.' },
+  { slug: 'strutture-avanzate', colore: '#c2457a', icona: '🌌', nome: 'Strutture avanzate', descrizione: 'Numeri complessi, quaternioni, gruppi, topologia.' },
 ] as const;
 
 export type SlugMacro = (typeof MACROARGOMENTI)[number]['slug'];
