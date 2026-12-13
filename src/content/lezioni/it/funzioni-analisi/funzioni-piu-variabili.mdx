@@ -36,7 +36,9 @@ Per $f(x, y) = x^2 + y^2$ le curve di livello sono circonferenze di raggio $\sqr
 Su una superficie non c’è una sola pendenza: dipende dalla direzione. Le due più semplici sono lungo gli assi.
 
 La **derivata parziale rispetto a $x$** misura come varia $f$ muovendosi solo in orizzontale lungo $x$:
+
 $$f_x(x, y) = \frac{\partial f}{\partial x} = \lim_{h \to 0} \frac{f(x + h, y) - f(x, y)}{h}.$$
+
 In pratica: **derivi rispetto a $x$ trattando $y$ come una costante**. Allo stesso modo $f_y$.
 
 $$f(x, y) = x^3 y^2 + 5x - y \quad\Longrightarrow\quad f_x = 3x^2 y^2 + 5, \qquad f_y = 2x^3 y - 1.$$
@@ -46,7 +48,9 @@ Derivando ancora si ottengono le derivate seconde $f_{xx}$, $f_{yy}$, $f_{xy}$, 
 ## Il gradiente
 
 Il **gradiente** raccoglie le derivate parziali in un vettore:
+
 $$\nabla f = (f_x, f_y).$$
+
 Ha due proprietà che lo rendono prezioso:
 
 1. punta nella direzione in cui $f$ **cresce più rapidamente**, e il suo modulo è quella pendenza massima;
@@ -60,9 +64,13 @@ $$z = f(x_0, y_0) + f_x(x_0, y_0)\,(x - x_0) + f_y(x_0, y_0)\,(y - y_0).$$
 ## Massimi, minimi e selle
 
 In un massimo o minimo interno la superficie è «piatta»: il piano tangente è orizzontale, quindi
+
 $$\nabla f = (0, 0).$$
+
 I punti dove succede si chiamano **stazionari** (o critici). Per classificarli si usa il **determinante hessiano**
+
 $$H = f_{xx} f_{yy} - f_{xy}^2$$
+
 calcolato nel punto:
 
 | Condizione | Tipo |

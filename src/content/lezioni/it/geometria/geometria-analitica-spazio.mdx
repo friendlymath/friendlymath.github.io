@@ -26,7 +26,9 @@ Gli assi a due a due individuano tre **piani coordinati**: $z = 0$ (il «pavimen
 ## Distanza e punto medio
 
 Tra $A = (x_1, y_1, z_1)$ e $B = (x_2, y_2, z_2)$:
+
 $$\overline{AB} = \sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2 + (z_2 - z_1)^2}.$$
+
 Il motivo è Pitagora usato due volte: prima sulla proiezione nel pavimento (diagonale del rettangolo di lati $\Delta x$ e $\Delta y$), poi sul triangolo che ha quella diagonale e il dislivello $\Delta z$ come cateti.
 
 Il **punto medio** si ottiene facendo la media coordinata per coordinata:
@@ -35,20 +37,26 @@ $$M = \left(\frac{x_1 + x_2}{2},\ \frac{y_1 + y_2}{2},\ \frac{z_1 + z_2}{2}\righ
 ## Il piano e il suo vettore normale
 
 Un piano nello spazio è individuato da un punto $P_0$ e da un vettore $\vec n = (a, b, c)$ **perpendicolare** a esso (il vettore **normale**). Un punto $P$ sta nel piano se e solo se $\overrightarrow{P_0P}$ è perpendicolare a $\vec n$, cioè se il prodotto scalare è nullo:
+
 $$\vec n \cdot \overrightarrow{P_0P} = 0 \quad\Longrightarrow\quad ax + by + cz + d = 0.$$
+
 I coefficienti di $x$, $y$, $z$ si leggono subito come componenti della normale.
 
 - Due piani sono **paralleli** se le normali sono parallele (proporzionali).
 - Due piani sono **perpendicolari** se le normali sono perpendicolari (prodotto scalare nullo).
 
 La **distanza** di un punto $Q = (x_0, y_0, z_0)$ dal piano è
+
 $$d = \frac{|a x_0 + b y_0 + c z_0 + d|}{\sqrt{a^2 + b^2 + c^2}}.$$
+
 È la stessa formula della distanza punto-retta nel piano, con un termine in più.
 
 ## La retta: un punto e una direzione
 
 Nello spazio una sola equazione lineare descrive un piano, non una retta. Per la retta conviene la **forma parametrica**: un punto $P_0$ e un vettore direzione $\vec v$.
+
 $$\begin{cases} x = x_0 + v_1 t \\ y = y_0 + v_2 t \\ z = z_0 + v_3 t \end{cases} \qquad t \in \mathbb{R}.$$
+
 Al variare del **parametro** $t$ il punto scorre lungo la retta: $t = 0$ dà $P_0$, $t = 1$ dà $P_0 + \vec v$.
 
 In alternativa una retta è l’intersezione di **due piani** non paralleli.
@@ -66,7 +74,9 @@ Retta $r$: $x = 1 + t,\ y = 2t,\ z = 3 - t$. Piano $\pi$: $x + y + z = 7$.
 ## La sfera
 
 La sfera di centro $C = (x_C, y_C, z_C)$ e raggio $r$ è l’insieme dei punti a distanza $r$ da $C$:
+
 $$(x - x_C)^2 + (y - y_C)^2 + (z - z_C)^2 = r^2.$$
+
 È la «circonferenza dello spazio». Un piano a distanza minore di $r$ dal centro la taglia in una circonferenza; a distanza uguale a $r$ la tocca in un solo punto (piano **tangente**); a distanza maggiore non la incontra.
 
 <Attenzione distrattore="gnomo">

@@ -36,7 +36,9 @@ For $f(x, y) = x^2 + y^2$ the level curves are circles of radius $\sqrt{k}$.
 A surface has no single slope: it depends on the direction. The two simplest are along the axes.
 
 The **partial derivative with respect to $x$** measures how $f$ changes moving only along $x$:
+
 $$f_x(x, y) = \frac{\partial f}{\partial x} = \lim_{h \to 0} \frac{f(x + h, y) - f(x, y)}{h}.$$
+
 In practice: **differentiate with respect to $x$, treating $y$ as a constant**. Likewise for $f_y$.
 
 $$f(x, y) = x^3 y^2 + 5x - y \quad\Longrightarrow\quad f_x = 3x^2 y^2 + 5, \qquad f_y = 2x^3 y - 1.$$
@@ -46,7 +48,9 @@ Differentiating again gives the second derivatives $f_{xx}$, $f_{yy}$, $f_{xy}$,
 ## The gradient
 
 The **gradient** collects the partial derivatives into a vector:
+
 $$\nabla f = (f_x, f_y).$$
+
 Two properties make it precious:
 
 1. it points in the direction in which $f$ **increases fastest**, and its length is that maximum slope;
@@ -60,9 +64,13 @@ $$z = f(x_0, y_0) + f_x(x_0, y_0)\,(x - x_0) + f_y(x_0, y_0)\,(y - y_0).$$
 ## Maxima, minima and saddles
 
 At an interior maximum or minimum the surface is "flat": the tangent plane is horizontal, so
+
 $$\nabla f = (0, 0).$$
+
 Such points are called **stationary** (or critical). To classify them we use the **Hessian determinant**
+
 $$H = f_{xx} f_{yy} - f_{xy}^2$$
+
 evaluated at the point:
 
 | Condition | Type |

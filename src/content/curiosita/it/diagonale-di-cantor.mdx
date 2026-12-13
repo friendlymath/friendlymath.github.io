@@ -1,0 +1,55 @@
+---
+titolo: "La diagonale di Cantor"
+descrizione: "Una lista infinita di numeri, una diagonale, e la scoperta che esistono infiniti più grandi di altri."
+macroargomento: strutture-avanzate
+icona: "♾️"
+fonti:
+  - titolo: "Argomento diagonale di Cantor"
+    url: "https://it.wikipedia.org/wiki/Argomento_diagonale_di_Cantor"
+    editore: "Wikipedia, l'enciclopedia libera"
+    consultato: "2026-12-13"
+  - titolo: "Georg Ferdinand Ludwig Philipp Cantor"
+    url: "https://mathshistory.st-andrews.ac.uk/Biographies/Cantor/"
+    editore: "MacTutor History of Mathematics, University of St Andrews"
+    consultato: "2026-12-13"
+---
+
+Nell'<a href="/curiosita/hotel-di-hilbert/">Hotel di Hilbert</a> c'è sempre posto: i naturali, i pari, perfino le frazioni si possono mettere in fila
+e dare a ciascuno una stanza numerata. Viene da pensare che **ogni** infinito si possa mettere in fila. **Georg Cantor** dimostrò di no,
+con un ragionamento così semplice che si scrive su un tovagliolo.
+
+## La lista che non può essere completa
+
+Supponi che qualcuno sostenga di avere una lista con **tutti** i numeri tra 0 e 1, scritti in forma decimale:
+
+| posto | numero |
+|---|---|
+| 1 | 0,**3**141592… |
+| 2 | 0,5**0**00000… |
+| 3 | 0,71**8**2818… |
+| 4 | 0,333**3**333… |
+| … | … |
+
+Ora costruisci un numero nuovo guardando le cifre in **diagonale** (in grassetto): la prima cifra del primo numero, la seconda del secondo, e così via.
+Cambia ognuna con questa regola: se la cifra è 5 scrivi 4, altrimenti scrivi 5. Dalla diagonale $3, 0, 8, 3, \dots$ ottieni
+
+$$
+x = 0{,}5555\ldots
+$$
+
+(con le cifre successive decise dal resto della lista). Questo $x$ sta tra 0 e 1, ma **non può essere nella lista**: è diverso dal primo numero nella prima cifra,
+dal secondo nella seconda, dall'ennesimo nell'ennesima. Qualunque lista tu proponga, la diagonale costruisce un numero che manca.
+
+Perché la regola usa solo 4 e 5? Perché alcuni numeri hanno due scritture, come $0{,}4999\ldots = 0{,}5$ (lo stesso fenomeno di
+<a href="/curiosita/zero-virgola-nove-periodico/">0,999… = 1</a>). Evitando 0 e 9 il numero costruito ha una sola scrittura, e il trucco non si inceppa.
+
+## Che cosa vuol dire
+
+I numeri reali **non si possono mettere in fila**: sono un infinito **più grande** di quello dei naturali. Cantor chiamò **numerabili** gli insiemi che si possono
+elencare e dimostrò che i reali non lo sono. Il ragionamento compare in un suo articolo del 1891 ed è una
+<a href="/libro/logica-insiemi/dimostrazione-per-assurdo/">dimostrazione per assurdo</a>: supponi che la lista esista e arrivi a una contraddizione.
+
+<Curiosita titolo="Una tecnica che ha fatto strada">
+La stessa idea, costruire un oggetto che differisce da ogni elemento di una lista «lungo la diagonale», è stata riusata in logica e in informatica:
+per esempio per dimostrare che nessun programma può stabilire, per ogni altro programma, se prima o poi si fermerà.
+</Curiosita>

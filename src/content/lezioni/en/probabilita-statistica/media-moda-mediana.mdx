@@ -45,6 +45,23 @@ If there is an even number of values, the median is the mean of the two middle o
 
 It’s the value that appears **most often**. In the marks above the mode is **7**. The mode works with non-numerical data too: the class’s favourite colour, the best-selling size.
 
+## How spread out are the data: the range
+
+Mean, median and mode tell you **where** the data sit, not **how spread out** they are. Two classes with the same mean can be very different:
+
+- class A: $6, 6, 6, 6, 6$ (mean 6);
+- class B: $2, 4, 6, 8, 10$ (mean 6).
+
+The simplest way to measure the difference is the **range**: largest value minus smallest value.
+
+$$
+\text{range} = x_{\max} - x_{\min}
+$$
+
+In A the range is $6 - 6 = 0$, in B it is $10 - 2 = 8$. For your marks $6, 7, 7, 8, 10$ it is $10 - 6 = 4$.
+
+It is easy to compute, but it depends **only on the two extremes**: a single value far from the rest makes it shoot up. For a measure that takes every value into account you use the **standard deviation**, which you will find in the lesson on <a href="/en/libro/probabilita-statistica/variabili-aleatorie/">random variables</a>.
+
 <Esempio titolo="Worked example: the “average” salary">
 In a small firm four employees earn **€1500** and the owner **€9000**. The mean is $\dfrac{4 \cdot 1500 + 9000}{5} = 3000$ €,
 but no employee earns €3000! The **median** (€1500) describes the typical situation better. When one value is far from the others, look at the median.

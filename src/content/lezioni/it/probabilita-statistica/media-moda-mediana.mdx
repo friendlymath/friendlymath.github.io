@@ -45,6 +45,23 @@ Se i dati sono in numero pari, la mediana è la media dei due centrali: in $2, 4
 
 È il valore che compare **più volte**. Nei voti sopra la moda è **7**. La moda funziona anche con dati non numerici: il colore preferito della classe, la taglia più venduta.
 
+## Quanto sono sparsi i dati: il campo di variazione
+
+Media, mediana e moda dicono **dove** stanno i dati, non **quanto sono sparsi**. Due classi con la stessa media possono essere molto diverse:
+
+- classe A: $6, 6, 6, 6, 6$ (media 6);
+- classe B: $2, 4, 6, 8, 10$ (media 6).
+
+Il modo più semplice per misurare la differenza è il **campo di variazione**: valore massimo meno valore minimo.
+
+$$
+\text{campo} = x_{\max} - x_{\min}
+$$
+
+In A il campo è $6 - 6 = 0$, in B è $10 - 2 = 8$. Nei tuoi voti $6, 7, 7, 8, 10$ è $10 - 6 = 4$.
+
+È facile da calcolare, ma dipende **solo dai due estremi**: un unico valore fuori scala lo fa schizzare in alto. Per una misura che tiene conto di tutti i dati si usa la **deviazione standard**, che trovi nella lezione sulle <a href="/libro/probabilita-statistica/variabili-aleatorie/">variabili aleatorie</a>.
+
 <Esempio titolo="Esempio pratico: lo stipendio «medio»">
 In una piccola ditta quattro dipendenti guadagnano **1500 €** e il titolare **9000 €**. La media è $\dfrac{4 \cdot 1500 + 9000}{5} = 3000$ €,
 ma nessun dipendente guadagna 3000 €! La **mediana** (1500 €) descrive meglio la situazione tipica. Quando c'è un valore molto lontano dagli altri, guarda la mediana.

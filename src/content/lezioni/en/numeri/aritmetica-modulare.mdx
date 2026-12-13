@@ -9,6 +9,10 @@ prerequisiti:
   - numeri/mcd-mcm
   - numeri/numeri-primi
 fonti:
+  - titolo: "Finite field"
+    url: "https://en.wikipedia.org/wiki/Finite_field"
+    editore: "Wikipedia"
+    consultato: "2026-12-13"
   - titolo: "Carl Friedrich Gauss"
     url: "https://mathshistory.st-andrews.ac.uk/Biographies/Gauss/"
     editore: "MacTutor History of Mathematics, University of St Andrews"
@@ -28,7 +32,9 @@ essenziale:
 It is 9 o’clock; in 5 hours it will be 14:00; in 20 hours it will not be "29:00" but 5:00 the next day. On a clock numbers **wrap around** after 24: only the **remainders** on division by 24 matter.
 
 This idea is called **modular arithmetic**. Fix an integer $n \ge 2$ (the **modulus**) and write
+
 $$a \equiv b \pmod n,$$
+
 read "$a$ is congruent to $b$ modulo $n$", when $n$ divides $a - b$. Equivalently, $a$ and $b$ leave the same remainder on division by $n$.
 
 $$29 \equiv 5 \pmod{24}, \qquad 17 \equiv 2 \pmod 5, \qquad -1 \equiv 6 \pmod 7.$$
@@ -38,7 +44,9 @@ Modulo $n$ there are exactly $n$ **residue classes**: $0, 1, \dots, n - 1$. Ever
 ## Operations respect congruences
 
 If $a \equiv a'$ and $b \equiv b' \pmod n$, then
+
 $$a + b \equiv a' + b', \qquad a - b \equiv a' - b', \qquad a \cdot b \equiv a' \cdot b' \pmod n.$$
+
 In practice you can **reduce at every step** and always work with small numbers.
 
 <Esempio titolo="Worked example: the last digit of 7^100">
@@ -54,21 +62,31 @@ The last digit is the remainder modulo 10.
 ## Dividing: inverses
 
 Division is delicate. Modulo $n$, an **inverse** of $a$ is a number $x$ with
+
 $$a x \equiv 1 \pmod n.$$
+
 Modulo 7, the inverse of 3 is 5, because $3 \cdot 5 = 15 \equiv 1$. Modulo 6, on the other hand, 2 has no inverse: $2x$ is always even, and an even number cannot leave remainder 1 on division by 6.
 
 **$a$ is invertible modulo $n$ exactly when $\gcd(a, n) = 1$.** To find the inverse, use the **extended Euclidean algorithm**, which writes $1 = a x + n y$; then $x$ is the inverse.
 
 For example, the inverse of 7 modulo 26: $26 = 3 \cdot 7 + 5$, $7 = 1 \cdot 5 + 2$, $5 = 2 \cdot 2 + 1$. Working back:
+
 $$1 = 5 - 2 \cdot 2 = 5 - 2(7 - 5) = 3 \cdot 5 - 2 \cdot 7 = 3(26 - 3 \cdot 7) - 2 \cdot 7 = 3 \cdot 26 - 11 \cdot 7.$$
+
 So $7 \cdot (-11) \equiv 1$, and the inverse is $-11 \equiv 15 \pmod{26}$. Check: $7 \cdot 15 = 105 = 4 \cdot 26 + 1$. ✓
 
 If the modulus is a **prime** $p$, every number that is not a multiple of $p$ is invertible: modulo a prime you can always divide (by a non-zero number).
 
+A set of numbers in which you can add, subtract, multiply and divide (by a non-zero number) without ever leaving it is called a **field**. The rationals and the reals are infinite fields; the integers modulo a prime $p$, written $\mathbb{Z}_p$, are a **finite field** with $p$ elements. Modulo 6, on the other hand, they are not: $2 \cdot 3 \equiv 0$, and if 2 had an inverse $x$ we would get $3 = x \cdot 2 \cdot 3 \equiv x \cdot 0 = 0$, which is absurd.
+
+Finite fields exist only when the number of elements is a power of a prime: 2, 3, 4, 5, 7, 8, 9, … but never 6 or 10. The one with $256 = 2^8$ elements works inside QR codes, to repair smudges, and inside the AES cipher that protects secure connections.
+
 ## Fermat’s little theorem
 
 If $p$ is prime and $a$ is not a multiple of $p$:
+
 $$a^{p-1} \equiv 1 \pmod p.$$
+
 For example $3^6 = 729 = 104 \cdot 7 + 1 \equiv 1 \pmod 7$.
 
 The theorem cuts huge exponents down to size: modulo 7, $3^{100} = 3^{6 \cdot 16 + 4} \equiv 3^4 = 81 \equiv 4$.

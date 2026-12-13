@@ -1,0 +1,55 @@
+---
+titolo: "Cantor’s diagonal"
+descrizione: "An infinite list of numbers, a diagonal, and the discovery that some infinities are bigger than others."
+macroargomento: strutture-avanzate
+icona: "♾️"
+fonti:
+  - titolo: "Cantor's diagonal argument"
+    url: "https://en.wikipedia.org/wiki/Cantor%27s_diagonal_argument"
+    editore: "Wikipedia"
+    consultato: "2026-12-13"
+  - titolo: "Georg Ferdinand Ludwig Philipp Cantor"
+    url: "https://mathshistory.st-andrews.ac.uk/Biographies/Cantor/"
+    editore: "MacTutor History of Mathematics, University of St Andrews"
+    consultato: "2026-12-13"
+---
+
+In <a href="/en/curiosita/hotel-di-hilbert/">Hilbert’s Hotel</a> there is always room: the natural numbers, the even numbers, even the fractions can be lined up
+and each given a numbered room. You might think that **every** infinity can be lined up. **Georg Cantor** proved that it cannot,
+with an argument so simple it fits on a napkin.
+
+## The list that cannot be complete
+
+Suppose someone claims to have a list of **all** the numbers between 0 and 1, written in decimal form:
+
+| place | number |
+|---|---|
+| 1 | 0.**3**141592… |
+| 2 | 0.5**0**00000… |
+| 3 | 0.71**8**2818… |
+| 4 | 0.333**3**333… |
+| … | … |
+
+Now build a new number by looking at the digits on the **diagonal** (in bold): the first digit of the first number, the second of the second, and so on.
+Change each one with this rule: if the digit is 5 write 4, otherwise write 5. From the diagonal $3, 0, 8, 3, \dots$ you get
+
+$$
+x = 0.5555\ldots
+$$
+
+(with the later digits decided by the rest of the list). This $x$ lies between 0 and 1, but it **cannot be in the list**: it differs from the first number in the first digit,
+from the second in the second, from the $n$-th in the $n$-th. Whatever list you propose, the diagonal builds a number that is missing.
+
+Why does the rule only use 4 and 5? Because some numbers have two decimal forms, like $0.4999\ldots = 0.5$ (the same thing that happens with
+<a href="/en/curiosita/zero-virgola-nove-periodico/">0.999… = 1</a>). Avoiding 0 and 9, the number you build has only one form, and the trick never jams.
+
+## What it means
+
+The real numbers **cannot be lined up**: they are a **bigger** infinity than the natural numbers. Cantor called **countable** the sets that can be
+listed, and proved that the reals are not. The argument appears in a paper of his from 1891 and is a
+<a href="/en/libro/logica-insiemi/dimostrazione-per-assurdo/">proof by contradiction</a>: assume the list exists and reach a contradiction.
+
+<Curiosita titolo="A technique that went far">
+The same idea, building an object that differs from every item on a list “along the diagonal”, has been reused in logic and computer science:
+for instance to prove that no program can decide, for every other program, whether it will eventually stop.
+</Curiosita>

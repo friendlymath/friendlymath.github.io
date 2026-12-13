@@ -42,7 +42,9 @@ E se la velocità cambia? Lo spazio percorso è ancora l’**area sotto il grafi
 Dividi l’intervallo $[a, b]$ in $n$ strisce uguali, di larghezza $\Delta x = \frac{b - a}{n}$. Su ogni striscia costruisci un rettangolo alto quanto la funzione in un punto della striscia. La somma delle aree dei rettangoli approssima l’area cercata.
 
 Più strisce usi, migliore è l’approssimazione. Il **limite** di queste somme, quando la larghezza delle strisce tende a zero, è l’**integrale definito**:
+
 $$\int_a^b f(x)\,dx$$
+
 Il simbolo $\int$ è una S allungata, per «somma»; $dx$ ricorda la larghezza infinitesima delle strisce.
 
 <Esempio titolo="Caso svolto: l’area sotto y = x da 0 a 4 con i rettangoli">
@@ -69,7 +71,9 @@ Se $F$ è una primitiva, anche $F + c$ lo è per qualunque costante $c$, perché
 ## Il teorema fondamentale del calcolo
 
 Ecco la sorpresa: per calcolare l’area non serve sommare rettangoli. Se $f$ è continua su $[a, b]$ e $F$ è una sua primitiva,
+
 $$\int_a^b f(x)\,dx = F(b) - F(a)$$
+
 che si scrive anche $\big[F(x)\big]_a^b$. Due problemi che sembravano diversi, trovare le **pendenze** (derivate) e trovare le **aree** (integrali), sono uno l’inverso dell’altro.
 
 Controlliamo con l’esempio: $\int_0^4 x\,dx = \left[\frac{x^2}{2}\right]_0^4 = 8 - 0 = 8$. ✔️

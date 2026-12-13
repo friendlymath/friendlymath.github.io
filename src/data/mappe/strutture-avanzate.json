@@ -32,7 +32,8 @@
      },
      {
       "id": "eulero",
-      "topic": "Formula di Eulero"
+      "topic": "Formula di Eulero",
+      "link": "/libro/strutture-avanzate/numeri-complessi/"
      }
     ]
    },
@@ -93,7 +94,8 @@
      },
      {
       "id": "finiti",
-      "topic": "Campi finiti"
+      "topic": "Campi finiti",
+      "link": "/libro/numeri/aritmetica-modulare/"
      }
     ]
    },
@@ -114,7 +116,8 @@
      },
      {
       "id": "mobius",
-      "topic": "Nastro di Möbius"
+      "topic": "Nastro di Möbius",
+      "link": "/libro/strutture-avanzate/topologia/"
      },
      {
       "id": "eulero-poliedri",
@@ -135,7 +138,8 @@
      },
      {
       "id": "cantor",
-      "topic": "La diagonale di Cantor"
+      "topic": "La diagonale di Cantor",
+      "link": "/curiosita/diagonale-di-cantor/"
      }
     ]
    }

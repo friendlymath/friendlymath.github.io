@@ -51,32 +51,44 @@ He tried for years with “triples” $a + bi + cj$. It didn’t work: he couldn
 ## Three imaginary units
 
 A **quaternion** is
+
 $$q = a + bi + cj + dk \qquad a, b, c, d \in \mathbb R$$
+
 $a$ is the **real** (or scalar) **part**, $bi + cj + dk$ the **vector part**. The three units obey Hamilton’s rules:
 $$i^2 = j^2 = k^2 = ijk = -1$$
 
 The whole table follows from these rules. For instance, multiplying $ijk = -1$ on the right by $k$: $ij\,k^2 = -k$, that is $-ij = -k$, so $ij = k$. In the same way:
+
 $$ij = k \qquad jk = i \qquad ki = j$$
+
 A trick to remember them: $i \to j \to k \to i$ in a circle. Going round the circle, the product gives the third unit with a plus sign.
 
 ## Order matters
 
 Now swap the order: $ji$. From the rules you get
+
 $$ji = -k \qquad kj = -i \qquad ik = -j$$
+
 Against the circle, the product takes a **minus** sign. So $ij \neq ji$: the product of quaternions is **not commutative**.
 
 That isn’t a flaw: it’s exactly what is needed. **Rotations of space** don’t commute either. Take a book, turn it 90° forwards and then 90° sideways; start again doing the same turns in the opposite order: the book ends up in two different positions.
 
 The product of two quaternions is worked out like a product of polynomials, using the table for the products of units:
+
 $$(1 + i)(1 + j) = 1 + j + i + ij = 1 + i + j + k$$
+
 $$(1 + j)(1 + i) = 1 + i + j + ji = 1 + i + j - k$$
 
 ## Conjugate and norm
 
 As with complex numbers, the **conjugate** flips the sign of the vector part:
+
 $$\bar q = a - bi - cj - dk$$
+
 and the product with the conjugate is a real number, the square of the **norm**:
+
 $$q \bar q = a^2 + b^2 + c^2 + d^2 = |q|^2$$
+
 So every non-zero quaternion has an **inverse**, $q^{-1} = \dfrac{\bar q}{|q|^2}$: with quaternions you can divide. And the norm behaves well with products: $|pq| = |p|\,|q|$.
 
 ## Rotating space
@@ -84,7 +96,9 @@ So every non-zero quaternion has an **inverse**, $q^{-1} = \dfrac{\bar q}{|q|^2}
 A vector of space $(x, y, z)$ is written as a quaternion with zero real part: $v = xi + yj + zk$.
 
 To rotate by an angle $\theta$ about an axis with direction $\vec u$ (of length 1), take the quaternion of norm 1
+
 $$q = \cos\tfrac{\theta}{2} + \sin\tfrac{\theta}{2}\,(u_x i + u_y j + u_z k)$$
+
 and the rotated vector is
 $$v' = q\, v\, \bar q$$
 
@@ -94,7 +108,9 @@ Note the **half angle**: $q$ appears twice, on the left and on the right, and ea
 Axis $z$, that is $\vec u = k$, angle $90°$: $q = \cos 45° + \sin 45°\,k = \dfrac{1 + k}{\sqrt 2}$ and $\bar q = \dfrac{1 - k}{\sqrt 2}$.
 
 Let’s rotate the $x$ axis, that is $v = i$:
+
 $$q\,i\,\bar q = \tfrac12 (1 + k)\, i\, (1 - k) = \tfrac12 (i + ki)(1 - k) = \tfrac12 (i + j)(1 - k)$$
+
 $$= \tfrac12 (i - ik + j - jk) = \tfrac12 (i + j + j - i) = j$$
 The $x$ axis has landed on the $y$ axis: exactly a 90° turn about $z$.
 </Esempio>

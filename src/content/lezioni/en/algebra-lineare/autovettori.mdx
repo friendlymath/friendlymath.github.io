@@ -18,6 +18,10 @@ prerequisiti:
   - algebra-lineare/determinante
   - algebra/equazioni-secondo-grado
 fonti:
+  - titolo: "Andrei Andreyevich Markov"
+    url: "https://mathshistory.st-andrews.ac.uk/Biographies/Markov/"
+    editore: "MacTutor History of Mathematics, University of St Andrews"
+    consultato: "2026-12-13"
   - titolo: "Matrices and determinants"
     url: "https://mathshistory.st-andrews.ac.uk/HistTopics/Matrices_and_determinants/"
     editore: "MacTutor History of Mathematics, University of St Andrews"
@@ -68,7 +72,9 @@ The system in step 4 has **infinitely many** solutions: that’s right, because 
 ## Why they are so useful
 
 If you take the eigenvectors as new axes, the matrix becomes very simple: it stretches the first axis by $\lambda_1$ and the second by $\lambda_2$, nothing else. In that basis the matrix is **diagonal**:
+
 $$D = \begin{pmatrix} \lambda_1 & 0 \\ 0 & \lambda_2 \end{pmatrix}$$
+
 And computing $D^{30}$ is easy: just raise the numbers on the diagonal to the 30th power. That’s how powers of a matrix are computed quickly.
 
 <Attenzione>
@@ -76,6 +82,22 @@ Common mistake: forgetting the identity matrix and writing $A - \lambda$. The nu
 Another trap: calling $\vec v = \vec 0$ an eigenvector. The definition excludes it, because $A\vec 0 = \lambda\vec 0$ holds for any $\lambda$ and would tell you nothing.
 And watch out for rotations: the characteristic equation may have no real solutions.
 </Attenzione>
+
+## Markov chains: where does it end up?
+
+Every day is either **sunny** or **rainy**. After a sunny day, tomorrow is sunny with probability $0.9$ and rainy with $0.1$; after a rainy day, sunny and rainy are $0.5$ each. Put the probabilities in a matrix, one column for each “today”:
+
+$$
+P = \begin{pmatrix} 0.9 & 0.5 \\ 0.1 & 0.5 \end{pmatrix}
+$$
+
+If today is sunny, the probability vector is $\vec v_0 = (1, 0)$. Tomorrow it is $P\vec v_0 = (0.9, 0.1)$, the day after $P^2\vec v_0 = (0.86, 0.14)$, and so on. A system that jumps from one state to another with probabilities depending **only on the current state** is called a **Markov chain**.
+
+Where does it settle? Look for a vector that $P$ leaves **unchanged**: $P\vec v = \vec v$. It is an eigenvector with eigenvalue $\lambda = 1$. With $\vec v = (s, r)$ the first row gives $0.9s + 0.5r = s$, that is $0.5r = 0.1s$, so $s = 5r$. The probabilities add up to 1, hence $s = \tfrac{5}{6}$ and $r = \tfrac{1}{6}$.
+
+In the long run, whatever the weather today, about **5 days out of 6 are sunny**. The other eigenvalue of $P$ is $0.4$ (the eigenvalues add up to the sum of the diagonal, $1.4$): at every step the distance from equilibrium is multiplied by $0.4$ and quickly fades away.
+
+PageRank is a Markov chain too: a surfer jumps at random from page to page following links, and the importance of a page is the probability of finding the surfer there in the long run. The Russian mathematician Andrei Markov (1856–1922) studied these chains in the early twentieth century and even applied them to the alternation of vowels and consonants in literary texts.
 
 <Storia titolo="A half-German name">
 The prefix “eigen-” is German for “own”: an eigenvector is a vector that is the matrix’s “own”, a direction belonging to it. In Italian the same idea became *autovettore*.

@@ -30,13 +30,17 @@ Hai 3 magliette e 2 paia di pantaloni. Quanti abbinamenti? Per ogni maglietta sc
 ## Permutazioni: tutti in fila
 
 In quanti modi si mettono in fila 4 amici? Il primo posto si sceglie in 4 modi, il secondo in 3, il terzo in 2, l’ultimo in 1:
+
 $$P_4 = 4 \cdot 3 \cdot 2 \cdot 1 = 4! = 24$$
+
 Il simbolo $n!$ si legge «$n$ fattoriale». Per convenzione $0! = 1$. Il fattoriale cresce velocissimo: $10! = 3\,628\,800$.
 
 ## Disposizioni: l’ordine conta
 
 Su 8 corridori, quanti podi diversi (oro, argento, bronzo)? Non metti in fila tutti, solo 3:
+
 $$D_{8,3} = 8 \cdot 7 \cdot 6 = \frac{8!}{5!} = 336$$
+
 Se gli elementi si possono **ripetere** (come le cifre di un PIN), ogni posto ha sempre $n$ possibilità: $n^k$.
 
 ## Combinazioni: l’ordine non conta
@@ -54,7 +58,9 @@ $$C_{8,3} = \frac{D_{8,3}}{3!} = \frac{336}{6} = 56 \qquad \binom{n}{k} = \frac{
 <Esempio titolo="Esempio pratico: le strette di mano">
 A una festa ci sono 10 persone e ognuna stringe la mano a tutte le altre. Quante strette di mano?
 Una stretta di mano è una **coppia** di persone, e «Anna stringe Bruno» è la stessa stretta di «Bruno stringe Anna»: l’ordine non conta.
+
 $$\binom{10}{2} = \frac{10 \cdot 9}{2} = 45$$
+
 </Esempio>
 
 <Attenzione distrattore="gnomo">

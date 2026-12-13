@@ -40,7 +40,9 @@ Some useful names: a **lemma** is a small theorem used to prove a bigger one; a 
 ## The most important check: examples aren’t enough
 
 Try the claim “$n^2 + n + 41$ is always a prime number”. For $n = 0, 1, 2, \dots, 39$ it works: they all come out prime. It looks true. But for $n = 40$:
+
 $$40^2 + 40 + 41 = 1600 + 40 + 41 = 1681 = 41 \cdot 41$$
+
 Not prime. Forty good examples proved nothing; **one counterexample** is enough to disprove it.
 
 ## The strategies
@@ -86,7 +88,9 @@ To prove a property for **every** natural number $n \geq 1$ you need two things,
 
 *Theorem.* $1 + 2 + \cdots + n = \dfrac{n(n + 1)}{2}$.
 *Proof.* Base: for $n = 1$ both sides equal $1$. Step: assume it holds for $n$. Then
+
 $$1 + \cdots + n + (n + 1) = \frac{n(n + 1)}{2} + (n + 1) = \frac{n(n + 1) + 2(n + 1)}{2} = \frac{(n + 1)(n + 2)}{2}$$
+
 which is exactly the formula with $n + 1$ in place of $n$. ∎
 
 ### 6. Existence proofs

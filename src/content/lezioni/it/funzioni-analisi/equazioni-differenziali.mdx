@@ -44,7 +44,9 @@ Se la derivata dipende solo da $x$, l’equazione si risolve con un integrale. D
 ## Crescita e decadimento: y′ = ky
 
 L’equazione più importante di tutte è
+
 $$y' = ky,$$
+
 e la sua soluzione generale è $y = Ce^{kx}$, con $C = y(0)$.
 
 - Con $k > 0$ è la **crescita esponenziale**: batteri con cibo illimitato, interesse composto continuo.
@@ -54,11 +56,17 @@ Nel decadimento il **tempo di dimezzamento** è il tempo dopo il quale ne resta 
 
 <Esempio titolo="Caso svolto: il caffè che si raffredda">
 Un caffè a 90 °C è in una stanza a 20 °C. Secondo la legge di raffreddamento detta di Newton, la temperatura scende tanto più in fretta quanto più è lontana da quella della stanza:
+
 $$T' = -k(T - 20).$$
+
 Poni $u = T - 20$: allora $u' = T'$ e l’equazione diventa $u' = -ku$, con soluzione $u = Ce^{-kt}$. Tornando a $T$:
+
 $$T(t) = 20 + Ce^{-kt}.$$
+
 Con $T(0) = 90$ si trova $C = 70$. Se $k = 0{,}1$ al minuto, dopo 10 minuti
+
 $$T(10) = 20 + 70e^{-1} \approx 20 + 25{,}8 = 45{,}8\ ^\circ\text{C}.$$
+
 Quando $t$ cresce, $e^{-0{,}1t} \to 0$ e $T \to 20$: il caffè si avvicina alla temperatura della stanza senza mai scendere sotto.
 </Esempio>
 
@@ -71,7 +79,9 @@ Esempio: $y' = xy$ con $y(0) = 1$. Separando, $\frac{1}{y}\,dy = x\,dx$; integra
 ## Crescita con un tetto: l’equazione logistica
 
 La crescita esponenziale non può durare per sempre: prima o poi finiscono spazio e cibo. Il modello **logistico** corregge $y' = ry$ con un freno:
+
 $$P' = rP\left(1 - \frac{P}{K}\right).$$
+
 Quando $P$ è piccolo, la parentesi vale quasi 1 e la crescita è quasi esponenziale. Quando $P$ si avvicina a $K$, la parentesi tende a 0 e la crescita si ferma. $K$ è la **capacità portante**: il massimo che l’ambiente può sostenere.
 
 I valori in cui $P' = 0$ sono gli **equilibri**: qui $P = 0$ e $P = K$. Partendo da una popolazione positiva, $P$ si avvicina a $K$: l’equilibrio $K$ è **stabile**. La crescita è più veloce a metà strada, quando $P = \frac{K}{2}$.
@@ -79,15 +89,21 @@ I valori in cui $P' = 0$ sono gli **equilibri**: qui $P = 0$ e $P = K$. Partendo
 ## Il secondo ordine: le oscillazioni
 
 Una molla attaccata a un peso, senza attrito, obbedisce a
+
 $$y'' + \omega^2 y = 0:$$
+
 l’accelerazione è opposta allo spostamento. Le soluzioni sono
+
 $$y = A\cos(\omega t) + B\sin(\omega t),$$
+
 oscillazioni di periodo $\frac{2\pi}{\omega}$. Le costanti ora sono **due**, perché l’equazione è del secondo ordine: per fissarle servono due condizioni, di solito la posizione iniziale $y(0)$ e la velocità iniziale $y'(0)$.
 
 ## Quando non si sa risolvere: il metodo di Eulero
 
 Quasi tutte le equazioni differenziali vere non hanno una formula risolutiva. Allora si procede a piccoli passi: si parte da $y(x_0)$ e si va avanti di $h$ seguendo la pendenza,
+
 $$y_{n+1} = y_n + h \cdot y'_n.$$
+
 Con $y' = y$, $y(0) = 1$ e $h = 0{,}5$: $y(0{,}5) \approx 1{,}5$ e $y(1) \approx 1{,}5 \cdot 1{,}5 = 2{,}25$, contro il valore vero $e \approx 2{,}718$. Passi più piccoli danno risultati migliori. È, in forma raffinata, quello che fanno i computer per prevedere il tempo o simulare un ponte.
 
 <Attenzione distrattore="gnomo">

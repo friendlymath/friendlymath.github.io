@@ -82,7 +82,8 @@
      },
      {
       "id": "sist-dis",
-      "topic": "Sistemi di disequazioni"
+      "topic": "Sistemi di disequazioni",
+      "link": "/libro/algebra/disequazioni-secondo-grado/"
      }
     ]
    },
@@ -120,7 +121,8 @@
      },
      {
       "id": "identita",
-      "topic": "Identità ed equazioni"
+      "topic": "Identità ed equazioni",
+      "link": "/libro/algebra/equazioni-primo-grado/"
      }
     ]
    },
@@ -136,7 +138,8 @@
      },
      {
       "id": "viete",
-      "topic": "Viète: le lettere al posto dei numeri"
+      "topic": "Viète: le lettere al posto dei numeri",
+      "link": "/storia/viete/"
      }
     ]
    }

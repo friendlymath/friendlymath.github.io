@@ -9,6 +9,10 @@ prerequisiti:
   - numeri/mcd-mcm
   - numeri/numeri-primi
 fonti:
+  - titolo: "Finite field"
+    url: "https://en.wikipedia.org/wiki/Finite_field"
+    editore: "Wikipedia"
+    consultato: "2026-12-13"
   - titolo: "Carl Friedrich Gauss"
     url: "https://mathshistory.st-andrews.ac.uk/Biographies/Gauss/"
     editore: "MacTutor History of Mathematics, University of St Andrews"
@@ -28,7 +32,9 @@ essenziale:
 Sono le 9 e tra 5 ore saranno le 14; tra 20 ore non saranno «le 29», ma le 5 del giorno dopo. Sull’orologio i numeri **tornano indietro** dopo 24: contano solo i **resti** della divisione per 24.
 
 Questa idea si chiama **aritmetica modulare**. Fissato un intero $n \ge 2$ (il **modulo**), si scrive
+
 $$a \equiv b \pmod n$$
+
 e si legge «$a$ è congruo a $b$ modulo $n$» quando $n$ divide $a - b$. Equivalentemente, $a$ e $b$ hanno lo stesso resto nella divisione per $n$.
 
 $$29 \equiv 5 \pmod{24}, \qquad 17 \equiv 2 \pmod 5, \qquad -1 \equiv 6 \pmod 7.$$
@@ -38,7 +44,9 @@ Modulo $n$ ci sono esattamente $n$ **classi di resto**: $0, 1, \dots, n - 1$. Og
 ## Le operazioni rispettano le congruenze
 
 Se $a \equiv a'$ e $b \equiv b' \pmod n$, allora
+
 $$a + b \equiv a' + b', \qquad a - b \equiv a' - b', \qquad a \cdot b \equiv a' \cdot b' \pmod n.$$
+
 In pratica puoi **ridurre a ogni passo**, lavorando sempre con numeri piccoli.
 
 <Esempio titolo="Caso svolto: l’ultima cifra di 7^100">
@@ -54,21 +62,31 @@ Anche i **criteri di divisibilità** sono aritmetica modulare. Poiché $10 \equi
 ## Dividere: gli inversi
 
 La divisione è delicata. Modulo $n$, un **inverso** di $a$ è un numero $x$ con
+
 $$a x \equiv 1 \pmod n.$$
+
 Modulo 7, l’inverso di 3 è 5, perché $3 \cdot 5 = 15 \equiv 1$. Modulo 6, invece, 2 non ha inverso: $2x$ è sempre pari, e un pari non può avere resto 1 diviso per 6.
 
 **$a$ è invertibile modulo $n$ se e solo se $\text{MCD}(a, n) = 1$.** Per trovarlo si usa l’**algoritmo di Euclide esteso**, che scrive $1 = a x + n y$; allora $x$ è l’inverso.
 
 Per esempio, inverso di 7 modulo 26: $26 = 3 \cdot 7 + 5$, $7 = 1 \cdot 5 + 2$, $5 = 2 \cdot 2 + 1$. Risalendo:
+
 $$1 = 5 - 2 \cdot 2 = 5 - 2(7 - 5) = 3 \cdot 5 - 2 \cdot 7 = 3(26 - 3 \cdot 7) - 2 \cdot 7 = 3 \cdot 26 - 11 \cdot 7.$$
+
 Quindi $7 \cdot (-11) \equiv 1$, e l’inverso è $-11 \equiv 15 \pmod{26}$. Controllo: $7 \cdot 15 = 105 = 4 \cdot 26 + 1$. ✓
 
 Se il modulo è un **primo** $p$, ogni numero non multiplo di $p$ è invertibile: modulo un primo si può sempre dividere (per un non-zero).
 
+Un insieme di numeri in cui si può sommare, sottrarre, moltiplicare e dividere (per un non-zero) senza mai uscirne si chiama **campo**. I razionali e i reali sono campi infiniti; gli interi modulo un primo $p$, che si scrivono $\mathbb{Z}_p$, sono un **campo finito** con $p$ elementi. Modulo 6 invece no: $2 \cdot 3 \equiv 0$, e se 2 avesse un inverso $x$ avremmo $3 = x \cdot 2 \cdot 3 \equiv x \cdot 0 = 0$, assurdo.
+
+Esistono campi finiti soltanto con un numero di elementi che è potenza di un primo: 2, 3, 4, 5, 7, 8, 9, … ma mai 6 o 10. Quello con $256 = 2^8$ elementi lavora dentro i codici QR, per correggere le macchie, e dentro la cifratura AES che protegge le connessioni sicure.
+
 ## Il piccolo teorema di Fermat
 
 Se $p$ è primo e $a$ non è multiplo di $p$:
+
 $$a^{p-1} \equiv 1 \pmod p.$$
+
 Per esempio $3^6 = 729 = 104 \cdot 7 + 1 \equiv 1 \pmod 7$.
 
 Il teorema permette di ridurre esponenti enormi: modulo 7, $3^{100} = 3^{6 \cdot 16 + 4} \equiv 3^4 = 81 \equiv 4$.

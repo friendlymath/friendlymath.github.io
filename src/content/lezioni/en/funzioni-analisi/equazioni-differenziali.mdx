@@ -44,7 +44,9 @@ If the derivative depends only on $x$, the equation is solved by an integral. Fr
 ## Growth and decay: y′ = ky
 
 The most important equation of all is
+
 $$y' = ky,$$
+
 and its general solution is $y = Ce^{kx}$, with $C = y(0)$.
 
 - With $k > 0$ it is **exponential growth**: bacteria with unlimited food, continuously compounded interest.
@@ -54,11 +56,17 @@ In decay, the **half-life** is the time after which half is left: $T = \frac{\ln
 
 <Esempio titolo="Worked example: coffee cooling down">
 A coffee at 90 °C sits in a room at 20 °C. According to the cooling law named after Newton, its temperature falls faster the further it is from the room's:
+
 $$T' = -k(T - 20).$$
+
 Set $u = T - 20$: then $u' = T'$ and the equation becomes $u' = -ku$, with solution $u = Ce^{-kt}$. Going back to $T$:
+
 $$T(t) = 20 + Ce^{-kt}.$$
+
 From $T(0) = 90$ we get $C = 70$. If $k = 0.1$ per minute, after 10 minutes
+
 $$T(10) = 20 + 70e^{-1} \approx 20 + 25.8 = 45.8\ ^\circ\text{C}.$$
+
 As $t$ grows, $e^{-0.1t} \to 0$ and $T \to 20$: the coffee approaches room temperature without ever dropping below it.
 </Esempio>
 
@@ -71,7 +79,9 @@ Example: $y' = xy$ with $y(0) = 1$. Separating, $\frac{1}{y}\,dy = x\,dx$; integ
 ## Growth with a ceiling: the logistic equation
 
 Exponential growth cannot last forever: sooner or later space and food run out. The **logistic** model corrects $y' = ry$ with a brake:
+
 $$P' = rP\left(1 - \frac{P}{K}\right).$$
+
 When $P$ is small the bracket is almost 1 and growth is almost exponential. When $P$ approaches $K$ the bracket tends to 0 and growth stops. $K$ is the **carrying capacity**: the most the environment can sustain.
 
 The values where $P' = 0$ are the **equilibria**: here $P = 0$ and $P = K$. Starting from a positive population, $P$ approaches $K$: the equilibrium $K$ is **stable**. Growth is fastest halfway, when $P = \frac{K}{2}$.
@@ -79,15 +89,21 @@ The values where $P' = 0$ are the **equilibria**: here $P = 0$ and $P = K$. Star
 ## Second order: oscillations
 
 A weight on a spring, with no friction, obeys
+
 $$y'' + \omega^2 y = 0:$$
+
 the acceleration is opposite to the displacement. The solutions are
+
 $$y = A\cos(\omega t) + B\sin(\omega t),$$
+
 oscillations with period $\frac{2\pi}{\omega}$. Now there are **two** constants, because the equation is second order: fixing them takes two conditions, usually the initial position $y(0)$ and the initial velocity $y'(0)$.
 
 ## When you cannot solve it: Euler's method
 
 Almost all real differential equations have no solution formula. Then you go in small steps: start from $y(x_0)$ and move forward by $h$ following the slope,
+
 $$y_{n+1} = y_n + h \cdot y'_n.$$
+
 With $y' = y$, $y(0) = 1$ and $h = 0.5$: $y(0.5) \approx 1.5$ and $y(1) \approx 1.5 \cdot 1.5 = 2.25$, against the true value $e \approx 2.718$. Smaller steps give better results. In refined form, this is what computers do to forecast the weather or simulate a bridge.
 
 <Attenzione distrattore="gnomo">

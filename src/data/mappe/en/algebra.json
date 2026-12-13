@@ -82,7 +82,8 @@
      },
      {
       "id": "sist-dis",
-      "topic": "Systems of inequalities"
+      "topic": "Systems of inequalities",
+      "link": "/en/libro/algebra/disequazioni-secondo-grado/"
      }
     ]
    },
@@ -120,7 +121,8 @@
      },
      {
       "id": "identita",
-      "topic": "Identities and equations"
+      "topic": "Identities and equations",
+      "link": "/en/libro/algebra/equazioni-primo-grado/"
      }
     ]
    },
@@ -136,7 +138,8 @@
      },
      {
       "id": "viete",
-      "topic": "Viète: letters for numbers"
+      "topic": "Viète: letters for numbers",
+      "link": "/en/storia/viete/"
      }
     ]
    }

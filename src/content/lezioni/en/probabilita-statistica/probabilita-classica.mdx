@@ -48,6 +48,30 @@ Rolling a die, the probability of a 6 is $\tfrac{1}{6}$. Of an even number ($2, 
 The probability that an event does **not** happen is $1 - P$. Probability of **not** rolling a 6: $1 - \tfrac{1}{6} = \tfrac{5}{6}$.
 It’s a very powerful trick: sometimes it’s easier to work out the opposite, as in the <a href="/en/curiosita/paradosso-del-compleanno/">birthday paradox</a>.
 
+## Union and intersection
+
+With two events $A$ and $B$ you can ask:
+
+- that **both** happen: this is the **intersection** $A \cap B$ (“$A$ and $B$”);
+- that **at least one** happens: this is the **union** $A \cup B$ (“$A$ or $B$”).
+
+Roll a die. $A$ = “even number” $= \{2, 4, 6\}$, $B$ = “at least 4” $= \{4, 5, 6\}$. Then $A \cap B = \{4, 6\}$ and $A \cup B = \{2, 4, 5, 6\}$.
+
+Be careful not to count twice. Adding $P(A) = \tfrac{3}{6}$ and $P(B) = \tfrac{3}{6}$ would give 1, but 4 and 6 were counted in both events: you must take them away once.
+
+$$
+P(A \cup B) = P(A) + P(B) - P(A \cap B) = \tfrac{3}{6} + \tfrac{3}{6} - \tfrac{2}{6} = \tfrac{4}{6} = \tfrac{2}{3}
+$$
+
+Check: $A \cup B$ really has 4 outcomes out of 6. ✔️
+
+If $A$ and $B$ cannot happen together (**mutually exclusive** events, such as “a 1” and “a 6”), the intersection is empty and only the sum is left: $P(A \cup B) = P(A) + P(B)$.
+
+<Esempio titolo="Worked case: the cards">
+From a 40-card Italian deck you draw one card. What is the probability that it is a **face card** (12 cards) **or** a **cup** (10 cards)?
+The face cards of cups are 3 and belong to both groups: $P = \tfrac{12}{40} + \tfrac{10}{40} - \tfrac{3}{40} = \tfrac{19}{40}$.
+</Esempio>
+
 <Esempio titolo="Worked example: two dice">
 With two dice there are $6 \times 6 = 36$ possible outcomes. A total of 7 comes up in 6 ways (1+6, 2+5, 3+4, 4+3, 5+2, 6+1): $P = \tfrac{6}{36} = \tfrac{1}{6}$.
 A total of 12 in just one way (6+6): $P = \tfrac{1}{36}$. That’s why 7 turns up so often in two-dice games.
@@ -56,8 +80,8 @@ A total of 12 in just one way (6+6): $P = \tfrac{1}{36}$. That’s why 7 turns u
 <Interattivo tipo="dadi" titolo="The dice lab" didascalia="Roll two dice many times: the frequencies get closer to the theoretical probabilities. It’s the law of large numbers, live." altezza={320} />
 
 <Attenzione>
-Common mistake: “Number 47 hasn’t come up in the lottery for 80 draws, so now it has to!” The draws are **independent**: chance has no memory.
-The probability in the next draw is the same as always.
+Common mistake, the **gambler’s fallacy**: “Number 47 hasn’t come up in the lottery for 80 draws, so now it has to!” The draws are **independent**: chance has no memory.
+The probability in the next draw is the same as always. What the **law of large numbers** promises concerns frequencies over a great many trials, not the next draw: a delay is not “made up”, it is only diluted by all the draws that follow.
 </Attenzione>
 
 <Applicazioni voci={[

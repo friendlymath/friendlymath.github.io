@@ -33,7 +33,9 @@ Hours of study and marks, height and shoe size, temperature and ice creams sold:
 ## The correlation coefficient
 
 To measure the link you use the **covariance**
+
 $$\sigma_{xy} = \frac1n \sum_i (x_i - \bar x)(y_i - \bar y)$$
+
 which is positive when the points lie mostly in the "both above average" or "both below average" quadrants. To make it independent of the units, divide by the standard deviations:
 $$r = \frac{\sigma_{xy}}{\sigma_x\, \sigma_y}, \qquad -1 \le r \le 1$$
 
@@ -46,7 +48,9 @@ $$r = \frac{\sigma_{xy}}{\sigma_x\, \sigma_y}, \qquad -1 \le r \le 1$$
 ## The regression line
 
 Among all lines, the **regression** line is the one that minimises the sum of the squares of the vertical distances of the points from the line (the **least-squares method**). One can prove it is
+
 $$y = a + bx, \qquad b = \frac{\sigma_{xy}}{\sigma_x^2}, \qquad a = \bar y - b\,\bar x$$
+
 It always passes through the **centroid** $(\bar x, \bar y)$ of the points.
 
 <Esempio titolo="Worked case: three points">

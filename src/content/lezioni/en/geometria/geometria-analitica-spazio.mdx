@@ -26,7 +26,9 @@ Pairs of axes determine three **coordinate planes**: $z = 0$ (the $xy$ "floor"),
 ## Distance and midpoint
 
 Between $A = (x_1, y_1, z_1)$ and $B = (x_2, y_2, z_2)$:
+
 $$\overline{AB} = \sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2 + (z_2 - z_1)^2}.$$
+
 The reason is Pythagoras used twice: first on the projection onto the floor (the diagonal of the rectangle with sides $\Delta x$ and $\Delta y$), then on the triangle whose legs are that diagonal and the height difference $\Delta z$.
 
 The **midpoint** is the coordinate-by-coordinate average:
@@ -35,20 +37,26 @@ $$M = \left(\frac{x_1 + x_2}{2},\ \frac{y_1 + y_2}{2},\ \frac{z_1 + z_2}{2}\righ
 ## The plane and its normal vector
 
 A plane in space is determined by a point $P_0$ and a vector $\vec n = (a, b, c)$ **perpendicular** to it (the **normal** vector). A point $P$ lies in the plane exactly when $\overrightarrow{P_0P}$ is perpendicular to $\vec n$, that is when the dot product is zero:
+
 $$\vec n \cdot \overrightarrow{P_0P} = 0 \quad\Longrightarrow\quad ax + by + cz + d = 0.$$
+
 The coefficients of $x$, $y$, $z$ are read off directly as the components of the normal.
 
 - Two planes are **parallel** if their normals are parallel (proportional).
 - Two planes are **perpendicular** if their normals are perpendicular (zero dot product).
 
 The **distance** from a point $Q = (x_0, y_0, z_0)$ to the plane is
+
 $$d = \frac{|a x_0 + b y_0 + c z_0 + d|}{\sqrt{a^2 + b^2 + c^2}}.$$
+
 It is the point-to-line distance formula from the plane, with one more term.
 
 ## The line: a point and a direction
 
 In space a single linear equation describes a plane, not a line. For a line the **parametric form** is best: a point $P_0$ and a direction vector $\vec v$.
+
 $$\begin{cases} x = x_0 + v_1 t \\ y = y_0 + v_2 t \\ z = z_0 + v_3 t \end{cases} \qquad t \in \mathbb{R}.$$
+
 As the **parameter** $t$ varies, the point slides along the line: $t = 0$ gives $P_0$, $t = 1$ gives $P_0 + \vec v$.
 
 Alternatively, a line is the intersection of **two non-parallel planes**.
@@ -66,7 +74,9 @@ Line $r$: $x = 1 + t,\ y = 2t,\ z = 3 - t$. Plane $\pi$: $x + y + z = 7$.
 ## The sphere
 
 The sphere with centre $C = (x_C, y_C, z_C)$ and radius $r$ is the set of points at distance $r$ from $C$:
+
 $$(x - x_C)^2 + (y - y_C)^2 + (z - z_C)^2 = r^2.$$
+
 It is the "circle of space". A plane closer than $r$ to the centre cuts it in a circle; at distance exactly $r$ it touches it at a single point (a **tangent** plane); further away it misses it.
 
 <Attenzione distrattore="gnomo">

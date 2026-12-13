@@ -48,6 +48,30 @@ Lanciando un dado, la probabilità di fare 6 è $\tfrac{1}{6}$. Di fare un numer
 La probabilità che un evento **non** accada è $1 - P$. Probabilità di **non** fare 6: $1 - \tfrac{1}{6} = \tfrac{5}{6}$.
 È un trucco potentissimo: a volte è più facile calcolare il contrario, come nel <a href="/curiosita/paradosso-del-compleanno/">paradosso del compleanno</a>.
 
+## Unione e intersezione
+
+Con due eventi $A$ e $B$ puoi chiederti:
+
+- che accadano **entrambi**: è l'**intersezione** $A \cap B$ («$A$ e $B$»);
+- che ne accada **almeno uno**: è l'**unione** $A \cup B$ («$A$ o $B$»).
+
+Lancia un dado. $A$ = «esce pari» $= \{2, 4, 6\}$, $B$ = «esce almeno 4» $= \{4, 5, 6\}$. Allora $A \cap B = \{4, 6\}$ e $A \cup B = \{2, 4, 5, 6\}$.
+
+Attenzione a non contare due volte. Sommando $P(A) = \tfrac{3}{6}$ e $P(B) = \tfrac{3}{6}$ verrebbe 1, ma il 4 e il 6 sono stati contati in tutti e due gli eventi: bisogna toglierli una volta.
+
+$$
+P(A \cup B) = P(A) + P(B) - P(A \cap B) = \tfrac{3}{6} + \tfrac{3}{6} - \tfrac{2}{6} = \tfrac{4}{6} = \tfrac{2}{3}
+$$
+
+Controllo: $A \cup B$ ha davvero 4 risultati su 6. ✔️
+
+Se $A$ e $B$ non possono accadere insieme (eventi **incompatibili**, come «esce 1» ed «esce 6»), l'intersezione è vuota e resta solo la somma: $P(A \cup B) = P(A) + P(B)$.
+
+<Esempio titolo="Caso svolto: le carte">
+Da un mazzo di 40 carte napoletane peschi una carta. Qual è la probabilità che sia una **figura** (12 carte) **oppure** di **coppe** (10 carte)?
+Le figure di coppe sono 3 e stanno in entrambi i gruppi: $P = \tfrac{12}{40} + \tfrac{10}{40} - \tfrac{3}{40} = \tfrac{19}{40}$.
+</Esempio>
+
 <Esempio titolo="Esempio pratico: due dadi">
 Con due dadi i risultati possibili sono $6 \times 6 = 36$. La somma 7 si ottiene in 6 modi (1+6, 2+5, 3+4, 4+3, 5+2, 6+1): $P = \tfrac{6}{36} = \tfrac{1}{6}$.
 La somma 12 in un solo modo (6+6): $P = \tfrac{1}{36}$. Per questo nei giochi con due dadi il 7 esce così spesso.
@@ -56,8 +80,8 @@ La somma 12 in un solo modo (6+6): $P = \tfrac{1}{36}$. Per questo nei giochi co
 <Interattivo tipo="dadi" titolo="Il laboratorio dei dadi" didascalia="Lancia due dadi tante volte: le frequenze si avvicinano alle probabilità teoriche. È la legge dei grandi numeri, vista in diretta." altezza={320} />
 
 <Attenzione>
-Errore tipico: «Al lotto il 47 non esce da 80 estrazioni, quindi ora deve uscire!». Le estrazioni sono **indipendenti**: il caso non ha memoria.
-La probabilità alla prossima estrazione è la stessa di sempre.
+Errore tipico, la **fallacia del giocatore**: «Al lotto il 47 non esce da 80 estrazioni, quindi ora deve uscire!». Le estrazioni sono **indipendenti**: il caso non ha memoria.
+La probabilità alla prossima estrazione è la stessa di sempre. Quello che la **legge dei grandi numeri** promette riguarda le frequenze su moltissime prove, non il prossimo colpo: un ritardo non viene «recuperato», viene solo diluito da tutte le estrazioni che seguono.
 </Attenzione>
 
 <Applicazioni voci={[

@@ -20,6 +20,10 @@ scenaStanza:
     - { oggetto: ruota, concetto: "Moltiplicare per i è ruotare di 90°", ancora: "moltiplicare-vuol-dire-ruotare" }
     - { oggetto: pergamena, concetto: "Bombelli e le radici «impossibili»", ancora: "storia" }
 fonti:
+  - titolo: "Euler's formula"
+    url: "https://en.wikipedia.org/wiki/Euler%27s_formula"
+    editore: "Wikipedia"
+    consultato: "2026-12-13"
   - titolo: "Rafael Bombelli"
     url: "https://mathshistory.st-andrews.ac.uk/Biographies/Bombelli/"
     editore: "MacTutor History of Mathematics, University of St Andrews"
@@ -49,7 +53,9 @@ I matematici hanno fatto una scelta audace: **inventare** un numero nuovo, chiam
 $$i^2 = -1$$
 
 Poi lo hanno mescolato ai numeri reali. Un **numero complesso** è
+
 $$z = a + bi \qquad a, b \in \mathbb R$$
+
 $a$ è la **parte reale**, $b$ la **parte immaginaria**. I numeri reali sono i complessi con $b = 0$: non hai perso niente, hai solo aggiunto.
 
 ## Calcolare con $i$
@@ -71,13 +77,17 @@ $$x^2 - 2x + 5 = 0 \quad\Rightarrow\quad x = \frac{2 \pm \sqrt{-16}}{2} = 1 \pm 
 Un numero reale è un punto su una retta. Un numero complesso ha **due** coordinate, quindi è un punto del **piano**: $a + bi$ sta nel punto $(a, b)$. L’asse orizzontale è quello **reale**, quello verticale è quello **immaginario**.
 
 La distanza dall’origine si chiama **modulo**:
+
 $$|a + bi| = \sqrt{a^2 + b^2} \qquad |3 + 4i| = 5$$
+
 L’angolo con l’asse reale positivo si chiama **argomento**. Sommare due complessi è sommare due vettori: la regola del parallelogramma che hai visto nella Città.
 
 ## Moltiplicare vuol dire ruotare
 
 Qui arriva la sorpresa. Moltiplica $z = 3 + i$ per $i$:
+
 $$i(3 + i) = 3i + i^2 = -1 + 3i$$
+
 Il punto $(3, 1)$ è finito in $(-1, 3)$: **è ruotato di 90°** attorno all’origine, senza cambiare lunghezza. Moltiplicare per $i$ due volte ruota di 180°, cioè cambia segno: ecco perché $i^2 = -1$.
 
 In generale, quando moltiplichi due complessi:
@@ -91,6 +101,28 @@ In generale, quando moltiplichi due complessi:
 La rotazione di 90° nella Città dei Vettori aveva autovalori che risolvono $\lambda^2 + 1 = 0$. Ora sai scriverli: $\lambda = i$ e $\lambda = -i$.
 Ha senso: una rotazione di 90° è proprio «moltiplicare per $i$». Nessuna freccia reale resta sulla sua retta, ma nel mondo complesso la rotazione si comporta come una semplice moltiplicazione.
 </Esempio>
+
+## La formula di Eulero
+
+Un complesso di modulo 1 e argomento $\theta$ sta sulla circonferenza di raggio 1, nel punto $(\cos\theta, \sin\theta)$: è il numero $\cos\theta + i\sin\theta$. Eulero scoprì che si può scrivere come una potenza:
+
+$$
+e^{i\theta} = \cos\theta + i\sin\theta
+$$
+
+La dimostrazione completa usa le serie, che si studiano all'università. Ma si vede subito perché ha senso: con le potenze gli esponenti si sommano, $e^{i\alpha} \cdot e^{i\beta} = e^{i(\alpha + \beta)}$, esattamente come nel prodotto di complessi **gli argomenti si sommano**. Moltiplicare per $e^{i\theta}$ vuol dire ruotare di $\theta$.
+
+Con $\theta = \tfrac{\pi}{2}$ (90°) trovi $e^{i\pi/2} = i$: la rotazione di prima. Con $\theta = \pi$ (mezzo giro) trovi $e^{i\pi} = -1$, cioè
+
+$$
+e^{i\pi} + 1 = 0
+$$
+
+In una riga stanno insieme $e$, $i$, $\pi$, 1 e 0.
+
+Ogni complesso si scrive allora come $z = r\,e^{i\theta}$ (**forma esponenziale**), e le potenze diventano facili. $1 + i$ ha modulo $\sqrt 2$ e argomento $\tfrac{\pi}{4}$, quindi
+$(1 + i)^8 = (\sqrt 2)^8\, e^{i \cdot 8\pi/4} = 16\, e^{2\pi i} = 16$.
+Controllo a mano: $(1 + i)^2 = 2i$, $(2i)^2 = -4$, $(-4)^2 = 16$. ✔️
 
 <Attenzione distrattore="menestrello">
 Il Menestrello canta: «I numeri immaginari non esistono, quindi non servono, quindi non fanno per te». Il nome inganna: «immaginario» è un’etichetta storica, non un giudizio.

@@ -31,7 +31,8 @@
       "children": [
        {
         "id": "campo",
-        "topic": "Range"
+        "topic": "Range",
+        "link": "/en/libro/probabilita-statistica/media-moda-mediana/"
        },
        {
         "id": "dev-std",
@@ -69,7 +70,8 @@
        },
        {
         "id": "unione",
-        "topic": "Union and intersection"
+        "topic": "Union and intersection",
+        "link": "/en/libro/probabilita-statistica/probabilita-classica/"
        },
        {
         "id": "indip",
@@ -126,7 +128,8 @@
     "children": [
      {
       "id": "campioni",
-      "topic": "Samples"
+      "topic": "Samples",
+      "link": "/en/libro/probabilita-statistica/tabelle-grafici/"
      },
      {
       "id": "regressione",
@@ -147,7 +150,8 @@
      },
      {
       "id": "giocatore",
-      "topic": "Gambler’s fallacy"
+      "topic": "Gambler’s fallacy",
+      "link": "/en/libro/probabilita-statistica/probabilita-classica/"
      },
      {
       "id": "causa",

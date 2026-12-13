@@ -30,7 +30,9 @@ Questa è la **probabilità condizionata**: la probabilità di un evento $A$ qua
 ## La formula
 
 Sapere che è successo $B$ restringe il mondo dei casi possibili a $B$. Dentro $B$, i casi favorevoli ad $A$ sono quelli in $A \cap B$. Quindi
+
 $$P(A \mid B) = \frac{P(A \cap B)}{P(B)} \qquad (P(B) > 0)$$
+
 e, girandola, la **regola del prodotto**: $P(A \cap B) = P(B)\,P(A \mid B)$.
 
 ## Tabelle a doppia entrata
@@ -48,13 +50,17 @@ Scegli a caso uno studente che fa sport: la probabilità che porti gli occhiali 
 ## Eventi indipendenti
 
 Due eventi sono **indipendenti** se sapere che uno è successo non cambia la probabilità dell’altro: $P(A \mid B) = P(A)$. Equivale a
+
 $$P(A \cap B) = P(A) \cdot P(B)$$
+
 Due lanci di moneta sono indipendenti: la moneta non ricorda. Estrarre due carte da un mazzo **senza rimetterle** non lo è: la prima estrazione cambia il mazzo.
 
 ## La formula di Bayes
 
 Spesso si conosce $P(B \mid A)$ ma si vuole $P(A \mid B)$: si conosce quanto spesso una causa produce un effetto, e si vuole risalire dall’effetto alla causa. Dalla regola del prodotto, $P(A \cap B) = P(A)\,P(B \mid A) = P(B)\,P(A \mid B)$, quindi
+
 $$P(A \mid B) = \frac{P(B \mid A)\,P(A)}{P(B)}$$
+
 Il denominatore si calcola con la **probabilità totale**: $P(B) = P(B \mid A)\,P(A) + P(B \mid \bar A)\,P(\bar A)$.
 
 <Esempio titolo="Caso svolto: un test positivo">

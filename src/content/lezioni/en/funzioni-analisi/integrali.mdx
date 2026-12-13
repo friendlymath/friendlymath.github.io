@@ -42,7 +42,9 @@ What if the speed changes? The distance travelled is still the **area under the 
 Split the interval $[a, b]$ into $n$ equal strips of width $\Delta x = \frac{b - a}{n}$. On each strip build a rectangle as tall as the function at some point of the strip. The sum of the rectangles' areas approximates the area you want.
 
 The more strips you use, the better the approximation. The **limit** of these sums, as the strip width tends to zero, is the **definite integral**:
+
 $$\int_a^b f(x)\,dx$$
+
 The symbol $\int$ is a stretched S, for "sum"; $dx$ recalls the infinitesimal width of the strips.
 
 <Esempio titolo="Worked case: the area under y = x from 0 to 4 with rectangles">
@@ -69,7 +71,9 @@ If $F$ is an antiderivative, so is $F + c$ for any constant $c$, because the der
 ## The fundamental theorem of calculus
 
 Here is the surprise: to compute the area you do not need to add rectangles. If $f$ is continuous on $[a, b]$ and $F$ is an antiderivative of it,
+
 $$\int_a^b f(x)\,dx = F(b) - F(a)$$
+
 also written $\big[F(x)\big]_a^b$. Two problems that looked different, finding **slopes** (derivatives) and finding **areas** (integrals), are inverses of each other.
 
 Check with the example: $\int_0^4 x\,dx = \left[\frac{x^2}{2}\right]_0^4 = 8 - 0 = 8$. ✔️

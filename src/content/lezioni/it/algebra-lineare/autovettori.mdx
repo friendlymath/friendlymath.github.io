@@ -18,6 +18,10 @@ prerequisiti:
   - algebra-lineare/determinante
   - algebra/equazioni-secondo-grado
 fonti:
+  - titolo: "Andrei Andreyevich Markov"
+    url: "https://mathshistory.st-andrews.ac.uk/Biographies/Markov/"
+    editore: "MacTutor History of Mathematics, University of St Andrews"
+    consultato: "2026-12-13"
   - titolo: "Matrices and determinants"
     url: "https://mathshistory.st-andrews.ac.uk/HistTopics/Matrices_and_determinants/"
     editore: "MacTutor History of Mathematics, University of St Andrews"
@@ -68,7 +72,9 @@ Il sistema del punto 4 ha **infinite** soluzioni: è giusto così, perché tutta
 ## Perché sono così utili
 
 Se prendi gli autovettori come nuovi assi, la matrice diventa semplicissima: allunga il primo asse di $\lambda_1$ e il secondo di $\lambda_2$, nient’altro. In quella base la matrice è **diagonale**:
+
 $$D = \begin{pmatrix} \lambda_1 & 0 \\ 0 & \lambda_2 \end{pmatrix}$$
+
 E calcolare $D^{30}$ è facilissimo: basta elevare alla 30 i numeri sulla diagonale. È così che si calcolano in fretta le potenze di una matrice.
 
 <Attenzione>
@@ -76,6 +82,22 @@ Errore tipico: dimenticare la matrice identità e scrivere $A - \lambda$. Il num
 Altro tranello: dire che $\vec v = \vec 0$ è un autovettore. La definizione lo esclude, perché $A\vec 0 = \lambda\vec 0$ vale per qualunque $\lambda$ e non direbbe nulla.
 E attenzione alle rotazioni: l’equazione caratteristica può non avere soluzioni reali.
 </Attenzione>
+
+## Catene di Markov: dove va a finire?
+
+Ogni giorno è **sereno** o **piovoso**. Dopo un giorno sereno, domani è sereno con probabilità $0{,}9$ e piovoso con $0{,}1$; dopo un giorno di pioggia, sereno e piovoso valgono $0{,}5$ ciascuno. Metti le probabilità in una matrice, una colonna per ogni «oggi»:
+
+$$
+P = \begin{pmatrix} 0{,}9 & 0{,}5 \\ 0{,}1 & 0{,}5 \end{pmatrix}
+$$
+
+Se oggi è sereno, il vettore delle probabilità è $\vec v_0 = (1;\ 0)$. Domani è $P\vec v_0 = (0{,}9;\ 0{,}1)$, dopodomani $P^2\vec v_0 = (0{,}86;\ 0{,}14)$, e così via. Un sistema che salta da uno stato all'altro con probabilità che dipendono **solo dallo stato attuale** si chiama **catena di Markov**.
+
+Dove si stabilizza? Cerchiamo un vettore che $P$ lascia **fermo**: $P\vec v = \vec v$. È un autovettore con autovalore $\lambda = 1$. Con $\vec v = (s;\ r)$ la prima riga dà $0{,}9s + 0{,}5r = s$, cioè $0{,}5r = 0{,}1s$, quindi $s = 5r$. Le probabilità sommano a 1, perciò $s = \tfrac{5}{6}$ e $r = \tfrac{1}{6}$.
+
+A lungo andare, qualunque sia il tempo di oggi, circa **5 giorni su 6 sono sereni**. L'altro autovalore di $P$ è $0{,}4$ (la somma degli autovalori è la somma della diagonale, $1{,}4$): a ogni passo la distanza dall'equilibrio si moltiplica per $0{,}4$ e svanisce in fretta.
+
+Anche il PageRank è una catena di Markov: un navigatore salta a caso da una pagina all'altra seguendo i link, e l'importanza di una pagina è la probabilità di trovarlo lì a lungo andare. Il matematico russo Andrej Markov (1856–1922) studiò queste catene all'inizio del Novecento e le applicò perfino all'alternarsi di vocali e consonanti nei testi letterari.
 
 <Storia titolo="Un nome mezzo tedesco">
 Il prefisso «auto-» traduce il tedesco *eigen*, «proprio»: l’autovettore è un vettore «proprio» della matrice, una direzione che le appartiene. Per questo in inglese si dice *eigenvector*.

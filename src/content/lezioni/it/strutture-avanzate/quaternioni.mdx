@@ -51,32 +51,44 @@ Provò per anni con le «terne» $a + bi + cj$. Non funzionava: non riusciva a d
 ## Tre unità immaginarie
 
 Un **quaternione** è
+
 $$q = a + bi + cj + dk \qquad a, b, c, d \in \mathbb R$$
+
 $a$ è la **parte reale** (o scalare), $bi + cj + dk$ la **parte vettoriale**. Le tre unità obbediscono alle regole di Hamilton:
 $$i^2 = j^2 = k^2 = ijk = -1$$
 
 Da queste regole si ricava tutta la tavola. Per esempio, moltiplicando $ijk = -1$ a destra per $k$: $ij\,k^2 = -k$, cioè $-ij = -k$, quindi $ij = k$. Allo stesso modo:
+
 $$ij = k \qquad jk = i \qquad ki = j$$
+
 Un trucco per ricordarle: $i \to j \to k \to i$ in cerchio. Nel verso del cerchio il prodotto dà il terzo con il segno più.
 
 ## L’ordine conta
 
 Ora scambia l’ordine: $ji$. Dalle regole risulta
+
 $$ji = -k \qquad kj = -i \qquad ik = -j$$
+
 Contro il verso del cerchio, il prodotto prende il segno **meno**. Quindi $ij \neq ji$: il prodotto dei quaternioni **non è commutativo**.
 
 Non è un difetto: è proprio ciò che serve. Anche le **rotazioni dello spazio** non commutano. Prendi un libro, ruotalo di 90° in avanti e poi di 90° di lato; ricomincia facendo le stesse rotazioni in ordine inverso: il libro finisce in due posizioni diverse.
 
 Il prodotto di due quaternioni si fa come tra polinomi, usando la tavola per i prodotti tra unità:
+
 $$(1 + i)(1 + j) = 1 + j + i + ij = 1 + i + j + k$$
+
 $$(1 + j)(1 + i) = 1 + i + j + ji = 1 + i + j - k$$
 
 ## Coniugato e norma
 
 Come per i complessi, il **coniugato** cambia il segno della parte vettoriale:
+
 $$\bar q = a - bi - cj - dk$$
+
 e il prodotto con il coniugato è un numero reale, il quadrato della **norma**:
+
 $$q \bar q = a^2 + b^2 + c^2 + d^2 = |q|^2$$
+
 Così ogni quaternione diverso da zero ha un **inverso**, $q^{-1} = \dfrac{\bar q}{|q|^2}$: con i quaternioni si può dividere. E la norma si comporta bene con il prodotto: $|pq| = |p|\,|q|$.
 
 ## Ruotare lo spazio
@@ -84,7 +96,9 @@ Così ogni quaternione diverso da zero ha un **inverso**, $q^{-1} = \dfrac{\bar 
 Un vettore dello spazio $(x, y, z)$ si scrive come quaternione con parte reale zero: $v = xi + yj + zk$.
 
 Per ruotare di un angolo $\theta$ attorno a un asse di direzione $\vec u$ (di lunghezza 1), si prende il quaternione di norma 1
+
 $$q = \cos\tfrac{\theta}{2} + \sin\tfrac{\theta}{2}\,(u_x i + u_y j + u_z k)$$
+
 e il vettore ruotato è
 $$v' = q\, v\, \bar q$$
 
@@ -94,7 +108,9 @@ Nota il **mezzo angolo**: $q$ compare due volte, a sinistra e a destra, e ciascu
 Asse $z$, cioè $\vec u = k$, angolo $90°$: $q = \cos 45° + \sin 45°\,k = \dfrac{1 + k}{\sqrt 2}$ e $\bar q = \dfrac{1 - k}{\sqrt 2}$.
 
 Ruotiamo l’asse $x$, cioè $v = i$:
+
 $$q\,i\,\bar q = \tfrac12 (1 + k)\, i\, (1 - k) = \tfrac12 (i + ki)(1 - k) = \tfrac12 (i + j)(1 - k)$$
+
 $$= \tfrac12 (i - ik + j - jk) = \tfrac12 (i + j + j - i) = j$$
 L’asse $x$ è finito sull’asse $y$: proprio una rotazione di 90° attorno a $z$.
 </Esempio>

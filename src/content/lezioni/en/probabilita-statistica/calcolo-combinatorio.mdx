@@ -30,13 +30,17 @@ All of combinatorics rests on this principle: **successive, independent choices 
 ## Permutations: everyone in a row
 
 How many ways can 4 friends line up? The first place can be filled in 4 ways, the second in 3, the third in 2, the last in 1:
+
 $$4 \cdot 3 \cdot 2 \cdot 1 = 4! = 24$$
+
 The symbol $n!$ is read “$n$ factorial”. By convention $0! = 1$. Factorials grow very fast: $10! = 3\,628\,800$.
 
 ## Arrangements: order matters
 
 Out of 8 runners, how many different podiums (gold, silver, bronze)? You don’t line up everyone, only 3:
+
 $$P(8,3) = 8 \cdot 7 \cdot 6 = \frac{8!}{5!} = 336$$
+
 If items can be **repeated** (like the digits of a PIN), every place always has $n$ options: $n^k$.
 
 ## Combinations: order doesn’t matter
@@ -54,7 +58,9 @@ $$\binom{8}{3} = \frac{P(8,3)}{3!} = \frac{336}{6} = 56 \qquad \binom{n}{k} = \f
 <Esempio titolo="Worked example: handshakes">
 There are 10 people at a party and each shakes hands with all the others. How many handshakes?
 A handshake is a **pair** of people, and “Anna shakes Ben’s hand” is the same as “Ben shakes Anna’s hand”: order doesn’t matter.
+
 $$\binom{10}{2} = \frac{10 \cdot 9}{2} = 45$$
+
 </Esempio>
 
 <Attenzione distrattore="gnomo">

@@ -20,7 +20,9 @@ essenziale:
 ## Frazioni con le lettere
 
 Sai già che $\frac{6}{8} = \frac{3}{4}$ e che $\frac12 + \frac13 = \frac56$. Una **frazione algebrica** è la stessa cosa, ma al posto dei numeri ci sono polinomi:
+
 $$\frac{x + 1}{x - 2}, \qquad \frac{3}{x^2}, \qquad \frac{a^2 - b^2}{a + b}.$$
+
 Le regole sono quelle delle frazioni numeriche. La novità è che una lettera può assumere valori diversi, e per alcuni di essi il denominatore diventa zero.
 
 ## Le condizioni di esistenza
@@ -40,10 +42,14 @@ Si semplifica come con i numeri: $\frac{6}{8} = \frac{2 \cdot 3}{2 \cdot 4} = \f
 <Esempio titolo="Caso svolto: semplificare passo per passo">
 Semplifica $\frac{x^2 - 9}{x^2 + 3x}$.
 **Scomponi** il numeratore (differenza di quadrati) e il denominatore (raccoglimento):
+
 $$\frac{(x - 3)(x + 3)}{x(x + 3)}.$$
+
 **Condizioni di esistenza**: $x(x + 3) \neq 0$, cioè $x \neq 0$ e $x \neq -3$.
 **Cancella** il fattore comune $(x + 3)$:
+
 $$\frac{x - 3}{x}, \qquad x \neq 0,\ x \neq -3.$$
+
 Prova con $x = 1$: la frazione di partenza vale $\frac{1 - 9}{1 + 3} = -2$, quella semplificata $\frac{1 - 3}{1} = -2$. Torna.
 </Esempio>
 
@@ -52,13 +58,17 @@ Un caso utile: $\frac{a - b}{b - a} = -1$, perché $b - a = -(a - b)$.
 ## Sommare e sottrarre
 
 Come con i numeri, serve un **denominatore comune**, il più semplice possibile: il **minimo comune multiplo** dei denominatori, dopo averli scomposti.
+
 $$\frac{1}{x - 1} + \frac{1}{x + 1} = \frac{(x + 1) + (x - 1)}{(x - 1)(x + 1)} = \frac{2x}{x^2 - 1}.$$
+
 Attento ai segni: quando sottrai una frazione, il meno vale per **tutto** il suo numeratore.
 
 ## Moltiplicare e dividere
 
 Si moltiplicano numeratori con numeratori e denominatori con denominatori; conviene scomporre e semplificare **prima** di moltiplicare.
+
 $$\frac{x^2 - 1}{x} \cdot \frac{x}{x + 1} = \frac{(x - 1)(x + 1)}{x} \cdot \frac{x}{x + 1} = x - 1.$$
+
 Per dividere si moltiplica per la frazione **reciproca**. Nelle C.E. della divisione va escluso anche il valore che annulla il **numeratore** del divisore, perché finisce al denominatore.
 
 ## Le equazioni fratte

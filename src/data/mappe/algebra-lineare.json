@@ -50,7 +50,8 @@
      },
      {
       "id": "prodotto",
-      "topic": "Prodotto = composizione"
+      "topic": "Prodotto = composizione",
+      "link": "/libro/algebra-lineare/matrici-trasformazioni/"
      },
      {
       "id": "inversa",
@@ -127,7 +128,8 @@
      },
      {
       "id": "markov",
-      "topic": "Catene di Markov"
+      "topic": "Catene di Markov",
+      "link": "/libro/algebra-lineare/autovettori/"
      }
     ]
    }

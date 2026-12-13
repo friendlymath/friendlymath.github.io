@@ -31,7 +31,8 @@
       "children": [
        {
         "id": "campo",
-        "topic": "Campo di variazione"
+        "topic": "Campo di variazione",
+        "link": "/libro/probabilita-statistica/media-moda-mediana/"
        },
        {
         "id": "dev-std",
@@ -69,7 +70,8 @@
        },
        {
         "id": "unione",
-        "topic": "Unione e intersezione"
+        "topic": "Unione e intersezione",
+        "link": "/libro/probabilita-statistica/probabilita-classica/"
        },
        {
         "id": "indip",
@@ -126,7 +128,8 @@
     "children": [
      {
       "id": "campioni",
-      "topic": "Campioni"
+      "topic": "Campioni",
+      "link": "/libro/probabilita-statistica/tabelle-grafici/"
      },
      {
       "id": "regressione",
@@ -147,7 +150,8 @@
      },
      {
       "id": "giocatore",
-      "topic": "Fallacia del giocatore"
+      "topic": "Fallacia del giocatore",
+      "link": "/libro/probabilita-statistica/probabilita-classica/"
      },
      {
       "id": "causa",

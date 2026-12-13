@@ -33,7 +33,9 @@ Ore di studio e voto, altezza e numero di scarpe, temperatura e gelati venduti: 
 ## Il coefficiente di correlazione
 
 Per misurare il legame si usa la **covarianza**
+
 $$\sigma_{xy} = \frac1n \sum_i (x_i - \bar x)(y_i - \bar y)$$
+
 che è positiva quando i punti stanno soprattutto nei quadranti «entrambi sopra la media» o «entrambi sotto». Per non dipendere dalle unità di misura si divide per le deviazioni standard:
 $$r = \frac{\sigma_{xy}}{\sigma_x\, \sigma_y}, \qquad -1 \le r \le 1$$
 
@@ -46,7 +48,9 @@ $$r = \frac{\sigma_{xy}}{\sigma_x\, \sigma_y}, \qquad -1 \le r \le 1$$
 ## La retta di regressione
 
 Tra tutte le rette, quella di **regressione** è quella che rende minima la somma dei quadrati delle distanze verticali dei punti dalla retta (**metodo dei minimi quadrati**). Si dimostra che è
+
 $$y = a + bx, \qquad b = \frac{\sigma_{xy}}{\sigma_x^2}, \qquad a = \bar y - b\,\bar x$$
+
 Passa sempre per il **baricentro** $(\bar x, \bar y)$ dei punti.
 
 <Esempio titolo="Caso svolto: tre punti">
