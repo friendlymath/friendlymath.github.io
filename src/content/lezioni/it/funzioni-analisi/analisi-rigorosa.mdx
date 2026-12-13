@@ -1,0 +1,106 @@
+---
+titolo: "L’analisi con rigore: ε, δ e i grandi teoremi"
+descrizione: "Cosa vuol dire davvero «si avvicina»: la definizione di limite con ε e δ, la continuità, i teoremi di Bolzano e di Weierstrass, la derivata e l’integrale come limiti. L’intuizione diventa dimostrazione."
+macroargomento: funzioni-analisi
+sottoargomento: "Limiti"
+grado: 5
+prerequisiti:
+  - funzioni-analisi/limiti
+  - funzioni-analisi/derivata
+  - funzioni-analisi/integrali
+  - logica-insiemi/come-si-dimostra
+fonti:
+  - titolo: "Karl Weierstrass"
+    url: "https://mathshistory.st-andrews.ac.uk/Biographies/Weierstrass/"
+    editore: "MacTutor History of Mathematics, University of St Andrews"
+    autore: "J J O'Connor, E F Robertson"
+    consultato: "2026-12-13"
+essenziale:
+  idee:
+    - '$\lim_{x \to c} f(x) = L$ vuol dire: **per ogni** $\varepsilon > 0$ **esiste** $\delta > 0$ tale che, se $0 < |x - c| < \delta$, allora $|f(x) - L| < \varepsilon$.'
+    - '$f$ è **continua** in $c$ se $\lim_{x \to c} f(x) = f(c)$: il limite esiste ed è il valore della funzione.'
+    - '**Bolzano**: una funzione continua su $[a, b]$ che cambia segno ha uno zero. **Weierstrass**: una funzione continua su $[a, b]$ ha massimo e minimo.'
+    - 'Derivabile implica continua, **non** il contrario: $|x|$ è continua in 0 ma non derivabile.'
+  esempio: 'Per $\lim_{x \to 3} (2x + 1) = 7$ basta $\delta = \varepsilon/2$: se $|x - 3| < \delta$ allora $|2x + 1 - 7| = 2|x - 3| < \varepsilon$.'
+---
+
+## Perché serve il rigore
+
+«$f(x)$ si avvicina a $L$ quando $x$ si avvicina a $c$» è un’ottima intuizione, ma è vaga: quanto vicino? sempre? Per più di un secolo l’analisi ha funzionato su intuizioni così, finché sono emersi casi in cui l’intuizione sbagliava. La risposta è stata tradurre «vicino» in **disuguaglianze**.
+
+## La definizione ε–δ
+
+$$\lim_{x \to c} f(x) = L$$
+significa:
+
+> per ogni $\varepsilon > 0$ esiste $\delta > 0$ tale che, per ogni $x$ con $0 < |x - c| < \delta$, si ha $|f(x) - L| < \varepsilon$.
+
+Si legge come una **sfida**. Un avversario sceglie una tolleranza $\varepsilon$ piccola quanto vuole attorno a $L$. Tu devi rispondere con un raggio $\delta$ attorno a $c$ tale che **tutti** gli $x$ in quel raggio (escluso $c$ stesso) mandino $f(x)$ dentro la tolleranza. Se riesci a rispondere a **ogni** $\varepsilon$, il limite è $L$.
+
+La condizione $0 < |x - c|$ esclude il punto $c$: il limite non dipende da cosa succede **in** $c$, ma solo vicino.
+
+<Esempio titolo="Caso svolto: dimostrare un limite">
+Dimostra che $\lim_{x \to 3} (2x + 1) = 7$.
+**Analisi** (sulla brutta): voglio $|2x + 1 - 7| < \varepsilon$, cioè $2|x - 3| < \varepsilon$, cioè $|x - 3| < \frac{\varepsilon}{2}$.
+**Scelta**: dato $\varepsilon > 0$, prendo $\delta = \frac{\varepsilon}{2}$.
+**Verifica**: se $0 < |x - 3| < \delta$, allora $|(2x + 1) - 7| = 2|x - 3| < 2\delta = \varepsilon$. ✓
+Il $\delta$ dipende da $\varepsilon$: più stretta la tolleranza, più stretto il raggio.
+</Esempio>
+
+Per le **successioni** la sfida è simile: $\lim_{n \to \infty} a_n = L$ se per ogni $\varepsilon > 0$ esiste un indice $N$ tale che $|a_n - L| < \varepsilon$ per ogni $n > N$. Per esempio $a_n = \frac1n \to 0$: basta $N > \frac{1}{\varepsilon}$.
+
+## Continuità
+
+$f$ è **continua** in $c$ se $c$ appartiene al dominio e
+$$\lim_{x \to c} f(x) = f(c).$$
+Tre richieste in una: $f(c)$ esiste, il limite esiste, e coincidono. Polinomi, $\sin$, $\cos$, $e^x$ sono continui ovunque; somme, prodotti e composizioni di funzioni continue sono continue.
+
+Su un **intervallo chiuso e limitato** $[a, b]$ le funzioni continue hanno due proprietà fondamentali.
+
+**Teorema degli zeri (Bolzano).** Se $f$ è continua su $[a, b]$ e $f(a)$, $f(b)$ hanno segni opposti, esiste $c \in (a, b)$ con $f(c) = 0$.
+
+Si usa per dimostrare che un’equazione ha soluzione anche quando non si sa risolvere: $x^5 + x - 1 = 0$ ha una radice tra 0 e 1, perché in 0 vale $-1$ e in 1 vale $1$. Il metodo di **bisezione** dimezza l’intervallo a ogni passo e la trova con la precisione voluta.
+
+**Teorema di Weierstrass.** Se $f$ è continua su $[a, b]$, ha un **massimo** e un **minimo** assoluti.
+
+Le ipotesi contano tutte. Su $(0, 1]$, aperto a sinistra, $f(x) = \frac1x$ è continua ma non ha massimo. Su $[-1, 1]$ la funzione che vale $\frac1x$ fuori da 0 e $0$ in 0 non è continua, e infatti non ha massimo.
+
+## Derivata come limite
+
+$$f'(c) = \lim_{h \to 0} \frac{f(c + h) - f(c)}{h},$$
+se il limite esiste finito. Ora questa è una definizione precisa, e si può dimostrare:
+
+**Se $f$ è derivabile in $c$, allora è continua in $c$.** Infatti
+$$f(c + h) - f(c) = \frac{f(c + h) - f(c)}{h} \cdot h \;\longrightarrow\; f'(c) \cdot 0 = 0.$$
+
+Il contrario è **falso**: $f(x) = |x|$ è continua in 0, ma il rapporto incrementale vale $1$ per $h > 0$ e $-1$ per $h < 0$, quindi il limite non esiste. Il grafico ha uno **spigolo**.
+
+## Integrale come limite
+
+L’integrale di Riemann di $f$ su $[a, b]$ è il limite delle **somme** di rettangoli
+$$\sum_{i=1}^{n} f(x_i^*)\,\Delta x_i$$
+quando la base più larga dei rettangoli tende a zero, se questo limite esiste e non dipende da come si scelgono i punti $x_i^*$. Ogni funzione continua su $[a, b]$ è integrabile.
+
+Il **teorema fondamentale del calcolo** lega i due limiti: se $f$ è continua, la funzione $F(x) = \int_a^x f(t)\,dt$ è derivabile e $F'(x) = f(x)$. Derivata e integrale sono operazioni inverse.
+
+<Storia titolo="Weierstrass e la funzione che spaventò gli analisti">
+Karl Weierstrass insegnò a Berlino un’analisi fondata su definizioni precise, e i suoi standard di rigore influenzarono profondamente la matematica successiva. Nel 1872 presentò una funzione **continua in ogni punto ma derivabile in nessuno**: un grafico fatto solo di «spigoli». Gli analisti che si fidavano dell’intuizione ne furono sconcertati. Riemann aveva suggerito nel 1861 che una funzione così potesse esistere, ma il suo esempio non funzionava in tutti i punti.
+</Storia>
+
+<Attenzione distrattore="mercante">
+Il Mercante di Scorciatoie dimostra un limite provando qualche valore: «$x = 3{,}1$ dà $7{,}2$, $x = 3{,}01$ dà $7{,}02$: il limite è 7, fatto». Qualche esempio suggerisce il risultato, non lo dimostra: la definizione chiede un $\delta$ che funzioni per **ogni** $\varepsilon$ e per **tutti** gli $x$ vicini. Ci sono funzioni, come $\sin\frac{1}{x}$ vicino a 0, per cui una tabella di valori ben scelti inganna.
+</Attenzione>
+
+<Applicazioni voci={[
+  { ambito: "ingegneria", titolo: "Tolleranze di lavorazione", testo: "Un pezzo meccanico deve stare entro ±0,01 mm: per garantirlo si chiede quanto precisa debba essere la macchina. È la logica ε–δ: tolleranza sull’uscita, precisione sull’ingresso." },
+  { ambito: "informatica", titolo: "Trovare radici", testo: "Il metodo di bisezione, basato sul teorema degli zeri, è uno degli algoritmi più semplici e sicuri per risolvere numericamente un’equazione." },
+  { ambito: "natura", titolo: "Curve senza tangente", testo: "Il moto browniano, il percorso irregolare di un granello nell’acqua, si modella con traiettorie continue ma, con probabilità 1, senza tangente in nessun punto, parenti della funzione di Weierstrass." }
+]} />
+
+<Sfida domande={[
+  { testo: "Per lim(x→2) 5x = 10, quale δ funziona dato ε?", opzioni: ["δ = ε", "δ = ε/5", "δ = 5ε"], risposta: 1, spiegazione: "|5x − 10| = 5|x − 2| < 5δ = ε." },
+  { testo: "f(x) = |x| in 0 è…", opzioni: ["continua e derivabile", "continua ma non derivabile", "né continua né derivabile"], risposta: 1, spiegazione: "Spigolo: rapporto incrementale ±1." },
+  { testo: "Il teorema di Weierstrass richiede un intervallo…", opzioni: ["aperto", "chiuso e limitato", "qualsiasi"], risposta: 1, spiegazione: "Su (0,1] la funzione 1/x non ha massimo." },
+  { testo: "f(0) = −2, f(1) = 3, f continua: c’è sicuramente uno zero in (0,1)?", opzioni: ["Sì", "No"], risposta: 0, spiegazione: "Teorema degli zeri: cambio di segno." },
+  { testo: "Per a_n = 1/n → 0 con ε = 0,01, quale N basta?", risposta: 100, spiegazione: "Per n > 100 si ha 1/n < 0,01." }
+]} />

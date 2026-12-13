@@ -1,0 +1,106 @@
+---
+titolo: "Rigorous analysis: ε, δ and the great theorems"
+descrizione: "What \"gets close\" really means: the ε–δ definition of a limit, continuity, the theorems of Bolzano and Weierstrass, the derivative and the integral as limits. Intuition becomes proof."
+macroargomento: funzioni-analisi
+sottoargomento: "Limits"
+grado: 5
+prerequisiti:
+  - funzioni-analisi/limiti
+  - funzioni-analisi/derivata
+  - funzioni-analisi/integrali
+  - logica-insiemi/come-si-dimostra
+fonti:
+  - titolo: "Karl Weierstrass"
+    url: "https://mathshistory.st-andrews.ac.uk/Biographies/Weierstrass/"
+    editore: "MacTutor History of Mathematics, University of St Andrews"
+    autore: "J J O'Connor, E F Robertson"
+    consultato: "2026-12-13"
+essenziale:
+  idee:
+    - '$\lim_{x \to c} f(x) = L$ means: **for every** $\varepsilon > 0$ **there is** $\delta > 0$ such that if $0 < |x - c| < \delta$ then $|f(x) - L| < \varepsilon$.'
+    - '$f$ is **continuous** at $c$ if $\lim_{x \to c} f(x) = f(c)$: the limit exists and equals the function value.'
+    - '**Bolzano**: a continuous function on $[a, b]$ that changes sign has a zero. **Weierstrass**: a continuous function on $[a, b]$ has a maximum and a minimum.'
+    - 'Differentiable implies continuous, **not** the other way round: $|x|$ is continuous at 0 but not differentiable.'
+  esempio: 'For $\lim_{x \to 3} (2x + 1) = 7$, $\delta = \varepsilon/2$ works: if $|x - 3| < \delta$ then $|2x + 1 - 7| = 2|x - 3| < \varepsilon$.'
+---
+
+## Why rigour is needed
+
+"$f(x)$ gets close to $L$ as $x$ gets close to $c$" is a great intuition, but it is vague: how close? always? For more than a century analysis ran on intuitions like this, until cases appeared where intuition was wrong. The answer was to translate "close" into **inequalities**.
+
+## The ε–δ definition
+
+$$\lim_{x \to c} f(x) = L$$
+means:
+
+> for every $\varepsilon > 0$ there exists $\delta > 0$ such that, for every $x$ with $0 < |x - c| < \delta$, we have $|f(x) - L| < \varepsilon$.
+
+Read it as a **challenge**. An opponent picks a tolerance $\varepsilon$ around $L$, as small as they like. You must reply with a radius $\delta$ around $c$ such that **every** $x$ within that radius (except $c$ itself) sends $f(x)$ inside the tolerance. If you can answer **every** $\varepsilon$, the limit is $L$.
+
+The condition $0 < |x - c|$ leaves out the point $c$: the limit does not depend on what happens **at** $c$, only nearby.
+
+<Esempio titolo="Worked example: proving a limit">
+Prove that $\lim_{x \to 3} (2x + 1) = 7$.
+**Scratch work**: I want $|2x + 1 - 7| < \varepsilon$, that is $2|x - 3| < \varepsilon$, that is $|x - 3| < \frac{\varepsilon}{2}$.
+**Choice**: given $\varepsilon > 0$, take $\delta = \frac{\varepsilon}{2}$.
+**Check**: if $0 < |x - 3| < \delta$, then $|(2x + 1) - 7| = 2|x - 3| < 2\delta = \varepsilon$. ✓
+$\delta$ depends on $\varepsilon$: the tighter the tolerance, the tighter the radius.
+</Esempio>
+
+For **sequences** the challenge is similar: $\lim_{n \to \infty} a_n = L$ if for every $\varepsilon > 0$ there is an index $N$ with $|a_n - L| < \varepsilon$ for all $n > N$. For example $a_n = \frac1n \to 0$: any $N > \frac{1}{\varepsilon}$ works.
+
+## Continuity
+
+$f$ is **continuous** at $c$ if $c$ is in the domain and
+$$\lim_{x \to c} f(x) = f(c).$$
+Three requirements in one: $f(c)$ exists, the limit exists, and they agree. Polynomials, $\sin$, $\cos$, $e^x$ are continuous everywhere; sums, products and compositions of continuous functions are continuous.
+
+On a **closed, bounded interval** $[a, b]$ continuous functions have two fundamental properties.
+
+**Intermediate value theorem (Bolzano).** If $f$ is continuous on $[a, b]$ and $f(a)$, $f(b)$ have opposite signs, there is $c \in (a, b)$ with $f(c) = 0$.
+
+It proves that an equation has a solution even when you cannot solve it: $x^5 + x - 1 = 0$ has a root between 0 and 1, since it is $-1$ at 0 and $1$ at 1. The **bisection** method halves the interval at each step and finds the root to any precision.
+
+**Extreme value theorem (Weierstrass).** If $f$ is continuous on $[a, b]$, it has an absolute **maximum** and **minimum**.
+
+Every hypothesis matters. On $(0, 1]$, open on the left, $f(x) = \frac1x$ is continuous but has no maximum. On $[-1, 1]$ the function equal to $\frac1x$ away from 0 and to $0$ at 0 is not continuous, and indeed has no maximum.
+
+## The derivative as a limit
+
+$$f'(c) = \lim_{h \to 0} \frac{f(c + h) - f(c)}{h},$$
+when the limit exists and is finite. Now this is a precise definition, and we can prove:
+
+**If $f$ is differentiable at $c$, it is continuous at $c$.** Indeed
+$$f(c + h) - f(c) = \frac{f(c + h) - f(c)}{h} \cdot h \;\longrightarrow\; f'(c) \cdot 0 = 0.$$
+
+The converse is **false**: $f(x) = |x|$ is continuous at 0, but the difference quotient is $1$ for $h > 0$ and $-1$ for $h < 0$, so the limit does not exist. The graph has a **corner**.
+
+## The integral as a limit
+
+The Riemann integral of $f$ over $[a, b]$ is the limit of the rectangle **sums**
+$$\sum_{i=1}^{n} f(x_i^*)\,\Delta x_i$$
+as the widest rectangle base tends to zero, provided the limit exists and does not depend on how the points $x_i^*$ are chosen. Every continuous function on $[a, b]$ is integrable.
+
+The **fundamental theorem of calculus** ties the two limits together: if $f$ is continuous, the function $F(x) = \int_a^x f(t)\,dt$ is differentiable and $F'(x) = f(x)$. Differentiation and integration undo each other.
+
+<Storia titolo="Weierstrass and the function that alarmed analysts">
+Karl Weierstrass taught in Berlin an analysis built on precise definitions, and his standards of rigour deeply shaped later mathematics. In 1872 he presented a function **continuous everywhere but differentiable nowhere**: a graph made only of "corners". Analysts who relied on intuition were dismayed. Riemann had suggested in 1861 that such a function might exist, but his example failed at some points.
+</Storia>
+
+<Attenzione distrattore="mercante">
+The Shortcut Merchant proves a limit by trying a few values: "$x = 3.1$ gives $7.2$, $x = 3.01$ gives $7.02$: the limit is 7, done". A few examples suggest the answer; they do not prove it. The definition asks for a $\delta$ that works for **every** $\varepsilon$ and **all** nearby $x$. Some functions, such as $\sin\frac{1}{x}$ near 0, fool a well-chosen table of values.
+</Attenzione>
+
+<Applicazioni voci={[
+  { ambito: "ingegneria", titolo: "Machining tolerances", testo: "A part must be within ±0.01 mm: to guarantee it, you ask how precise the machine must be. That is ε–δ logic: tolerance on the output, precision on the input." },
+  { ambito: "informatica", titolo: "Root finding", testo: "The bisection method, built on the intermediate value theorem, is one of the simplest and most reliable algorithms for solving an equation numerically." },
+  { ambito: "natura", titolo: "Curves without tangents", testo: "Brownian motion, the jittery path of a grain in water, is modelled by paths that are continuous but, with probability 1, have a tangent nowhere, relatives of Weierstrass’s function." }
+]} />
+
+<Sfida domande={[
+  { testo: "For lim(x→2) 5x = 10, which δ works for a given ε?", opzioni: ["δ = ε", "δ = ε/5", "δ = 5ε"], risposta: 1, spiegazione: "|5x − 10| = 5|x − 2| < 5δ = ε." },
+  { testo: "f(x) = |x| at 0 is…", opzioni: ["continuous and differentiable", "continuous but not differentiable", "neither"], risposta: 1, spiegazione: "Corner: difference quotient ±1." },
+  { testo: "Weierstrass’s theorem needs an interval that is…", opzioni: ["open", "closed and bounded", "any"], risposta: 1, spiegazione: "On (0,1] the function 1/x has no maximum." },
+  { testo: "f(0) = −2, f(1) = 3, f continuous: is there surely a zero in (0,1)?", opzioni: ["Yes", "No"], risposta: 0, spiegazione: "Intermediate value theorem: sign change." },
+  { testo: "For a_n = 1/n → 0 with ε = 0.01, which N is enough?", risposta: 100, spiegazione: "For n > 100, 1/n < 0.01." }
+]} />

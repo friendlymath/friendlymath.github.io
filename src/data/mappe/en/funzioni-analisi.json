@@ -75,6 +75,11 @@
     "icona": "♾️",
     "children": [
      {
+      "id": "rigore",
+      "topic": "Rigorous analysis (ε–δ)",
+      "link": "/en/libro/funzioni-analisi/analisi-rigorosa/"
+     },
+     {
       "id": "lim-l",
       "topic": "Getting close without arriving",
       "link": "/en/libro/funzioni-analisi/limiti/"
