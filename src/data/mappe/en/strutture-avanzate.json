@@ -16,6 +16,11 @@
     "expanded": true,
     "children": [
      {
+      "id": "cx-l",
+      "topic": "The root of −1 and the Gauss plane",
+      "link": "/en/libro/strutture-avanzate/numeri-complessi/"
+     },
+     {
       "id": "i",
       "topic": "The imaginary unit i"
      },

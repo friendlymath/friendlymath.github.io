@@ -16,6 +16,11 @@
     "expanded": true,
     "children": [
      {
+      "id": "vec-l",
+      "topic": "Arrows that add up",
+      "link": "/en/libro/algebra-lineare/vettori/"
+     },
+     {
       "id": "somma-v",
       "topic": "Addition and scaling"
      },

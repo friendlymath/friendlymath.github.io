@@ -16,6 +16,11 @@
     "expanded": true,
     "children": [
      {
+      "id": "vec-l",
+      "topic": "Frecce che si sommano",
+      "link": "/libro/algebra-lineare/vettori/"
+     },
+     {
       "id": "somma-v",
       "topic": "Somma e prodotto per un numero"
      },

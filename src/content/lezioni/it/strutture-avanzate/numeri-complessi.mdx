@@ -1,0 +1,120 @@
+---
+titolo: "I numeri complessi: la radice di −1 e il piano di Gauss"
+descrizione: "Inventare un numero il cui quadrato è −1 sembra un trucco. Invece apre un piano intero di numeri, in cui moltiplicare vuol dire ruotare e ingrandire."
+macroargomento: strutture-avanzate
+sottoargomento: "Numeri complessi"
+grado: 4
+regione: 6
+stanza: 1
+nomeStanza: "Il Ponte Immaginario"
+distrattore: menestrello
+prerequisiti:
+  - algebra/equazioni-secondo-grado
+  - algebra-lineare/vettori
+scenaStanza:
+  ambiente: radura
+  loci:
+    - { oggetto: calderone, concetto: "i è il numero con i² = −1", ancora: "un-numero-impossibile" }
+    - { oggetto: lavagna, concetto: "Si calcola come con i polinomi", ancora: "calcolare-con-iii" }
+    - { oggetto: mappa, concetto: "Il piano di Gauss", ancora: "il-piano-di-gauss" }
+    - { oggetto: ruota, concetto: "Moltiplicare per i è ruotare di 90°", ancora: "moltiplicare-vuol-dire-ruotare" }
+    - { oggetto: pergamena, concetto: "Bombelli e le radici «impossibili»", ancora: "storia" }
+fonti:
+  - titolo: "Rafael Bombelli"
+    url: "https://mathshistory.st-andrews.ac.uk/Biographies/Bombelli/"
+    editore: "MacTutor History of Mathematics, University of St Andrews"
+    consultato: "2026-12-13"
+  - titolo: "The fundamental theorem of algebra"
+    url: "https://mathshistory.st-andrews.ac.uk/HistTopics/Fund_theorem_of_algebra/"
+    editore: "MacTutor History of Mathematics, University of St Andrews"
+    consultato: "2026-12-13"
+essenziale:
+  idee:
+    - 'L’**unità immaginaria** $i$ è un numero con $i^2 = -1$. Un **numero complesso** è $a + bi$, con $a$ e $b$ reali.'
+    - 'Si calcola come con i polinomi, ricordando che $i^2 = -1$: $(2 + i)(1 + 3i) = 2 + 6i + i + 3i^2 = -1 + 7i$.'
+    - 'Nel **piano di Gauss** $a + bi$ è il punto $(a, b)$. Il **modulo** è la distanza dall’origine: $|a + bi| = \sqrt{a^2 + b^2}$.'
+    - '**Moltiplicare** due complessi **moltiplica i moduli e somma gli angoli**. Moltiplicare per $i$ ruota di 90°.'
+  esempio: '$x^2 + 4 = 0$ non ha soluzioni reali, ma ne ha due complesse: $x = 2i$ e $x = -2i$, perché $(2i)^2 = 4i^2 = -4$.'
+---
+
+<Scena personaggio="narratore">
+Sopra la Città dei Vettori l’Automa ti ha lasciato con una domanda: quale numero, elevato al quadrato, dà $-1$? Nessun numero che conosci. Eppure, davanti a te, un ponte sale dritto tra le nuvole. Sul primo gradino c’è scritto soltanto: **$i$**.
+</Scena>
+
+## Un numero impossibile
+
+Ogni numero reale al quadrato è positivo o zero: $3^2 = 9$, $(-3)^2 = 9$. Quindi $x^2 = -1$ **non ha soluzioni reali**.
+
+I matematici hanno fatto una scelta audace: **inventare** un numero nuovo, chiamato $i$ (da *immaginario*), con una sola regola:
+$$i^2 = -1$$
+
+Poi lo hanno mescolato ai numeri reali. Un **numero complesso** è
+$$z = a + bi \qquad a, b \in \mathbb R$$
+$a$ è la **parte reale**, $b$ la **parte immaginaria**. I numeri reali sono i complessi con $b = 0$: non hai perso niente, hai solo aggiunto.
+
+## Calcolare con $i$
+
+Si calcola come con i polinomi in $i$, e ogni volta che compare $i^2$ lo si sostituisce con $-1$.
+
+- **Somma**: $(3 + 2i) + (1 - 5i) = 4 - 3i$, parte reale con parte reale, immaginaria con immaginaria.
+- **Prodotto**: $(2 + i)(1 + 3i) = 2 + 6i + i + 3i^2 = 2 + 7i - 3 = -1 + 7i$.
+- **Potenze di $i$**: $i^1 = i$, $i^2 = -1$, $i^3 = -i$, $i^4 = 1$, e poi si ricomincia. Si ripetono ogni 4.
+
+Il **coniugato** di $z = a + bi$ è $\bar z = a - bi$. Il prodotto $z \bar z = a^2 + b^2$ è sempre **reale**: serve per dividere.
+$$\frac{1}{1 + i} = \frac{1 - i}{(1 + i)(1 - i)} = \frac{1 - i}{2}$$
+
+Ora $x^2 + 4 = 0$ ha soluzioni: $x = \pm 2i$. E ogni equazione di secondo grado con discriminante negativo ha due soluzioni complesse coniugate:
+$$x^2 - 2x + 5 = 0 \quad\Rightarrow\quad x = \frac{2 \pm \sqrt{-16}}{2} = 1 \pm 2i$$
+
+## Il piano di Gauss
+
+Un numero reale è un punto su una retta. Un numero complesso ha **due** coordinate, quindi è un punto del **piano**: $a + bi$ sta nel punto $(a, b)$. L’asse orizzontale è quello **reale**, quello verticale è quello **immaginario**.
+
+La distanza dall’origine si chiama **modulo**:
+$$|a + bi| = \sqrt{a^2 + b^2} \qquad |3 + 4i| = 5$$
+L’angolo con l’asse reale positivo si chiama **argomento**. Sommare due complessi è sommare due vettori: la regola del parallelogramma che hai visto nella Città.
+
+## Moltiplicare vuol dire ruotare
+
+Qui arriva la sorpresa. Moltiplica $z = 3 + i$ per $i$:
+$$i(3 + i) = 3i + i^2 = -1 + 3i$$
+Il punto $(3, 1)$ è finito in $(-1, 3)$: **è ruotato di 90°** attorno all’origine, senza cambiare lunghezza. Moltiplicare per $i$ due volte ruota di 180°, cioè cambia segno: ecco perché $i^2 = -1$.
+
+In generale, quando moltiplichi due complessi:
+
+- i **moduli si moltiplicano**;
+- gli **argomenti si sommano**.
+
+<Interattivo tipo="complessi" titolo="Moltiplicare è ruotare" didascalia="Trascina z e w: il prodotto ha per lunghezza il prodotto delle lunghezze e per angolo la somma degli angoli." altezza={540} />
+
+<Esempio titolo="Caso svolto: l’equazione che l’Automa non sapeva risolvere">
+La rotazione di 90° nella Città dei Vettori aveva autovalori che risolvono $\lambda^2 + 1 = 0$. Ora sai scriverli: $\lambda = i$ e $\lambda = -i$.
+Ha senso: una rotazione di 90° è proprio «moltiplicare per $i$». Nessuna freccia reale resta sulla sua retta, ma nel mondo complesso la rotazione si comporta come una semplice moltiplicazione.
+</Esempio>
+
+<Attenzione distrattore="menestrello">
+Il Menestrello canta: «I numeri immaginari non esistono, quindi non servono, quindi non fanno per te». Il nome inganna: «immaginario» è un’etichetta storica, non un giudizio.
+I complessi seguono regole precise quanto quelle dei reali, e si usano ogni giorno per progettare circuiti elettrici e analizzare suoni.
+Un tranello vero, invece: $\sqrt{-4} \cdot \sqrt{-9}$ **non** fa $\sqrt{36} = 6$. Fa $2i \cdot 3i = 6i^2 = -6$. La regola $\sqrt a \sqrt b = \sqrt{ab}$ vale solo per $a, b \ge 0$.
+</Attenzione>
+
+<Storia titolo="Bombelli e le radici «impossibili»">
+Secondo MacTutor, nel 1572 il bolognese Rafael Bombelli pubblicò la sua *Algebra*, con regole precise per calcolare con questi numeri.
+Gli servivano per un motivo pratico: la formula di Cardano e Tartaglia per le equazioni di terzo grado, in certi casi, passava per radici di numeri negativi anche quando la soluzione finale era un numero reale. Bombelli mostrò che, calcolando con coraggio, si arrivava alla soluzione giusta.
+Nel 1637 Cartesio parlò di radici che si possono solo «immaginare»: da lì viene il nome.
+</Storia>
+
+<Applicazioni voci={[
+  { ambito: "ingegneria", titolo: "Corrente alternata", testo: "Gli ingegneri elettrici descrivono tensioni e correnti che oscillano con numeri complessi: sfasamenti e ampiezze diventano angoli e moduli." },
+  { ambito: "informatica", titolo: "Musica digitale", testo: "La trasformata di Fourier, che scompone un suono nelle sue frequenze, si calcola con i numeri complessi." },
+  { ambito: "natura", titolo: "Frattali", testo: "L’insieme di Mandelbrot nasce ripetendo z ↦ z² + c nel piano complesso." }
+]} />
+
+<Sfida domande={[
+  { testo: "Quanto vale i²?", risposta: -1, spiegazione: "È la definizione di i." },
+  { testo: "(3 + 2i) + (1 − 5i) = ?", opzioni: ["4 − 3i", "4 + 7i", "3 − 10i"], risposta: 0, spiegazione: "Reale con reale (3 + 1), immaginaria con immaginaria (2 − 5)." },
+  { testo: "Qual è il modulo di 6 + 8i?", risposta: 10, spiegazione: "√(36 + 64) = 10." },
+  { testo: "Quanto vale i⁴?", risposta: 1, spiegazione: "i² · i² = (−1)(−1) = 1." },
+  { testo: "Moltiplicare un numero complesso per i…", opzioni: ["lo raddoppia", "lo ruota di 90°", "lo ribalta sull’asse reale"], risposta: 1, spiegazione: "Il modulo di i è 1 e il suo angolo è 90°." },
+  { testo: "Quanto fa √−4 · √−9?", risposta: -6, spiegazione: "2i · 3i = 6i² = −6. Attento: non è √36." }
+]} />

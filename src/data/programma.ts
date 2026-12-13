@@ -86,7 +86,7 @@ export const PROGRAMMA: Anno[] = [
   ] },
   { id: 'superiori-4', ciclo: 'Scuola superiore', classe: '4ª superiore', grado: 4, argomenti: [
     a('Esponenziali e logaritmi', 'funzioni-analisi'), a('Goniometria', 'geometria'), a('Trigonometria', 'geometria'),
-    a('Numeri complessi', 'strutture-avanzate'), a('Geometria nello spazio', 'geometria'), a('Calcolo combinatorio', 'probabilita-statistica', 'probabilita-statistica/calcolo-combinatorio'),
+    a('Numeri complessi', 'strutture-avanzate', 'strutture-avanzate/numeri-complessi'), a('Geometria nello spazio', 'geometria'), a('Calcolo combinatorio', 'probabilita-statistica', 'probabilita-statistica/calcolo-combinatorio'),
     a('Probabilità condizionata e formula di Bayes', 'probabilita-statistica'),
   ] },
   { id: 'superiori-5', ciclo: 'Scuola superiore', classe: '5ª superiore', grado: 4, argomenti: [
@@ -96,12 +96,12 @@ export const PROGRAMMA: Anno[] = [
   ] },
   // ——— Università e oltre ———
   { id: 'universita', ciclo: 'Università', classe: 'Primi anni', grado: 5, nota: 'Corsi tipici di Analisi, Algebra lineare e Probabilità nelle lauree scientifiche e di ingegneria.', argomenti: [
-    a('Successioni e serie', 'funzioni-analisi'), a('Limiti, derivate e integrali (rigore)', 'funzioni-analisi'), a('Vettori e spazi vettoriali', 'algebra-lineare'),
+    a('Successioni e serie', 'funzioni-analisi'), a('Limiti, derivate e integrali (rigore)', 'funzioni-analisi'), a('Vettori e spazi vettoriali', 'algebra-lineare', 'algebra-lineare/vettori'),
     a('Matrici, determinanti e sistemi lineari', 'algebra-lineare', 'algebra-lineare/determinante'), a('Autovalori e autovettori', 'algebra-lineare', 'algebra-lineare/autovettori'), a('Funzioni di più variabili', 'funzioni-analisi'),
     a('Probabilità e variabili aleatorie', 'probabilita-statistica'),
   ] },
   { id: 'avanzato', ciclo: 'Matematica avanzata', classe: 'Oltre', grado: 6, argomenti: [
-    a('Numeri complessi e piano di Gauss', 'strutture-avanzate'), a('Quaternioni e rotazioni nello spazio', 'strutture-avanzate'),
+    a('Numeri complessi e piano di Gauss', 'strutture-avanzate', 'strutture-avanzate/numeri-complessi'), a('Quaternioni e rotazioni nello spazio', 'strutture-avanzate'),
     a('Gruppi e simmetrie', 'strutture-avanzate'), a('Topologia: la forma senza misure', 'strutture-avanzate'), a('Teoria dei numeri', 'numeri'),
   ] },
 ];

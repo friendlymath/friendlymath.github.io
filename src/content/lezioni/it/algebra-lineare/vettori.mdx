@@ -1,0 +1,120 @@
+---
+titolo: "I vettori: frecce che si sommano"
+descrizione: "Un vettore è uno spostamento: ha lunghezza, direzione e verso. Si somma con la regola del parallelogramma, si allunga moltiplicandolo per un numero e si scrive con le sue componenti."
+macroargomento: algebra-lineare
+sottoargomento: "Vettori"
+grado: 5
+regione: 5
+stanza: 1
+nomeStanza: "La Piazza delle Frecce"
+distrattore: mercante
+prerequisiti:
+  - funzioni-analisi/retta-piano-cartesiano
+  - geometria/teorema-di-pitagora
+scenaStanza:
+  ambiente: mercato
+  loci:
+    - { oggetto: mappa, concetto: "Un vettore è uno spostamento", ancora: "uno-spostamento-non-un-punto" }
+    - { oggetto: bilancia, concetto: "Le componenti e la lunghezza", ancora: "le-componenti" }
+    - { oggetto: scacchiera, concetto: "La regola del parallelogramma", ancora: "sommare-due-vettori" }
+    - { oggetto: ruota, concetto: "Moltiplicare per un numero", ancora: "moltiplicare-per-un-numero" }
+    - { oggetto: cannocchiale, concetto: "Il prodotto scalare e gli angoli", ancora: "il-prodotto-scalare" }
+fonti:
+  - titolo: "Earliest Known Uses of Some of the Words of Mathematics (V): vector, vector analysis"
+    url: "https://mathshistory.st-andrews.ac.uk/Miller/mathword/v/"
+    editore: "MacTutor History of Mathematics, University of St Andrews"
+    autore: "Jeff Miller"
+    consultato: "2026-12-13"
+essenziale:
+  idee:
+    - 'Un **vettore** è uno spostamento: ha **lunghezza** (modulo), **direzione** e **verso**. Nel piano si scrive con due componenti, $\vec v = (3, 4)$.'
+    - 'La **lunghezza** si trova con Pitagora: $|\vec v| = \sqrt{x^2 + y^2}$. Per $(3, 4)$ vale $5$.'
+    - '**Somma**: componente per componente, $(a, b) + (c, d) = (a + c, b + d)$. Disegnata, è la diagonale del **parallelogramma**.'
+    - '**Prodotto scalare**: $\vec u \cdot \vec v = u_1 v_1 + u_2 v_2$. Vale **zero** esattamente quando i vettori sono **perpendicolari**.'
+  esempio: 'Cammini 3 passi a est e 4 a nord: $\vec v = (3, 4)$. Sei a $\sqrt{9 + 16} = 5$ passi dal punto di partenza, in linea d’aria.'
+---
+
+<Scena personaggio="narratore">
+Alle porte della **Città dei Vettori** non ci sono nomi di vie, solo frecce dipinte sul selciato. «Qui nessuno chiede *dove* sei», dice la guardia, «ma *di quanto* ti sei spostato, e in che direzione». Per entrare devi imparare a leggere le frecce.
+</Scena>
+
+## Uno spostamento, non un punto
+
+Un punto dice *dove* sei. Un **vettore** dice *come ti sposti*: di quanto, in che direzione e in che verso. Ha tre caratteristiche:
+
+- la **lunghezza** (si chiama anche *modulo*);
+- la **direzione**, cioè la retta su cui sta la freccia;
+- il **verso**, cioè da che parte punta lungo quella retta.
+
+Due frecce con la stessa lunghezza, direzione e verso sono **lo stesso vettore**, anche se partono da punti diversi: «tre passi a est» è lo stesso spostamento sia che tu parta da casa sia che tu parta da scuola.
+
+## Le componenti
+
+Nel piano cartesiano ogni vettore si scrive con due numeri, le **componenti**: quanto si sposta in orizzontale e quanto in verticale.
+$$\vec v = (3, 4) \quad \text{vuol dire: 3 a destra, 4 in su.}$$
+
+La **lunghezza** è l’ipotenusa del triangolo rettangolo che ha per cateti le componenti. Con il teorema di Pitagora:
+$$|\vec v| = \sqrt{x^2 + y^2} \qquad |(3, 4)| = \sqrt{9 + 16} = 5$$
+
+Se conosci il punto di partenza $A$ e quello di arrivo $B$, il vettore è la differenza delle coordinate: $\overrightarrow{AB} = (x_B - x_A,\ y_B - y_A)$.
+
+## Sommare due vettori
+
+Fare uno spostamento e poi un altro equivale a un unico spostamento: la **somma**. Con le componenti è facilissimo, si somma posto per posto:
+$$(3, 1) + (1, 2) = (4, 3)$$
+
+Con il disegno ci sono due modi equivalenti:
+
+- **punta-coda**: metti la coda del secondo vettore sulla punta del primo; la somma va dalla coda del primo alla punta del secondo;
+- **parallelogramma**: fai partire i due vettori dallo stesso punto e completa il parallelogramma; la somma è la diagonale che parte da quel punto.
+
+<Interattivo tipo="vettori" titolo="La regola del parallelogramma" didascalia="Trascina le punte delle due frecce: la freccia viola è la somma. Con il cursore moltiplichi u per un numero, anche negativo." altezza={560} />
+
+## Moltiplicare per un numero
+
+Moltiplicare un vettore per un numero $k$ (uno *scalare*) moltiplica entrambe le componenti:
+$$2 \cdot (3, 1) = (6, 2) \qquad -1 \cdot (3, 1) = (-3, -1)$$
+
+La direzione resta la stessa. Se $k > 1$ la freccia si allunga, se $0 < k < 1$ si accorcia, se $k$ è **negativo** la freccia cambia **verso**. E la lunghezza viene moltiplicata per $|k|$.
+
+Due vettori sono **paralleli** quando uno è un multiplo dell’altro: $(2, 6)$ e $(1, 3)$ lo sono, perché $(2, 6) = 2 \cdot (1, 3)$.
+
+## Il prodotto scalare
+
+Il **prodotto scalare** di due vettori è un numero:
+$$\vec u \cdot \vec v = u_1 v_1 + u_2 v_2$$
+Sembra una formula a caso, ma racconta l’angolo $\theta$ tra le due frecce:
+$$\vec u \cdot \vec v = |\vec u|\,|\vec v| \cos\theta$$
+
+La conseguenza più utile: **due vettori sono perpendicolari se e solo se il loro prodotto scalare è zero**. Per esempio $(2, 1) \cdot (-1, 2) = -2 + 2 = 0$: le due frecce formano un angolo retto.
+
+<Esempio titolo="Caso svolto: il volo con il vento">
+Un drone vola verso est a $8$ m/s rispetto all’aria. Il vento soffia verso nord a $6$ m/s. Rispetto al suolo, il drone si muove con la somma delle due velocità:
+$$(8, 0) + (0, 6) = (8, 6) \qquad |(8, 6)| = \sqrt{64 + 36} = 10 \text{ m/s}$$
+Va più veloce di quanto spinga il motore, ma non va più verso est: è spinto un po’ verso nord-est.
+</Esempio>
+
+<Attenzione distrattore="mercante">
+Il Mercante di Scorciatoie ti offre una regola comoda: «la lunghezza della somma è la somma delle lunghezze». È falsa! $|(3, 0)| = 3$ e $|(0, 4)| = 4$, ma $|(3, 4)| = 5$, non $7$.
+Le lunghezze si sommano solo quando le frecce puntano nella stessa direzione e nello stesso verso. In tutti gli altri casi la somma è **più corta**: è la *disuguaglianza triangolare*, $|\vec u + \vec v| \le |\vec u| + |\vec v|$.
+</Attenzione>
+
+<Storia titolo="Dal «portatore» degli astronomi a Gibbs">
+Secondo la raccolta di Jeff Miller ospitata da MacTutor, *vector* viene dal latino *vehere*, «trasportare», come *veicolo*. All’inizio era un termine dell’astronomia, nell’espressione *radius vector*.
+Lo studio degli spazi lineari comincia con l’*Ausdehnungslehre* di Hermann Grassmann (1844), negli stessi anni dei quaternioni di Hamilton. L’espressione *vector analysis* compare nel 1881 negli *Elements of Vector Analysis* di J. W. Gibbs, scritti per gli studenti di fisica.
+</Storia>
+
+<Applicazioni voci={[
+  { ambito: "ingegneria", titolo: "Forze sui ponti", testo: "Le forze sono vettori: per sapere se una trave regge, gli ingegneri sommano le forze che la tirano in direzioni diverse." },
+  { ambito: "informatica", titolo: "Videogiochi", testo: "La velocità di un personaggio è un vettore: a ogni fotogramma la posizione cambia sommando la velocità." },
+  { ambito: "quotidiano", titolo: "Navigatori", testo: "Il GPS calcola spostamenti come vettori e la distanza in linea d’aria con la formula della lunghezza." },
+  { ambito: "natura", titolo: "Uccelli e correnti", testo: "Un uccello migratore controvento si muove con la somma della sua velocità e di quella del vento." }
+]} />
+
+<Sfida domande={[
+  { testo: "Quanto è lungo il vettore (6, 8)?", risposta: 10, spiegazione: "√(36 + 64) = √100 = 10." },
+  { testo: "(2, −1) + (3, 4) = ?", opzioni: ["(5, 3)", "(5, 5)", "(6, −4)"], risposta: 0, spiegazione: "Si somma posto per posto: 2 + 3 = 5 e −1 + 4 = 3." },
+  { testo: "Che cosa fa al vettore v la moltiplicazione per −1?", opzioni: ["lo allunga", "gli cambia verso", "lo ruota di 90°"], risposta: 1, spiegazione: "Stessa lunghezza e direzione, verso opposto." },
+  { testo: "Quanto vale il prodotto scalare (3, 2) · (4, −6)?", risposta: 0, spiegazione: "12 − 12 = 0: i due vettori sono perpendicolari." },
+  { testo: "La lunghezza della somma è sempre la somma delle lunghezze?", opzioni: ["Sì", "No"], risposta: 1, spiegazione: "Solo se puntano nello stesso verso. (3,0) + (0,4) è lungo 5, non 7." }
+]} />

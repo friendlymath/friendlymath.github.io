@@ -1,0 +1,65 @@
+---
+titolo: "The Guardian of the City: the Matrix Automaton"
+descrizione: "Review challenge for linear algebra: vectors, dot product, matrices as transformations, determinant, eigenvalues."
+macroargomento: algebra-lineare
+sottoargomento: "Vectors and matrices"
+grado: 5
+regione: 5
+stanza: 5
+guardiano: true
+nomeStanza: "The Matrix Automaton"
+distrattore: gnomo
+prerequisiti:
+  - algebra-lineare/vettori
+  - algebra-lineare/determinante
+scenaStanza:
+  ambiente: fortezza
+  loci:
+    - { oggetto: trono, concetto: "The Automaton: every gear is a matrix", ancora: "the-automatons-gears" }
+    - { oggetto: mappa, concetto: "Vectors: sum and dot product", ancora: "the-automatons-gears" }
+    - { oggetto: forziere, concetto: "The Copycat Gnome and the ready-made answer", ancora: "errore-tipico" }
+    - { oggetto: ruota, concetto: "A rotation and its eigenvalues", ancora: "esempio" }
+    - { oggetto: catapulta, concetto: "The Automaton’s questions", ancora: "sfida" }
+essenziale:
+  idee:
+    - 'Vectors: add place by place, length $\sqrt{x^2 + y^2}$, perpendicular when the dot product is $0$.'
+    - 'A matrix is a transformation: its **columns** say where $(1, 0)$ and $(0, 1)$ go; $BA$ means “first $A$, then $B$”.'
+    - '$\det$ is the area scale factor; if it is $0$ the plane collapses and the matrix has no inverse.'
+    - 'An **eigenvector** stays on its line: $A\vec v = \lambda \vec v$, with $\det(A - \lambda I) = 0$.'
+  esempio: '$A = \begin{pmatrix} 2 & 0 \\ 0 & 3 \end{pmatrix}$: $\det A = 6$, the axes are eigenvectors with eigenvalues $2$ and $3$.'
+---
+
+<Scena personaggio="narratore">
+In the heart of the City of Vectors, where all the arrows on the cobbles meet, a huge **Automaton** made of gears is turning. Every gear is a matrix: touch it, and the whole square stretches, rotates or flips over. “Tell me what each gear will do *before* you touch it,” the Automaton hums, “and the gate to the Skies will open.”
+</Scena>
+
+## The Automaton’s gears
+
+| tool | in short |
+|---|---|
+| vectors | add place by place, length by Pythagoras |
+| dot product | $u_1 v_1 + u_2 v_2$; zero means perpendicular |
+| matrices | the columns are the images of the axes |
+| matrix product | first the matrix on the right, then the one on the left; order matters |
+| determinant | area factor; negative = flip; zero = collapse |
+| eigenvectors | directions the matrix does not turn |
+
+<Attenzione distrattore="gnomo">
+The Copycat Gnome hands you a slip of paper: “Here are the right numbers, just copy them”. But the Automaton doesn’t want numbers, it wants you to **predict what happens to the plane**.
+Before computing, look at the columns of the matrix and picture where the axes go: the calculation will confirm what you saw, not replace it.
+</Attenzione>
+
+<Esempio titolo="Worked example: the rotation with no eigenvectors">
+$R = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$ rotates by 90°. Its determinant is $0 \cdot 0 - (-1) \cdot 1 = 1$: areas don’t change.
+The eigenvalues solve $\det(R - \lambda I) = \lambda^2 + 1 = 0$, which has **no real solutions**: no arrow in the plane stays on its line, because they all turn.
+To find those solutions you have to climb to the **Imaginary Skies**, where $\lambda = \pm i$.
+</Esempio>
+
+<Sfida titolo="The Automaton challenges you!" domande={[
+  { testo: "How long is the vector (8, 15)?", risposta: 17, spiegazione: "√(64 + 225) = √289 = 17." },
+  { testo: "For which k is (k, 4) perpendicular to (2, 1)?", risposta: -2, spiegazione: "2k + 4 = 0, so k = −2." },
+  { testo: "What does the matrix [ 2 0 ; 0 2 ] do?", opzioni: ["doubles every vector", "rotates the plane", "flips it over"], risposta: 0, spiegazione: "It sends (1,0) to (2,0) and (0,1) to (0,2): everything doubles." },
+  { testo: "What is det [ 4 1 ; 2 3 ]?", risposta: 10, spiegazione: "4·3 − 1·2 = 10." },
+  { testo: "If det A = 0, the matrix A…", opzioni: ["can be inverted", "squashes the plane onto a line or a point", "rotates the plane"], risposta: 1, spiegazione: "Different points land on the same point: there’s no way back." },
+  { testo: "What are the eigenvalues of [ 3 0 ; 0 5 ]? Write the larger one.", risposta: 5, spiegazione: "Diagonal matrix: the eigenvalues are on the diagonal, 3 and 5." },
+]} />

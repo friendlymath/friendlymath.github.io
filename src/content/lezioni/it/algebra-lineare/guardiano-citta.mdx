@@ -1,0 +1,65 @@
+---
+titolo: "Il Guardiano della Città: l’Automa delle Matrici"
+descrizione: "Sfida riassuntiva dell’algebra lineare: vettori, prodotto scalare, matrici come trasformazioni, determinante, autovalori."
+macroargomento: algebra-lineare
+sottoargomento: "Vettori e matrici"
+grado: 5
+regione: 5
+stanza: 5
+guardiano: true
+nomeStanza: "L’Automa delle Matrici"
+distrattore: gnomo
+prerequisiti:
+  - algebra-lineare/vettori
+  - algebra-lineare/determinante
+scenaStanza:
+  ambiente: fortezza
+  loci:
+    - { oggetto: trono, concetto: "L’Automa: ogni ingranaggio è una matrice", ancora: "gli-ingranaggi-dellautoma" }
+    - { oggetto: mappa, concetto: "Vettori: somma e prodotto scalare", ancora: "gli-ingranaggi-dellautoma" }
+    - { oggetto: forziere, concetto: "Lo Gnomo Copione e la soluzione già pronta", ancora: "errore-tipico" }
+    - { oggetto: ruota, concetto: "Una rotazione e i suoi autovalori", ancora: "esempio" }
+    - { oggetto: catapulta, concetto: "Le domande dell’Automa", ancora: "sfida" }
+essenziale:
+  idee:
+    - 'Vettori: somma posto per posto, lunghezza $\sqrt{x^2 + y^2}$, perpendicolari se il prodotto scalare è $0$.'
+    - 'Una matrice è una trasformazione: le **colonne** dicono dove vanno $(1, 0)$ e $(0, 1)$; $BA$ vuol dire «prima $A$, poi $B$».'
+    - '$\det$ è il fattore di scala delle aree; se è $0$ il piano si schiaccia e la matrice non si inverte.'
+    - 'Un **autovettore** resta sulla sua retta: $A\vec v = \lambda \vec v$, con $\det(A - \lambda I) = 0$.'
+  esempio: '$A = \begin{pmatrix} 2 & 0 \\ 0 & 3 \end{pmatrix}$: $\det A = 6$, gli assi sono autovettori con autovalori $2$ e $3$.'
+---
+
+<Scena personaggio="narratore">
+Al centro della Città dei Vettori, dove tutte le frecce del selciato convergono, gira un enorme **Automa** fatto di ingranaggi. Ogni ingranaggio è una matrice: quando lo tocchi, la piazza intera si stira, ruota o si ribalta. «Dimmi che cosa farà ogni ingranaggio *prima* di toccarlo», ronza l’Automa, «e la porta dei Cieli si aprirà».
+</Scena>
+
+## Gli ingranaggi dell’Automa
+
+| attrezzo | in breve |
+|---|---|
+| vettori | somma posto per posto, lunghezza con Pitagora |
+| prodotto scalare | $u_1 v_1 + u_2 v_2$; zero vuol dire perpendicolari |
+| matrici | le colonne sono le immagini degli assi |
+| prodotto di matrici | prima la matrice a destra, poi quella a sinistra; l’ordine conta |
+| determinante | fattore delle aree; negativo = ribaltamento; zero = schiacciamento |
+| autovettori | direzioni che la matrice non fa girare |
+
+<Attenzione distrattore="gnomo">
+Lo Gnomo Copione ti porge un foglietto: «Ecco i numeri giusti, copiali e basta». Ma l’Automa non chiede numeri, chiede di **prevedere che cosa succede al piano**.
+Prima di calcolare, guarda le colonne della matrice e immagina dove vanno gli assi: il conto servirà a confermare, non a sostituire, quello che hai visto.
+</Attenzione>
+
+<Esempio titolo="Esempio pratico: la rotazione che non ha autovettori">
+$R = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$ ruota di 90°. Il determinante è $0 \cdot 0 - (-1) \cdot 1 = 1$: le aree non cambiano.
+Gli autovalori risolvono $\det(R - \lambda I) = \lambda^2 + 1 = 0$, che **non ha soluzioni reali**: nessuna freccia del piano resta sulla sua retta, perché girano tutte.
+Per trovare quelle soluzioni bisogna salire ai **Cieli Immaginari**, dove $\lambda = \pm i$.
+</Esempio>
+
+<Sfida titolo="L’Automa ti sfida!" domande={[
+  { testo: "Quanto è lungo il vettore (8, 15)?", risposta: 17, spiegazione: "√(64 + 225) = √289 = 17." },
+  { testo: "Per quale k il vettore (k, 4) è perpendicolare a (2, 1)?", risposta: -2, spiegazione: "2k + 4 = 0, quindi k = −2." },
+  { testo: "La matrice [ 2 0 ; 0 2 ] che cosa fa?", opzioni: ["raddoppia ogni vettore", "ruota il piano", "lo ribalta"], risposta: 0, spiegazione: "Manda (1,0) in (2,0) e (0,1) in (0,2): tutto raddoppia." },
+  { testo: "Quanto vale det [ 4 1 ; 2 3 ]?", risposta: 10, spiegazione: "4·3 − 1·2 = 10." },
+  { testo: "Se det A = 0, la matrice A…", opzioni: ["si può invertire", "schiaccia il piano su una retta o un punto", "ruota il piano"], risposta: 1, spiegazione: "Punti diversi finiscono nello stesso punto: non si torna indietro." },
+  { testo: "Quali sono gli autovalori di [ 3 0 ; 0 5 ]? Scrivi il più grande.", risposta: 5, spiegazione: "Matrice diagonale: gli autovalori sono sulla diagonale, 3 e 5." },
+]} />
