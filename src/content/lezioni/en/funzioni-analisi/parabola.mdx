@@ -1,0 +1,97 @@
+---
+titolo: "The parabola: the curve of a throw"
+descrizione: "The graph of y = ax² + bx + c is a parabola. Vertex, axis, concavity, intersections with the axes and with a line: you can read everything from the coefficients."
+macroargomento: funzioni-analisi
+sottoargomento: "The parabola"
+grado: 3
+prerequisiti:
+  - funzioni-analisi/retta-piano-cartesiano
+  - algebra/equazioni-secondo-grado
+fonti:
+  - titolo: "Apollonius of Perga"
+    url: "https://mathshistory.st-andrews.ac.uk/Biographies/Apollonius/"
+    editore: "MacTutor History of Mathematics, University of St Andrews"
+    autore: "J J O'Connor, E F Robertson"
+    consultato: "2026-12-13"
+essenziale:
+  idee:
+    - 'The graph of $y = ax^2 + bx + c$ (with $a \neq 0$) is a **parabola** with a vertical axis.'
+    - 'If $a > 0$ it opens upwards (a smile), if $a < 0$ downwards.'
+    - 'The **vertex** has $x_V = -\frac{b}{2a}$; the **axis of symmetry** is the line $x = x_V$.'
+    - 'Intersections with the $x$-axis depend on $\Delta = b^2 - 4ac$; those with a line on the $\Delta$ of the resulting equation.'
+  esempio: '$y = x^2 - 4x + 3$: $a = 1 > 0$, vertex at $x = 2$, $y = -1$; it meets the $x$-axis at $1$ and $3$, the $y$-axis at $3$.'
+---
+
+## The flight of a ball
+
+Throw a ball: it rises, slows down, falls. Its path (ignoring air) is a **parabola**. In the Cartesian plane every function of the form
+$$y = ax^2 + bx + c \qquad (a \neq 0)$$
+has a parabola with a vertical axis as its graph.
+
+## Reading the coefficients
+
+- **$a$ sets the shape.** If $a > 0$ the parabola opens upwards; if $a < 0$ downwards. The larger $|a|$, the narrower it is.
+- **$c$ is where it meets the $y$-axis**: for $x = 0$ you are left with $y = c$.
+- **The vertex** is the lowest point (if $a > 0$) or the highest (if $a < 0$). Its $x$-coordinate is
+$$x_V = -\frac{b}{2a}$$
+and you find the $y$-coordinate by substituting: $y_V = a x_V^2 + b x_V + c$.
+- **The axis of symmetry** is the vertical line $x = x_V$: the parabola is a mirror image across it.
+
+<Interattivo tipo="parabola" titolo="The catapult: change a, b, c" didascalia="Move the sliders: watch how the vertex moves and where the parabola meets the x-axis." altezza={420} />
+
+## Where it meets the x-axis
+
+The zeros are the solutions of $ax^2 + bx + c = 0$. The **discriminant** $\Delta = b^2 - 4ac$ decides:
+
+| $\Delta$ | points on the $x$-axis |
+|---|---|
+| $> 0$ | two |
+| $= 0$ | one (the vertex touches the axis) |
+| $< 0$ | none |
+
+<Esempio titolo="Worked case: y = −x² + 2x + 3">
+$a = -1 < 0$: it opens downwards.
+Vertex: $x_V = -\frac{2}{2 \cdot (-1)} = 1$, $y_V = -1 + 2 + 3 = 4$. The highest point is $(1, 4)$.
+$y$-axis: $(0, 3)$. $x$-axis: $-x^2 + 2x + 3 = 0 \Rightarrow x^2 - 2x - 3 = 0 \Rightarrow x = -1$ or $x = 3$.
+Symmetry check: $-1$ and $3$ are the same distance from $x_V = 1$. ✔️
+</Esempio>
+
+## Line and parabola
+
+To find where a line $y = mx + q$ meets the parabola, solve the two equations together and you get a quadratic equation:
+$$ax^2 + bx + c = mx + q \;\Rightarrow\; ax^2 + (b - m)x + (c - q) = 0$$
+Its $\Delta$ tells you everything: $\Delta > 0$ the line is a **secant** (two points), $\Delta = 0$ a **tangent** (one point), $\Delta < 0$ it **misses** the parabola.
+
+<Esempio titolo="Worked case: the tangent to y = x² at (1, 1)">
+The lines through $(1, 1)$ are $y = m(x - 1) + 1$. Together with $y = x^2$: $x^2 - mx + m - 1 = 0$.
+Tangent if $\Delta = m^2 - 4(m - 1) = (m - 2)^2 = 0$, that is $m = 2$. The tangent is $y = 2x - 1$: the same result the derivative gives, $y' = 2x = 2$.
+</Esempio>
+
+## Focus and directrix
+
+The parabola also has a geometric definition: it is the set of points **equidistant** from a fixed point, the **focus**, and a fixed line, the **directrix**. For $y = ax^2$ the focus is $\left(0, \frac{1}{4a}\right)$ and the directrix is $y = -\frac{1}{4a}$.
+
+This property has a practical consequence: rays arriving parallel to the axis, reflected by the parabola, all pass through the focus.
+
+<Attenzione distrattore="mercante">
+The Shortcut Merchant suggests: "The vertex is always at $x = -b$". Wrong: it is at $x = -\frac{b}{2a}$. For $y = 2x^2 - 8x$ the Merchant would say $x = 8$, but the vertex is at $x = \frac{8}{4} = 2$. Always check with symmetry: the vertex lies halfway between the two zeros, here $0$ and $4$.
+</Attenzione>
+
+<Storia titolo="Apollonius, the Great Geometer">
+According to MacTutor, Apollonius of Perga (3rd century BC), known as "the Great Geometer", wrote the *Conics* in eight books: the first four survive in Greek, seven in Arabic translation. That is where the names **parabola**, **ellipse** and **hyperbola**, still in use, appear.
+For Apollonius conics were the curves you get by cutting a cone with a plane. In another work he studied the focal properties of parabolic mirrors.
+</Storia>
+
+<Applicazioni voci={[
+  { ambito: "ingegneria", titolo: "Dishes and headlights", testo: "Satellite dishes concentrate signals arriving in parallel at the focus; car headlights do the opposite: a bulb at the focus produces a parallel beam." },
+  { ambito: "quotidiano", titolo: "Throws and fountains", testo: "A fountain's jet and a basketball shot follow, to a good approximation, arcs of a parabola." },
+  { ambito: "informatica", titolo: "Graphics and animation", testo: "In video games a character's jump is often simulated with a quadratic law in time: the result is a parabola." }
+]} />
+
+<Sfida domande={[
+  { testo: "The parabola y = −3x² + 5 opens…", opzioni: ["upwards", "downwards"], risposta: 1, spiegazione: "a = −3 < 0." },
+  { testo: "x-coordinate of the vertex of y = x² − 6x + 1?", risposta: 3, spiegazione: "−b/(2a) = 6/2 = 3." },
+  { testo: "At which y does y = x² + 4x − 7 cross the y-axis?", risposta: -7, spiegazione: "For x = 0 you are left with c = −7." },
+  { testo: "How many points does y = x² + 1 share with the x-axis?", risposta: 0, spiegazione: "Δ = 0 − 4 < 0: none." },
+  { testo: "Relative to y = x², the line y = 2x − 1 is…", opzioni: ["a secant", "a tangent", "outside it"], risposta: 1, spiegazione: "x² − 2x + 1 = 0 has Δ = 0." }
+]} />

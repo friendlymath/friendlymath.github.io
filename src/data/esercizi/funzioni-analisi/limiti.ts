@@ -414,7 +414,7 @@ export default bilingue({
     "False: it is an indeterminate form"
    ],
    "i": [
-    "Tranello del Gnomo.",
+    "Tranello dello Gnomo.",
     "The Gnome's trap."
    ],
    "l": 1

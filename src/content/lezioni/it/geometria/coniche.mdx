@@ -1,0 +1,94 @@
+---
+titolo: "Circonferenza, ellisse, iperbole: le sezioni del cono"
+descrizione: "Tagliando un cono con un piano nascono circonferenza, ellisse, parabola e iperbole. Ognuna ha una definizione con le distanze e un’equazione nel piano cartesiano."
+macroargomento: geometria
+sottoargomento: "Coniche"
+grado: 3
+prerequisiti:
+  - funzioni-analisi/retta-piano-cartesiano
+  - geometria/teorema-di-pitagora
+  - funzioni-analisi/parabola
+fonti:
+  - titolo: "Apollonius of Perga"
+    url: "https://mathshistory.st-andrews.ac.uk/Biographies/Apollonius/"
+    editore: "MacTutor History of Mathematics, University of St Andrews"
+    autore: "J J O'Connor, E F Robertson"
+    consultato: "2026-12-13"
+essenziale:
+  idee:
+    - '**Circonferenza**: punti a distanza $r$ dal centro $(x_0, y_0)$: $(x - x_0)^2 + (y - y_0)^2 = r^2$.'
+    - '**Ellisse**: punti con **somma** costante delle distanze da due fuochi: $\frac{x^2}{a^2} + \frac{y^2}{b^2} = 1$.'
+    - '**Iperbole**: punti con **differenza** costante (in valore assoluto) delle distanze da due fuochi: $\frac{x^2}{a^2} - \frac{y^2}{b^2} = 1$.'
+    - 'Per ellisse e iperbole con fuochi sull’asse $x$ in $(\pm c, 0)$: $c^2 = a^2 - b^2$ (ellisse), $c^2 = a^2 + b^2$ (iperbole).'
+  esempio: '$x^2 + y^2 - 6x + 8y = 0$ diventa $(x - 3)^2 + (y + 4)^2 = 25$: centro $(3, -4)$, raggio $5$.'
+---
+
+## Quattro curve da un cono
+
+Prendi un cono (come un cono gelato, ma prolungato all’infinito anche dall’altra parte della punta) e taglialo con un piano:
+
+- piano perpendicolare all’asse → **circonferenza**;
+- piano un po’ inclinato → **ellisse**, un cerchio «schiacciato»;
+- piano parallelo a una retta del cono → **parabola**;
+- piano più ripido, che taglia entrambe le metà → **iperbole**, con due rami.
+
+Sono le **coniche**. La parabola ha una lezione tutta sua; qui guardiamo le altre tre.
+
+## La circonferenza
+
+È l’insieme dei punti a distanza $r$ da un centro $C(x_0, y_0)$. Con il teorema di Pitagora la distanza diventa un’equazione:
+$$(x - x_0)^2 + (y - y_0)^2 = r^2$$
+Sviluppando si ottiene la forma $x^2 + y^2 + ax + by + c = 0$, con centro $\left(-\frac a2, -\frac b2\right)$ e $r^2 = \frac{a^2}{4} + \frac{b^2}{4} - c$ (serve $r^2 > 0$).
+
+<Esempio titolo="Caso svolto: dal polinomio al centro">
+$x^2 + y^2 - 6x + 8y = 0$. Completa i quadrati: $(x^2 - 6x + 9) + (y^2 + 8y + 16) = 9 + 16$, cioè $(x - 3)^2 + (y + 4)^2 = 25$.
+Centro $(3, -4)$, raggio $5$. Passa per l’origine: $9 + 16 = 25$. ✔️
+</Esempio>
+
+## L’ellisse
+
+Pianta due chiodi su un’asse, lega un filo più lungo della loro distanza, tendilo con una matita e gira: disegni un’**ellisse**. La somma delle distanze dai due chiodi, i **fuochi**, resta uguale alla lunghezza del filo.
+
+Con i fuochi in $(\pm c, 0)$ e somma delle distanze $2a$, l’equazione è
+$$\frac{x^2}{a^2} + \frac{y^2}{b^2} = 1, \qquad b^2 = a^2 - c^2$$
+$a$ e $b$ sono i **semiassi**: l’ellisse taglia gli assi in $(\pm a, 0)$ e $(0, \pm b)$. Se $a = b$ i fuochi coincidono con il centro e torni alla circonferenza.
+
+L’**eccentricità** $e = \frac ca$ (tra 0 e 1) misura quanto è schiacciata: 0 è un cerchio, vicino a 1 è un sigaro.
+
+## L’iperbole
+
+Ora conta la **differenza** delle distanze dai fuochi, in valore assoluto: deve restare $2a$. Con i fuochi in $(\pm c, 0)$:
+$$\frac{x^2}{a^2} - \frac{y^2}{b^2} = 1, \qquad b^2 = c^2 - a^2$$
+L’iperbole ha due rami, taglia l’asse $x$ in $(\pm a, 0)$ e non tocca mai l’asse $y$. Lontano dal centro i rami si avvicinano agli **asintoti** $y = \pm \frac ba x$.
+
+Un caso speciale che conosci già: $xy = k$, cioè $y = \frac kx$, la proporzionalità inversa. È un’iperbole **equilatera** che ha per asintoti gli assi cartesiani.
+
+<Esempio titolo="Caso svolto: leggere un’iperbole">
+$\frac{x^2}{9} - \frac{y^2}{16} = 1$: $a = 3$, $b = 4$, $c = \sqrt{9 + 16} = 5$.
+Vertici $(\pm 3, 0)$, fuochi $(\pm 5, 0)$, asintoti $y = \pm \frac43 x$.
+Controllo con un punto: $x = 5$ dà $\frac{25}{9} - 1 = \frac{16}{9} = \frac{y^2}{16}$, quindi $y = \pm\frac{16}{3}$.
+</Esempio>
+
+<Attenzione distrattore="gnomo">
+Lo Gnomo Copione ti passa la formula «$c^2 = a^2 - b^2$, vale per tutte». Copiarla a occhi chiusi costa caro: per l’**ellisse** $c^2 = a^2 - b^2$, per l’**iperbole** $c^2 = a^2 + b^2$.
+Il modo per non sbagliare è ricordare il disegno: nell’ellisse i fuochi stanno **dentro** la curva ($c < a$), nell’iperbole **fuori** dai vertici ($c > a$).
+</Attenzione>
+
+<Storia titolo="Apollonio e i nomi delle coniche">
+Secondo MacTutor, per Apollonio di Perga (III secolo a.C.) le coniche erano per definizione le curve che nascono quando un piano taglia la superficie di un cono. Nelle sue *Coniche*, in otto libri, compaiono per la prima volta i nomi **parabola**, **ellisse** e **iperbole**.
+Le equazioni che hai visto qui arrivarono quasi duemila anni dopo, con la geometria analitica del Seicento.
+</Storia>
+
+<Applicazioni voci={[
+  { ambito: "natura", titolo: "Le orbite dei pianeti", testo: "Per la prima legge di Keplero i pianeti girano attorno al Sole su ellissi, con il Sole in uno dei fuochi. L’orbita della Terra ha eccentricità molto piccola: è quasi un cerchio." },
+  { ambito: "ingegneria", titolo: "Gallerie dei sussurri", testo: "In una stanza a volta ellittica un suono emesso in un fuoco si riflette e converge nell’altro: due persone lontane si sentono come se fossero vicine." },
+  { ambito: "informatica", titolo: "Localizzare con le differenze di tempo", testo: "Se un segnale arriva a due ricevitori con un certo ritardo, la sorgente sta su un ramo di iperbole con i ricevitori nei fuochi: è il principio dei vecchi sistemi di navigazione radio." }
+]} />
+
+<Sfida domande={[
+  { testo: "Raggio della circonferenza x² + y² = 49?", risposta: 7, spiegazione: "r² = 49." },
+  { testo: "Centro di (x − 2)² + (y + 1)² = 4: quanto vale l’ordinata?", risposta: -1, spiegazione: "y + 1 = y − (−1)." },
+  { testo: "Nell’ellisse x²/25 + y²/9 = 1, quanto vale c (distanza dei fuochi dal centro)?", risposta: 4, spiegazione: "c² = 25 − 9 = 16." },
+  { testo: "Nell’iperbole x²/16 − y²/9 = 1, quanto vale c?", risposta: 5, spiegazione: "c² = 16 + 9 = 25." },
+  { testo: "L’equazione xy = 6 rappresenta…", opzioni: ["una circonferenza", "un’ellisse", "un’iperbole"], risposta: 2, spiegazione: "È la proporzionalità inversa: iperbole equilatera." }
+]} />

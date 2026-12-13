@@ -1,0 +1,97 @@
+---
+titolo: "La parabola: la curva dei lanci"
+descrizione: "Il grafico di y = ax² + bx + c è una parabola. Vertice, asse, concavità, intersezioni con gli assi e con una retta: tutto si legge dai coefficienti."
+macroargomento: funzioni-analisi
+sottoargomento: "La parabola"
+grado: 3
+prerequisiti:
+  - funzioni-analisi/retta-piano-cartesiano
+  - algebra/equazioni-secondo-grado
+fonti:
+  - titolo: "Apollonius of Perga"
+    url: "https://mathshistory.st-andrews.ac.uk/Biographies/Apollonius/"
+    editore: "MacTutor History of Mathematics, University of St Andrews"
+    autore: "J J O'Connor, E F Robertson"
+    consultato: "2026-12-13"
+essenziale:
+  idee:
+    - 'Il grafico di $y = ax^2 + bx + c$ (con $a \neq 0$) è una **parabola** con asse verticale.'
+    - 'Se $a > 0$ la concavità è verso l’alto (un sorriso), se $a < 0$ verso il basso.'
+    - 'Il **vertice** ha ascissa $x_V = -\frac{b}{2a}$; l’**asse di simmetria** è la retta $x = x_V$.'
+    - 'Le intersezioni con l’asse $x$ dipendono da $\Delta = b^2 - 4ac$; quelle con una retta dal $\Delta$ dell’equazione risolvente.'
+  esempio: '$y = x^2 - 4x + 3$: $a = 1 > 0$, vertice in $x = 2$, $y = -1$; tocca l’asse $x$ in $1$ e $3$, l’asse $y$ in $3$.'
+---
+
+## Il volo di una palla
+
+Lancia una palla: sale, rallenta, scende. La traiettoria (trascurando l’aria) è una **parabola**. Nel piano cartesiano ogni funzione del tipo
+$$y = ax^2 + bx + c \qquad (a \neq 0)$$
+ha per grafico una parabola con l’asse verticale.
+
+## Leggere i coefficienti
+
+- **$a$ decide la forma.** Se $a > 0$ la parabola è aperta verso l’alto; se $a < 0$ verso il basso. Più $|a|$ è grande, più è stretta.
+- **$c$ è dove tocca l’asse $y$**: per $x = 0$ resta $y = c$.
+- **Il vertice** è il punto più basso (se $a > 0$) o più alto (se $a < 0$). La sua ascissa è
+$$x_V = -\frac{b}{2a}$$
+e l’ordinata si trova sostituendo: $y_V = a x_V^2 + b x_V + c$.
+- **L’asse di simmetria** è la retta verticale $x = x_V$: la parabola è uno specchio rispetto a essa.
+
+<Interattivo tipo="parabola" titolo="La catapulta: cambia a, b, c" didascalia="Muovi i cursori: guarda come si spostano il vertice e i punti in cui la parabola incontra l’asse x." altezza={420} />
+
+## Dove incontra l’asse x
+
+Gli zeri sono le soluzioni di $ax^2 + bx + c = 0$. Decide il **discriminante** $\Delta = b^2 - 4ac$:
+
+| $\Delta$ | punti sull’asse $x$ |
+|---|---|
+| $> 0$ | due |
+| $= 0$ | uno (il vertice tocca l’asse) |
+| $< 0$ | nessuno |
+
+<Esempio titolo="Caso svolto: y = −x² + 2x + 3">
+$a = -1 < 0$: concavità verso il basso.
+Vertice: $x_V = -\frac{2}{2 \cdot (-1)} = 1$, $y_V = -1 + 2 + 3 = 4$. Il punto più alto è $(1, 4)$.
+Asse $y$: $(0, 3)$. Asse $x$: $-x^2 + 2x + 3 = 0 \Rightarrow x^2 - 2x - 3 = 0 \Rightarrow x = -1$ oppure $x = 3$.
+Controllo della simmetria: $-1$ e $3$ sono alla stessa distanza da $x_V = 1$. ✔️
+</Esempio>
+
+## Retta e parabola
+
+Per sapere dove una retta $y = mx + q$ incontra la parabola, metti a sistema le due equazioni e ottieni un’equazione di secondo grado:
+$$ax^2 + bx + c = mx + q \;\Rightarrow\; ax^2 + (b - m)x + (c - q) = 0$$
+Il suo $\Delta$ dice tutto: $\Delta > 0$ retta **secante** (due punti), $\Delta = 0$ retta **tangente** (un punto), $\Delta < 0$ retta **esterna**.
+
+<Esempio titolo="Caso svolto: la tangente a y = x² nel punto (1, 1)">
+Le rette per $(1, 1)$ sono $y = m(x - 1) + 1$. A sistema con $y = x^2$: $x^2 - mx + m - 1 = 0$.
+Tangente se $\Delta = m^2 - 4(m - 1) = (m - 2)^2 = 0$, cioè $m = 2$. La tangente è $y = 2x - 1$: lo stesso risultato che dà la derivata, $y' = 2x = 2$.
+</Esempio>
+
+## Fuoco e direttrice
+
+La parabola ha anche una definizione geometrica: è l’insieme dei punti **equidistanti** da un punto fisso, il **fuoco**, e da una retta fissa, la **direttrice**. Per $y = ax^2$ il fuoco è $\left(0, \frac{1}{4a}\right)$ e la direttrice è $y = -\frac{1}{4a}$.
+
+Questa proprietà ha una conseguenza pratica: i raggi che arrivano paralleli all’asse, riflessi dalla parabola, passano tutti per il fuoco.
+
+<Attenzione distrattore="mercante">
+Il Mercante di Scorciatoie ti suggerisce: «Il vertice è sempre in $x = -b$». Sbagliato: è $x = -\frac{b}{2a}$. Per $y = 2x^2 - 8x$ il Mercante direbbe $x = 8$, ma il vertice è in $x = \frac{8}{4} = 2$. Controlla sempre con la simmetria: il vertice sta a metà tra i due zeri, qui $0$ e $4$.
+</Attenzione>
+
+<Storia titolo="Apollonio, il Grande Geometra">
+Secondo MacTutor, Apollonio di Perga (III secolo a.C.), detto «il Grande Geometra», scrisse le *Coniche* in otto libri: i primi quattro ci sono arrivati in greco, sette in traduzione araba. È lì che compaiono i nomi **parabola**, **ellisse** e **iperbole**, che usiamo ancora.
+Per Apollonio le coniche erano le curve che si ottengono tagliando un cono con un piano. In un’altra opera studiò le proprietà focali degli specchi parabolici.
+</Storia>
+
+<Applicazioni voci={[
+  { ambito: "ingegneria", titolo: "Antenne e fari", testo: "Le antenne paraboliche concentrano nel fuoco i segnali che arrivano paralleli; i fari delle auto fanno il contrario: la lampadina nel fuoco produce un fascio parallelo." },
+  { ambito: "quotidiano", titolo: "Tiri e fontane", testo: "Il getto di una fontana e un tiro a canestro seguono, con buona approssimazione, archi di parabola." },
+  { ambito: "informatica", titolo: "Grafica e animazioni", testo: "Nei videogiochi il salto di un personaggio si simula spesso con una legge di secondo grado nel tempo: il risultato è una parabola." }
+]} />
+
+<Sfida domande={[
+  { testo: "La parabola y = −3x² + 5 è rivolta verso…", opzioni: ["l’alto", "il basso"], risposta: 1, spiegazione: "a = −3 < 0." },
+  { testo: "Ascissa del vertice di y = x² − 6x + 1?", risposta: 3, spiegazione: "−b/(2a) = 6/2 = 3." },
+  { testo: "In quale y la parabola y = x² + 4x − 7 taglia l’asse y?", risposta: -7, spiegazione: "Per x = 0 resta c = −7." },
+  { testo: "Quanti punti ha in comune y = x² + 1 con l’asse x?", risposta: 0, spiegazione: "Δ = 0 − 4 < 0: nessuno." },
+  { testo: "La retta y = 2x − 1 rispetto a y = x² è…", opzioni: ["secante", "tangente", "esterna"], risposta: 1, spiegazione: "x² − 2x + 1 = 0 ha Δ = 0." }
+]} />

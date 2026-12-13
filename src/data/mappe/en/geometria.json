@@ -112,7 +112,8 @@
      },
      {
       "id": "volumi",
-      "topic": "Volumes"
+      "topic": "Volumes",
+      "link": "/en/libro/geometria/solidi/"
      }
     ]
    },
@@ -128,7 +129,8 @@
      },
      {
       "id": "coniche",
-      "topic": "Conic sections"
+      "topic": "Conic sections",
+      "link": "/en/libro/geometria/coniche/"
      }
     ]
    },

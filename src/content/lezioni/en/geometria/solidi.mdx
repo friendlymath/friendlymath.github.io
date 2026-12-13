@@ -1,0 +1,99 @@
+---
+titolo: "Solids: surfaces and volumes"
+descrizione: "Prisms, pyramids, cylinders, cones and spheres: how to recognise them and how to compute their surface (the paper to wrap them) and their volume (how much they hold)."
+macroargomento: geometria
+sottoargomento: "Solids"
+grado: 2
+prerequisiti:
+  - geometria/aree-poligoni
+  - geometria/cerchio-e-pi
+fonti:
+  - titolo: "Archimedes of Syracuse"
+    url: "https://mathshistory.st-andrews.ac.uk/Biographies/Archimedes/"
+    editore: "MacTutor History of Mathematics, University of St Andrews"
+    autore: "J J O'Connor, E F Robertson"
+    consultato: "2026-12-13"
+  - titolo: "Archimedes: Quadrature of the parabola"
+    url: "https://mathshistory.st-andrews.ac.uk/Extras/Archimedes_parabola/"
+    editore: "MacTutor History of Mathematics, University of St Andrews"
+    consultato: "2026-12-13"
+essenziale:
+  idee:
+    - '**Polyhedra** have flat faces (prisms, pyramids, cubes); **solids of revolution** come from spinning a plane figure (cylinder, cone, sphere).'
+    - '**Surface area** is measured in $\text{cm}^2$ (how much paper you need to wrap it); **volume** in $\text{cm}^3$ (how many small cubes fit inside).'
+    - 'Prism and cylinder: $V = A_{base} \cdot h$. Pyramid and cone: $V = \frac13 A_{base} \cdot h$.'
+    - 'Sphere: $S = 4\pi r^2$, $V = \frac43 \pi r^3$.'
+  esempio: 'A cube with side 3 cm has surface area $6 \cdot 3^2 = 54\ \text{cm}^2$ and volume $3^3 = 27\ \text{cm}^3$.'
+---
+
+## From the plane to space
+
+A square lives on a sheet of paper: it has length and width. A die lives in space: it also has **height**. Figures with three dimensions are called **solids**.
+
+There are two big families:
+
+- **Polyhedra**: all faces are flat polygons. Examples: cube, cuboid (a shoe box), prism, pyramid.
+- **Solids of revolution**: they come from rotating a plane figure about a line. A spinning rectangle becomes a **cylinder**, a right triangle a **cone**, a semicircle a **sphere**.
+
+In a polyhedron you count **faces** (F), **edges** (E, the segments where two faces meet) and **vertices** (V, the corners).
+
+<Esempio titolo="Counting faces, edges and vertices">
+Cube: 6 faces, 12 edges, 8 vertices. Square-based pyramid: 5 faces, 8 edges, 5 vertices.
+Try computing $V - E + F$: for the cube $8 - 12 + 6 = 2$, for the pyramid $5 - 8 + 5 = 2$. It is no accident: for every polyhedron "without holes" **Euler's formula** $V - E + F = 2$ holds.
+</Esempio>
+
+## Surface area: how much paper to wrap it
+
+The **total surface area** is the sum of the areas of all faces. It helps to imagine the **net** of the solid: open it up and lay it flat.
+
+| Solid | Lateral surface | Total surface |
+|---|---|---|
+| Cube with side $l$ | $4l^2$ | $6l^2$ |
+| Cuboid $a \times b \times c$ | $2(a + b)c$ | $2(ab + bc + ac)$ |
+| Right prism | base perimeter $\cdot\, h$ | lateral $+ 2 A_{base}$ |
+| Cylinder | $2\pi r h$ | $2\pi r h + 2\pi r^2$ |
+| Cone (slant height $a$) | $\pi r a$ | $\pi r a + \pi r^2$ |
+| Sphere | — | $4\pi r^2$ |
+
+The lateral surface of a cylinder is a rolled-up **rectangle**: its base is the circumference $2\pi r$, its height is $h$.
+
+## Volume: how much it holds
+
+Volume counts how many unit cubes fill the solid. A cuboid $a \times b \times c$ needs $a \cdot b \cdot c$ of them.
+
+More generally, for "straight" solids such as prisms and cylinders:
+$$V = A_{base} \cdot h$$
+For "pointed" solids, pyramids and cones, the volume is **one third**:
+$$V = \frac13\, A_{base} \cdot h$$
+And for the sphere:
+$$V = \frac43 \pi r^3$$
+
+<Esempio titolo="Worked case: a can">
+A cylindrical can has radius 3 cm and height 11 cm.
+Volume: $\pi \cdot 3^2 \cdot 11 = 99\pi \approx 311\ \text{cm}^3$, that is about 311 ml (1 litre = 1000 $\text{cm}^3$).
+Surface: $2\pi \cdot 3 \cdot 11 + 2\pi \cdot 3^2 = 66\pi + 18\pi = 84\pi \approx 264\ \text{cm}^2$ of aluminium.
+</Esempio>
+
+<Attenzione distrattore="mercante">
+The Shortcut Merchant is selling two vases: "This one is twice as tall, so it holds twice as much, and it costs twice as much!". Careful: if you double **all** the measurements of a solid, the surface becomes $2^2 = 4$ times larger and the volume $2^3 = 8$ times. If you double only the height, the volume doubles. Always ask which measurements changed.
+</Attenzione>
+
+<Storia titolo="Archimedes’ tomb">
+According to MacTutor, Archimedes proved that the volume of a sphere is $\frac23$ of the cylinder that contains it, and that the same holds for the surface (counting the cylinder's bases too). He considered this his most important result and asked for a sphere and a cylinder to be shown on his tomb.
+Cicero, in Sicily in 75 BC, tells how he found the tomb among the brambles thanks to that very figure.
+Even before Archimedes, as he himself recalls, Greek geometers knew that a pyramid is one third of the prism with the same base and height, and a cone one third of the cylinder.
+</Storia>
+
+<Applicazioni voci={[
+  { ambito: "quotidiano", titolo: "Packaging", testo: "Designers of boxes and cans look for the shape that holds a given volume with as little material as possible: a surface-and-volume problem." },
+  { ambito: "ingegneria", titolo: "Concrete and excavation", testo: "On a building site you order cubic metres of concrete for columns (prisms and cylinders) and compute the volume of earth to dig out." },
+  { ambito: "natura", titolo: "Why small animals get cold", testo: "A small animal has a lot of surface compared with its volume and loses heat quickly: that is why mice and hummingbirds eat so much." }
+]} />
+
+<Sfida domande={[
+  { testo: "How many vertices does a cube have?", risposta: 8, spiegazione: "4 on top and 4 underneath." },
+  { testo: "Volume in cm³ of a 2 × 3 × 5 cm cuboid?", risposta: 30, spiegazione: "2 · 3 · 5 = 30." },
+  { testo: "A pyramid and a prism have the same base and height. The prism has volume 60. And the pyramid?", risposta: 20, spiegazione: "The pyramid is one third of the prism." },
+  { testo: "If you double all the measurements of a cube, its volume becomes…", opzioni: ["twice as large", "4 times as large", "8 times as large"], risposta: 2, spiegazione: "2 · 2 · 2 = 8." },
+  { testo: "A triangular-based pyramid has 4 faces and 4 vertices. How many edges? (Use V − E + F = 2)", risposta: 6, spiegazione: "4 − E + 4 = 2, so E = 6." }
+]} />

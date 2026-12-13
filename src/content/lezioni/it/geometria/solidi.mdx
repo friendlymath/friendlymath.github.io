@@ -1,0 +1,99 @@
+---
+titolo: "I solidi: superfici e volumi"
+descrizione: "Prismi, piramidi, cilindri, coni e sfere: come si riconoscono, come si calcolano la superficie (la carta per incartarli) e il volume (quanto contengono)."
+macroargomento: geometria
+sottoargomento: "Solidi"
+grado: 2
+prerequisiti:
+  - geometria/aree-poligoni
+  - geometria/cerchio-e-pi
+fonti:
+  - titolo: "Archimedes of Syracuse"
+    url: "https://mathshistory.st-andrews.ac.uk/Biographies/Archimedes/"
+    editore: "MacTutor History of Mathematics, University of St Andrews"
+    autore: "J J O'Connor, E F Robertson"
+    consultato: "2026-12-13"
+  - titolo: "Archimedes: Quadrature of the parabola"
+    url: "https://mathshistory.st-andrews.ac.uk/Extras/Archimedes_parabola/"
+    editore: "MacTutor History of Mathematics, University of St Andrews"
+    consultato: "2026-12-13"
+essenziale:
+  idee:
+    - 'I **poliedri** hanno facce piatte (prismi, piramidi, cubi); i **solidi di rotazione** nascono facendo girare una figura piana (cilindro, cono, sfera).'
+    - 'La **superficie** si misura in $\text{cm}^2$ (quanta carta serve per incartare); il **volume** in $\text{cm}^3$ (quanti cubetti ci stanno).'
+    - 'Prisma e cilindro: $V = A_{base} \cdot h$. Piramide e cono: $V = \frac13 A_{base} \cdot h$.'
+    - 'Sfera: $S = 4\pi r^2$, $V = \frac43 \pi r^3$.'
+  esempio: 'Un cubo di lato 3 cm ha superficie $6 \cdot 3^2 = 54\ \text{cm}^2$ e volume $3^3 = 27\ \text{cm}^3$.'
+---
+
+## Dal piano allo spazio
+
+Un quadrato vive su un foglio: ha lunghezza e larghezza. Un dado vive nello spazio: ha anche **altezza**. Le figure con tre dimensioni si chiamano **solidi**.
+
+Ci sono due grandi famiglie:
+
+- **Poliedri**: tutte le facce sono poligoni piatti. Esempi: cubo, parallelepipedo (una scatola da scarpe), prisma, piramide.
+- **Solidi di rotazione**: nascono facendo ruotare una figura piana attorno a una retta. Un rettangolo che gira diventa un **cilindro**, un triangolo rettangolo un **cono**, un semicerchio una **sfera**.
+
+In un poliedro si contano **facce** (F), **spigoli** (S, i segmenti dove due facce si incontrano) e **vertici** (V, le punte).
+
+<Esempio titolo="Contare facce, spigoli e vertici">
+Cubo: 6 facce, 12 spigoli, 8 vertici. Piramide a base quadrata: 5 facce, 8 spigoli, 5 vertici.
+Prova a calcolare $V - S + F$: nel cubo $8 - 12 + 6 = 2$, nella piramide $5 - 8 + 5 = 2$. Non è un caso: per ogni poliedro «senza buchi» vale la **formula di Eulero** $V - S + F = 2$.
+</Esempio>
+
+## Superficie: quanta carta per incartarlo
+
+La **superficie totale** è la somma delle aree di tutte le facce. Conviene immaginare di **sviluppare** il solido, cioè di aprirlo e stenderlo sul piano.
+
+| Solido | Superficie laterale | Superficie totale |
+|---|---|---|
+| Cubo di lato $l$ | $4l^2$ | $6l^2$ |
+| Parallelepipedo $a \times b \times c$ | $2(a + b)c$ | $2(ab + bc + ac)$ |
+| Prisma retto | perimetro base $\cdot\, h$ | laterale $+ 2 A_{base}$ |
+| Cilindro | $2\pi r h$ | $2\pi r h + 2\pi r^2$ |
+| Cono (apotema $a$) | $\pi r a$ | $\pi r a + \pi r^2$ |
+| Sfera | — | $4\pi r^2$ |
+
+La superficie laterale del cilindro è un **rettangolo** arrotolato: la base è la circonferenza $2\pi r$, l’altezza è $h$.
+
+## Volume: quanto contiene
+
+Il volume conta quanti cubetti di lato 1 riempiono il solido. Per un parallelepipedo $a \times b \times c$ ne servono $a \cdot b \cdot c$.
+
+Più in generale, per i solidi «dritti» come prismi e cilindri:
+$$V = A_{base} \cdot h$$
+Per i solidi «a punta», piramidi e coni, il volume è **un terzo**:
+$$V = \frac13\, A_{base} \cdot h$$
+E per la sfera:
+$$V = \frac43 \pi r^3$$
+
+<Esempio titolo="Caso svolto: una lattina">
+Una lattina cilindrica ha raggio 3 cm e altezza 11 cm.
+Volume: $\pi \cdot 3^2 \cdot 11 = 99\pi \approx 311\ \text{cm}^3$, cioè circa 311 ml (1 litro = 1000 $\text{cm}^3$).
+Superficie: $2\pi \cdot 3 \cdot 11 + 2\pi \cdot 3^2 = 66\pi + 18\pi = 84\pi \approx 264\ \text{cm}^2$ di alluminio.
+</Esempio>
+
+<Attenzione distrattore="mercante">
+Il Mercante di Scorciatoie vende due vasi: «Questo è alto il doppio, quindi contiene il doppio, e costa il doppio!». Attento: se raddoppi **tutte** le misure di un solido, la superficie diventa $2^2 = 4$ volte e il volume $2^3 = 8$ volte. Se raddoppi solo l’altezza, il volume raddoppia. Chiedi sempre quali misure sono cambiate.
+</Attenzione>
+
+<Storia titolo="La tomba di Archimede">
+Secondo MacTutor, Archimede dimostrò che il volume di una sfera è i $\frac23$ del cilindro che la contiene, e che lo stesso vale per la superficie (contando anche le basi del cilindro). Considerava questo il suo risultato più importante e chiese che sulla sua tomba fossero raffigurati una sfera e un cilindro.
+Cicerone, in Sicilia nel 75 a.C., racconta di aver ritrovato la tomba tra i rovi proprio grazie a quella figura.
+Già prima di Archimede, come lui stesso ricorda, i geometri greci sapevano che una piramide è un terzo del prisma con la stessa base e la stessa altezza, e un cono un terzo del cilindro.
+</Storia>
+
+<Applicazioni voci={[
+  { ambito: "quotidiano", titolo: "Imballaggi", testo: "Chi progetta scatole e lattine cerca la forma che contiene un certo volume usando meno materiale possibile: un problema di superficie e volume." },
+  { ambito: "ingegneria", titolo: "Calcestruzzo e scavi", testo: "In cantiere si ordinano i metri cubi di calcestruzzo per pilastri (prismi e cilindri) e si calcolano i volumi di terra da scavare." },
+  { ambito: "natura", titolo: "Perché gli animali piccoli hanno freddo", testo: "Un animale piccolo ha molta superficie rispetto al volume e perde calore in fretta: per questo topi e colibrì mangiano moltissimo." }
+]} />
+
+<Sfida domande={[
+  { testo: "Quanti vertici ha un cubo?", risposta: 8, spiegazione: "4 sopra e 4 sotto." },
+  { testo: "Volume in cm³ di un parallelepipedo 2 × 3 × 5 cm?", risposta: 30, spiegazione: "2 · 3 · 5 = 30." },
+  { testo: "Una piramide e un prisma hanno stessa base e stessa altezza. Il prisma ha volume 60. E la piramide?", risposta: 20, spiegazione: "La piramide è un terzo del prisma." },
+  { testo: "Se raddoppi tutte le misure di un cubo, il volume diventa…", opzioni: ["il doppio", "4 volte", "8 volte"], risposta: 2, spiegazione: "2 · 2 · 2 = 8." },
+  { testo: "Una piramide a base triangolare ha 4 facce e 4 vertici. Quanti spigoli? (Usa V − S + F = 2)", risposta: 6, spiegazione: "4 − S + 4 = 2, quindi S = 6." }
+]} />

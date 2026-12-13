@@ -43,7 +43,8 @@
       "children": [
        {
         "id": "lineari",
-        "topic": "Linear and quadratic"
+        "topic": "Linear and quadratic",
+        "link": "/en/libro/funzioni-analisi/parabola/"
        },
        {
         "id": "esp",

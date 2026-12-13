@@ -1,0 +1,94 @@
+---
+titolo: "Circle, ellipse, hyperbola: slices of a cone"
+descrizione: "Cutting a cone with a plane gives the circle, the ellipse, the parabola and the hyperbola. Each has a definition based on distances and an equation in the Cartesian plane."
+macroargomento: geometria
+sottoargomento: "Conic sections"
+grado: 3
+prerequisiti:
+  - funzioni-analisi/retta-piano-cartesiano
+  - geometria/teorema-di-pitagora
+  - funzioni-analisi/parabola
+fonti:
+  - titolo: "Apollonius of Perga"
+    url: "https://mathshistory.st-andrews.ac.uk/Biographies/Apollonius/"
+    editore: "MacTutor History of Mathematics, University of St Andrews"
+    autore: "J J O'Connor, E F Robertson"
+    consultato: "2026-12-13"
+essenziale:
+  idee:
+    - '**Circle**: points at distance $r$ from the centre $(x_0, y_0)$: $(x - x_0)^2 + (y - y_0)^2 = r^2$.'
+    - '**Ellipse**: points whose distances from two foci have a constant **sum**: $\frac{x^2}{a^2} + \frac{y^2}{b^2} = 1$.'
+    - '**Hyperbola**: points whose distances from two foci have a constant **difference** (in absolute value): $\frac{x^2}{a^2} - \frac{y^2}{b^2} = 1$.'
+    - 'For an ellipse or hyperbola with foci on the $x$-axis at $(\pm c, 0)$: $c^2 = a^2 - b^2$ (ellipse), $c^2 = a^2 + b^2$ (hyperbola).'
+  esempio: '$x^2 + y^2 - 6x + 8y = 0$ becomes $(x - 3)^2 + (y + 4)^2 = 25$: centre $(3, -4)$, radius $5$.'
+---
+
+## Four curves from a cone
+
+Take a cone (like an ice-cream cone, but extended forever on the other side of the tip too) and cut it with a plane:
+
+- a plane perpendicular to the axis → **circle**;
+- a slightly tilted plane → **ellipse**, a "squashed" circle;
+- a plane parallel to a line on the cone → **parabola**;
+- a steeper plane that cuts both halves → **hyperbola**, with two branches.
+
+These are the **conic sections**. The parabola has a lesson of its own; here we look at the other three.
+
+## The circle
+
+It is the set of points at distance $r$ from a centre $C(x_0, y_0)$. Pythagoras' theorem turns the distance into an equation:
+$$(x - x_0)^2 + (y - y_0)^2 = r^2$$
+Expanding gives the form $x^2 + y^2 + ax + by + c = 0$, with centre $\left(-\frac a2, -\frac b2\right)$ and $r^2 = \frac{a^2}{4} + \frac{b^2}{4} - c$ (you need $r^2 > 0$).
+
+<Esempio titolo="Worked case: from the polynomial to the centre">
+$x^2 + y^2 - 6x + 8y = 0$. Complete the squares: $(x^2 - 6x + 9) + (y^2 + 8y + 16) = 9 + 16$, that is $(x - 3)^2 + (y + 4)^2 = 25$.
+Centre $(3, -4)$, radius $5$. It passes through the origin: $9 + 16 = 25$. ✔️
+</Esempio>
+
+## The ellipse
+
+Hammer two nails into a board, tie a string longer than the distance between them, pull it tight with a pencil and go round: you draw an **ellipse**. The sum of the distances from the two nails, the **foci**, always equals the length of the string.
+
+With foci at $(\pm c, 0)$ and sum of distances $2a$, the equation is
+$$\frac{x^2}{a^2} + \frac{y^2}{b^2} = 1, \qquad b^2 = a^2 - c^2$$
+$a$ and $b$ are the **semi-axes**: the ellipse meets the axes at $(\pm a, 0)$ and $(0, \pm b)$. If $a = b$ the foci merge with the centre and you are back to the circle.
+
+The **eccentricity** $e = \frac ca$ (between 0 and 1) measures how squashed it is: 0 is a circle, close to 1 is a cigar.
+
+## The hyperbola
+
+Now what counts is the **difference** of the distances from the foci, in absolute value: it must stay $2a$. With foci at $(\pm c, 0)$:
+$$\frac{x^2}{a^2} - \frac{y^2}{b^2} = 1, \qquad b^2 = c^2 - a^2$$
+The hyperbola has two branches, meets the $x$-axis at $(\pm a, 0)$ and never touches the $y$-axis. Far from the centre the branches approach the **asymptotes** $y = \pm \frac ba x$.
+
+A special case you already know: $xy = k$, that is $y = \frac kx$, inverse proportion. It is a **rectangular** hyperbola whose asymptotes are the coordinate axes.
+
+<Esempio titolo="Worked case: reading a hyperbola">
+$\frac{x^2}{9} - \frac{y^2}{16} = 1$: $a = 3$, $b = 4$, $c = \sqrt{9 + 16} = 5$.
+Vertices $(\pm 3, 0)$, foci $(\pm 5, 0)$, asymptotes $y = \pm \frac43 x$.
+Check with a point: $x = 5$ gives $\frac{25}{9} - 1 = \frac{16}{9} = \frac{y^2}{16}$, so $y = \pm\frac{16}{3}$.
+</Esempio>
+
+<Attenzione distrattore="gnomo">
+The Copycat Gnome slips you the formula "$c^2 = a^2 - b^2$, it works for all of them". Copying it blindly costs you: for the **ellipse** $c^2 = a^2 - b^2$, for the **hyperbola** $c^2 = a^2 + b^2$.
+The way not to get it wrong is to remember the picture: in the ellipse the foci are **inside** the curve ($c < a$), in the hyperbola **outside** the vertices ($c > a$).
+</Attenzione>
+
+<Storia titolo="Apollonius and the names of the conics">
+According to MacTutor, for Apollonius of Perga (3rd century BC) conics were by definition the curves formed when a plane cuts the surface of a cone. In his *Conics*, in eight books, the names **parabola**, **ellipse** and **hyperbola** appear for the first time.
+The equations you have seen here came almost two thousand years later, with the analytic geometry of the 17th century.
+</Storia>
+
+<Applicazioni voci={[
+  { ambito: "natura", titolo: "Planetary orbits", testo: "By Kepler's first law the planets move around the Sun on ellipses, with the Sun at one focus. Earth's orbit has a very small eccentricity: it is almost a circle." },
+  { ambito: "ingegneria", titolo: "Whispering galleries", testo: "In a room with an elliptical vault a sound made at one focus reflects and converges at the other: two people far apart hear each other as if they were close." },
+  { ambito: "informatica", titolo: "Locating by time differences", testo: "If a signal reaches two receivers with a certain delay, the source lies on a branch of a hyperbola with the receivers at its foci: the principle behind old radio navigation systems." }
+]} />
+
+<Sfida domande={[
+  { testo: "Radius of the circle x² + y² = 49?", risposta: 7, spiegazione: "r² = 49." },
+  { testo: "Centre of (x − 2)² + (y + 1)² = 4: what is its y-coordinate?", risposta: -1, spiegazione: "y + 1 = y − (−1)." },
+  { testo: "In the ellipse x²/25 + y²/9 = 1, what is c (distance of the foci from the centre)?", risposta: 4, spiegazione: "c² = 25 − 9 = 16." },
+  { testo: "In the hyperbola x²/16 − y²/9 = 1, what is c?", risposta: 5, spiegazione: "c² = 16 + 9 = 25." },
+  { testo: "The equation xy = 6 represents…", opzioni: ["a circle", "an ellipse", "a hyperbola"], risposta: 2, spiegazione: "It is inverse proportion: a rectangular hyperbola." }
+]} />

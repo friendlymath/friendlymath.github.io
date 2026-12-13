@@ -112,7 +112,8 @@
      },
      {
       "id": "volumi",
-      "topic": "Volumi"
+      "topic": "Volumi",
+      "link": "/libro/geometria/solidi/"
      }
     ]
    },
@@ -128,7 +129,8 @@
      },
      {
       "id": "coniche",
-      "topic": "Coniche"
+      "topic": "Coniche",
+      "link": "/libro/geometria/coniche/"
      }
     ]
    },
