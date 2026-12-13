@@ -1,0 +1,94 @@
+---
+titolo: "Algebraic fractions: fractions with letters"
+descrizione: "Fractions with polynomials on top and bottom are simplified, added and multiplied just like numerical ones. With one extra rule: the denominator must never be zero."
+macroargomento: algebra
+sottoargomento: "Algebraic expressions"
+grado: 3
+prerequisiti:
+  - algebra/scomposizione
+  - numeri/frazioni-equivalenti
+  - algebra/equazioni-primo-grado
+essenziale:
+  idee:
+    - 'An **algebraic fraction** is a quotient of polynomials, such as $\frac{x + 1}{x - 2}$.'
+    - 'First of all, write the **domain conditions**: the denominator must not be zero (here $x \neq 2$).'
+    - 'You **simplify** only after factorising: you may cancel common **factors**, never terms.'
+    - 'To add, use the **lowest common denominator**; to multiply and divide, proceed as with numerical fractions.'
+  esempio: '$\frac{x^2 - 9}{x^2 + 3x} = \frac{(x - 3)(x + 3)}{x(x + 3)} = \frac{x - 3}{x}$, with $x \neq 0$ and $x \neq -3$.'
+---
+
+## Fractions with letters
+
+You already know that $\frac{6}{8} = \frac{3}{4}$ and that $\frac12 + \frac13 = \frac56$. An **algebraic fraction** is the same thing, but with polynomials instead of numbers:
+$$\frac{x + 1}{x - 2}, \qquad \frac{3}{x^2}, \qquad \frac{a^2 - b^2}{a + b}.$$
+The rules are those of numerical fractions. What is new is that a letter can take different values, and for some of them the denominator becomes zero.
+
+## Domain conditions
+
+Dividing by zero makes no sense. So, **before any other step**, you look for the values that make the denominator zero and exclude them. These are the **domain conditions**.
+
+- $\frac{3}{x - 5}$: $x \neq 5$.
+- $\frac{x + 1}{x^2 - 4}$: the denominator is $(x - 2)(x + 2)$, so $x \neq 2$ and $x \neq -2$.
+- $\frac{1}{x^2 + 1}$: the denominator is never zero, so the fraction exists for every $x$.
+
+The conditions are written **on the original fraction** and stay valid after simplifying.
+
+## Simplifying
+
+You simplify as with numbers: $\frac{6}{8} = \frac{2 \cdot 3}{2 \cdot 4} = \frac34$. First factorise, then cancel equal **factors** above and below.
+
+<Esempio titolo="Worked example: simplifying step by step">
+Simplify $\frac{x^2 - 9}{x^2 + 3x}$.
+**Factorise** the numerator (difference of squares) and the denominator (common factor):
+$$\frac{(x - 3)(x + 3)}{x(x + 3)}.$$
+**Domain conditions**: $x(x + 3) \neq 0$, i.e. $x \neq 0$ and $x \neq -3$.
+**Cancel** the common factor $(x + 3)$:
+$$\frac{x - 3}{x}, \qquad x \neq 0,\ x \neq -3.$$
+Try $x = 1$: the original fraction is $\frac{1 - 9}{1 + 3} = -2$, the simplified one $\frac{1 - 3}{1} = -2$. It checks out.
+</Esempio>
+
+A useful case: $\frac{a - b}{b - a} = -1$, because $b - a = -(a - b)$.
+
+## Adding and subtracting
+
+As with numbers, you need a **common denominator**, as simple as possible: the **lowest common multiple** of the denominators, once they are factorised.
+$$\frac{1}{x - 1} + \frac{1}{x + 1} = \frac{(x + 1) + (x - 1)}{(x - 1)(x + 1)} = \frac{2x}{x^2 - 1}.$$
+Watch the signs: when you subtract a fraction, the minus applies to **all** of its numerator.
+
+## Multiplying and dividing
+
+Multiply numerators together and denominators together; it pays to factorise and simplify **before** multiplying.
+$$\frac{x^2 - 1}{x} \cdot \frac{x}{x + 1} = \frac{(x - 1)(x + 1)}{x} \cdot \frac{x}{x + 1} = x - 1.$$
+To divide, multiply by the **reciprocal**. In a division you must also exclude the value that makes the divisor's **numerator** zero, because it ends up in the denominator.
+
+## Fractional equations
+
+An equation with the unknown in a denominator is solved like this:
+
+1. write the **domain conditions**;
+2. bring everything to a **common denominator** and multiply by it;
+3. solve the remaining equation;
+4. **discard** solutions that break the domain conditions.
+
+Example: $\frac{3}{x - 1} = \frac{2}{x + 1}$, with $x \neq \pm 1$. Multiplying: $3(x + 1) = 2(x - 1)$, so $x = -5$, which is acceptable.
+
+On the other hand $\frac{x}{x - 2} = \frac{2}{x - 2}$ leads to $x = 2$, exactly the excluded value: the equation has **no solution**.
+
+<Attenzione distrattore="mercante">
+The Shortcut Merchant offers you a bargain: "In $\frac{x + 3}{3}$ cancel the two 3s and you're left with $x$!". Try $x = 3$: $\frac{3 + 3}{3} = 2$, not 3. The 3 in the numerator is a **term**, not a factor, and terms do not cancel.
+The golden rule: **only factors cancel**. If there is a plus or minus above or below that is not inside brackets, factorise first; if it does not factorise, it does not simplify.
+</Attenzione>
+
+<Applicazioni voci={[
+  { ambito: "quotidiano", titolo: "Average speed", testo: "If you go at 60 km/h and come back at 40 km/h, the average speed is not 50: it is 2 divided by (1/60 + 1/40), i.e. 48 km/h. It is a sum of fractions." },
+  { ambito: "ingegneria", titolo: "Resistors in parallel", testo: "Two resistors R₁ and R₂ in parallel act like one resistor R with 1/R = 1/R₁ + 1/R₂, i.e. R = R₁R₂/(R₁ + R₂): an algebraic fraction." },
+  { ambito: "natura", titolo: "Lenses", testo: "The thin lens law, 1/f = 1/p + 1/q, links the focal length to the distances of the object and the image." }
+]} />
+
+<Sfida domande={[
+  { testo: "For which value of x does 3/(x − 5) not exist?", risposta: 5, spiegazione: "The denominator is zero at x = 5." },
+  { testo: "Does (x + 3)/3 simplify to x?", opzioni: ["yes", "no"], risposta: 1, spiegazione: "The 3 on top is a term, not a factor." },
+  { testo: "What is (a − b)/(b − a)?", risposta: -1, spiegazione: "b − a = −(a − b)." },
+  { testo: "Solve 3/(x − 1) = 2/(x + 1): x = ?", risposta: -5, spiegazione: "3x + 3 = 2x − 2." },
+  { testo: "x/(x − 2) = 2/(x − 2) is…", opzioni: ["solved by x = 2", "impossible", "true for all x"], risposta: 1, spiegazione: "The only candidate, x = 2, breaks the domain conditions." }
+]} />

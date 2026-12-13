@@ -32,7 +32,8 @@
      },
      {
       "id": "fraz-alg",
-      "topic": "Frazioni algebriche"
+      "topic": "Frazioni algebriche",
+      "link": "/libro/algebra/frazioni-algebriche/"
      }
     ]
    },
@@ -42,6 +43,11 @@
     "icona": "⚖️",
     "expanded": true,
     "children": [
+     {
+      "id": "mod-irr",
+      "topic": "Modulo e radicali",
+      "link": "/libro/algebra/modulo-irrazionali/"
+     },
      {
       "id": "eq1",
       "topic": "Primo grado",

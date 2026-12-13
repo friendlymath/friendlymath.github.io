@@ -32,7 +32,8 @@
      },
      {
       "id": "fraz-alg",
-      "topic": "Algebraic fractions"
+      "topic": "Algebraic fractions",
+      "link": "/en/libro/algebra/frazioni-algebriche/"
      }
     ]
    },
@@ -42,6 +43,11 @@
     "icona": "⚖️",
     "expanded": true,
     "children": [
+     {
+      "id": "mod-irr",
+      "topic": "Absolute values and roots",
+      "link": "/en/libro/algebra/modulo-irrazionali/"
+     },
      {
       "id": "eq1",
       "topic": "Linear",

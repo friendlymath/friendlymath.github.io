@@ -1,0 +1,89 @@
+---
+titolo: "Modulo e radici: equazioni con un trucco"
+descrizione: "Il valore assoluto misura le distanze; le radici nascondono condizioni. Per risolvere equazioni e disequazioni con modulo o radicali si dividono i casi e si controllano le soluzioni."
+macroargomento: algebra
+sottoargomento: "Equazioni"
+grado: 3
+prerequisiti:
+  - algebra/equazioni-secondo-grado
+  - algebra/disequazioni-primo-grado
+  - numeri/radicali
+essenziale:
+  idee:
+    - 'Il **modulo** $|x|$ è la distanza di $x$ da 0: vale $x$ se $x \ge 0$ e $-x$ se $x < 0$.'
+    - '$|x| = a$ con $a > 0$ ha due soluzioni, $x = \pm a$; $|x| < a$ significa $-a < x < a$; $|x| > a$ significa $x < -a$ oppure $x > a$.'
+    - 'Per risolvere $\sqrt{A} = B$ si eleva al quadrato, ma servono le condizioni $A \ge 0$ e $B \ge 0$: l’elevamento può creare soluzioni false.'
+    - 'Ogni soluzione trovata **va verificata** sostituendola nell’equazione di partenza.'
+  esempio: '$\sqrt{x + 3} = x - 3$: elevando, $x^2 - 7x + 6 = 0$, cioè $x = 1$ o $x = 6$. Solo $x = 6$ va bene: con $x = 1$ il secondo membro è negativo.'
+---
+
+## Il modulo: una distanza
+
+Il **valore assoluto**, o **modulo**, di un numero è la sua distanza da 0 sulla retta:
+$$|x| = \begin{cases} x & \text{se } x \ge 0 \\ -x & \text{se } x < 0 \end{cases}$$
+Quindi $|5| = 5$, $|-5| = 5$, $|0| = 0$. Un modulo non è mai negativo.
+
+Più in generale, $|a - b|$ è la **distanza** fra $a$ e $b$: $|3 - (-4)| = 7$. Questo modo di leggere il modulo rende quasi ovvie molte equazioni.
+
+## Equazioni con il modulo
+
+$|x - 3| = 5$ chiede: quali numeri distano 5 da 3? Sono $3 + 5 = 8$ e $3 - 5 = -2$.
+
+In generale, con $a > 0$:
+$$|A| = a \iff A = a \ \text{ oppure } \ A = -a.$$
+Se $a = 0$ c’è solo $A = 0$; se $a < 0$ l’equazione è **impossibile**, perché un modulo non è mai negativo.
+
+Per $|A| = |B|$ basta $A = B$ oppure $A = -B$. Per esempio $|x - 5| = |x + 1|$: la prima strada dà $-5 = 1$, impossibile; la seconda dà $x - 5 = -x - 1$, cioè $x = 2$. Infatti 2 è il punto a metà fra 5 e $-1$.
+
+## Disequazioni con il modulo
+
+Sempre con $a > 0$:
+
+- $|A| < a$ significa $-a < A < a$: «distanza da 0 minore di $a$», un intervallo;
+- $|A| > a$ significa $A < -a$ oppure $A > a$: «distanza maggiore di $a$», due semirette.
+
+Esempio: $|x - 1| \le 4$ diventa $-4 \le x - 1 \le 4$, cioè $-3 \le x \le 5$.
+
+## Le radici: prima le condizioni
+
+Una radice quadrata $\sqrt{A}$ esiste solo se $A \ge 0$, e il suo valore è sempre $\ge 0$. Queste due informazioni sono la chiave delle **equazioni irrazionali**.
+
+Per risolvere $\sqrt{A} = B$ si eleva al quadrato: $A = B^2$. Ma l’elevamento al quadrato non è un passaggio reversibile: anche $-\sqrt{A} = B$ porta a $A = B^2$. Per questo si chiede $B \ge 0$ (allora $A = B^2 \ge 0$ è automatica), oppure, più semplicemente, **si verificano tutte le soluzioni**.
+
+<Esempio titolo="Caso svolto: una soluzione vera e una falsa">
+Risolvi $\sqrt{x + 3} = x - 3$.
+**Condizione**: il secondo membro deve essere $\ge 0$, quindi $x \ge 3$.
+**Eleva al quadrato**: $x + 3 = x^2 - 6x + 9$, cioè $x^2 - 7x + 6 = 0$, con soluzioni $x = 1$ e $x = 6$.
+**Controlla**: $x = 1$ non soddisfa $x \ge 3$. Infatti $\sqrt{4} = 2$, mentre $1 - 3 = -2$: è una soluzione falsa, nata dall’elevamento.
+$x = 6$ va bene: $\sqrt{9} = 3 = 6 - 3$.
+**Soluzione**: $x = 6$.
+</Esempio>
+
+## Disequazioni irrazionali semplici
+
+- $\sqrt{x} < 3$: serve $x \ge 0$ perché la radice esista, e poi $x < 9$. Risultato: $0 \le x < 9$.
+- $\sqrt{x - 1} > 2$: elevando, $x - 1 > 4$, cioè $x > 5$ (la condizione $x \ge 1$ è già compresa).
+- $\sqrt{x + 1} \ge -1$: è vera ovunque la radice esista, cioè per $x \ge -1$.
+
+## Modulo e radice si incontrano
+
+Attenzione a una formula che sembra innocua: $\sqrt{x^2} = |x|$, non $x$. Con $x = -3$: $\sqrt{9} = 3 = |-3|$.
+
+<Attenzione distrattore="gnomo">
+Lo Gnomo Copione ha imparato la ricetta «elevo al quadrato e risolvo» e la ricopia ovunque, senza mai tornare indietro a controllare. Così in $\sqrt{x + 3} = x - 3$ dichiara soluzione anche $x = 1$, che non lo è.
+La ricetta da copiare è un’altra: **condizioni prima, verifica dopo**. Sostituire le soluzioni nell’equazione di partenza costa poco e smaschera ogni soluzione falsa.
+</Attenzione>
+
+<Applicazioni voci={[
+  { ambito: "ingegneria", titolo: "Tolleranze", testo: "Un pezzo deve essere lungo 50 mm con tolleranza di 0,2 mm: la richiesta è |L − 50| ≤ 0,2. Il modulo è il linguaggio naturale delle tolleranze." },
+  { ambito: "informatica", titolo: "Confrontare numeri decimali", testo: "I computer non confrontano due numeri decimali con «uguale», ma controllano che |a − b| sia minore di una piccola soglia, perché gli arrotondamenti rendono l’uguaglianza esatta inaffidabile." },
+  { ambito: "natura", titolo: "Tempo di caduta", testo: "Un oggetto lasciato cadere da un’altezza h impiega t = √(2h/g) secondi, trascurando l’aria. Chiedersi da che altezza cade in 2 secondi è un’equazione irrazionale." }
+]} />
+
+<Sfida domande={[
+  { testo: "Quante soluzioni ha |x − 3| = 5?", risposta: 2, spiegazione: "x = 8 e x = −2." },
+  { testo: "|x| = −2 è…", opzioni: ["impossibile", "risolta da x = −2", "risolta da x = ±2"], risposta: 0, spiegazione: "Un modulo non è mai negativo." },
+  { testo: "|x − 5| = |x + 1|: x = ?", risposta: 2, spiegazione: "È il punto medio fra 5 e −1." },
+  { testo: "√(2x − 1) = 3: x = ?", risposta: 5, spiegazione: "2x − 1 = 9." },
+  { testo: "√(x²) è uguale a…", opzioni: ["x", "|x|", "−x"], risposta: 1, spiegazione: "La radice è sempre ≥ 0." }
+]} />

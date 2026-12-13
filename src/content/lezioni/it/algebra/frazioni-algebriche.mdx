@@ -1,0 +1,94 @@
+---
+titolo: "Frazioni algebriche: frazioni con le lettere"
+descrizione: "Le frazioni con polinomi al numeratore e al denominatore si semplificano, si sommano e si moltiplicano come quelle numeriche. Con una regola in più: il denominatore non deve mai valere zero."
+macroargomento: algebra
+sottoargomento: "Calcolo letterale"
+grado: 3
+prerequisiti:
+  - algebra/scomposizione
+  - numeri/frazioni-equivalenti
+  - algebra/equazioni-primo-grado
+essenziale:
+  idee:
+    - 'Una **frazione algebrica** è un quoziente di polinomi, come $\frac{x + 1}{x - 2}$.'
+    - 'Prima di tutto si scrivono le **condizioni di esistenza**: il denominatore deve essere diverso da zero (qui $x \neq 2$).'
+    - 'Si **semplifica** solo dopo aver scomposto: si possono cancellare **fattori** comuni, mai addendi.'
+    - 'Per sommare si usa il **minimo comune denominatore**; per moltiplicare e dividere si procede come con le frazioni numeriche.'
+  esempio: '$\frac{x^2 - 9}{x^2 + 3x} = \frac{(x - 3)(x + 3)}{x(x + 3)} = \frac{x - 3}{x}$, con $x \neq 0$ e $x \neq -3$.'
+---
+
+## Frazioni con le lettere
+
+Sai già che $\frac{6}{8} = \frac{3}{4}$ e che $\frac12 + \frac13 = \frac56$. Una **frazione algebrica** è la stessa cosa, ma al posto dei numeri ci sono polinomi:
+$$\frac{x + 1}{x - 2}, \qquad \frac{3}{x^2}, \qquad \frac{a^2 - b^2}{a + b}.$$
+Le regole sono quelle delle frazioni numeriche. La novità è che una lettera può assumere valori diversi, e per alcuni di essi il denominatore diventa zero.
+
+## Le condizioni di esistenza
+
+Dividere per zero non ha senso. Quindi, **prima di ogni altro passaggio**, si cercano i valori che annullano il denominatore e si escludono. Sono le **condizioni di esistenza** (C.E.).
+
+- $\frac{3}{x - 5}$: C.E. $x \neq 5$.
+- $\frac{x + 1}{x^2 - 4}$: il denominatore è $(x - 2)(x + 2)$, quindi C.E. $x \neq 2$ e $x \neq -2$.
+- $\frac{1}{x^2 + 1}$: il denominatore non si annulla mai, la frazione esiste per ogni $x$.
+
+Le C.E. si scrivono **sulla frazione di partenza** e restano valide anche dopo aver semplificato.
+
+## Semplificare
+
+Si semplifica come con i numeri: $\frac{6}{8} = \frac{2 \cdot 3}{2 \cdot 4} = \frac34$. Prima si scompone, poi si cancellano i **fattori** uguali sopra e sotto.
+
+<Esempio titolo="Caso svolto: semplificare passo per passo">
+Semplifica $\frac{x^2 - 9}{x^2 + 3x}$.
+**Scomponi** il numeratore (differenza di quadrati) e il denominatore (raccoglimento):
+$$\frac{(x - 3)(x + 3)}{x(x + 3)}.$$
+**Condizioni di esistenza**: $x(x + 3) \neq 0$, cioè $x \neq 0$ e $x \neq -3$.
+**Cancella** il fattore comune $(x + 3)$:
+$$\frac{x - 3}{x}, \qquad x \neq 0,\ x \neq -3.$$
+Prova con $x = 1$: la frazione di partenza vale $\frac{1 - 9}{1 + 3} = -2$, quella semplificata $\frac{1 - 3}{1} = -2$. Torna.
+</Esempio>
+
+Un caso utile: $\frac{a - b}{b - a} = -1$, perché $b - a = -(a - b)$.
+
+## Sommare e sottrarre
+
+Come con i numeri, serve un **denominatore comune**, il più semplice possibile: il **minimo comune multiplo** dei denominatori, dopo averli scomposti.
+$$\frac{1}{x - 1} + \frac{1}{x + 1} = \frac{(x + 1) + (x - 1)}{(x - 1)(x + 1)} = \frac{2x}{x^2 - 1}.$$
+Attento ai segni: quando sottrai una frazione, il meno vale per **tutto** il suo numeratore.
+
+## Moltiplicare e dividere
+
+Si moltiplicano numeratori con numeratori e denominatori con denominatori; conviene scomporre e semplificare **prima** di moltiplicare.
+$$\frac{x^2 - 1}{x} \cdot \frac{x}{x + 1} = \frac{(x - 1)(x + 1)}{x} \cdot \frac{x}{x + 1} = x - 1.$$
+Per dividere si moltiplica per la frazione **reciproca**. Nelle C.E. della divisione va escluso anche il valore che annulla il **numeratore** del divisore, perché finisce al denominatore.
+
+## Le equazioni fratte
+
+Un’equazione con l’incognita al denominatore si risolve così:
+
+1. scrivi le **C.E.**;
+2. porta tutto a **denominatore comune** e moltiplica per esso;
+3. risolvi l’equazione che resta;
+4. **scarta** le soluzioni che violano le C.E.
+
+Esempio: $\frac{3}{x - 1} = \frac{2}{x + 1}$, C.E. $x \neq \pm 1$. Moltiplicando: $3(x + 1) = 2(x - 1)$, quindi $x = -5$, accettabile.
+
+Invece $\frac{x}{x - 2} = \frac{2}{x - 2}$ porta a $x = 2$, che è proprio il valore escluso: l’equazione è **impossibile**.
+
+<Attenzione distrattore="mercante">
+Il Mercante di Scorciatoie ti vende un affare: «In $\frac{x + 3}{3}$ cancella i due 3 e resta $x$!». Prova con $x = 3$: $\frac{3 + 3}{3} = 2$, non 3. Il 3 al numeratore è un **addendo**, non un fattore, e gli addendi non si cancellano.
+La regola d’oro: **si semplificano solo fattori**. Se sopra o sotto c’è un più o un meno che non sta dentro una parentesi, prima scomponi; se non si scompone, non si semplifica.
+</Attenzione>
+
+<Applicazioni voci={[
+  { ambito: "quotidiano", titolo: "Velocità media", testo: "Se vai a 60 km/h e torni a 40 km/h, la velocità media non è 50: è 2 diviso (1/60 + 1/40), cioè 48 km/h. È una somma di frazioni." },
+  { ambito: "ingegneria", titolo: "Resistenze in parallelo", testo: "Due resistenze R₁ e R₂ in parallelo equivalgono a una resistenza R con 1/R = 1/R₁ + 1/R₂, cioè R = R₁R₂/(R₁ + R₂): una frazione algebrica." },
+  { ambito: "natura", titolo: "Lenti", testo: "La legge delle lenti sottili, 1/f = 1/p + 1/q, lega la distanza focale alle distanze dell’oggetto e dell’immagine." }
+]} />
+
+<Sfida domande={[
+  { testo: "Per quale valore di x la frazione 3/(x − 5) non esiste?", risposta: 5, spiegazione: "Il denominatore si annulla per x = 5." },
+  { testo: "(x + 3)/3 si semplifica in x?", opzioni: ["sì", "no"], risposta: 1, spiegazione: "Il 3 sopra è un addendo, non un fattore." },
+  { testo: "Quanto vale (a − b)/(b − a)?", risposta: -1, spiegazione: "b − a = −(a − b)." },
+  { testo: "Risolvi 3/(x − 1) = 2/(x + 1): x = ?", risposta: -5, spiegazione: "3x + 3 = 2x − 2." },
+  { testo: "x/(x − 2) = 2/(x − 2) è…", opzioni: ["determinata con x = 2", "impossibile", "indeterminata"], risposta: 1, spiegazione: "L’unico candidato, x = 2, viola le condizioni di esistenza." }
+]} />
