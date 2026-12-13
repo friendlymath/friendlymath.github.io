@@ -26,7 +26,7 @@ export const PROGRAMMA: Anno[] = [
   { id: 'primaria-2', ciclo: 'Scuola primaria', classe: '2ª elementare', grado: 1, argomenti: [
     a('I numeri fino a 100', 'numeri'), a('Unità e decine: il valore posizionale', 'numeri', 'numeri/valore-posizionale'),
     a('Addizioni e sottrazioni con il cambio', 'numeri', 'numeri/guardiano-villaggio'), a('La moltiplicazione come addizione ripetuta', 'numeri', 'numeri/tabelline'),
-    a('Prime tabelline', 'numeri', 'numeri/tabelline'), a('Linee aperte, chiuse, rette e curve', 'geometria'), a('La simmetria', 'geometria', 'geometria/trasformazioni'),
+    a('Prime tabelline', 'numeri', 'numeri/tabelline'), a('Linee aperte, chiuse, rette e curve', 'geometria', 'geometria/enti-geometrici'), a('La simmetria', 'geometria', 'geometria/trasformazioni'),
     a('Tabelle e grafici semplici', 'probabilita-statistica', 'probabilita-statistica/tabelle-grafici'), a('Certo, possibile, impossibile', 'probabilita-statistica', 'probabilita-statistica/probabilita-classica'),
   ] },
   { id: 'primaria-3', ciclo: 'Scuola primaria', classe: '3ª elementare', grado: 1, argomenti: [
@@ -38,7 +38,7 @@ export const PROGRAMMA: Anno[] = [
   { id: 'primaria-4', ciclo: 'Scuola primaria', classe: '4ª elementare', grado: 1, argomenti: [
     a('I grandi numeri', 'numeri', 'numeri/valore-posizionale'), a('Proprietà delle operazioni', 'numeri'), a('Multipli e divisori', 'numeri', 'numeri/numeri-primi'),
     a('Frazioni proprie, improprie, apparenti', 'numeri'), a('Frazioni equivalenti', 'numeri', 'numeri/frazioni-equivalenti'), a('La frazione di un numero', 'numeri'),
-    a('Numeri decimali', 'numeri', 'numeri/numeri-decimali'), a('Equivalenze tra misure', 'geometria'), a('Poligoni e angoli', 'geometria'),
+    a('Numeri decimali', 'numeri', 'numeri/numeri-decimali'), a('Equivalenze tra misure', 'geometria'), a('Poligoni e angoli', 'geometria', 'geometria/enti-geometrici'),
     a('Traslazioni, rotazioni, simmetrie', 'geometria', 'geometria/trasformazioni'), a('Moda e media', 'probabilita-statistica', 'probabilita-statistica/media-moda-mediana'),
   ] },
   { id: 'primaria-5', ciclo: 'Scuola primaria', classe: '5ª elementare', grado: 1, argomenti: [
@@ -52,7 +52,7 @@ export const PROGRAMMA: Anno[] = [
     a('Insiemi', 'logica-insiemi', 'logica-insiemi/insiemi'), a('Il sistema di numerazione decimale', 'numeri', 'numeri/valore-posizionale'), a('Le quattro operazioni e le espressioni', 'numeri'),
     a('Le potenze e le loro proprietà', 'numeri', 'numeri/potenze'), a('La notazione scientifica', 'numeri', 'numeri/notazione-scientifica'), a('Criteri di divisibilità', 'numeri', 'numeri/numeri-primi'), a('Numeri primi e scomposizione', 'numeri', 'numeri/numeri-primi'),
     a('MCD e mcm', 'numeri', 'numeri/mcd-mcm'), a('Le frazioni e le loro operazioni', 'numeri', 'numeri/frazioni-equivalenti'),
-    a('Punti, rette, piani, segmenti, angoli', 'geometria'), a('Triangoli e quadrilateri', 'geometria', 'geometria/triangoli-congruenza'), a('Indagini statistiche', 'probabilita-statistica', 'probabilita-statistica/tabelle-grafici'),
+    a('Punti, rette, piani, segmenti, angoli', 'geometria', 'geometria/enti-geometrici'), a('Triangoli e quadrilateri', 'geometria', 'geometria/triangoli-congruenza'), a('Indagini statistiche', 'probabilita-statistica', 'probabilita-statistica/tabelle-grafici'),
   ] },
   { id: 'medie-2', ciclo: 'Scuola media', classe: '2ª media', grado: 2, argomenti: [
     a('Dalle frazioni ai numeri decimali', 'numeri', 'numeri/numeri-decimali'), a('La radice quadrata', 'numeri', 'numeri/radice-quadrata'), a('Rapporti e proporzioni', 'numeri', 'numeri/proporzioni'),
@@ -71,7 +71,7 @@ export const PROGRAMMA: Anno[] = [
     a('Insiemi e logica', 'logica-insiemi', 'logica-insiemi/connettivi'), a('Prodotto cartesiano e relazioni', 'logica-insiemi', 'logica-insiemi/relazioni'), a('Come si costruisce una dimostrazione', 'logica-insiemi', 'logica-insiemi/come-si-dimostra'), a('Numeri naturali, interi, razionali', 'numeri'), a('Monomi e polinomi', 'algebra', 'algebra/monomi-polinomi'),
     a('Prodotti notevoli', 'algebra', 'algebra/prodotti-notevoli'), a('Scomposizione in fattori', 'algebra', 'algebra/scomposizione'), a('Frazioni algebriche', 'algebra', 'algebra/frazioni-algebriche'),
     a('Equazioni di primo grado', 'algebra', 'algebra/equazioni-primo-grado'), a('Disequazioni di primo grado', 'algebra', 'algebra/disequazioni-primo-grado'),
-    a('Geometria euclidea: triangoli e congruenza', 'geometria', 'geometria/triangoli-congruenza'), a('Rette parallele e perpendicolari', 'geometria'), a('Statistica descrittiva', 'probabilita-statistica', 'probabilita-statistica/tabelle-grafici'),
+    a('Geometria euclidea: triangoli e congruenza', 'geometria', 'geometria/triangoli-congruenza'), a('Rette parallele e perpendicolari', 'geometria', 'geometria/enti-geometrici'), a('Statistica descrittiva', 'probabilita-statistica', 'probabilita-statistica/tabelle-grafici'),
   ] },
   { id: 'superiori-2', ciclo: 'Scuola superiore', classe: '2ª superiore', grado: 3, argomenti: [
     a('Sistemi lineari', 'algebra', 'algebra/sistemi-lineari'), a('La retta nel piano cartesiano', 'funzioni-analisi', 'funzioni-analisi/retta-piano-cartesiano'), a('I radicali', 'numeri', 'numeri/radicali'),

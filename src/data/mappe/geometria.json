@@ -17,7 +17,8 @@
     "children": [
      {
       "id": "punto",
-      "topic": "Punto, retta, piano"
+      "topic": "Punto, retta, piano",
+      "link": "/libro/geometria/enti-geometrici/"
      },
      {
       "id": "angoli",

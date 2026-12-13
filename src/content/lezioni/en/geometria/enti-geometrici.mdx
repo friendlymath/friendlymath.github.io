@@ -1,0 +1,119 @@
+---
+titolo: "Points, lines, angles and polygons: the building blocks of geometry"
+descrizione: "All of plane geometry is built from a few objects: points, lines, segments, angles. Learn their names, how they sit relative to each other, and the rules for angles between parallel lines and in polygons."
+macroargomento: geometria
+sottoargomento: "Plane shapes"
+grado: 2
+fonti:
+  - titolo: "Euclid of Alexandria"
+    url: "https://mathshistory.st-andrews.ac.uk/Biographies/Euclid/"
+    editore: "MacTutor History of Mathematics, University of St Andrews"
+    autore: "J J O'Connor, E F Robertson"
+    consultato: "2026-12-13"
+essenziale:
+  idee:
+    - 'The **basic objects** are point, line and plane. A **segment** is a piece of line between two points; a **ray** has a starting point and goes on forever.'
+    - 'Two lines in a plane are **intersecting** (one common point), **parallel** (no common point) or the same line; if they meet at right angles they are **perpendicular**.'
+    - '**Complementary** angles add up to 90°, **supplementary** angles to 180°; **vertically opposite** angles are equal.'
+    - 'The interior angles of a polygon with $n$ sides add up to $(n - 2) \cdot 180°$.'
+  esempio: 'In a pentagon the interior angles add up to $(5 - 2) \cdot 180° = 540°$; if it is regular, each angle is $540° \div 5 = 108°$.'
+---
+
+## The starting objects
+
+Every construction needs bricks. In geometry the bricks are three **basic objects**, which are described rather than defined:
+
+- the **point**: marks a position and has no size. It is named with a capital letter, $A$;
+- the **line**: straight, with no thickness, endless in both directions. It is named with a small letter, $r$;
+- the **plane**: a flat, endless surface, like a sheet of paper that never ends.
+
+Through two distinct points there passes **one and only one** line. It is the first rule of the game, and it looks obvious; but geometry is born precisely from writing obvious things down carefully.
+
+## Pieces of a line
+
+- A **segment** $AB$ is the part of a line between the two **endpoints** $A$ and $B$. It has a length.
+- A **ray** has a starting point, its **origin**, and goes on forever in one direction only.
+- Two segments are **consecutive** if they share an endpoint, **adjacent** if they are consecutive and lie on the same line.
+
+## Open and closed lines
+
+Not every line is straight. A line can be **straight**, **curved**, **broken** (made of consecutive segments) or **mixed**. It can be **open**, with two free ends, or **closed**, if you can travel along it back to the starting point. If it never crosses itself it is **simple**; otherwise it is **self-intersecting**.
+
+A simple closed line divides the plane into two parts: an **inside** region and an **outside** one. To go from one to the other you have to cross the boundary.
+
+## How two lines sit
+
+Two distinct lines in a plane can be:
+
+- **intersecting**: they have exactly one point in common;
+- **parallel**: they have no point in common, however far you extend them.
+
+If two intersecting lines form four equal angles of 90° each, they are **perpendicular**. The distance from a point to a line is measured along the perpendicular: it is the shortest path.
+
+## Angles
+
+An **angle** is each of the two parts of the plane bounded by two rays with the same origin, the **vertex**. It is measured in **degrees**: a full turn is 360°.
+
+| Name | Size |
+|---|---|
+| acute | between 0° and 90° |
+| right | 90° |
+| obtuse | between 90° and 180° |
+| straight | 180° |
+| full turn | 360° |
+
+Two angles are **complementary** if they add up to 90°, **supplementary** if they add up to 180°. When two lines cross they form two pairs of **vertically opposite** angles, and vertically opposite angles are equal: both are supplementary to the same neighbouring angle.
+
+## Parallel lines cut by a transversal
+
+If a line, the **transversal**, cuts two parallel lines, eight angles appear, but only two different sizes. In particular:
+
+- **alternate** angles are equal;
+- **corresponding** angles are equal;
+- **co-interior** angles are supplementary.
+
+The converse holds too: if alternate angles are equal, the two lines are parallel. That is how you check that lines are parallel without extending them forever.
+
+<Esempio titolo="Worked example: why a triangle's angles add up to 180°">
+Take a triangle $ABC$ and draw through $C$ the line parallel to $AB$.
+At $C$ three angles appear which together make a **straight** angle: 180°.
+The left one is **alternate** to the angle at $A$, so it equals $\hat A$; the right one is alternate to the angle at $B$, so it equals $\hat B$; the middle one is exactly $\hat C$.
+So $\hat A + \hat B + \hat C = 180°$.
+If, for example, $\hat A = 50°$ and $\hat B = 70°$, then $\hat C = 180° - 120° = 60°$.
+</Esempio>
+
+## Polygons
+
+A **polygon** is the part of the plane bounded by a simple closed broken line. It has **sides**, **vertices**, **interior angles** and **diagonals** (segments joining two non-consecutive vertices). It is **convex** if every segment between two of its points stays entirely inside, **concave** otherwise.
+
+From one vertex of a convex polygon with $n$ sides, $n - 3$ diagonals start, splitting it into $n - 2$ triangles. That is why:
+
+- the interior angles add up to $(n - 2) \cdot 180°$;
+- the number of diagonals is $\dfrac{n(n - 3)}{2}$.
+
+A **regular** polygon has all sides and all angles equal: each angle measures $\dfrac{(n - 2) \cdot 180°}{n}$.
+
+<Attenzione distrattore="barone">
+The Baron of Panic arrives with his list: alternate interior, alternate exterior, corresponding, co-interior, vertically opposite, adjacent… "Too many names, you'll never remember them!". Breathe: behind all those names there are only **two sizes**. Between two parallels and a transversal, every angle either equals its "twin" or is its supplement.
+A practical trick: angles that look equal **are** equal; the others add up to 180°. Then, calmly, you will learn the names.
+</Attenzione>
+
+<Storia titolo="Euclid's Elements">
+Euclid's *Elements*, written in Alexandria around 300 BC, is divided into 13 books. According to MacTutor, the work begins with definitions and five postulates; the first says that a straight line can be drawn between any two points.
+The fifth, the **parallel postulate**, in the form quoted by MacTutor states that through a point one and only one line can be drawn parallel to a given line. Only in the nineteenth century did mathematicians try doing without it, discovering non-Euclidean geometries.
+Since it was first printed in 1482, the *Elements* has had more than a thousand editions.
+</Storia>
+
+<Applicazioni voci={[
+  { ambito: "ingegneria", titolo: "Set squares and plumb lines", testo: "Walls perpendicular to the floor, parallel rails, beams tilted at a precise angle: on a building site angles and parallelism are checked every day with set squares, spirit levels and lasers." },
+  { ambito: "quotidiano", titolo: "Clock hands", testo: "At 3 o'clock the hands form a right angle, at 6 a straight angle. Every hour the hour hand moves on by 360° ÷ 12 = 30°." },
+  { ambito: "natura", titolo: "Bee cells", testo: "Honeycomb cells are hexagons with 120° angles: three hexagons meet at a point without gaps, because 3 · 120° = 360°." }
+]} />
+
+<Sfida domande={[
+  { testo: "How many degrees is the complement of a 35° angle?", risposta: 55, spiegazione: "90° − 35°." },
+  { testo: "Two vertically opposite angles measure 40° and…", risposta: 40, spiegazione: "Vertically opposite angles are equal." },
+  { testo: "Sum of the interior angles of a hexagon, in degrees?", risposta: 720, spiegazione: "(6 − 2) · 180°." },
+  { testo: "How many diagonals does a pentagon have?", risposta: 5, spiegazione: "5 · 2 / 2 = 5." },
+  { testo: "Two lines in a plane with no common point are…", opzioni: ["intersecting", "parallel", "perpendicular"], risposta: 1, spiegazione: "That is the definition of parallel lines." }
+]} />

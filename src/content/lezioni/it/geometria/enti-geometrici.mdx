@@ -1,0 +1,119 @@
+---
+titolo: "Punti, rette, angoli e poligoni: i mattoni della geometria"
+descrizione: "Tutta la geometria piana si costruisce con pochi oggetti: punti, rette, segmenti, angoli. Impara i loro nomi, le loro posizioni reciproche e le regole degli angoli fra rette parallele e nei poligoni."
+macroargomento: geometria
+sottoargomento: "Figure piane"
+grado: 2
+fonti:
+  - titolo: "Euclid of Alexandria"
+    url: "https://mathshistory.st-andrews.ac.uk/Biographies/Euclid/"
+    editore: "MacTutor History of Mathematics, University of St Andrews"
+    autore: "J J O'Connor, E F Robertson"
+    consultato: "2026-12-13"
+essenziale:
+  idee:
+    - 'Gli **enti fondamentali** sono punto, retta e piano. Un **segmento** è un pezzo di retta fra due punti, una **semiretta** ha un’origine e prosegue all’infinito.'
+    - 'Due rette nel piano sono **incidenti** (un punto in comune), **parallele** (nessun punto in comune) o coincidenti; se incidenti formano angoli retti sono **perpendicolari**.'
+    - 'Angoli **complementari** sommano 90°, **supplementari** 180°; gli angoli **opposti al vertice** sono uguali.'
+    - 'La somma degli angoli interni di un poligono di $n$ lati è $(n - 2) \cdot 180°$.'
+  esempio: 'In un pentagono la somma degli angoli interni è $(5 - 2) \cdot 180° = 540°$; se è regolare, ogni angolo misura $540° : 5 = 108°$.'
+---
+
+## Gli oggetti di partenza
+
+Ogni costruzione ha bisogno di mattoni. In geometria i mattoni sono tre **enti fondamentali**, che non si definiscono ma si descrivono:
+
+- il **punto**: indica una posizione e non ha dimensioni. Si indica con una lettera maiuscola, $A$;
+- la **retta**: una linea dritta, senza spessore, illimitata nei due versi. Si indica con una lettera minuscola, $r$;
+- il **piano**: una superficie piatta e illimitata, come un foglio che non finisce mai.
+
+Per due punti distinti passa **una e una sola** retta. È la prima regola del gioco, e sembra ovvia; ma proprio scrivendo con cura le cose ovvie nasce la geometria.
+
+## Pezzi di retta
+
+- Un **segmento** $AB$ è la parte di retta compresa fra i due **estremi** $A$ e $B$. Ha una lunghezza.
+- Una **semiretta** ha un punto di partenza, l’**origine**, e prosegue all’infinito da una parte sola.
+- Due segmenti sono **consecutivi** se hanno in comune un estremo, **adiacenti** se sono consecutivi e stanno sulla stessa retta.
+
+## Linee aperte e chiuse
+
+Non tutte le linee sono rette. Una linea può essere **retta**, **curva**, **spezzata** (fatta di segmenti consecutivi) o **mista**. Può essere **aperta**, se ha due estremi liberi, oppure **chiusa**, se si può percorrere tornando al punto di partenza. Se non si incrocia mai è **semplice**, altrimenti è **intrecciata**.
+
+Una linea chiusa semplice divide il piano in due parti: una **regione interna** e una **esterna**. Per passare dall’una all’altra bisogna attraversare il confine.
+
+## Come stanno due rette
+
+Due rette distinte di un piano possono essere:
+
+- **incidenti**: hanno esattamente un punto in comune;
+- **parallele**: non hanno nessun punto in comune, per quanto le prolunghi.
+
+Se due rette incidenti formano quattro angoli uguali, ciascuno di 90°, sono **perpendicolari**. La distanza di un punto da una retta si misura proprio lungo la perpendicolare: è il percorso più breve.
+
+## Gli angoli
+
+Un **angolo** è ciascuna delle due parti di piano delimitate da due semirette con la stessa origine, il **vertice**. Si misura in **gradi**: un giro completo vale 360°.
+
+| Nome | Misura |
+|---|---|
+| acuto | fra 0° e 90° |
+| retto | 90° |
+| ottuso | fra 90° e 180° |
+| piatto | 180° |
+| giro | 360° |
+
+Due angoli sono **complementari** se la loro somma è 90°, **supplementari** se è 180°. Quando due rette si incrociano formano due coppie di angoli **opposti al vertice**, e gli angoli opposti al vertice sono uguali: entrambi sono supplementari dello stesso angolo vicino.
+
+## Parallele tagliate da una trasversale
+
+Se una retta, la **trasversale**, taglia due rette parallele, si formano otto angoli, ma solo due misure diverse. In particolare:
+
+- gli angoli **alterni interni** sono uguali;
+- gli angoli **corrispondenti** sono uguali;
+- gli angoli **coniugati interni** sono supplementari.
+
+Vale anche il contrario: se gli alterni interni sono uguali, le due rette sono parallele. È così che si verifica il parallelismo senza prolungare le rette all’infinito.
+
+<Esempio titolo="Caso svolto: perché gli angoli di un triangolo fanno 180°">
+Prendi un triangolo $ABC$ e traccia per $C$ la retta parallela ad $AB$.
+In $C$ si formano tre angoli che, insieme, formano un angolo **piatto**: 180°.
+Quello di sinistra è **alterno interno** con l’angolo in $A$, quindi è uguale a $\hat A$; quello di destra è alterno interno con l’angolo in $B$, quindi è uguale a $\hat B$; quello in mezzo è proprio $\hat C$.
+Quindi $\hat A + \hat B + \hat C = 180°$.
+Se per esempio $\hat A = 50°$ e $\hat B = 70°$, allora $\hat C = 180° - 120° = 60°$.
+</Esempio>
+
+## I poligoni
+
+Un **poligono** è la parte di piano delimitata da una spezzata chiusa semplice. Ha **lati**, **vertici**, **angoli interni** e **diagonali** (i segmenti che uniscono due vertici non consecutivi). È **convesso** se ogni segmento fra due suoi punti resta tutto dentro, **concavo** altrimenti.
+
+Da un vertice di un poligono convesso di $n$ lati partono $n - 3$ diagonali, che lo dividono in $n - 2$ triangoli. Per questo:
+
+- la somma degli angoli interni è $(n - 2) \cdot 180°$;
+- il numero di diagonali è $\dfrac{n(n - 3)}{2}$.
+
+Un poligono **regolare** ha tutti i lati e tutti gli angoli uguali: ogni angolo misura $\dfrac{(n - 2) \cdot 180°}{n}$.
+
+<Attenzione distrattore="barone">
+Il Barone del Panico arriva con la lista: alterni interni, alterni esterni, corrispondenti, coniugati, opposti al vertice, adiacenti… «Troppi nomi, non li ricorderai mai!». Respira: dietro tutti quei nomi ci sono solo **due misure**. Fra due parallele e una trasversale ogni angolo è uguale all’angolo «gemello» oppure è il suo supplementare.
+Un trucco pratico: gli angoli che sembrano uguali **sono** uguali; gli altri sommano 180°. Poi, con calma, imparerai i nomi.
+</Attenzione>
+
+<Storia titolo="Gli Elementi di Euclide">
+Gli *Elementi* di Euclide, scritti ad Alessandria intorno al 300 a.C., sono divisi in 13 libri. Secondo MacTutor, l’opera comincia con delle definizioni e cinque postulati; il primo dice che fra due punti qualsiasi si può tracciare una linea retta.
+Il quinto, il **postulato delle parallele**, nella forma citata da MacTutor afferma che per un punto si può tracciare una e una sola parallela a una retta data. Solo nell’Ottocento i matematici provarono a farne a meno, scoprendo le geometrie non euclidee.
+Dalla prima stampa nel 1482 gli *Elementi* hanno avuto più di mille edizioni.
+</Storia>
+
+<Applicazioni voci={[
+  { ambito: "ingegneria", titolo: "Squadre e fili a piombo", testo: "Muri perpendicolari al pavimento, binari paralleli, travi inclinate di un angolo preciso: in cantiere angoli e parallelismo si controllano ogni giorno con squadre, livelle e laser." },
+  { ambito: "quotidiano", titolo: "Le lancette dell’orologio", testo: "Alle 3 le lancette formano un angolo retto, alle 6 un angolo piatto. Ogni ora la lancetta delle ore avanza di 360° : 12 = 30°." },
+  { ambito: "natura", titolo: "Le celle delle api", testo: "Le celle dei favi sono esagoni con angoli di 120°: tre esagoni si incontrano in un punto senza lasciare spazi, perché 3 · 120° = 360°." }
+]} />
+
+<Sfida domande={[
+  { testo: "Quanti gradi misura il complementare di un angolo di 35°?", risposta: 55, spiegazione: "90° − 35°." },
+  { testo: "Due angoli opposti al vertice misurano 40° e…", risposta: 40, spiegazione: "Gli opposti al vertice sono uguali." },
+  { testo: "Somma degli angoli interni di un esagono, in gradi?", risposta: 720, spiegazione: "(6 − 2) · 180°." },
+  { testo: "Quante diagonali ha un pentagono?", risposta: 5, spiegazione: "5 · 2 / 2 = 5." },
+  { testo: "Due rette di un piano senza punti in comune sono…", opzioni: ["incidenti", "parallele", "perpendicolari"], risposta: 1, spiegazione: "È la definizione di rette parallele." }
+]} />
