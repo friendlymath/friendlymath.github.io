@@ -137,6 +137,11 @@
     "icona": "📈",
     "children": [
      {
+      "id": "spazio",
+      "topic": "Analitica nello spazio",
+      "link": "/libro/geometria/geometria-analitica-spazio/"
+     },
+     {
       "id": "piano-cart",
       "topic": "Piano cartesiano e retta",
       "link": "/libro/funzioni-analisi/retta-piano-cartesiano/"

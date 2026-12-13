@@ -1,0 +1,88 @@
+---
+titolo: "Geometria analitica nello spazio: punti, piani, rette, sfere"
+descrizione: "Tre coordinate per ogni punto: distanze, piani descritti dal loro vettore normale, rette in forma parametrica e sfere. La geometria analitica del piano, con una dimensione in più."
+macroargomento: geometria
+sottoargomento: "Geometria analitica"
+grado: 5
+prerequisiti:
+  - funzioni-analisi/retta-piano-cartesiano
+  - algebra-lineare/vettori
+  - geometria/teorema-di-pitagora
+essenziale:
+  idee:
+    - 'Nello spazio ogni punto ha **tre coordinate** $(x, y, z)$. La distanza tra due punti è $\sqrt{\Delta x^2 + \Delta y^2 + \Delta z^2}$: Pitagora applicato due volte.'
+    - 'Un **piano** ha equazione $ax + by + cz + d = 0$; il vettore $\vec n = (a, b, c)$ è **perpendicolare** al piano.'
+    - 'Una **retta** si scrive in forma **parametrica**: $P = P_0 + t\,\vec v$, cioè un punto più tutti i multipli di un vettore direzione.'
+    - 'La **sfera** di centro $C$ e raggio $r$ è l’insieme dei punti a distanza $r$ da $C$: $(x - x_C)^2 + (y - y_C)^2 + (z - z_C)^2 = r^2$.'
+  esempio: 'Il piano $2x - y + 2z - 6 = 0$ ha normale $(2, -1, 2)$; la distanza dall’origine è $\frac{|{-6}|}{\sqrt{4 + 1 + 4}} = 2$.'
+---
+
+## Tre coordinate
+
+Nel piano bastano due numeri per indicare un punto. Nello spazio ne servono tre: si fissano tre assi **perpendicolari** fra loro, $x$, $y$ e $z$, che si incontrano nell’origine $O$. Il punto $P = (2, 3, 5)$ si raggiunge spostandosi di 2 lungo $x$, di 3 lungo $y$ e di 5 lungo $z$.
+
+Gli assi a due a due individuano tre **piani coordinati**: $z = 0$ (il «pavimento» $xy$), $y = 0$ e $x = 0$.
+
+## Distanza e punto medio
+
+Tra $A = (x_1, y_1, z_1)$ e $B = (x_2, y_2, z_2)$:
+$$\overline{AB} = \sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2 + (z_2 - z_1)^2}.$$
+Il motivo è Pitagora usato due volte: prima sulla proiezione nel pavimento (diagonale del rettangolo di lati $\Delta x$ e $\Delta y$), poi sul triangolo che ha quella diagonale e il dislivello $\Delta z$ come cateti.
+
+Il **punto medio** si ottiene facendo la media coordinata per coordinata:
+$$M = \left(\frac{x_1 + x_2}{2},\ \frac{y_1 + y_2}{2},\ \frac{z_1 + z_2}{2}\right).$$
+
+## Il piano e il suo vettore normale
+
+Un piano nello spazio è individuato da un punto $P_0$ e da un vettore $\vec n = (a, b, c)$ **perpendicolare** a esso (il vettore **normale**). Un punto $P$ sta nel piano se e solo se $\overrightarrow{P_0P}$ è perpendicolare a $\vec n$, cioè se il prodotto scalare è nullo:
+$$\vec n \cdot \overrightarrow{P_0P} = 0 \quad\Longrightarrow\quad ax + by + cz + d = 0.$$
+I coefficienti di $x$, $y$, $z$ si leggono subito come componenti della normale.
+
+- Due piani sono **paralleli** se le normali sono parallele (proporzionali).
+- Due piani sono **perpendicolari** se le normali sono perpendicolari (prodotto scalare nullo).
+
+La **distanza** di un punto $Q = (x_0, y_0, z_0)$ dal piano è
+$$d = \frac{|a x_0 + b y_0 + c z_0 + d|}{\sqrt{a^2 + b^2 + c^2}}.$$
+È la stessa formula della distanza punto-retta nel piano, con un termine in più.
+
+## La retta: un punto e una direzione
+
+Nello spazio una sola equazione lineare descrive un piano, non una retta. Per la retta conviene la **forma parametrica**: un punto $P_0$ e un vettore direzione $\vec v$.
+$$\begin{cases} x = x_0 + v_1 t \\ y = y_0 + v_2 t \\ z = z_0 + v_3 t \end{cases} \qquad t \in \mathbb{R}.$$
+Al variare del **parametro** $t$ il punto scorre lungo la retta: $t = 0$ dà $P_0$, $t = 1$ dà $P_0 + \vec v$.
+
+In alternativa una retta è l’intersezione di **due piani** non paralleli.
+
+Due rette nello spazio possono essere incidenti, parallele oppure **sghembe**: non si incontrano e non sono parallele, come una strada e un cavalcavia che la scavalca di traverso. Nel piano le rette sghembe non esistono.
+
+<Esempio titolo="Caso svolto: dove la retta buca il piano">
+Retta $r$: $x = 1 + t,\ y = 2t,\ z = 3 - t$. Piano $\pi$: $x + y + z = 7$.
+**Sostituisci** le coordinate della retta nel piano: $(1 + t) + 2t + (3 - t) = 7$.
+**Risolvi**: $4 + 2t = 7$, quindi $t = \frac32$.
+**Trova il punto**: $x = \frac52$, $y = 3$, $z = \frac32$.
+**Controllo**: $\frac52 + 3 + \frac32 = 7$. ✓
+</Esempio>
+
+## La sfera
+
+La sfera di centro $C = (x_C, y_C, z_C)$ e raggio $r$ è l’insieme dei punti a distanza $r$ da $C$:
+$$(x - x_C)^2 + (y - y_C)^2 + (z - z_C)^2 = r^2.$$
+È la «circonferenza dello spazio». Un piano a distanza minore di $r$ dal centro la taglia in una circonferenza; a distanza uguale a $r$ la tocca in un solo punto (piano **tangente**); a distanza maggiore non la incontra.
+
+<Attenzione distrattore="gnomo">
+Lo Gnomo Copione ricorda dal piano che $ax + by + c = 0$ è una retta e copia: «allora $ax + by + cz + d = 0$ è una retta nello spazio». No: nello spazio un’equazione lineare toglie **un solo** grado di libertà ai tre disponibili, e ne restano due: è un **piano**. Per una retta servono due equazioni, oppure la forma parametrica.
+</Attenzione>
+
+<Applicazioni voci={[
+  { ambito: "informatica", titolo: "La grafica 3D", testo: "Nei videogiochi ogni superficie è fatta di triangoli; per illuminarli il motore grafico calcola il vettore normale di ciascuno e il suo angolo con la direzione della luce." },
+  { ambito: "ingegneria", titolo: "Il GPS", testo: "Il ricevitore conosce la sua distanza da più satelliti: ogni distanza descrive una sfera, e la posizione è vicina all’intersezione di quelle sfere (in pratica servono almeno quattro satelliti per correggere anche l’errore dell’orologio)." },
+  { ambito: "ingegneria", titolo: "Modellazione degli edifici", testo: "I software di progettazione descrivono solai e pareti come piani e travi come segmenti di rette nello spazio, con le stesse equazioni di questa lezione." }
+]} />
+
+<Sfida domande={[
+  { testo: "Distanza tra (0,0,0) e (2,3,6)?", risposta: 7, spiegazione: "√(4 + 9 + 36) = √49 = 7." },
+  { testo: "Il vettore normale del piano 3x − y + 4z = 5 è…", opzioni: ["(3, −1, 4)", "(3, 1, 4)", "(5, 3, −1)"], risposta: 0, spiegazione: "Si leggono i coefficienti di x, y, z." },
+  { testo: "Un’equazione ax + by + cz + d = 0 nello spazio descrive…", opzioni: ["una retta", "un piano", "una sfera"], risposta: 1, spiegazione: "Un’equazione lineare in tre incognite è un piano." },
+  { testo: "Raggio della sfera x² + y² + z² = 25?", risposta: 5, spiegazione: "r² = 25." },
+  { testo: "Due rette nello spazio che non si incontrano e non sono parallele si dicono…", opzioni: ["incidenti", "sghembe", "perpendicolari"], risposta: 1, spiegazione: "Sghembe: possibili solo nello spazio." }
+]} />

@@ -1,0 +1,88 @@
+---
+titolo: "Analytic geometry in space: points, planes, lines, spheres"
+descrizione: "Three coordinates for every point: distances, planes described by their normal vector, lines in parametric form and spheres. Plane analytic geometry with one more dimension."
+macroargomento: geometria
+sottoargomento: "Analytic geometry"
+grado: 5
+prerequisiti:
+  - funzioni-analisi/retta-piano-cartesiano
+  - algebra-lineare/vettori
+  - geometria/teorema-di-pitagora
+essenziale:
+  idee:
+    - 'In space every point has **three coordinates** $(x, y, z)$. The distance between two points is $\sqrt{\Delta x^2 + \Delta y^2 + \Delta z^2}$: Pythagoras used twice.'
+    - 'A **plane** has equation $ax + by + cz + d = 0$; the vector $\vec n = (a, b, c)$ is **perpendicular** to the plane.'
+    - 'A **line** is written in **parametric** form: $P = P_0 + t\,\vec v$, a point plus all multiples of a direction vector.'
+    - 'The **sphere** with centre $C$ and radius $r$ is the set of points at distance $r$ from $C$: $(x - x_C)^2 + (y - y_C)^2 + (z - z_C)^2 = r^2$.'
+  esempio: 'The plane $2x - y + 2z - 6 = 0$ has normal $(2, -1, 2)$; its distance from the origin is $\frac{|{-6}|}{\sqrt{4 + 1 + 4}} = 2$.'
+---
+
+## Three coordinates
+
+In the plane two numbers locate a point. In space we need three: fix three mutually **perpendicular** axes $x$, $y$ and $z$ meeting at the origin $O$. The point $P = (2, 3, 5)$ is reached by moving 2 along $x$, 3 along $y$ and 5 along $z$.
+
+Pairs of axes determine three **coordinate planes**: $z = 0$ (the $xy$ "floor"), $y = 0$ and $x = 0$.
+
+## Distance and midpoint
+
+Between $A = (x_1, y_1, z_1)$ and $B = (x_2, y_2, z_2)$:
+$$\overline{AB} = \sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2 + (z_2 - z_1)^2}.$$
+The reason is Pythagoras used twice: first on the projection onto the floor (the diagonal of the rectangle with sides $\Delta x$ and $\Delta y$), then on the triangle whose legs are that diagonal and the height difference $\Delta z$.
+
+The **midpoint** is the coordinate-by-coordinate average:
+$$M = \left(\frac{x_1 + x_2}{2},\ \frac{y_1 + y_2}{2},\ \frac{z_1 + z_2}{2}\right).$$
+
+## The plane and its normal vector
+
+A plane in space is determined by a point $P_0$ and a vector $\vec n = (a, b, c)$ **perpendicular** to it (the **normal** vector). A point $P$ lies in the plane exactly when $\overrightarrow{P_0P}$ is perpendicular to $\vec n$, that is when the dot product is zero:
+$$\vec n \cdot \overrightarrow{P_0P} = 0 \quad\Longrightarrow\quad ax + by + cz + d = 0.$$
+The coefficients of $x$, $y$, $z$ are read off directly as the components of the normal.
+
+- Two planes are **parallel** if their normals are parallel (proportional).
+- Two planes are **perpendicular** if their normals are perpendicular (zero dot product).
+
+The **distance** from a point $Q = (x_0, y_0, z_0)$ to the plane is
+$$d = \frac{|a x_0 + b y_0 + c z_0 + d|}{\sqrt{a^2 + b^2 + c^2}}.$$
+It is the point-to-line distance formula from the plane, with one more term.
+
+## The line: a point and a direction
+
+In space a single linear equation describes a plane, not a line. For a line the **parametric form** is best: a point $P_0$ and a direction vector $\vec v$.
+$$\begin{cases} x = x_0 + v_1 t \\ y = y_0 + v_2 t \\ z = z_0 + v_3 t \end{cases} \qquad t \in \mathbb{R}.$$
+As the **parameter** $t$ varies, the point slides along the line: $t = 0$ gives $P_0$, $t = 1$ gives $P_0 + \vec v$.
+
+Alternatively, a line is the intersection of **two non-parallel planes**.
+
+Two lines in space can intersect, be parallel, or be **skew**: they never meet and are not parallel, like a road and a flyover crossing it at an angle. Skew lines do not exist in the plane.
+
+<Esempio titolo="Worked example: where the line pierces the plane">
+Line $r$: $x = 1 + t,\ y = 2t,\ z = 3 - t$. Plane $\pi$: $x + y + z = 7$.
+**Substitute** the line’s coordinates into the plane: $(1 + t) + 2t + (3 - t) = 7$.
+**Solve**: $4 + 2t = 7$, so $t = \frac32$.
+**Find the point**: $x = \frac52$, $y = 3$, $z = \frac32$.
+**Check**: $\frac52 + 3 + \frac32 = 7$. ✓
+</Esempio>
+
+## The sphere
+
+The sphere with centre $C = (x_C, y_C, z_C)$ and radius $r$ is the set of points at distance $r$ from $C$:
+$$(x - x_C)^2 + (y - y_C)^2 + (z - z_C)^2 = r^2.$$
+It is the "circle of space". A plane closer than $r$ to the centre cuts it in a circle; at distance exactly $r$ it touches it at a single point (a **tangent** plane); further away it misses it.
+
+<Attenzione distrattore="gnomo">
+The Copycat Gnome remembers from the plane that $ax + by + c = 0$ is a line and copies: "so $ax + by + cz + d = 0$ is a line in space". No: in space one linear equation removes **only one** of the three degrees of freedom, leaving two: it is a **plane**. A line needs two equations, or the parametric form.
+</Attenzione>
+
+<Applicazioni voci={[
+  { ambito: "informatica", titolo: "3D graphics", testo: "In video games every surface is made of triangles; to light them, the graphics engine computes each one’s normal vector and its angle with the light direction." },
+  { ambito: "ingegneria", titolo: "GPS", testo: "The receiver knows its distance from several satellites: each distance describes a sphere, and the position is near the intersection of those spheres (in practice at least four satellites are needed to correct the clock error too)." },
+  { ambito: "ingegneria", titolo: "Building models", testo: "Design software describes floors and walls as planes and beams as segments of lines in space, with the same equations as this lesson." }
+]} />
+
+<Sfida domande={[
+  { testo: "Distance between (0,0,0) and (2,3,6)?", risposta: 7, spiegazione: "√(4 + 9 + 36) = √49 = 7." },
+  { testo: "The normal vector of the plane 3x − y + 4z = 5 is…", opzioni: ["(3, −1, 4)", "(3, 1, 4)", "(5, 3, −1)"], risposta: 0, spiegazione: "Read off the coefficients of x, y, z." },
+  { testo: "An equation ax + by + cz + d = 0 in space describes…", opzioni: ["a line", "a plane", "a sphere"], risposta: 1, spiegazione: "A linear equation in three unknowns is a plane." },
+  { testo: "Radius of the sphere x² + y² + z² = 25?", risposta: 5, spiegazione: "r² = 25." },
+  { testo: "Two lines in space that never meet and are not parallel are called…", opzioni: ["intersecting", "skew", "perpendicular"], risposta: 1, spiegazione: "Skew: only possible in space." }
+]} />

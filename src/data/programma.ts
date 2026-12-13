@@ -92,7 +92,7 @@ export const PROGRAMMA: Anno[] = [
   { id: 'superiori-5', ciclo: 'Scuola superiore', classe: '5ª superiore', grado: 4, argomenti: [
     a('Limiti e continuità', 'funzioni-analisi', 'funzioni-analisi/limiti'), a('Derivate', 'funzioni-analisi', 'funzioni-analisi/derivata'), a('Studio di funzione', 'funzioni-analisi', 'funzioni-analisi/studio-di-funzione'),
     a('Integrali', 'funzioni-analisi', 'funzioni-analisi/integrali'), a('Equazioni differenziali', 'funzioni-analisi', 'funzioni-analisi/equazioni-differenziali'), a('Distribuzioni di probabilità', 'probabilita-statistica', 'probabilita-statistica/variabili-aleatorie'),
-    a('Geometria analitica nello spazio', 'geometria'),
+    a('Geometria analitica nello spazio', 'geometria', 'geometria/geometria-analitica-spazio'),
   ] },
   // ——— Università e oltre ———
   { id: 'universita', ciclo: 'Università', classe: 'Primi anni', grado: 5, nota: 'Corsi tipici di Analisi, Algebra lineare e Probabilità nelle lauree scientifiche e di ingegneria.', argomenti: [
