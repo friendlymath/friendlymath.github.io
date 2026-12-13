@@ -1,0 +1,83 @@
+---
+titolo: "Operazioni con le frazioni: sommare, moltiplicare, dividere"
+descrizione: "Per sommare frazioni serve un denominatore comune; per moltiplicarle basta moltiplicare sopra e sotto; per dividerle si moltiplica per il reciproco. Le regole, il perché e gli errori da evitare."
+macroargomento: numeri
+sottoargomento: "Frazioni"
+grado: 2
+prerequisiti:
+  - numeri/frazioni
+  - numeri/frazioni-equivalenti
+  - numeri/mcd-mcm
+essenziale:
+  idee:
+    - 'Per **sommare o sottrarre** frazioni le si porta allo stesso denominatore (il **m.c.m.** dei denominatori), poi si sommano i numeratori: $\frac12 + \frac13 = \frac36 + \frac26 = \frac56$.'
+    - 'Per **moltiplicare**: numeratore per numeratore, denominatore per denominatore: $\frac23 \cdot \frac45 = \frac{8}{15}$.'
+    - 'Per **dividere** si moltiplica per il **reciproco** del divisore: $\frac23 : \frac45 = \frac23 \cdot \frac54 = \frac{10}{12} = \frac56$.'
+    - 'Conviene **semplificare prima** di moltiplicare, anche «in croce».'
+  esempio: '$\frac34 - \frac16 = \frac{9}{12} - \frac{2}{12} = \frac{7}{12}$.'
+---
+
+## Sommare: prima lo stesso denominatore
+
+Mezza pizza più un terzo di pizza: quanta pizza in tutto? Non si possono sommare direttamente metà e terzi, perché sono fette di grandezza diversa. Bisogna ritagliare entrambe in fette **uguali**: sesti.
+$$\frac12 + \frac13 = \frac36 + \frac26 = \frac56.$$
+La regola:
+
+1. trova il **minimo comune multiplo** dei denominatori (qui $\text{m.c.m.}(2, 3) = 6$);
+2. trasforma ogni frazione in una **equivalente** con quel denominatore;
+3. **somma i numeratori** e lascia il denominatore;
+4. **semplifica** se possibile.
+
+La sottrazione funziona allo stesso modo: $\frac34 - \frac16 = \frac{9}{12} - \frac{2}{12} = \frac{7}{12}$.
+
+Con i numeri interi o misti, scrivili prima come frazioni: $2 + \frac35 = \frac{10}{5} + \frac35 = \frac{13}{5}$.
+
+## Moltiplicare: sopra per sopra, sotto per sotto
+
+$$\frac23 \cdot \frac45 = \frac{2 \cdot 4}{3 \cdot 5} = \frac{8}{15}.$$
+Perché funziona? Prendere $\frac23$ **di** $\frac45$ di una torta vuol dire dividere i $\frac45$ in tre parti e prenderne due: è la «frazione di un numero» applicata a una frazione.
+
+Prima di moltiplicare conviene **semplificare in croce**: un numeratore con il denominatore dell’altra frazione.
+$$\frac{9}{10} \cdot \frac{5}{6} = \frac{\cancel{9}^{\,3}}{\cancel{10}_{\,2}} \cdot \frac{\cancel{5}^{\,1}}{\cancel{6}_{\,2}} = \frac{3}{4}.$$
+
+## Dividere: moltiplicare per il reciproco
+
+Il **reciproco** di $\frac45$ è $\frac54$: si scambiano numeratore e denominatore. Il loro prodotto è 1.
+
+Per dividere per una frazione si **moltiplica per il suo reciproco**:
+$$\frac23 : \frac45 = \frac23 \cdot \frac54 = \frac{10}{12} = \frac56.$$
+Ha senso: quante volte $\frac12$ sta in 3? $3 : \frac12 = 3 \cdot 2 = 6$. Infatti in 3 pizze ci sono 6 mezze pizze.
+
+Lo zero non ha reciproco: non si divide per zero nemmeno con le frazioni.
+
+## Potenze di frazioni
+
+Si eleva sopra e sotto: $\left(\frac23\right)^2 = \frac{4}{9}$, $\left(\frac12\right)^3 = \frac18$.
+
+<Esempio titolo="Caso svolto: un’espressione con le frazioni">
+Calcola $\left(\frac12 + \frac14\right) : \frac38 - \frac23$.
+**Parentesi**: $\frac12 + \frac14 = \frac24 + \frac14 = \frac34$.
+**Divisione**: $\frac34 : \frac38 = \frac34 \cdot \frac83 = \frac{24}{12} = 2$.
+**Sottrazione**: $2 - \frac23 = \frac63 - \frac23 = \frac43$.
+**Risultato**: $\frac43$, cioè $1\frac13$.
+L’ordine delle operazioni è lo stesso dei numeri interi: parentesi, poi moltiplicazioni e divisioni, poi addizioni e sottrazioni.
+</Esempio>
+
+<Attenzione distrattore="mercante">
+Il Mercante di Scorciatoie propone: «Per sommare, somma sopra e somma sotto: $\frac12 + \frac13 = \frac25$». Ma $\frac25$ è **meno** di $\frac12$: aggiungendo un terzo di pizza ne avresti di meno! La scorciatoia funziona solo per la moltiplicazione.
+Controllo rapido: la somma di due frazioni positive deve essere più grande di ciascuna delle due.
+</Attenzione>
+
+<Applicazioni voci={[
+  { ambito: "quotidiano", titolo: "Le ricette", testo: "Per i 3/4 di una ricetta che chiede 2/3 di tazza di zucchero servono 3/4 · 2/3 = 1/2 tazza." },
+  { ambito: "natura", titolo: "Le battute in musica", testo: "In una battuta da 4/4 una minima (1/2), una semiminima (1/4) e due crome (1/8 + 1/8) fanno 1/2 + 1/4 + 1/4 = 1: la battuta è completa." },
+  { ambito: "ingegneria", titolo: "Pollici e misure", testo: "Nei paesi che usano i pollici, chiavi e viti hanno misure come 3/8 o 5/16 di pollice: confrontarle e sommarle richiede le operazioni con le frazioni." }
+]} />
+
+<Sfida domande={[
+  { testo: "1/2 + 1/3 = ?/6. Numeratore?", risposta: 5, spiegazione: "3/6 + 2/6 = 5/6." },
+  { testo: "2/3 · 3/4 = ?", opzioni: ["5/7", "1/2", "6/7"], risposta: 1, spiegazione: "6/12 = 1/2." },
+  { testo: "Reciproco di 4/5: 5/?", risposta: 4, spiegazione: "Si scambiano numeratore e denominatore." },
+  { testo: "Quante mezze pizze ci sono in 3 pizze? (3 : 1/2)", risposta: 6, spiegazione: "3 · 2 = 6." },
+  { testo: "(2/3)² = 4/?", risposta: 9, spiegazione: "Si elevano sopra e sotto." }
+]} />

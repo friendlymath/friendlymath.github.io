@@ -51,7 +51,7 @@ export const PROGRAMMA: Anno[] = [
   { id: 'medie-1', ciclo: 'Scuola media', classe: '1ª media', grado: 2, argomenti: [
     a('Insiemi', 'logica-insiemi', 'logica-insiemi/insiemi'), a('Il sistema di numerazione decimale', 'numeri', 'numeri/valore-posizionale'), a('Le quattro operazioni e le espressioni', 'numeri', 'numeri/operazioni-espressioni'),
     a('Le potenze e le loro proprietà', 'numeri', 'numeri/potenze'), a('La notazione scientifica', 'numeri', 'numeri/notazione-scientifica'), a('Criteri di divisibilità', 'numeri', 'numeri/numeri-primi'), a('Numeri primi e scomposizione', 'numeri', 'numeri/numeri-primi'),
-    a('MCD e mcm', 'numeri', 'numeri/mcd-mcm'), a('Le frazioni e le loro operazioni', 'numeri', 'numeri/frazioni-equivalenti'),
+    a('MCD e mcm', 'numeri', 'numeri/mcd-mcm'), a('Le frazioni e le loro operazioni', 'numeri', 'numeri/operazioni-frazioni'),
     a('Punti, rette, piani, segmenti, angoli', 'geometria', 'geometria/enti-geometrici'), a('Triangoli e quadrilateri', 'geometria', 'geometria/triangoli-congruenza'), a('Indagini statistiche', 'probabilita-statistica', 'probabilita-statistica/tabelle-grafici'),
   ] },
   { id: 'medie-2', ciclo: 'Scuola media', classe: '2ª media', grado: 2, argomenti: [

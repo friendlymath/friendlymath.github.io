@@ -1,0 +1,83 @@
+---
+titolo: "Operations with fractions: adding, multiplying, dividing"
+descrizione: "To add fractions you need a common denominator; to multiply them, multiply top and bottom; to divide, multiply by the reciprocal. The rules, the reasons and the mistakes to avoid."
+macroargomento: numeri
+sottoargomento: "Fractions"
+grado: 2
+prerequisiti:
+  - numeri/frazioni
+  - numeri/frazioni-equivalenti
+  - numeri/mcd-mcm
+essenziale:
+  idee:
+    - 'To **add or subtract** fractions, bring them to the same denominator (the **LCM** of the denominators), then add the numerators: $\frac12 + \frac13 = \frac36 + \frac26 = \frac56$.'
+    - 'To **multiply**: numerator times numerator, denominator times denominator: $\frac23 \cdot \frac45 = \frac{8}{15}$.'
+    - 'To **divide**, multiply by the **reciprocal** of the divisor: $\frac23 \div \frac45 = \frac23 \cdot \frac54 = \frac{10}{12} = \frac56$.'
+    - 'It pays to **simplify first** when multiplying, including "across".'
+  esempio: '$\frac34 - \frac16 = \frac{9}{12} - \frac{2}{12} = \frac{7}{12}$.'
+---
+
+## Adding: same denominator first
+
+Half a pizza plus a third of a pizza: how much pizza altogether? You cannot add halves and thirds directly, because they are slices of different sizes. You have to cut both into **equal** slices: sixths.
+$$\frac12 + \frac13 = \frac36 + \frac26 = \frac56.$$
+The rule:
+
+1. find the **lowest common multiple** of the denominators (here $\text{LCM}(2, 3) = 6$);
+2. turn each fraction into an **equivalent** one with that denominator;
+3. **add the numerators** and keep the denominator;
+4. **simplify** if possible.
+
+Subtraction works the same way: $\frac34 - \frac16 = \frac{9}{12} - \frac{2}{12} = \frac{7}{12}$.
+
+With whole or mixed numbers, write them as fractions first: $2 + \frac35 = \frac{10}{5} + \frac35 = \frac{13}{5}$.
+
+## Multiplying: top times top, bottom times bottom
+
+$$\frac23 \cdot \frac45 = \frac{2 \cdot 4}{3 \cdot 5} = \frac{8}{15}.$$
+Why does it work? Taking $\frac23$ **of** $\frac45$ of a cake means splitting the $\frac45$ into three parts and taking two: it is "a fraction of a number" applied to a fraction.
+
+Before multiplying it pays to **cancel across**: a numerator with the other fraction's denominator.
+$$\frac{9}{10} \cdot \frac{5}{6} = \frac{\cancel{9}^{\,3}}{\cancel{10}_{\,2}} \cdot \frac{\cancel{5}^{\,1}}{\cancel{6}_{\,2}} = \frac{3}{4}.$$
+
+## Dividing: multiply by the reciprocal
+
+The **reciprocal** of $\frac45$ is $\frac54$: swap numerator and denominator. Their product is 1.
+
+To divide by a fraction, **multiply by its reciprocal**:
+$$\frac23 \div \frac45 = \frac23 \cdot \frac54 = \frac{10}{12} = \frac56.$$
+It makes sense: how many times does $\frac12$ go into 3? $3 \div \frac12 = 3 \cdot 2 = 6$. Indeed 3 pizzas contain 6 half pizzas.
+
+Zero has no reciprocal: you cannot divide by zero with fractions either.
+
+## Powers of fractions
+
+Raise top and bottom: $\left(\frac23\right)^2 = \frac{4}{9}$, $\left(\frac12\right)^3 = \frac18$.
+
+<Esempio titolo="Worked example: an expression with fractions">
+Work out $\left(\frac12 + \frac14\right) \div \frac38 - \frac23$.
+**Brackets**: $\frac12 + \frac14 = \frac24 + \frac14 = \frac34$.
+**Division**: $\frac34 \div \frac38 = \frac34 \cdot \frac83 = \frac{24}{12} = 2$.
+**Subtraction**: $2 - \frac23 = \frac63 - \frac23 = \frac43$.
+**Result**: $\frac43$, i.e. $1\frac13$.
+The order of operations is the same as for whole numbers: brackets, then multiplication and division, then addition and subtraction.
+</Esempio>
+
+<Attenzione distrattore="mercante">
+The Shortcut Merchant offers: "To add, add the tops and add the bottoms: $\frac12 + \frac13 = \frac25$". But $\frac25$ is **less** than $\frac12$: adding a third of a pizza would leave you with less! The shortcut only works for multiplication.
+Quick check: the sum of two positive fractions must be larger than each of them.
+</Attenzione>
+
+<Applicazioni voci={[
+  { ambito: "quotidiano", titolo: "Recipes", testo: "For 3/4 of a recipe that asks for 2/3 of a cup of sugar you need 3/4 · 2/3 = 1/2 cup." },
+  { ambito: "natura", titolo: "Bars in music", testo: "In a 4/4 bar a minim (1/2), a crotchet (1/4) and two quavers (1/8 + 1/8) make 1/2 + 1/4 + 1/4 = 1: the bar is full." },
+  { ambito: "ingegneria", titolo: "Inches and sizes", testo: "In countries that use inches, spanners and screws come in sizes like 3/8 or 5/16 of an inch: comparing and adding them takes operations with fractions." }
+]} />
+
+<Sfida domande={[
+  { testo: "1/2 + 1/3 = ?/6. Numerator?", risposta: 5, spiegazione: "3/6 + 2/6 = 5/6." },
+  { testo: "2/3 · 3/4 = ?", opzioni: ["5/7", "1/2", "6/7"], risposta: 1, spiegazione: "6/12 = 1/2." },
+  { testo: "Reciprocal of 4/5: 5/?", risposta: 4, spiegazione: "Swap numerator and denominator." },
+  { testo: "How many half pizzas are there in 3 pizzas? (3 ÷ 1/2)", risposta: 6, spiegazione: "3 · 2 = 6." },
+  { testo: "(2/3)² = 4/?", risposta: 9, spiegazione: "Raise top and bottom." }
+]} />
