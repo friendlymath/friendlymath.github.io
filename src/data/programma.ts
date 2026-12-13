@@ -33,12 +33,12 @@ export const PROGRAMMA: Anno[] = [
     a('Le migliaia', 'numeri', 'numeri/valore-posizionale'), a('Le quattro operazioni in colonna', 'numeri', 'numeri/guardiano-villaggio'),
     a('Tutte le tabelline', 'numeri', 'numeri/tabelline'), a('La divisione con il resto', 'numeri', 'numeri/divisione-con-resto'), a('Prime frazioni', 'numeri', 'numeri/frazioni-equivalenti'),
     a('Numeri decimali e euro', 'numeri', 'numeri/numeri-decimali'), a('Figure piane e solidi', 'geometria', 'geometria/solidi'), a('Il perimetro', 'geometria', 'geometria/aree-poligoni'),
-    a('Misure: metro, litro, chilogrammo', 'geometria'), a('Istogrammi e ideogrammi', 'probabilita-statistica', 'probabilita-statistica/tabelle-grafici'),
+    a('Misure: metro, litro, chilogrammo', 'geometria', 'geometria/misure'), a('Istogrammi e ideogrammi', 'probabilita-statistica', 'probabilita-statistica/tabelle-grafici'),
   ] },
   { id: 'primaria-4', ciclo: 'Scuola primaria', classe: '4ª elementare', grado: 1, argomenti: [
     a('I grandi numeri', 'numeri', 'numeri/valore-posizionale'), a('Proprietà delle operazioni', 'numeri', 'numeri/operazioni-espressioni'), a('Multipli e divisori', 'numeri', 'numeri/numeri-primi'),
     a('Frazioni proprie, improprie, apparenti', 'numeri', 'numeri/frazioni'), a('Frazioni equivalenti', 'numeri', 'numeri/frazioni-equivalenti'), a('La frazione di un numero', 'numeri', 'numeri/frazioni'),
-    a('Numeri decimali', 'numeri', 'numeri/numeri-decimali'), a('Equivalenze tra misure', 'geometria'), a('Poligoni e angoli', 'geometria', 'geometria/enti-geometrici'),
+    a('Numeri decimali', 'numeri', 'numeri/numeri-decimali'), a('Equivalenze tra misure', 'geometria', 'geometria/misure'), a('Poligoni e angoli', 'geometria', 'geometria/enti-geometrici'),
     a('Traslazioni, rotazioni, simmetrie', 'geometria', 'geometria/trasformazioni'), a('Moda e media', 'probabilita-statistica', 'probabilita-statistica/media-moda-mediana'),
   ] },
   { id: 'primaria-5', ciclo: 'Scuola primaria', classe: '5ª elementare', grado: 1, argomenti: [

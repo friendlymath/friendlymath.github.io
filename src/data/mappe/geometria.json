@@ -22,11 +22,13 @@
      },
      {
       "id": "angoli",
-      "topic": "Angoli"
+      "topic": "Angoli",
+      "link": "/libro/geometria/enti-geometrici/"
      },
      {
       "id": "segmenti",
-      "topic": "Segmenti e misure"
+      "topic": "Segmenti e misure",
+      "link": "/libro/geometria/misure/"
      }
     ]
    },
@@ -58,7 +60,8 @@
      },
      {
       "id": "notevoli",
-      "topic": "Punti notevoli"
+      "topic": "Punti notevoli",
+      "link": "/libro/geometria/circonferenza-poligoni/"
      }
     ]
    },
@@ -78,7 +81,8 @@
      },
      {
       "id": "perimetri",
-      "topic": "Perimetri"
+      "topic": "Perimetri",
+      "link": "/libro/geometria/aree-poligoni/"
      }
     ]
    },

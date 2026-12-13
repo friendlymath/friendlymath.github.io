@@ -22,11 +22,13 @@
      },
      {
       "id": "angoli",
-      "topic": "Angles"
+      "topic": "Angles",
+      "link": "/en/libro/geometria/enti-geometrici/"
      },
      {
       "id": "segmenti",
-      "topic": "Segments and measures"
+      "topic": "Segments and measures",
+      "link": "/en/libro/geometria/misure/"
      }
     ]
    },
@@ -58,7 +60,8 @@
      },
      {
       "id": "notevoli",
-      "topic": "Triangle centres"
+      "topic": "Triangle centres",
+      "link": "/en/libro/geometria/circonferenza-poligoni/"
      }
     ]
    },
@@ -78,7 +81,8 @@
      },
      {
       "id": "perimetri",
-      "topic": "Perimeters"
+      "topic": "Perimeters",
+      "link": "/en/libro/geometria/aree-poligoni/"
      }
     ]
    },
