@@ -1,0 +1,90 @@
+---
+titolo: "The four operations and expressions: order matters"
+descrizione: "Addition, subtraction, multiplication and division have properties that make calculations easier. And expressions have a precise order to follow: brackets first, then multiplication and division, finally addition and subtraction."
+macroargomento: numeri
+sottoargomento: "Operations"
+grado: 1
+prerequisiti:
+  - numeri/tabelline
+  - numeri/divisione-con-resto
+essenziale:
+  idee:
+    - '**Commutative**: in addition and multiplication you can swap the numbers, $3 + 5 = 5 + 3$ and $4 \times 7 = 7 \times 4$.'
+    - 'The **associative** and **distributive** properties help mental arithmetic: $4 \times 25 \times 7 = 100 \times 7$ and $6 \times 12 = 6 \times 10 + 6 \times 2$.'
+    - 'In expressions: first **brackets** (round, then square, then curly), then **multiplication and division**, finally **addition and subtraction**, always from left to right.'
+    - 'You cannot **divide by zero**.'
+  esempio: '$3 + 4 \times 2 = 3 + 8 = 11$, while $(3 + 4) \times 2 = 7 \times 2 = 14$.'
+---
+
+## The four operations
+
+| Operation | Example | The numbers are called | The result is called |
+|---|---|---|---|
+| addition | $8 + 5 = 13$ | addends | sum |
+| subtraction | $13 - 5 = 8$ | minuend and subtrahend | difference |
+| multiplication | $6 \times 4 = 24$ | factors | product |
+| division | $24 \div 4 = 6$ | dividend and divisor | quotient |
+
+Subtraction and division are the **inverse** operations of addition and multiplication: they take you back. That is why $13 - 5 = 8$ is checked with $8 + 5 = 13$, and $24 \div 4 = 6$ with $6 \times 4 = 24$.
+
+## Properties: tricks for calculating better
+
+**Commutative.** In addition and multiplication the order of the numbers does not change the result:
+$$3 + 5 = 5 + 3, \qquad 4 \times 7 = 7 \times 4.$$
+In subtraction and division it does: $9 - 4$ is not $4 - 9$.
+
+**Associative.** When you add or multiply three or more numbers, you can group them as you like:
+$$4 \times 25 \times 7 = (4 \times 25) \times 7 = 100 \times 7 = 700.$$
+
+**Splitting.** You can break a number into a sum or a product: $7 \times 18 = 7 \times 2 \times 9 = 14 \times 9$.
+
+**Distributive.** Multiplying a sum is like multiplying each addend and then adding:
+$$6 \times 12 = 6 \times (10 + 2) = 60 + 12 = 72.$$
+It is the most useful trick for mental arithmetic.
+
+**Compensation.** In subtraction you can add or take away the same number from both terms: $83 - 29 = 84 - 30 = 54$. In division you can multiply or divide both terms by the same number: $300 \div 25 = 1200 \div 100 = 12$.
+
+## Special numbers: 0 and 1
+
+- $0$ is the **identity** for addition: $7 + 0 = 7$.
+- $1$ is the identity for multiplication: $7 \times 1 = 7$.
+- $0$ "absorbs" in multiplication: $7 \times 0 = 0$.
+- $0 \div 7 = 0$, but $7 \div 0$ **cannot be done**: no number multiplied by 0 gives 7.
+
+## Expressions: the order of operations
+
+An **expression** is a chain of operations. So that everyone gets the same result, the same order is always followed:
+
+1. first the operations **inside brackets**: round $(\ )$, then square $[\ ]$, then curly $\{\ \}$;
+2. then **multiplication and division**, from left to right;
+3. finally **addition and subtraction**, from left to right.
+
+For example $3 + 4 \times 2$: first the multiplication, $4 \times 2 = 8$, then $3 + 8 = 11$.
+
+<Esempio titolo="Worked example: an expression with every kind of bracket">
+Work out $\{[(5 + 3) \times 2 - 4] \div 3\} + 1$.
+**Round**: $5 + 3 = 8$. Left: $\{[8 \times 2 - 4] \div 3\} + 1$.
+**Square**: first the multiplication, $8 \times 2 = 16$, then $16 - 4 = 12$. Left: $\{12 \div 3\} + 1$.
+**Curly**: $12 \div 3 = 4$. Left: $4 + 1$.
+**Result**: $5$.
+A tip: copy out the expression at each step, changing one piece at a time.
+</Esempio>
+
+<Attenzione distrattore="mercante">
+The Shortcut Merchant advises: "Do the sums in the order you read them, left to right, it's quicker!". With $3 + 4 \times 2$ you would get $7 \times 2 = 14$ instead of the right answer, 11.
+Before you start, **circle** the multiplications and divisions: they are the ones to do first, after the brackets.
+</Attenzione>
+
+<Applicazioni voci={[
+  { ambito: "quotidiano", titolo: "Shopping in your head", testo: "Three exercise books at €2 and two pens at €1: 3 × 2 + 2 × 1 = 6 + 2 = €8. It is an expression, and the order of operations gives the right bill." },
+  { ambito: "informatica", titolo: "Calculators and programs", testo: "Scientific calculators and programming languages follow the same precedence rules: multiplication before addition, brackets before everything." },
+  { ambito: "quotidiano", titolo: "Change at the till", testo: "Paying €83 with €100 gives you 100 − 83 change. With compensation it becomes 99 − 82 = 17: no borrowing needed!" }
+]} />
+
+<Sfida domande={[
+  { testo: "What is 3 + 4 × 2?", risposta: 11, spiegazione: "Multiplication first: 3 + 8." },
+  { testo: "What is (3 + 4) × 2?", risposta: 14, spiegazione: "Brackets first: 7 × 2." },
+  { testo: "6 × 12 with the distributive property: 60 + ?", risposta: 12, spiegazione: "6 × 10 + 6 × 2." },
+  { testo: "Which of these operations is commutative?", opzioni: ["subtraction", "multiplication", "division"], risposta: 1, spiegazione: "4 × 7 = 7 × 4." },
+  { testo: "What is 20 − 12 ÷ 4?", risposta: 17, spiegazione: "Division first: 20 − 3." }
+]} />

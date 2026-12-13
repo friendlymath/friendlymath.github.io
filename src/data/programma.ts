@@ -36,8 +36,8 @@ export const PROGRAMMA: Anno[] = [
     a('Misure: metro, litro, chilogrammo', 'geometria'), a('Istogrammi e ideogrammi', 'probabilita-statistica', 'probabilita-statistica/tabelle-grafici'),
   ] },
   { id: 'primaria-4', ciclo: 'Scuola primaria', classe: '4ª elementare', grado: 1, argomenti: [
-    a('I grandi numeri', 'numeri', 'numeri/valore-posizionale'), a('Proprietà delle operazioni', 'numeri'), a('Multipli e divisori', 'numeri', 'numeri/numeri-primi'),
-    a('Frazioni proprie, improprie, apparenti', 'numeri'), a('Frazioni equivalenti', 'numeri', 'numeri/frazioni-equivalenti'), a('La frazione di un numero', 'numeri'),
+    a('I grandi numeri', 'numeri', 'numeri/valore-posizionale'), a('Proprietà delle operazioni', 'numeri', 'numeri/operazioni-espressioni'), a('Multipli e divisori', 'numeri', 'numeri/numeri-primi'),
+    a('Frazioni proprie, improprie, apparenti', 'numeri', 'numeri/frazioni'), a('Frazioni equivalenti', 'numeri', 'numeri/frazioni-equivalenti'), a('La frazione di un numero', 'numeri', 'numeri/frazioni'),
     a('Numeri decimali', 'numeri', 'numeri/numeri-decimali'), a('Equivalenze tra misure', 'geometria'), a('Poligoni e angoli', 'geometria', 'geometria/enti-geometrici'),
     a('Traslazioni, rotazioni, simmetrie', 'geometria', 'geometria/trasformazioni'), a('Moda e media', 'probabilita-statistica', 'probabilita-statistica/media-moda-mediana'),
   ] },
@@ -49,7 +49,7 @@ export const PROGRAMMA: Anno[] = [
   ] },
   // ——— Scuola secondaria di primo grado ———
   { id: 'medie-1', ciclo: 'Scuola media', classe: '1ª media', grado: 2, argomenti: [
-    a('Insiemi', 'logica-insiemi', 'logica-insiemi/insiemi'), a('Il sistema di numerazione decimale', 'numeri', 'numeri/valore-posizionale'), a('Le quattro operazioni e le espressioni', 'numeri'),
+    a('Insiemi', 'logica-insiemi', 'logica-insiemi/insiemi'), a('Il sistema di numerazione decimale', 'numeri', 'numeri/valore-posizionale'), a('Le quattro operazioni e le espressioni', 'numeri', 'numeri/operazioni-espressioni'),
     a('Le potenze e le loro proprietà', 'numeri', 'numeri/potenze'), a('La notazione scientifica', 'numeri', 'numeri/notazione-scientifica'), a('Criteri di divisibilità', 'numeri', 'numeri/numeri-primi'), a('Numeri primi e scomposizione', 'numeri', 'numeri/numeri-primi'),
     a('MCD e mcm', 'numeri', 'numeri/mcd-mcm'), a('Le frazioni e le loro operazioni', 'numeri', 'numeri/frazioni-equivalenti'),
     a('Punti, rette, piani, segmenti, angoli', 'geometria', 'geometria/enti-geometrici'), a('Triangoli e quadrilateri', 'geometria', 'geometria/triangoli-congruenza'), a('Indagini statistiche', 'probabilita-statistica', 'probabilita-statistica/tabelle-grafici'),

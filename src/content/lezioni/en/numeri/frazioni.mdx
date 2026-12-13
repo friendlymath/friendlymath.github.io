@@ -1,0 +1,89 @@
+---
+titolo: "Fractions: parts of a whole"
+descrizione: "A fraction says how many equal parts you split a whole into and how many you take. Proper, improper and whole-number fractions, and how to find a fraction of a number."
+macroargomento: numeri
+sottoargomento: "Fractions"
+grado: 1
+prerequisiti:
+  - numeri/tabelline
+  - numeri/divisione-con-resto
+fonti:
+  - titolo: "Egyptian Papyri"
+    url: "https://mathshistory.st-andrews.ac.uk/HistTopics/Egyptian_papyri/"
+    editore: "MacTutor History of Mathematics, University of St Andrews"
+    autore: "J J O'Connor, E F Robertson"
+    consultato: "2026-12-13"
+essenziale:
+  idee:
+    - 'In the fraction $\frac{3}{4}$ the **denominator** 4 says how many equal parts you split the whole into, the **numerator** 3 how many parts you take.'
+    - 'A fraction is **proper** if the numerator is smaller than the denominator (it is worth less than 1), **improper** if it is larger (worth more than 1), and equal to a **whole number** if the numerator is a multiple of the denominator.'
+    - 'To find a **fraction of a number**, divide by the denominator and multiply by the numerator: $\frac34$ of 20 is $20 \div 4 \times 3 = 15$.'
+  esempio: '$\frac{2}{5}$ of 30 sweets: $30 \div 5 = 6$, then $6 \times 2 = 12$ sweets.'
+---
+
+## Splitting into equal parts
+
+A pizza cut into **4 equal slices**: each slice is **one quarter**, written $\frac{1}{4}$. If you eat 3 slices, you have eaten **three quarters**, $\frac{3}{4}$.
+
+$$\frac{3}{4} \quad \longleftarrow \begin{array}{l} \text{numerator: how many parts you take} \\ \text{denominator: how many parts you split into} \end{array}$$
+
+The line in the middle is the **fraction bar**. The parts must be **equal**: if you cut the pizza into four pieces of different sizes, none of them is a quarter.
+
+A fraction with numerator 1, such as $\frac12$, $\frac13$, $\frac1{10}$, is a **unit fraction**: it is just one of the parts.
+
+## Proper, improper, whole
+
+Take a chocolate bar split into 4 squares.
+
+- $\frac{3}{4}$: you take 3 squares out of 4. That is less than the whole bar: the fraction is **proper**. The numerator is **smaller** than the denominator.
+- $\frac{4}{4}$: you take all the squares, i.e. **one** whole bar.
+- $\frac{7}{4}$: 7 squares need **more** than one bar: one whole bar (4 squares) and 3 more. The fraction is **improper**: the numerator is **larger** than the denominator. It can also be written as a **mixed number**: $1\frac{3}{4}$.
+- $\frac{8}{4}$: exactly **two** bars. This fraction is really a **whole number**: $8 \div 4 = 2$.
+
+A fraction equals a whole number when its numerator is a **multiple** of its denominator.
+
+## Comparing fractions
+
+- **Same denominator**: the one with the larger numerator is larger. $\frac{5}{8} > \frac{3}{8}$: same slices, you take more of them.
+- **Same numerator**: the one with the **smaller** denominator is larger. $\frac{1}{3} > \frac{1}{5}$: splitting into fewer parts makes each part bigger.
+
+## A fraction of a number
+
+How much is $\frac{3}{4}$ of 20 euros? There are two steps:
+
+1. **divide** by the denominator: $20 \div 4 = 5$ (that is $\frac14$);
+2. **multiply** by the numerator: $5 \times 3 = 15$.
+
+So $\frac34$ of 20 euros is 15 euros.
+
+<Esempio titolo="Worked example: from the part to the whole">
+Luca has read 60 pages, which is $\frac{2}{5}$ of his book. How many pages does the book have?
+This time you know the **part**, not the whole. You go backwards:
+**divide** by the numerator: $60 \div 2 = 30$ pages, i.e. $\frac15$ of the book;
+**multiply** by the denominator: $30 \times 5 = 150$ pages.
+**Check**: $\frac25$ of 150 is $150 \div 5 \times 2 = 60$. It works.
+</Esempio>
+
+<Attenzione distrattore="gnomo">
+The Copycat Gnome learnt "divide by the denominator, multiply by the numerator" and repeats it even when the problem is backwards. So, knowing that 60 pages are $\frac25$ of the book, it answers $60 \div 5 \times 2 = 24$ pages: a book shorter than the part already read!
+Before calculating, ask yourself: **do I know the whole or the part?** And at the end, check: does the result make sense?
+</Attenzione>
+
+<Storia titolo="The fractions of the ancient Egyptians">
+The Rhind papyrus, copied by the scribe Ahmes, shows how the Egyptians calculated with fractions. According to MacTutor they used only fractions with numerator 1, such as $\frac13$ or $\frac15$. To write, for example, twice $\frac15$ they did not use $\frac25$ but the sum $\frac13 + \frac1{15}$, and the papyrus contains a table specially for these doublings.
+Try checking it: $\frac13 + \frac1{15} = \frac5{15} + \frac1{15} = \frac6{15} = \frac25$.
+</Storia>
+
+<Applicazioni voci={[
+  { ambito: "quotidiano", titolo: "Recipes", testo: "\"Three quarters of a litre of milk\", \"half a kilo of flour\": recipes speak in fractions. For a double batch just double each fraction." },
+  { ambito: "quotidiano", titolo: "The clock", testo: "A quarter of an hour is 15 minutes, i.e. 1/4 of 60. Three quarters of an hour is 45 minutes." },
+  { ambito: "natura", titolo: "Music", testo: "Notes last for fractions of time: a minim is 1/2 of a semibreve, a crotchet 1/4, a quaver 1/8." }
+]} />
+
+<Sfida domande={[
+  { testo: "What is 3/4 of 20?", risposta: 15, spiegazione: "20 ÷ 4 = 5 and 5 × 3 = 15." },
+  { testo: "7/4 is a fraction that is…", opzioni: ["proper", "improper", "a whole number"], risposta: 1, spiegazione: "The numerator is larger than the denominator, but not a multiple of it." },
+  { testo: "Which whole number equals 12/4?", risposta: 3, spiegazione: "12 ÷ 4 = 3." },
+  { testo: "Which is larger?", opzioni: ["1/3", "1/5"], risposta: 0, spiegazione: "With fewer parts, each part is larger." },
+  { testo: "12 sweets are 2/5 of a bag. How many sweets are in the bag?", risposta: 30, spiegazione: "12 ÷ 2 = 6, then 6 × 5 = 30." }
+]} />

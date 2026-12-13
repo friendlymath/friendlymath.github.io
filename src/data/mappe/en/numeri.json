@@ -38,7 +38,8 @@
      },
      {
       "id": "proprieta",
-      "topic": "Properties of operations"
+      "topic": "Properties of operations",
+      "link": "/en/libro/numeri/operazioni-espressioni/"
      }
     ]
    },
@@ -69,6 +70,11 @@
     "topic": "Fractions",
     "icona": "🍕",
     "children": [
+     {
+      "id": "fraz-tipi",
+      "topic": "Proper and improper fractions",
+      "link": "/en/libro/numeri/frazioni/"
+     },
      {
       "id": "equivalenti",
       "topic": "Equivalent fractions",

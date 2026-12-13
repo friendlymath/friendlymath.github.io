@@ -1,0 +1,90 @@
+---
+titolo: "Le quattro operazioni e le espressioni: l’ordine conta"
+descrizione: "Addizione, sottrazione, moltiplicazione e divisione hanno proprietà che rendono i calcoli più facili. E nelle espressioni c’è un ordine preciso da rispettare: prima le parentesi, poi moltiplicazioni e divisioni, infine addizioni e sottrazioni."
+macroargomento: numeri
+sottoargomento: "Le operazioni"
+grado: 1
+prerequisiti:
+  - numeri/tabelline
+  - numeri/divisione-con-resto
+essenziale:
+  idee:
+    - '**Commutativa**: nell’addizione e nella moltiplicazione puoi scambiare i numeri, $3 + 5 = 5 + 3$ e $4 \times 7 = 7 \times 4$.'
+    - '**Associativa** e **distributiva** aiutano a calcolare a mente: $4 \times 25 \times 7 = 100 \times 7$ e $6 \times 12 = 6 \times 10 + 6 \times 2$.'
+    - 'Nelle espressioni: prima le **parentesi** (tonde, poi quadre, poi graffe), poi **moltiplicazioni e divisioni**, infine **addizioni e sottrazioni**, sempre da sinistra a destra.'
+    - 'Non si può **dividere per zero**.'
+  esempio: '$3 + 4 \times 2 = 3 + 8 = 11$, mentre $(3 + 4) \times 2 = 7 \times 2 = 14$.'
+---
+
+## Le quattro operazioni
+
+| Operazione | Esempio | I numeri si chiamano | Il risultato si chiama |
+|---|---|---|---|
+| addizione | $8 + 5 = 13$ | addendi | somma |
+| sottrazione | $13 - 5 = 8$ | minuendo e sottraendo | differenza |
+| moltiplicazione | $6 \times 4 = 24$ | fattori | prodotto |
+| divisione | $24 : 4 = 6$ | dividendo e divisore | quoziente |
+
+Sottrazione e divisione sono le operazioni **inverse** di addizione e moltiplicazione: servono a tornare indietro. Per questo $13 - 5 = 8$ si controlla con $8 + 5 = 13$, e $24 : 4 = 6$ con $6 \times 4 = 24$.
+
+## Le proprietà: trucchi per calcolare meglio
+
+**Commutativa.** Nell’addizione e nella moltiplicazione l’ordine dei numeri non cambia il risultato:
+$$3 + 5 = 5 + 3, \qquad 4 \times 7 = 7 \times 4.$$
+Nella sottrazione e nella divisione invece no: $9 - 4$ non è $4 - 9$.
+
+**Associativa.** Quando sommi o moltiplichi tre o più numeri, puoi raggrupparli come preferisci:
+$$4 \times 25 \times 7 = (4 \times 25) \times 7 = 100 \times 7 = 700.$$
+
+**Dissociativa.** Puoi spezzare un numero in una somma o in un prodotto: $7 \times 18 = 7 \times 2 \times 9 = 14 \times 9$.
+
+**Distributiva.** Moltiplicare una somma è come moltiplicare ciascun addendo e poi sommare:
+$$6 \times 12 = 6 \times (10 + 2) = 60 + 12 = 72.$$
+È il trucco più utile per il calcolo a mente.
+
+**Invariantiva.** Nella sottrazione puoi aggiungere o togliere lo stesso numero a entrambi i termini: $83 - 29 = 84 - 30 = 54$. Nella divisione puoi moltiplicare o dividere entrambi i termini per lo stesso numero: $300 : 25 = 1200 : 100 = 12$.
+
+## Numeri speciali: lo 0 e l’1
+
+- $0$ è l’**elemento neutro** dell’addizione: $7 + 0 = 7$.
+- $1$ è l’elemento neutro della moltiplicazione: $7 \times 1 = 7$.
+- $0$ «assorbe» nella moltiplicazione: $7 \times 0 = 0$.
+- $0 : 7 = 0$, ma $7 : 0$ **non si può fare**: nessun numero moltiplicato per 0 dà 7.
+
+## Le espressioni: l’ordine delle operazioni
+
+Un’**espressione** è una catena di operazioni. Per ottenere tutti lo stesso risultato si segue sempre lo stesso ordine:
+
+1. prima le operazioni **dentro le parentesi**: tonde $(\ )$, poi quadre $[\ ]$, poi graffe $\{\ \}$;
+2. poi **moltiplicazioni e divisioni**, da sinistra a destra;
+3. infine **addizioni e sottrazioni**, da sinistra a destra.
+
+Per esempio $3 + 4 \times 2$: prima la moltiplicazione, $4 \times 2 = 8$, poi $3 + 8 = 11$.
+
+<Esempio titolo="Caso svolto: un’espressione con tutte le parentesi">
+Calcola $\{[(5 + 3) \times 2 - 4] : 3\} + 1$.
+**Tonde**: $5 + 3 = 8$. Resta $\{[8 \times 2 - 4] : 3\} + 1$.
+**Quadre**: prima la moltiplicazione, $8 \times 2 = 16$, poi $16 - 4 = 12$. Resta $\{12 : 3\} + 1$.
+**Graffe**: $12 : 3 = 4$. Resta $4 + 1$.
+**Risultato**: $5$.
+Un consiglio: ricopia l’espressione a ogni passaggio, cambiando un pezzo alla volta.
+</Esempio>
+
+<Attenzione distrattore="mercante">
+Il Mercante di Scorciatoie ti consiglia: «Fai i conti nell’ordine in cui li leggi, da sinistra a destra, è più veloce!». Con $3 + 4 \times 2$ otterresti $7 \times 2 = 14$, invece del risultato giusto, 11.
+Prima di cominciare, **cerchia** le moltiplicazioni e le divisioni: sono loro che vanno fatte per prime, dopo le parentesi.
+</Attenzione>
+
+<Applicazioni voci={[
+  { ambito: "quotidiano", titolo: "La spesa a mente", testo: "Tre quaderni da 2 € e due penne da 1 €: 3 × 2 + 2 × 1 = 6 + 2 = 8 €. È un’espressione, e l’ordine delle operazioni dà il conto giusto." },
+  { ambito: "informatica", titolo: "Le calcolatrici e i programmi", testo: "Calcolatrici scientifiche e linguaggi di programmazione seguono le stesse regole di precedenza: moltiplicazioni prima delle addizioni, parentesi prima di tutto." },
+  { ambito: "quotidiano", titolo: "Il resto alla cassa", testo: "Pagare 83 € con 100 € ti dà di resto 100 − 83. Con la proprietà invariantiva diventa 99 − 82 = 17: senza prestiti!" }
+]} />
+
+<Sfida domande={[
+  { testo: "Quanto fa 3 + 4 × 2?", risposta: 11, spiegazione: "Prima la moltiplicazione: 3 + 8." },
+  { testo: "Quanto fa (3 + 4) × 2?", risposta: 14, spiegazione: "Prima la parentesi: 7 × 2." },
+  { testo: "6 × 12 con la distributiva: 60 + ?", risposta: 12, spiegazione: "6 × 10 + 6 × 2." },
+  { testo: "Quale di queste operazioni è commutativa?", opzioni: ["sottrazione", "moltiplicazione", "divisione"], risposta: 1, spiegazione: "4 × 7 = 7 × 4." },
+  { testo: "Quanto fa 20 − 12 : 4?", risposta: 17, spiegazione: "Prima la divisione: 20 − 3." }
+]} />
