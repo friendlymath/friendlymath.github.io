@@ -1,0 +1,91 @@
+---
+titolo: "Quadratic inequalities: look at the parabola"
+descrizione: "To solve ax² + bx + c > 0 you just sketch the parabola and see where it lies above the x-axis. Then systems of inequalities and rational inequalities with a sign chart."
+macroargomento: algebra
+sottoargomento: "Quadratic inequalities"
+grado: 3
+prerequisiti:
+  - algebra/disequazioni-primo-grado
+  - algebra/equazioni-secondo-grado
+  - funzioni-analisi/parabola
+essenziale:
+  idee:
+    - 'To solve $ax^2 + bx + c > 0$ (or $<$, $\ge$, $\le$) you study the sign of the quadratic by looking at the parabola $y = ax^2 + bx + c$.'
+    - 'If $a > 0$ and $\Delta > 0$, with roots $x_1 < x_2$: the quadratic is positive **outside** the roots ($x < x_1$ or $x > x_2$) and negative **between** them.'
+    - 'If $\Delta < 0$ the quadratic always has the sign of $a$; if $\Delta = 0$ it has the sign of $a$ except at the double root, where it is 0.'
+    - 'Systems: intersect the solutions. Rational inequalities: sign chart of numerator and denominator, excluding the zeros of the denominator.'
+  esempio: '$x^2 - 5x + 6 > 0$: roots 2 and 3, upward parabola, so $x < 2$ or $x > 3$.'
+---
+
+## The trick: draw it
+
+Solving $x^2 - 5x + 6 > 0$ means asking: for which $x$ does the parabola $y = x^2 - 5x + 6$ lie **above** the $x$-axis?
+
+1. Find the roots of $x^2 - 5x + 6 = 0$: $x = 2$ and $x = 3$.
+2. $a = 1 > 0$: the parabola opens upwards, so it is below the axis only between the roots.
+3. Above the axis: $x < 2$ or $x > 3$.
+
+You do not need an accurate drawing: the direction of the parabola and where it crosses the axis are enough.
+
+## All the cases
+
+With $a > 0$ (if $a < 0$, multiply everything by $-1$ and **reverse the inequality**):
+
+| | $ax^2 + bx + c > 0$ | $ax^2 + bx + c < 0$ |
+|---|---|---|
+| $\Delta > 0$, roots $x_1 < x_2$ | $x < x_1 \;\vee\; x > x_2$ (outside values) | $x_1 < x < x_2$ (inside values) |
+| $\Delta = 0$, root $x_0$ | $x \neq x_0$ | no solution |
+| $\Delta < 0$ | every real $x$ | no solution |
+
+With $\ge$ and $\le$ you include the roots.
+
+<Esempio titolo="Worked case: −x² + 4 ≥ 0">
+$a = -1 < 0$: multiply by $-1$ and reverse: $x^2 - 4 \le 0$.
+Roots $\pm 2$; upward parabola, below the axis between the roots, roots included.
+Solution: $-2 \le x \le 2$. Check with $x = 0$: $-0 + 4 = 4 \ge 0$. ✔️
+</Esempio>
+
+<Esempio titolo="Worked case: x² + x + 1 > 0">
+$\Delta = 1 - 4 = -3 < 0$: the parabola never touches the axis and, with $a > 0$, it is always above it.
+Solution: every real $x$. Conversely, $x^2 + x + 1 < 0$ has no solutions.
+</Esempio>
+
+## Systems of inequalities
+
+In a system all the inequalities must hold **together**: solve each one and take the **intersection**, helped by a line diagram.
+$$\begin{cases} x^2 - 4 > 0 \\ x - 5 < 0 \end{cases} \;\Rightarrow\; \begin{cases} x < -2 \;\vee\; x > 2 \\ x < 5 \end{cases} \;\Rightarrow\; x < -2 \;\vee\; 2 < x < 5$$
+
+## Rational inequalities
+
+For $\dfrac{N(x)}{D(x)} > 0$ you must **not** multiply by $D(x)$, because you do not know its sign. Instead you study the signs of $N$ and $D$ separately and combine them in a **sign chart**, using the sign rule for division. The zeros of $D$ are always **excluded**.
+
+<Esempio titolo="Worked case: (x − 1)/(x + 2) ≤ 0">
+$N \ge 0$ for $x \ge 1$; $D > 0$ for $x > -2$.
+
+| | $x < -2$ | $-2 < x < 1$ | $x > 1$ |
+|---|---|---|---|
+| $x - 1$ | $-$ | $-$ | $+$ |
+| $x + 2$ | $-$ | $+$ | $+$ |
+| fraction | $+$ | $-$ | $+$ |
+
+You need $\le 0$: $-2 < x \le 1$ ($x = 1$ is fine because the fraction equals 0; $x = -2$ is not, because the fraction does not exist there).
+</Esempio>
+
+<Attenzione distrattore="gnomo">
+The Copycat Gnome hands you a classmate's answer: "$x^2 > 9 \Rightarrow x > 3$". That is only half the truth: $x = -4$ works too, because $16 > 9$.
+Taking the root of both sides loses the negative solutions. The safe road is always the parabola: $x^2 - 9 > 0$ has roots $\pm 3$, so $x < -3$ or $x > 3$.
+</Attenzione>
+
+<Applicazioni voci={[
+  { ambito: "quotidiano", titolo: "When it pays", testo: "If the profit of a business is a parabola in the price, the inequality \"profit > 0\" tells you which price range keeps you in the black." },
+  { ambito: "ingegneria", titolo: "Safety margins", testo: "A design is often acceptable only if some quadratic quantity (a deflection, an energy) stays below a threshold: that is an inequality." },
+  { ambito: "natura", titolo: "The throw and the wall", testo: "To know during which time interval a thrown stone is above a wall of height h, you solve −5t² + v₀t > h." }
+]} />
+
+<Sfida domande={[
+  { testo: "How many integers satisfy x² − 5x + 6 < 0?", risposta: 0, spiegazione: "Solutions 2 < x < 3: no integers." },
+  { testo: "How many integers satisfy x² ≤ 4?", risposta: 5, spiegazione: "−2 ≤ x ≤ 2: −2, −1, 0, 1, 2." },
+  { testo: "x² + 1 > 0 holds for…", opzioni: ["no x", "every x", "only x > 0"], risposta: 1, spiegazione: "Δ < 0 and a > 0." },
+  { testo: "The solution of x² > 9 is…", opzioni: ["x > 3", "x < −3 or x > 3", "−3 < x < 3"], risposta: 1, spiegazione: "Values outside the roots ±3." },
+  { testo: "In (x − 1)/(x + 2) ≤ 0, is x = −2 acceptable?", opzioni: ["yes", "no"], risposta: 1, spiegazione: "The denominator vanishes." }
+]} />

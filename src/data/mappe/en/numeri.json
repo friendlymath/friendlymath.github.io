@@ -112,6 +112,11 @@
     "icona": "⚡",
     "children": [
      {
+      "id": "rad-l",
+      "topic": "Calculating with roots",
+      "link": "/en/libro/numeri/radicali/"
+     },
+     {
       "id": "potenze",
       "topic": "Powers",
       "link": "/en/libro/numeri/potenze/"

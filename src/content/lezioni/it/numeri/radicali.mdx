@@ -1,0 +1,94 @@
+---
+titolo: "I radicali: calcolare con le radici"
+descrizione: "Radici quadrate, cubiche e n-esime: come si semplificano, si portano fuori dal segno di radice, si sommano, si moltiplicano e si razionalizzano. E perché sono potenze con esponente frazionario."
+macroargomento: numeri
+sottoargomento: "Radicali"
+grado: 3
+prerequisiti:
+  - numeri/radice-quadrata
+  - numeri/potenze
+  - algebra/prodotti-notevoli
+fonti:
+  - titolo: "Christoff Rudolff"
+    url: "https://mathshistory.st-andrews.ac.uk/Biographies/Rudolff/"
+    editore: "MacTutor History of Mathematics, University of St Andrews"
+    autore: "J J O'Connor, E F Robertson"
+    consultato: "2026-12-13"
+essenziale:
+  idee:
+    - '$\sqrt[n]{a}$ è il numero che elevato alla $n$ dà $a$. Con indice pari serve $a \ge 0$.'
+    - '$\sqrt{ab} = \sqrt a \cdot \sqrt b$ e $\sqrt{\frac ab} = \frac{\sqrt a}{\sqrt b}$ (con $a, b \ge 0$), ma $\sqrt{a + b} \neq \sqrt a + \sqrt b$.'
+    - 'Si sommano solo radicali **simili**: $3\sqrt2 + 5\sqrt2 = 8\sqrt2$.'
+    - '**Razionalizzare**: togliere la radice dal denominatore, ad esempio $\frac{1}{\sqrt2} = \frac{\sqrt2}{2}$.'
+    - '$\sqrt[n]{a^m} = a^{m/n}$: i radicali sono potenze con esponente frazionario.'
+  esempio: '$\sqrt{50} - \sqrt{32} = 5\sqrt2 - 4\sqrt2 = \sqrt2$.'
+---
+
+## Radici di ogni indice
+
+Conosci già la radice quadrata: $\sqrt{49} = 7$ perché $7^2 = 49$. Allo stesso modo la **radice cubica** $\sqrt[3]{8} = 2$ perché $2^3 = 8$, e in generale
+$$\sqrt[n]{a} = b \quad\Longleftrightarrow\quad b^n = a$$
+$n$ è l’**indice**, $a$ il **radicando**.
+
+- Con indice **pari** il radicando deve essere $\ge 0$ e la radice è $\ge 0$: $\sqrt{-4}$ non esiste tra i reali.
+- Con indice **dispari** va bene anche un radicando negativo: $\sqrt[3]{-27} = -3$.
+
+## Portare fuori dal segno di radice
+
+La proprietà chiave è
+$$\sqrt{a \cdot b} = \sqrt a \cdot \sqrt b \qquad (a, b \ge 0)$$
+Se nel radicando c’è un quadrato, puoi «tirarlo fuori»: $\sqrt{72} = \sqrt{36 \cdot 2} = 6\sqrt2$. Conviene scomporre in fattori primi: $72 = 2^3 \cdot 3^2$, e ogni coppia di fattori uguali esce come un fattore solo.
+
+Per le radici cubiche escono i gruppi di tre: $\sqrt[3]{54} = \sqrt[3]{27 \cdot 2} = 3\sqrt[3]{2}$.
+
+## Sommare e moltiplicare
+
+Si possono sommare solo i radicali **simili**, con stesso indice e stesso radicando, come si sommano i monomi simili:
+$$3\sqrt5 + 2\sqrt5 = 5\sqrt5, \qquad \sqrt2 + \sqrt3 \text{ resta così}$$
+A volte radicali che sembrano diversi diventano simili dopo averli semplificati.
+
+Per moltiplicare radicali con lo stesso indice si moltiplicano i radicandi: $\sqrt3 \cdot \sqrt{12} = \sqrt{36} = 6$. Valgono anche i prodotti notevoli: $(\sqrt5 + \sqrt2)(\sqrt5 - \sqrt2) = 5 - 2 = 3$.
+
+<Esempio titolo="Caso svolto: un calcolo del 1525">
+$(\sqrt{50} - 2) - (\sqrt{32} - 5)$.
+Semplifica: $\sqrt{50} = 5\sqrt2$, $\sqrt{32} = 4\sqrt2$.
+Togli le parentesi: $5\sqrt2 - 2 - 4\sqrt2 + 5 = \sqrt2 + 3$.
+</Esempio>
+
+## Razionalizzare
+
+Un denominatore con una radice è scomodo: si **razionalizza** moltiplicando sopra e sotto per un fattore adatto.
+
+- Radice sola: $\dfrac{6}{\sqrt3} = \dfrac{6\sqrt3}{3} = 2\sqrt3$.
+- Somma o differenza: si usa il **coniugato** e la differenza di quadrati:
+$$\frac{1}{\sqrt3 - 1} = \frac{\sqrt3 + 1}{(\sqrt3 - 1)(\sqrt3 + 1)} = \frac{\sqrt3 + 1}{2}$$
+
+## Potenze con esponente frazionario
+
+Le radici sono potenze travestite:
+$$\sqrt[n]{a^m} = a^{\frac mn}, \qquad \sqrt a = a^{\frac12}$$
+Così tutte le regole delle potenze funzionano anche con le radici: $\sqrt[3]{a} \cdot \sqrt{a} = a^{\frac13 + \frac12} = a^{\frac56} = \sqrt[6]{a^5}$.
+
+<Attenzione distrattore="mercante">
+Il Mercante di Scorciatoie vende la regola «$\sqrt{a + b} = \sqrt a + \sqrt b$». Prova con i numeri: $\sqrt{9 + 16} = \sqrt{25} = 5$, ma $\sqrt9 + \sqrt{16} = 3 + 4 = 7$.
+La radice si «spezza» sul **prodotto**, mai sulla **somma**. E un’altra trappola: $\sqrt{x^2} = |x|$, non $x$: per $x = -3$ fa $3$.
+</Attenzione>
+
+<Storia titolo="Il segno √ e un libro dedicato a Bressanone">
+Secondo MacTutor, il segno $\sqrt{\phantom{0}}$ per la radice quadrata compare per la prima volta nella *Coss* di Christoff Rudolff, scritta nel 1525: il primo libro di algebra in tedesco. Rudolff lo dedicò al vescovo di Bressanone (Brixen), allora sotto gli Asburgo.
+Nella *Coss* c’è proprio il calcolo dell’esempio qui sopra: $(\sqrt{50} - 2) - (\sqrt{32} - 5) = \sqrt2 + 3$. Per le radici cubiche e quarte Rudolff usava segni diversi, poi abbandonati.
+</Storia>
+
+<Applicazioni voci={[
+  { ambito: "quotidiano", titolo: "Formati della carta", testo: "Nei fogli A4, A3… il rapporto tra lato lungo e corto è √2: piegandoli a metà si ottiene un foglio con le stesse proporzioni." },
+  { ambito: "ingegneria", titolo: "Diagonali e tensioni", testo: "La diagonale di un quadrato di lato l è l√2; nei circuiti in corrente alternata il valore efficace è il valore di picco diviso per √2." },
+  { ambito: "natura", titolo: "Leggi di scala", testo: "Molte grandezze biologiche e fisiche crescono come potenze frazionarie: per esempio il periodo di un pendolo è proporzionale alla radice quadrata della lunghezza." }
+]} />
+
+<Sfida domande={[
+  { testo: "Quanto vale la radice cubica di 64?", risposta: 4, spiegazione: "4³ = 64." },
+  { testo: "√72 = a√2. Quanto vale a?", risposta: 6, spiegazione: "72 = 36 · 2." },
+  { testo: "√3 · √27 = ?", risposta: 9, spiegazione: "√81 = 9." },
+  { testo: "Quanto fa (√7 + 2)(√7 − 2)?", risposta: 3, spiegazione: "7 − 4 = 3." },
+  { testo: "√(9 + 16) è uguale a √9 + √16?", opzioni: ["sì", "no"], risposta: 1, spiegazione: "5 ≠ 7." }
+]} />

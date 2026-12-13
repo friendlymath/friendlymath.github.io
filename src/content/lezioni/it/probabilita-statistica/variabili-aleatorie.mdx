@@ -1,0 +1,97 @@
+---
+titolo: "Variabili aleatorie e distribuzioni: binomiale e normale"
+descrizione: "Una variabile aleatoria dà un numero a ogni esito del caso. Valore atteso, varianza, la distribuzione binomiale e la curva a campana che de Moivre trovò dentro di essa."
+macroargomento: probabilita-statistica
+sottoargomento: "Distribuzioni di probabilità"
+grado: 4
+prerequisiti:
+  - probabilita-statistica/probabilita-classica
+  - probabilita-statistica/calcolo-combinatorio
+  - probabilita-statistica/media-moda-mediana
+fonti:
+  - titolo: "Abraham de Moivre"
+    url: "https://mathshistory.st-andrews.ac.uk/Biographies/De_Moivre/"
+    editore: "MacTutor History of Mathematics, University of St Andrews"
+    autore: "J J O'Connor, E F Robertson"
+    consultato: "2026-12-13"
+essenziale:
+  idee:
+    - 'Una **variabile aleatoria** $X$ associa un numero a ogni esito; la sua **distribuzione** dice con che probabilità assume ciascun valore.'
+    - '**Valore atteso** $E(X) = \sum x_i p_i$ (la media «a lungo andare»); **varianza** $\mathrm{Var}(X) = \sum (x_i - \mu)^2 p_i$; deviazione standard $\sigma = \sqrt{\mathrm{Var}(X)}$.'
+    - '**Binomiale** $B(n, p)$: numero di successi in $n$ prove indipendenti. $P(X = k) = \binom nk p^k (1 - p)^{n-k}$, $E = np$, $\sigma = \sqrt{np(1 - p)}$.'
+    - '**Normale**: la curva a campana. Circa il 68% dei valori sta entro $\mu \pm \sigma$, il 95% entro $\mu \pm 2\sigma$, il 99,7% entro $\mu \pm 3\sigma$.'
+  esempio: 'Lanciando 4 monete, il numero di teste $X$ è $B(4, \frac12)$: $P(X = 2) = \binom42 \frac1{16} = \frac{6}{16}$, $E(X) = 2$.'
+---
+
+## Dal caso ai numeri
+
+Lancia due dadi e guarda la **somma**; lancia 10 volte una moneta e conta le **teste**; misura l’**altezza** di uno studente scelto a caso. In tutti i casi il caso produce un **numero**: è una **variabile aleatoria**, di solito indicata con una lettera maiuscola come $X$.
+
+La **distribuzione** di $X$ elenca i valori possibili e le loro probabilità, che sommate danno 1.
+
+<Esempio titolo="Caso svolto: il numero di teste in 3 lanci">
+Gli 8 esiti sono equiprobabili. Contando le teste:
+
+| $x$ | 0 | 1 | 2 | 3 |
+|---|---|---|---|---|
+| $P(X = x)$ | $\frac18$ | $\frac38$ | $\frac38$ | $\frac18$ |
+
+Somma: $\frac{1 + 3 + 3 + 1}{8} = 1$. ✔️
+</Esempio>
+
+## Valore atteso e varianza
+
+Il **valore atteso** è la media dei valori, pesata con le probabilità:
+$$E(X) = \mu = \sum_i x_i\, p_i$$
+Nell’esempio: $0 \cdot \frac18 + 1 \cdot \frac38 + 2 \cdot \frac38 + 3 \cdot \frac18 = \frac{12}{8} = 1{,}5$. Non è un valore che esce davvero: è la media che otterresti ripetendo l’esperimento moltissime volte.
+
+La **varianza** misura quanto i valori si allontanano dalla media:
+$$\mathrm{Var}(X) = \sum_i (x_i - \mu)^2\, p_i, \qquad \sigma = \sqrt{\mathrm{Var}(X)}$$
+$\sigma$ è la **deviazione standard**, nella stessa unità di misura di $X$.
+
+## La distribuzione binomiale
+
+Ripeti $n$ volte, in modo indipendente, una prova che riesce con probabilità $p$ (un rigore, un pezzo difettoso, una testa). Il numero $X$ di successi ha distribuzione **binomiale** $B(n, p)$:
+$$P(X = k) = \binom nk\, p^k\, (1 - p)^{n - k}$$
+Il coefficiente $\binom nk$ conta in quanti modi si possono scegliere le $k$ prove riuscite; $p^k (1 - p)^{n-k}$ è la probabilità di ciascuno di quei modi. Media e deviazione standard hanno formule semplici:
+$$E(X) = np, \qquad \sigma = \sqrt{np\,(1 - p)}$$
+
+<Interattivo tipo="galton" titolo="La binomiale e la campana" didascalia="Aumenta n: le barre della binomiale prendono la forma della curva normale, centrata in np." altezza={400} />
+
+## La curva normale
+
+Molte grandezze (altezze, errori di misura, voti in un grande gruppo) hanno un istogramma a forma di **campana**: è la distribuzione **normale** di media $\mu$ e deviazione standard $\sigma$. Non si usano formule con le singole probabilità, ma le aree sotto la curva. Una regola pratica:
+
+| intervallo | percentuale dei valori (circa) |
+|---|---|
+| $\mu \pm \sigma$ | 68% |
+| $\mu \pm 2\sigma$ | 95% |
+| $\mu \pm 3\sigma$ | 99,7% |
+
+<Esempio titolo="Caso svolto: le altezze">
+Le altezze di un gruppo sono circa normali con $\mu = 170$ cm e $\sigma = 8$ cm.
+Tra 162 e 178 cm ($\mu \pm \sigma$) cade circa il 68% delle persone; tra 154 e 186 cm circa il 95%. Più alto di 186 cm è circa il 2,5%: la metà del 5% che resta fuori.
+</Esempio>
+
+<Attenzione distrattore="sirena">
+La Sirena del Dopo sussurra: «Il valore atteso di un dado è 3,5? Allora lo studio domani, tanto è un numero che non esce mai, non serve a niente». Il valore atteso non è il risultato più probabile né un risultato possibile: è la **media a lungo andare**. È proprio quello che usa chi organizza lotterie e assicurazioni per non andare in perdita.
+</Attenzione>
+
+<Storia titolo="De Moivre e la campana dentro la binomiale">
+Secondo MacTutor, Abraham de Moivre pubblicò nel 1718 *The Doctrine of Chances*, uno dei primi grandi libri di probabilità. Il suo contributo più importante fu mostrare che, con un gran numero di prove, la distribuzione binomiale è approssimata dalla curva normale: lo pubblicò in un opuscolo in latino datato 13 novembre 1733, con l’obiettivo di migliorare la legge dei grandi numeri di Jacob Bernoulli.
+Secondo una delle fonti citate da MacTutor, de Moivre sembra aver colto, senza dargli un nome, il parametro che oggi chiamiamo deviazione standard.
+</Storia>
+
+<Applicazioni voci={[
+  { ambito: "quotidiano", titolo: "Assicurazioni e lotterie", testo: "Il premio di un’assicurazione e il prezzo di un biglietto si fissano confrontandoli con il valore atteso dei pagamenti." },
+  { ambito: "ingegneria", titolo: "Controllo qualità", testo: "Se ogni pezzo è difettoso con probabilità p, il numero di difettosi in un lotto è binomiale: si fissano limiti oltre i quali la produzione va controllata." },
+  { ambito: "natura", titolo: "Errori di misura", testo: "Ripetendo una misura, gli errori casuali si distribuiscono spesso come una normale attorno al valore vero." }
+]} />
+
+<Sfida domande={[
+  { testo: "Valore atteso del lancio di un dado?", risposta: 3.5, spiegazione: "(1 + 2 + … + 6) / 6 = 21/6." },
+  { testo: "In B(20, 0,3), quanto vale la media?", risposta: 6, spiegazione: "np = 20 · 0,3." },
+  { testo: "Lanciando 4 monete, in quanti modi escono esattamente 2 teste?", risposta: 6, spiegazione: "C(4, 2) = 6." },
+  { testo: "In una normale, circa che percentuale dei valori sta entro μ ± 2σ?", opzioni: ["68%", "95%", "99,7%"], risposta: 1, spiegazione: "Regola 68–95–99,7." },
+  { testo: "Deviazione standard di B(100, 0,5)?", risposta: 5, spiegazione: "√(100 · 0,5 · 0,5) = √25." }
+]} />

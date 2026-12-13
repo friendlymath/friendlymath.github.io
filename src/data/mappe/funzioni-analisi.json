@@ -140,7 +140,8 @@
     "children": [
      {
       "id": "progressioni",
-      "topic": "Progressioni"
+      "topic": "Progressioni",
+      "link": "/libro/funzioni-analisi/successioni/"
      },
      {
       "id": "geometrica",

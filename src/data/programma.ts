@@ -74,15 +74,15 @@ export const PROGRAMMA: Anno[] = [
     a('Geometria euclidea: triangoli e congruenza', 'geometria', 'geometria/triangoli-congruenza'), a('Rette parallele e perpendicolari', 'geometria'), a('Statistica descrittiva', 'probabilita-statistica', 'probabilita-statistica/tabelle-grafici'),
   ] },
   { id: 'superiori-2', ciclo: 'Scuola superiore', classe: '2ª superiore', grado: 3, argomenti: [
-    a('Sistemi lineari', 'algebra', 'algebra/sistemi-lineari'), a('La retta nel piano cartesiano', 'funzioni-analisi', 'funzioni-analisi/retta-piano-cartesiano'), a('I radicali', 'numeri'),
-    a('Equazioni di secondo grado', 'algebra', 'algebra/equazioni-secondo-grado'), a('Disequazioni di secondo grado', 'algebra'), a('La parabola', 'funzioni-analisi', 'funzioni-analisi/parabola'),
+    a('Sistemi lineari', 'algebra', 'algebra/sistemi-lineari'), a('La retta nel piano cartesiano', 'funzioni-analisi', 'funzioni-analisi/retta-piano-cartesiano'), a('I radicali', 'numeri', 'numeri/radicali'),
+    a('Equazioni di secondo grado', 'algebra', 'algebra/equazioni-secondo-grado'), a('Disequazioni di secondo grado', 'algebra', 'algebra/disequazioni-secondo-grado'), a('La parabola', 'funzioni-analisi', 'funzioni-analisi/parabola'),
     a('Circonferenza e poligoni inscritti', 'geometria'), a('Equivalenza, teoremi di Pitagora ed Euclide', 'geometria', 'geometria/teorema-di-pitagora'),
     a('Similitudine e Talete', 'geometria', 'geometria/talete-similitudine'), a('Probabilità classica', 'probabilita-statistica', 'probabilita-statistica/probabilita-classica'),
   ] },
   { id: 'superiori-3', ciclo: 'Scuola superiore', classe: '3ª superiore', grado: 4, argomenti: [
     a('Equazioni e disequazioni con modulo e irrazionali', 'algebra'), a('Le funzioni e le loro proprietà', 'funzioni-analisi', 'funzioni-analisi/funzioni'),
     a('Geometria analitica: retta e parabola', 'funzioni-analisi', 'funzioni-analisi/parabola'), a('Circonferenza, ellisse, iperbole', 'geometria', 'geometria/coniche'),
-    a('Successioni e progressioni', 'funzioni-analisi'), a('Statistica: correlazione e regressione', 'probabilita-statistica'),
+    a('Successioni e progressioni', 'funzioni-analisi', 'funzioni-analisi/successioni'), a('Statistica: correlazione e regressione', 'probabilita-statistica', 'probabilita-statistica/correlazione-regressione'),
   ] },
   { id: 'superiori-4', ciclo: 'Scuola superiore', classe: '4ª superiore', grado: 4, argomenti: [
     a('Esponenziali e logaritmi', 'funzioni-analisi', 'funzioni-analisi/esponenziali-logaritmi'), a('Goniometria', 'geometria', 'geometria/trigonometria'), a('Trigonometria', 'geometria', 'geometria/trigonometria'),
@@ -91,14 +91,14 @@ export const PROGRAMMA: Anno[] = [
   ] },
   { id: 'superiori-5', ciclo: 'Scuola superiore', classe: '5ª superiore', grado: 4, argomenti: [
     a('Limiti e continuità', 'funzioni-analisi', 'funzioni-analisi/limiti'), a('Derivate', 'funzioni-analisi', 'funzioni-analisi/derivata'), a('Studio di funzione', 'funzioni-analisi'),
-    a('Integrali', 'funzioni-analisi', 'funzioni-analisi/integrali'), a('Equazioni differenziali', 'funzioni-analisi'), a('Distribuzioni di probabilità', 'probabilita-statistica'),
+    a('Integrali', 'funzioni-analisi', 'funzioni-analisi/integrali'), a('Equazioni differenziali', 'funzioni-analisi'), a('Distribuzioni di probabilità', 'probabilita-statistica', 'probabilita-statistica/variabili-aleatorie'),
     a('Geometria analitica nello spazio', 'geometria'),
   ] },
   // ——— Università e oltre ———
   { id: 'universita', ciclo: 'Università', classe: 'Primi anni', grado: 5, nota: 'Corsi tipici di Analisi, Algebra lineare e Probabilità nelle lauree scientifiche e di ingegneria.', argomenti: [
-    a('Successioni e serie', 'funzioni-analisi'), a('Limiti, derivate e integrali (rigore)', 'funzioni-analisi'), a('Vettori e spazi vettoriali', 'algebra-lineare', 'algebra-lineare/vettori'),
+    a('Successioni e serie', 'funzioni-analisi', 'funzioni-analisi/successioni'), a('Limiti, derivate e integrali (rigore)', 'funzioni-analisi'), a('Vettori e spazi vettoriali', 'algebra-lineare', 'algebra-lineare/vettori'),
     a('Matrici, determinanti e sistemi lineari', 'algebra-lineare', 'algebra-lineare/determinante'), a('Autovalori e autovettori', 'algebra-lineare', 'algebra-lineare/autovettori'), a('Funzioni di più variabili', 'funzioni-analisi'),
-    a('Probabilità e variabili aleatorie', 'probabilita-statistica'),
+    a('Probabilità e variabili aleatorie', 'probabilita-statistica', 'probabilita-statistica/variabili-aleatorie'),
   ] },
   { id: 'avanzato', ciclo: 'Matematica avanzata', classe: 'Oltre', grado: 6, argomenti: [
     a('Numeri complessi e piano di Gauss', 'strutture-avanzate', 'strutture-avanzate/numeri-complessi'), a('Quaternioni e rotazioni nello spazio', 'strutture-avanzate', 'strutture-avanzate/quaternioni'),

@@ -104,7 +104,8 @@
     "children": [
      {
       "id": "binomiale",
-      "topic": "Binomiale"
+      "topic": "Binomiale",
+      "link": "/libro/probabilita-statistica/variabili-aleatorie/"
      },
      {
       "id": "normale",
@@ -123,7 +124,8 @@
      },
      {
       "id": "regressione",
-      "topic": "Correlazione e regressione"
+      "topic": "Correlazione e regressione",
+      "link": "/libro/probabilita-statistica/correlazione-regressione/"
      }
     ]
    },

@@ -1,0 +1,97 @@
+---
+titolo: "Random variables and distributions: binomial and normal"
+descrizione: "A random variable gives a number to each outcome of chance. Expected value, variance, the binomial distribution and the bell curve de Moivre found inside it."
+macroargomento: probabilita-statistica
+sottoargomento: "Probability distributions"
+grado: 4
+prerequisiti:
+  - probabilita-statistica/probabilita-classica
+  - probabilita-statistica/calcolo-combinatorio
+  - probabilita-statistica/media-moda-mediana
+fonti:
+  - titolo: "Abraham de Moivre"
+    url: "https://mathshistory.st-andrews.ac.uk/Biographies/De_Moivre/"
+    editore: "MacTutor History of Mathematics, University of St Andrews"
+    autore: "J J O'Connor, E F Robertson"
+    consultato: "2026-12-13"
+essenziale:
+  idee:
+    - 'A **random variable** $X$ assigns a number to each outcome; its **distribution** says with what probability it takes each value.'
+    - '**Expected value** $E(X) = \sum x_i p_i$ (the "long-run" average); **variance** $\mathrm{Var}(X) = \sum (x_i - \mu)^2 p_i$; standard deviation $\sigma = \sqrt{\mathrm{Var}(X)}$.'
+    - '**Binomial** $B(n, p)$: number of successes in $n$ independent trials. $P(X = k) = \binom nk p^k (1 - p)^{n-k}$, $E = np$, $\sigma = \sqrt{np(1 - p)}$.'
+    - '**Normal**: the bell curve. About 68% of values lie within $\mu \pm \sigma$, 95% within $\mu \pm 2\sigma$, 99.7% within $\mu \pm 3\sigma$.'
+  esempio: 'Tossing 4 coins, the number of heads $X$ is $B(4, \frac12)$: $P(X = 2) = \binom42 \frac1{16} = \frac{6}{16}$, $E(X) = 2$.'
+---
+
+## From chance to numbers
+
+Roll two dice and look at the **total**; toss a coin 10 times and count the **heads**; measure the **height** of a randomly chosen student. In every case chance produces a **number**: it is a **random variable**, usually written with a capital letter such as $X$.
+
+The **distribution** of $X$ lists the possible values and their probabilities, which add up to 1.
+
+<Esempio titolo="Worked case: the number of heads in 3 tosses">
+The 8 outcomes are equally likely. Counting heads:
+
+| $x$ | 0 | 1 | 2 | 3 |
+|---|---|---|---|---|
+| $P(X = x)$ | $\frac18$ | $\frac38$ | $\frac38$ | $\frac18$ |
+
+Total: $\frac{1 + 3 + 3 + 1}{8} = 1$. ✔️
+</Esempio>
+
+## Expected value and variance
+
+The **expected value** is the average of the values, weighted by their probabilities:
+$$E(X) = \mu = \sum_i x_i\, p_i$$
+In the example: $0 \cdot \frac18 + 1 \cdot \frac38 + 2 \cdot \frac38 + 3 \cdot \frac18 = \frac{12}{8} = 1.5$. It is not a value that actually comes up: it is the average you would get by repeating the experiment very many times.
+
+The **variance** measures how far the values stray from the mean:
+$$\mathrm{Var}(X) = \sum_i (x_i - \mu)^2\, p_i, \qquad \sigma = \sqrt{\mathrm{Var}(X)}$$
+$\sigma$ is the **standard deviation**, in the same unit as $X$.
+
+## The binomial distribution
+
+Repeat $n$ times, independently, a trial that succeeds with probability $p$ (a penalty kick, a faulty part, a head). The number $X$ of successes has a **binomial** distribution $B(n, p)$:
+$$P(X = k) = \binom nk\, p^k\, (1 - p)^{n - k}$$
+The coefficient $\binom nk$ counts in how many ways the $k$ successful trials can be chosen; $p^k (1 - p)^{n-k}$ is the probability of each of those ways. Mean and standard deviation have simple formulas:
+$$E(X) = np, \qquad \sigma = \sqrt{np\,(1 - p)}$$
+
+<Interattivo tipo="galton" titolo="The binomial and the bell" didascalia="Increase n: the bars of the binomial take the shape of the normal curve, centred at np." altezza={400} />
+
+## The normal curve
+
+Many quantities (heights, measurement errors, marks in a large group) have a **bell-shaped** histogram: the **normal** distribution with mean $\mu$ and standard deviation $\sigma$. You do not use formulas for single probabilities, but areas under the curve. A rule of thumb:
+
+| interval | share of values (approx.) |
+|---|---|
+| $\mu \pm \sigma$ | 68% |
+| $\mu \pm 2\sigma$ | 95% |
+| $\mu \pm 3\sigma$ | 99.7% |
+
+<Esempio titolo="Worked case: heights">
+The heights in a group are roughly normal with $\mu = 170$ cm and $\sigma = 8$ cm.
+About 68% of people are between 162 and 178 cm ($\mu \pm \sigma$); about 95% between 154 and 186 cm. Taller than 186 cm is about 2.5%: half of the 5% left outside.
+</Esempio>
+
+<Attenzione distrattore="sirena">
+The Siren of Later whispers: "The expected value of a die is 3.5? Then I'll study it tomorrow, it's a number that never comes up anyway, it's useless". The expected value is neither the most likely result nor a possible one: it is the **long-run average**. It is exactly what lottery and insurance organisers use so as not to lose money.
+</Attenzione>
+
+<Storia titolo="De Moivre and the bell inside the binomial">
+According to MacTutor, Abraham de Moivre published *The Doctrine of Chances* in 1718, one of the first great books on probability. His most important contribution was to show that, with a large number of trials, the binomial distribution is approximated by the normal curve: he published it in a Latin pamphlet dated 13 November 1733, aiming to improve on Jacob Bernoulli's law of large numbers.
+According to one of the sources MacTutor quotes, de Moivre seems to have perceived, without naming it, the parameter we now call the standard deviation.
+</Storia>
+
+<Applicazioni voci={[
+  { ambito: "quotidiano", titolo: "Insurance and lotteries", testo: "Insurance premiums and ticket prices are set by comparing them with the expected value of the payouts." },
+  { ambito: "ingegneria", titolo: "Quality control", testo: "If each part is faulty with probability p, the number of faulty parts in a batch is binomial: limits are set beyond which production must be checked." },
+  { ambito: "natura", titolo: "Measurement errors", testo: "When a measurement is repeated, random errors are often distributed like a normal curve around the true value." }
+]} />
+
+<Sfida domande={[
+  { testo: "Expected value of a die roll?", risposta: 3.5, spiegazione: "(1 + 2 + … + 6) / 6 = 21/6." },
+  { testo: "In B(20, 0.3), what is the mean?", risposta: 6, spiegazione: "np = 20 · 0.3." },
+  { testo: "Tossing 4 coins, in how many ways can exactly 2 heads come up?", risposta: 6, spiegazione: "C(4, 2) = 6." },
+  { testo: "In a normal distribution, roughly what share of values lies within μ ± 2σ?", opzioni: ["68%", "95%", "99.7%"], risposta: 1, spiegazione: "The 68–95–99.7 rule." },
+  { testo: "Standard deviation of B(100, 0.5)?", risposta: 5, spiegazione: "√(100 · 0.5 · 0.5) = √25." }
+]} />

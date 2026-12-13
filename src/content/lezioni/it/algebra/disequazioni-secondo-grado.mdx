@@ -1,0 +1,91 @@
+---
+titolo: "Disequazioni di secondo grado: guarda la parabola"
+descrizione: "Per risolvere ax² + bx + c > 0 basta disegnare la parabola e guardare dove sta sopra l’asse x. Poi sistemi di disequazioni e disequazioni fratte con la tabella dei segni."
+macroargomento: algebra
+sottoargomento: "Disequazioni di secondo grado"
+grado: 3
+prerequisiti:
+  - algebra/disequazioni-primo-grado
+  - algebra/equazioni-secondo-grado
+  - funzioni-analisi/parabola
+essenziale:
+  idee:
+    - 'Per risolvere $ax^2 + bx + c > 0$ (o $<$, $\ge$, $\le$) si studia il segno del trinomio guardando la parabola $y = ax^2 + bx + c$.'
+    - 'Se $a > 0$ e $\Delta > 0$, con radici $x_1 < x_2$: il trinomio è positivo **fuori** dalle radici ($x < x_1$ o $x > x_2$) e negativo **tra** le radici.'
+    - 'Se $\Delta < 0$ il trinomio ha sempre il segno di $a$; se $\Delta = 0$ ha il segno di $a$ tranne nella radice doppia, dove vale 0.'
+    - 'Sistemi: si intersecano le soluzioni. Disequazioni fratte: tabella dei segni di numeratore e denominatore, escludendo gli zeri del denominatore.'
+  esempio: '$x^2 - 5x + 6 > 0$: radici 2 e 3, parabola verso l’alto, quindi $x < 2$ oppure $x > 3$.'
+---
+
+## Il trucco: disegnare
+
+Risolvere $x^2 - 5x + 6 > 0$ significa chiedersi: per quali $x$ la parabola $y = x^2 - 5x + 6$ sta **sopra** l’asse $x$?
+
+1. Trova le radici di $x^2 - 5x + 6 = 0$: $x = 2$ e $x = 3$.
+2. $a = 1 > 0$: la parabola è rivolta verso l’alto, sta sotto l’asse solo tra le radici.
+3. Sopra l’asse: $x < 2$ oppure $x > 3$.
+
+Non serve un disegno preciso: bastano il verso della parabola e i punti in cui taglia l’asse.
+
+## Tutti i casi
+
+Con $a > 0$ (se $a < 0$ conviene moltiplicare tutto per $-1$ e **cambiare il verso**):
+
+| | $ax^2 + bx + c > 0$ | $ax^2 + bx + c < 0$ |
+|---|---|---|
+| $\Delta > 0$, radici $x_1 < x_2$ | $x < x_1 \;\vee\; x > x_2$ (valori esterni) | $x_1 < x < x_2$ (valori interni) |
+| $\Delta = 0$, radice $x_0$ | $x \neq x_0$ | nessuna soluzione |
+| $\Delta < 0$ | ogni $x$ reale | nessuna soluzione |
+
+Con $\ge$ e $\le$ si aggiungono le radici.
+
+<Esempio titolo="Caso svolto: −x² + 4 ≥ 0">
+$a = -1 < 0$: moltiplica per $-1$ e cambia verso: $x^2 - 4 \le 0$.
+Radici $\pm 2$; parabola verso l’alto, sotto l’asse tra le radici, radici comprese.
+Soluzione: $-2 \le x \le 2$. Controllo con $x = 0$: $-0 + 4 = 4 \ge 0$. ✔️
+</Esempio>
+
+<Esempio titolo="Caso svolto: x² + x + 1 > 0">
+$\Delta = 1 - 4 = -3 < 0$: la parabola non tocca mai l’asse e, con $a > 0$, sta sempre sopra.
+Soluzione: ogni $x$ reale. Al contrario $x^2 + x + 1 < 0$ non ha soluzioni.
+</Esempio>
+
+## Sistemi di disequazioni
+
+In un sistema tutte le disequazioni devono valere **insieme**: si risolve ognuna e si prende l’**intersezione**, aiutandosi con un grafico a righe.
+$$\begin{cases} x^2 - 4 > 0 \\ x - 5 < 0 \end{cases} \;\Rightarrow\; \begin{cases} x < -2 \;\vee\; x > 2 \\ x < 5 \end{cases} \;\Rightarrow\; x < -2 \;\vee\; 2 < x < 5$$
+
+## Disequazioni fratte
+
+Per $\dfrac{N(x)}{D(x)} > 0$ **non** si moltiplica per $D(x)$, perché non se ne conosce il segno. Si studiano invece separatamente i segni di $N$ e di $D$ e si combinano in una **tabella dei segni**, con la regola dei segni della divisione. Gli zeri di $D$ vanno sempre **esclusi**.
+
+<Esempio titolo="Caso svolto: (x − 1)/(x + 2) ≤ 0">
+$N \ge 0$ per $x \ge 1$; $D > 0$ per $x > -2$.
+
+| | $x < -2$ | $-2 < x < 1$ | $x > 1$ |
+|---|---|---|---|
+| $x - 1$ | $-$ | $-$ | $+$ |
+| $x + 2$ | $-$ | $+$ | $+$ |
+| frazione | $+$ | $-$ | $+$ |
+
+Serve $\le 0$: $-2 < x \le 1$ ($x = 1$ va bene perché la frazione vale 0; $x = -2$ no, perché lì non esiste).
+</Esempio>
+
+<Attenzione distrattore="gnomo">
+Lo Gnomo Copione ti passa la soluzione di un compagno: «$x^2 > 9 \Rightarrow x > 3$». È solo metà della verità: anche $x = -4$ funziona, perché $16 > 9$.
+Prendere la radice di entrambi i membri fa perdere le soluzioni negative. La strada sicura è sempre la parabola: $x^2 - 9 > 0$ ha radici $\pm 3$, quindi $x < -3$ oppure $x > 3$.
+</Attenzione>
+
+<Applicazioni voci={[
+  { ambito: "quotidiano", titolo: "Quando conviene", testo: "Se il guadagno di un’attività è una parabola nel prezzo, la disequazione «guadagno > 0» dice in quale fascia di prezzi si lavora in attivo." },
+  { ambito: "ingegneria", titolo: "Margini di sicurezza", testo: "Spesso un progetto è accettabile solo se una grandezza di secondo grado (una freccia, un’energia) resta sotto una soglia: è una disequazione." },
+  { ambito: "natura", titolo: "Il tiro e l’ostacolo", testo: "Per sapere in quale intervallo di tempo un sasso lanciato sta sopra un muro alto h, si risolve −5t² + v₀t > h." }
+]} />
+
+<Sfida domande={[
+  { testo: "Quanti numeri interi soddisfano x² − 5x + 6 < 0?", risposta: 0, spiegazione: "Soluzioni 2 < x < 3: nessun intero." },
+  { testo: "Quanti numeri interi soddisfano x² ≤ 4?", risposta: 5, spiegazione: "−2 ≤ x ≤ 2: −2, −1, 0, 1, 2." },
+  { testo: "x² + 1 > 0 vale per…", opzioni: ["nessun x", "ogni x", "solo x > 0"], risposta: 1, spiegazione: "Δ < 0 e a > 0." },
+  { testo: "La soluzione di x² > 9 è…", opzioni: ["x > 3", "x < −3 oppure x > 3", "−3 < x < 3"], risposta: 1, spiegazione: "Valori esterni alle radici ±3." },
+  { testo: "In (x − 1)/(x + 2) ≤ 0, il valore x = −2 è accettabile?", opzioni: ["sì", "no"], risposta: 1, spiegazione: "Il denominatore si annulla." }
+]} />

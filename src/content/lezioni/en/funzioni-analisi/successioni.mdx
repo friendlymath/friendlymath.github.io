@@ -1,0 +1,89 @@
+---
+titolo: "Sequences, progressions and series"
+descrizione: "A sequence is an infinite list of numbers with a rule. Arithmetic and geometric progressions, Gauss's sum and series: when adding infinitely many numbers gives a finite result."
+macroargomento: funzioni-analisi
+sottoargomento: "Sequences and series"
+grado: 3
+prerequisiti:
+  - numeri/potenze
+  - logica-insiemi/paradossi-di-zenone
+fonti:
+  - titolo: "Carl Friedrich Gauss"
+    url: "https://mathshistory.st-andrews.ac.uk/Biographies/Gauss/"
+    editore: "MacTutor History of Mathematics, University of St Andrews"
+    autore: "J J O'Connor, E F Robertson"
+    consultato: "2026-12-13"
+essenziale:
+  idee:
+    - 'A **sequence** $a_1, a_2, a_3, \dots$ assigns a number to each natural number $n$.'
+    - '**Arithmetic progression**: you always add the same common difference $d$. $a_n = a_1 + (n - 1)d$, $S_n = \frac{n(a_1 + a_n)}{2}$.'
+    - '**Geometric progression**: you always multiply by the same common ratio $q$. $a_n = a_1 q^{n-1}$, $S_n = a_1 \frac{1 - q^n}{1 - q}$.'
+    - 'The **geometric series** $a_1 + a_1 q + a_1 q^2 + \dots$ converges to $\frac{a_1}{1 - q}$ if $|q| < 1$.'
+  esempio: '$1 + 2 + \dots + 100 = \frac{100 \cdot 101}{2} = 5050$; $\frac12 + \frac14 + \frac18 + \dots = 1$.'
+---
+
+## Lists with a rule
+
+A **sequence** is an infinite ordered list of numbers: $a_1, a_2, a_3, \dots$ The number in position $n$ is called the **$n$th term**, $a_n$. It can be given by a formula, such as $a_n = n^2$ ($1, 4, 9, 16, \dots$), or by saying how to get from one term to the next (**recursively**), like Fibonacci: $a_{n+1} = a_n + a_{n-1}$.
+
+## Arithmetic progressions
+
+In an **arithmetic progression** you always add the same number, the **common difference** $d$: $3, 7, 11, 15, \dots$ has $d = 4$.
+$$a_n = a_1 + (n - 1)\,d$$
+
+And the sum of the first $n$ terms? Write it twice, once forwards and once backwards, and add in columns: each pair gives $a_1 + a_n$, and there are $n$ pairs. So twice the sum is $n(a_1 + a_n)$:
+$$S_n = \frac{n\,(a_1 + a_n)}{2}$$
+
+<Storia titolo="Gauss and the sum up to 100">
+According to MacTutor, when Carl Friedrich Gauss was at primary school his teacher Büttner and the assistant Martin Bartels were amazed: Gauss summed the integers from 1 to 100 instantly, noticing they formed 50 pairs, each adding up to 101.
+The result is $50 \cdot 101 = 5050$: exactly the formula $S_n = \frac{n(a_1 + a_n)}{2}$ with $n = 100$, $a_1 = 1$, $a_n = 100$.
+</Storia>
+
+## Geometric progressions
+
+In a **geometric progression** you always multiply by the same number, the **common ratio** $q$: $3, 6, 12, 24, \dots$ has $q = 2$.
+$$a_n = a_1\, q^{\,n-1}$$
+For the sum of the first $n$ terms, with $q \neq 1$:
+$$S_n = a_1\,\frac{1 - q^n}{1 - q}$$
+
+<Esempio titolo="Worked case: the chessboard legend">
+One grain of rice on the first square, 2 on the second, 4 on the third, doubling up to the 64th. It is a geometric progression with $a_1 = 1$ and $q = 2$.
+Total: $S_{64} = \frac{1 - 2^{64}}{1 - 2} = 2^{64} - 1 \approx 1.8 \cdot 10^{19}$ grains. If a grain weighs about 25 mg, that is roughly 460 billion tonnes of rice.
+</Esempio>
+
+## The limit of a sequence
+
+You often want to know where $a_n$ goes as $n$ becomes huge:
+
+- $a_n = \frac1n$ gets closer and closer to $0$: the sequence **converges** to 0;
+- $a_n = 2^n$ grows without bound: it **diverges** to $+\infty$;
+- $a_n = (-1)^n$ jumps between $-1$ and $1$: it **oscillates** and has no limit.
+
+A geometric progression $q^n$ tends to 0 if $|q| < 1$ and diverges if $q > 1$.
+
+## Series: adding infinitely many terms
+
+A **series** is the sum of all the terms of a sequence: $a_1 + a_2 + a_3 + \dots$ You compute the partial sums $S_n$ and look at their limit.
+
+For the **geometric series** with $|q| < 1$, the term $q^n$ in the formula for $S_n$ goes to 0, so
+$$a_1 + a_1 q + a_1 q^2 + \dots = \frac{a_1}{1 - q}$$
+For example $\frac12 + \frac14 + \frac18 + \dots = \frac{1/2}{1 - 1/2} = 1$: the answer to Zeno's paradox.
+
+<Attenzione distrattore="barone">
+The Baron of Panic shouts: "Infinitely many numbers always add up to infinity!". False: the geometric series with $|q| < 1$ has a finite sum.
+But beware of the opposite mistake too: it is not enough for the terms to tend to 0. The **harmonic series** $1 + \frac12 + \frac13 + \frac14 + \dots$ has terms going to 0, yet its sums grow without bound (very, very slowly).
+</Attenzione>
+
+<Applicazioni voci={[
+  { ambito: "quotidiano", titolo: "Interest and instalments", testo: "Capital with compound interest grows in a geometric progression; the total of loan repayments is computed with the geometric sum formula." },
+  { ambito: "informatica", titolo: "Algorithms and recursion", testo: "The running time of many algorithms is studied with recursively defined sequences; a loop doing 1, 2, 3, …, n operations costs n(n + 1)/2 in total." },
+  { ambito: "natura", titolo: "Drugs in the blood", testo: "If you take the same dose every day and the body removes a fixed fraction of it, the amount in the blood follows a geometric series and levels off." }
+]} />
+
+<Sfida domande={[
+  { testo: "In 5, 8, 11, 14, … what is the common difference?", risposta: 3, spiegazione: "You add 3 each time." },
+  { testo: "Tenth term of 2, 5, 8, …?", risposta: 29, spiegazione: "a₁₀ = 2 + 9 · 3 = 29." },
+  { testo: "What is 1 + 2 + … + 20?", risposta: 210, spiegazione: "20 · 21 / 2 = 210." },
+  { testo: "Fifth term of 3, 6, 12, …?", risposta: 48, spiegazione: "3 · 2⁴ = 48." },
+  { testo: "What is 1 + 1/3 + 1/9 + 1/27 + …?", risposta: 1.5, spiegazione: "1 / (1 − 1/3) = 3/2." }
+]} />

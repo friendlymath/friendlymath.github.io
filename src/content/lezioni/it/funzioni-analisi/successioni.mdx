@@ -1,0 +1,89 @@
+---
+titolo: "Successioni, progressioni e serie"
+descrizione: "Una successione è una lista infinita di numeri con una regola. Progressioni aritmetiche e geometriche, la somma di Gauss e le serie: quando sommare infiniti numeri dà un risultato finito."
+macroargomento: funzioni-analisi
+sottoargomento: "Successioni e serie"
+grado: 3
+prerequisiti:
+  - numeri/potenze
+  - logica-insiemi/paradossi-di-zenone
+fonti:
+  - titolo: "Carl Friedrich Gauss"
+    url: "https://mathshistory.st-andrews.ac.uk/Biographies/Gauss/"
+    editore: "MacTutor History of Mathematics, University of St Andrews"
+    autore: "J J O'Connor, E F Robertson"
+    consultato: "2026-12-13"
+essenziale:
+  idee:
+    - 'Una **successione** $a_1, a_2, a_3, \dots$ associa un numero a ogni naturale $n$.'
+    - '**Progressione aritmetica**: si aggiunge sempre la stessa ragione $d$. $a_n = a_1 + (n - 1)d$, $S_n = \frac{n(a_1 + a_n)}{2}$.'
+    - '**Progressione geometrica**: si moltiplica sempre per la stessa ragione $q$. $a_n = a_1 q^{n-1}$, $S_n = a_1 \frac{1 - q^n}{1 - q}$.'
+    - 'La **serie geometrica** $a_1 + a_1 q + a_1 q^2 + \dots$ converge a $\frac{a_1}{1 - q}$ se $|q| < 1$.'
+  esempio: '$1 + 2 + \dots + 100 = \frac{100 \cdot 101}{2} = 5050$; $\frac12 + \frac14 + \frac18 + \dots = 1$.'
+---
+
+## Liste con una regola
+
+Una **successione** è una lista infinita e ordinata di numeri: $a_1, a_2, a_3, \dots$ Il numero al posto $n$ si chiama **termine $n$-esimo**, $a_n$. Si può dare con una formula, come $a_n = n^2$ ($1, 4, 9, 16, \dots$), oppure dicendo come si passa da un termine al successivo (**per ricorrenza**), come Fibonacci: $a_{n+1} = a_n + a_{n-1}$.
+
+## Progressioni aritmetiche
+
+In una **progressione aritmetica** si aggiunge sempre lo stesso numero, la **ragione** $d$: $3, 7, 11, 15, \dots$ ha $d = 4$.
+$$a_n = a_1 + (n - 1)\,d$$
+
+E la somma dei primi $n$ termini? Scrivila due volte, una al dritto e una al rovescio, e somma in colonna: ogni coppia dà $a_1 + a_n$, e le coppie sono $n$. Quindi la somma doppia vale $n(a_1 + a_n)$:
+$$S_n = \frac{n\,(a_1 + a_n)}{2}$$
+
+<Storia titolo="Gauss e la somma fino a 100">
+Secondo MacTutor, quando Carl Friedrich Gauss era alle elementari il maestro Büttner e l’assistente Martin Bartels rimasero stupiti: Gauss sommò in un istante gli interi da 1 a 100, notando che si potevano formare 50 coppie, ciascuna con somma 101.
+Il risultato è $50 \cdot 101 = 5050$: proprio la formula $S_n = \frac{n(a_1 + a_n)}{2}$ con $n = 100$, $a_1 = 1$, $a_n = 100$.
+</Storia>
+
+## Progressioni geometriche
+
+In una **progressione geometrica** si moltiplica sempre per lo stesso numero, la **ragione** $q$: $3, 6, 12, 24, \dots$ ha $q = 2$.
+$$a_n = a_1\, q^{\,n-1}$$
+Per la somma dei primi $n$ termini, con $q \neq 1$:
+$$S_n = a_1\,\frac{1 - q^n}{1 - q}$$
+
+<Esempio titolo="Caso svolto: la leggenda della scacchiera">
+Un chicco di riso sulla prima casella, 2 sulla seconda, 4 sulla terza, raddoppiando fino alla 64ª. È una progressione geometrica con $a_1 = 1$ e $q = 2$.
+Totale: $S_{64} = \frac{1 - 2^{64}}{1 - 2} = 2^{64} - 1 \approx 1{,}8 \cdot 10^{19}$ chicchi. Se un chicco pesa circa 25 mg, sono circa 460 miliardi di tonnellate di riso.
+</Esempio>
+
+## Il limite di una successione
+
+Spesso interessa dove va $a_n$ quando $n$ diventa enorme:
+
+- $a_n = \frac1n$ si avvicina a $0$: la successione **converge** a 0;
+- $a_n = 2^n$ cresce senza limite: **diverge** a $+\infty$;
+- $a_n = (-1)^n$ salta tra $-1$ e $1$: è **indeterminata**, non ha limite.
+
+Una progressione geometrica $q^n$ tende a 0 se $|q| < 1$, diverge se $q > 1$.
+
+## Serie: sommare infiniti termini
+
+Una **serie** è la somma di tutti i termini di una successione: $a_1 + a_2 + a_3 + \dots$ Si calcolano le somme parziali $S_n$ e si guarda il loro limite.
+
+Per la **serie geometrica** con $|q| < 1$, nella formula di $S_n$ il termine $q^n$ va a 0, quindi
+$$a_1 + a_1 q + a_1 q^2 + \dots = \frac{a_1}{1 - q}$$
+Per esempio $\frac12 + \frac14 + \frac18 + \dots = \frac{1/2}{1 - 1/2} = 1$: è la risposta al paradosso di Zenone.
+
+<Attenzione distrattore="barone">
+Il Barone del Panico grida: «Infiniti numeri sommati danno sempre infinito!». Falso: la serie geometrica con $|q| < 1$ ha somma finita.
+Ma attento anche all’errore opposto: non basta che i termini tendano a 0. La **serie armonica** $1 + \frac12 + \frac13 + \frac14 + \dots$ ha termini che vanno a 0, eppure le sue somme crescono senza limite (lentissimamente).
+</Attenzione>
+
+<Applicazioni voci={[
+  { ambito: "quotidiano", titolo: "Interessi e rate", testo: "Il capitale con interesse composto cresce in progressione geometrica; la somma delle rate di un mutuo si calcola con la formula della somma geometrica." },
+  { ambito: "informatica", titolo: "Algoritmi e ricorsione", testo: "Il tempo di molti algoritmi si studia con successioni definite per ricorrenza; un ciclo che fa 1, 2, 3, …, n operazioni costa in tutto n(n + 1)/2." },
+  { ambito: "natura", titolo: "Farmaci nel sangue", testo: "Se ogni giorno si prende la stessa dose e il corpo ne elimina una frazione fissa, la quantità nel sangue segue una serie geometrica e si stabilizza." }
+]} />
+
+<Sfida domande={[
+  { testo: "In 5, 8, 11, 14, … quanto vale la ragione?", risposta: 3, spiegazione: "Si aggiunge 3 ogni volta." },
+  { testo: "Decimo termine di 2, 5, 8, …?", risposta: 29, spiegazione: "a₁₀ = 2 + 9 · 3 = 29." },
+  { testo: "Quanto fa 1 + 2 + … + 20?", risposta: 210, spiegazione: "20 · 21 / 2 = 210." },
+  { testo: "Quinto termine di 3, 6, 12, …?", risposta: 48, spiegazione: "3 · 2⁴ = 48." },
+  { testo: "Quanto fa 1 + 1/3 + 1/9 + 1/27 + …?", risposta: 1.5, spiegazione: "1 / (1 − 1/3) = 3/2." }
+]} />

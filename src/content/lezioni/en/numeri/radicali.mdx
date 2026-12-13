@@ -1,0 +1,94 @@
+---
+titolo: "Radicals: calculating with roots"
+descrizione: "Square, cube and nth roots: how to simplify them, take factors out of the root, add, multiply and rationalise them. And why they are powers with fractional exponents."
+macroargomento: numeri
+sottoargomento: "Radicals"
+grado: 3
+prerequisiti:
+  - numeri/radice-quadrata
+  - numeri/potenze
+  - algebra/prodotti-notevoli
+fonti:
+  - titolo: "Christoff Rudolff"
+    url: "https://mathshistory.st-andrews.ac.uk/Biographies/Rudolff/"
+    editore: "MacTutor History of Mathematics, University of St Andrews"
+    autore: "J J O'Connor, E F Robertson"
+    consultato: "2026-12-13"
+essenziale:
+  idee:
+    - '$\sqrt[n]{a}$ is the number that raised to the $n$th power gives $a$. With an even index you need $a \ge 0$.'
+    - '$\sqrt{ab} = \sqrt a \cdot \sqrt b$ and $\sqrt{\frac ab} = \frac{\sqrt a}{\sqrt b}$ (with $a, b \ge 0$), but $\sqrt{a + b} \neq \sqrt a + \sqrt b$.'
+    - 'You can only add **like** radicals: $3\sqrt2 + 5\sqrt2 = 8\sqrt2$.'
+    - '**Rationalising**: removing the root from the denominator, for example $\frac{1}{\sqrt2} = \frac{\sqrt2}{2}$.'
+    - '$\sqrt[n]{a^m} = a^{m/n}$: radicals are powers with fractional exponents.'
+  esempio: '$\sqrt{50} - \sqrt{32} = 5\sqrt2 - 4\sqrt2 = \sqrt2$.'
+---
+
+## Roots of any index
+
+You already know the square root: $\sqrt{49} = 7$ because $7^2 = 49$. In the same way the **cube root** $\sqrt[3]{8} = 2$ because $2^3 = 8$, and in general
+$$\sqrt[n]{a} = b \quad\Longleftrightarrow\quad b^n = a$$
+$n$ is the **index**, $a$ the **radicand**.
+
+- With an **even** index the radicand must be $\ge 0$ and the root is $\ge 0$: $\sqrt{-4}$ does not exist among the reals.
+- With an **odd** index a negative radicand is fine: $\sqrt[3]{-27} = -3$.
+
+## Taking factors out of the root
+
+The key property is
+$$\sqrt{a \cdot b} = \sqrt a \cdot \sqrt b \qquad (a, b \ge 0)$$
+If the radicand contains a square, you can "take it out": $\sqrt{72} = \sqrt{36 \cdot 2} = 6\sqrt2$. It helps to factorise into primes: $72 = 2^3 \cdot 3^2$, and each pair of equal factors comes out as a single factor.
+
+For cube roots, groups of three come out: $\sqrt[3]{54} = \sqrt[3]{27 \cdot 2} = 3\sqrt[3]{2}$.
+
+## Adding and multiplying
+
+You can only add **like** radicals, with the same index and the same radicand, just as you add like terms:
+$$3\sqrt5 + 2\sqrt5 = 5\sqrt5, \qquad \sqrt2 + \sqrt3 \text{ stays as it is}$$
+Sometimes radicals that look different become alike once simplified.
+
+To multiply radicals with the same index, multiply the radicands: $\sqrt3 \cdot \sqrt{12} = \sqrt{36} = 6$. Special products work too: $(\sqrt5 + \sqrt2)(\sqrt5 - \sqrt2) = 5 - 2 = 3$.
+
+<Esempio titolo="Worked case: a calculation from 1525">
+$(\sqrt{50} - 2) - (\sqrt{32} - 5)$.
+Simplify: $\sqrt{50} = 5\sqrt2$, $\sqrt{32} = 4\sqrt2$.
+Remove the brackets: $5\sqrt2 - 2 - 4\sqrt2 + 5 = \sqrt2 + 3$.
+</Esempio>
+
+## Rationalising
+
+A denominator with a root is awkward: you **rationalise** it by multiplying top and bottom by a suitable factor.
+
+- A single root: $\dfrac{6}{\sqrt3} = \dfrac{6\sqrt3}{3} = 2\sqrt3$.
+- A sum or difference: use the **conjugate** and the difference of squares:
+$$\frac{1}{\sqrt3 - 1} = \frac{\sqrt3 + 1}{(\sqrt3 - 1)(\sqrt3 + 1)} = \frac{\sqrt3 + 1}{2}$$
+
+## Fractional exponents
+
+Roots are powers in disguise:
+$$\sqrt[n]{a^m} = a^{\frac mn}, \qquad \sqrt a = a^{\frac12}$$
+So all the rules of powers work for roots too: $\sqrt[3]{a} \cdot \sqrt{a} = a^{\frac13 + \frac12} = a^{\frac56} = \sqrt[6]{a^5}$.
+
+<Attenzione distrattore="mercante">
+The Shortcut Merchant is selling the rule "$\sqrt{a + b} = \sqrt a + \sqrt b$". Try it with numbers: $\sqrt{9 + 16} = \sqrt{25} = 5$, but $\sqrt9 + \sqrt{16} = 3 + 4 = 7$.
+A root "splits" over a **product**, never over a **sum**. And another trap: $\sqrt{x^2} = |x|$, not $x$: for $x = -3$ it gives $3$.
+</Attenzione>
+
+<Storia titolo="The √ sign and a book dedicated to Brixen">
+According to MacTutor, the sign $\sqrt{\phantom{0}}$ for the square root appears for the first time in Christoff Rudolff's *Coss*, written in 1525: the first algebra book in German. Rudolff dedicated it to the bishop of Brixen (Bressanone), then under the Habsburgs.
+The *Coss* contains exactly the calculation in the example above: $(\sqrt{50} - 2) - (\sqrt{32} - 5) = \sqrt2 + 3$. For cube and fourth roots Rudolff used different signs, later abandoned.
+</Storia>
+
+<Applicazioni voci={[
+  { ambito: "quotidiano", titolo: "Paper sizes", testo: "In A4, A3… sheets the ratio of the long side to the short one is √2: folding a sheet in half gives a sheet with the same proportions." },
+  { ambito: "ingegneria", titolo: "Diagonals and voltages", testo: "The diagonal of a square with side l is l√2; in AC circuits the RMS value is the peak value divided by √2." },
+  { ambito: "natura", titolo: "Scaling laws", testo: "Many biological and physical quantities grow as fractional powers: for example, a pendulum's period is proportional to the square root of its length." }
+]} />
+
+<Sfida domande={[
+  { testo: "What is the cube root of 64?", risposta: 4, spiegazione: "4³ = 64." },
+  { testo: "√72 = a√2. What is a?", risposta: 6, spiegazione: "72 = 36 · 2." },
+  { testo: "√3 · √27 = ?", risposta: 9, spiegazione: "√81 = 9." },
+  { testo: "What is (√7 + 2)(√7 − 2)?", risposta: 3, spiegazione: "7 − 4 = 3." },
+  { testo: "Is √(9 + 16) equal to √9 + √16?", opzioni: ["yes", "no"], risposta: 1, spiegazione: "5 ≠ 7." }
+]} />

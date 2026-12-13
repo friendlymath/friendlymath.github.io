@@ -1,0 +1,83 @@
+---
+titolo: "Correlation and regression: the line through the points"
+descrizione: "When do two quantities go together? The scatter plot, the correlation coefficient r, the least-squares regression line and why correlation does not mean causation."
+macroargomento: probabilita-statistica
+sottoargomento: "Correlation and regression"
+grado: 4
+prerequisiti:
+  - probabilita-statistica/media-moda-mediana
+  - funzioni-analisi/retta-piano-cartesiano
+fonti:
+  - titolo: "Francis Galton"
+    url: "https://mathshistory.st-andrews.ac.uk/Biographies/Galton/"
+    editore: "MacTutor History of Mathematics, University of St Andrews"
+    autore: "J J O'Connor, E F Robertson"
+    consultato: "2026-12-13"
+essenziale:
+  idee:
+    - 'A **scatter plot** shows the pairs $(x_i, y_i)$ as points: at a glance you see whether the two quantities grow together.'
+    - 'The **correlation coefficient** $r = \frac{\sigma_{xy}}{\sigma_x \sigma_y}$ lies between $-1$ and $1$: near $\pm1$ the points are almost on a line, near 0 there is no **linear** link.'
+    - 'The **regression line** $y = a + bx$ minimises the sum of the squared vertical deviations: $b = \frac{\sigma_{xy}}{\sigma_x^2}$, $a = \bar y - b\bar x$.'
+    - '**Correlation is not causation**: two quantities may go together because both depend on a third.'
+  esempio: 'Points $(1, 2), (2, 3), (3, 5)$: $\bar x = 2$, $\bar y = \frac{10}3$, $b = \frac32$, $a = \frac13$; line $y = \frac13 + \frac32 x$.'
+---
+
+## Two quantities together
+
+Hours of study and marks, height and shoe size, temperature and ice creams sold: for each person or day you have a **pair** of numbers $(x_i, y_i)$. Plot them as points: that is the **scatter plot**.
+
+- The points rise to the right: **positive correlation**.
+- They fall: **negative correlation**.
+- A cloud with no direction: no linear correlation.
+
+## The correlation coefficient
+
+To measure the link you use the **covariance**
+$$\sigma_{xy} = \frac1n \sum_i (x_i - \bar x)(y_i - \bar y)$$
+which is positive when the points lie mostly in the "both above average" or "both below average" quadrants. To make it independent of the units, divide by the standard deviations:
+$$r = \frac{\sigma_{xy}}{\sigma_x\, \sigma_y}, \qquad -1 \le r \le 1$$
+
+| $r$ | reading |
+|---|---|
+| close to $1$ | strong increasing linear link |
+| close to $-1$ | strong decreasing linear link |
+| close to $0$ | no linear link (but maybe a curved one!) |
+
+## The regression line
+
+Among all lines, the **regression** line is the one that minimises the sum of the squares of the vertical distances of the points from the line (the **least-squares method**). One can prove it is
+$$y = a + bx, \qquad b = \frac{\sigma_{xy}}{\sigma_x^2}, \qquad a = \bar y - b\,\bar x$$
+It always passes through the **centroid** $(\bar x, \bar y)$ of the points.
+
+<Esempio titolo="Worked case: three points">
+Points $(1, 2)$, $(2, 3)$, $(3, 5)$. Means: $\bar x = 2$, $\bar y = \frac{10}{3}$.
+Deviations of $x$: $-1, 0, 1$; deviations of $y$: $-\frac43, -\frac13, \frac53$.
+$\sigma_{xy} = \frac13\left(\frac43 + 0 + \frac53\right) = 1$; $\sigma_x^2 = \frac13(1 + 0 + 1) = \frac23$.
+$b = \frac{1}{2/3} = \frac32$, $a = \frac{10}{3} - \frac32 \cdot 2 = \frac13$. Line: $y = \frac13 + \frac32 x$. For $x = 4$ it predicts $y \approx 6.33$.
+</Esempio>
+
+The line is for **predicting**, but carefully: outside the range of the observed data (extrapolation) the prediction can be badly wrong.
+
+<Attenzione distrattore="barone">
+The Baron of Panic has read: "In towns where more ice cream is sold there are more sunburns: ice cream is bad for your skin!". Correlation does **not** mean causation. Here there is a third variable, the **sun**, that makes both grow.
+Before concluding that $x$ causes $y$, ask yourself: is there a common cause? Could $y$ be causing $x$? Is it just a coincidence?
+</Attenzione>
+
+<Storia titolo="Galton and the sweet peas">
+According to MacTutor, around 1875 Francis Galton planted sweet-pea seeds of seven different diameters and compared each seed with the seeds of the next generation. He noticed that the offspring of large seeds had a smaller median diameter than their parents and those of small seeds a larger one: they tended to revert towards the mean. He first called the phenomenon "reversion", then **regression**.
+Later he studied the heights of parents and children in the same way and defined an index of **correlation**. MacTutor also recalls the dark side: Galton is regarded as the founder of eugenics, a use of data about people that we now reject.
+</Storia>
+
+<Applicazioni voci={[
+  { ambito: "informatica", titolo: "Machine learning", testo: "Linear regression is the first model studied in machine learning: it is \"trained\" by finding the coefficients with least squares." },
+  { ambito: "ingegneria", titolo: "Calibrating an instrument", testo: "To calibrate a sensor you compare its readings with known values and use the regression line to correct them." },
+  { ambito: "natura", titolo: "Regression to the mean", testo: "After an exceptional measurement (a very high mark, a record season) the next one tends to be closer to the average, even without any special cause." }
+]} />
+
+<Sfida domande={[
+  { testo: "r = −0.95 indicates…", opzioni: ["no link", "a strong decreasing link", "a strong increasing link"], risposta: 1, spiegazione: "Close to −1." },
+  { testo: "Can the coefficient r be 1.3?", opzioni: ["yes", "no"], risposta: 1, spiegazione: "−1 ≤ r ≤ 1." },
+  { testo: "The line y = 2 + 3x: what does it predict for x = 4?", risposta: 14, spiegazione: "2 + 12 = 14." },
+  { testo: "If x̄ = 5, ȳ = 20 and b = 2, what is a?", risposta: 10, spiegazione: "a = ȳ − b x̄ = 20 − 10." },
+  { testo: "Does a strong correlation prove causation?", opzioni: ["yes", "no"], risposta: 1, spiegazione: "There may be a common cause." }
+]} />

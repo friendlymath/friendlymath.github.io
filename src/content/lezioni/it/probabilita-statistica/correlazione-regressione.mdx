@@ -1,0 +1,83 @@
+---
+titolo: "Correlazione e regressione: la retta che passa tra i punti"
+descrizione: "Quando due grandezze vanno insieme? Il diagramma a dispersione, il coefficiente di correlazione r, la retta di regressione con i minimi quadrati e perché correlazione non vuol dire causa."
+macroargomento: probabilita-statistica
+sottoargomento: "Correlazione e regressione"
+grado: 4
+prerequisiti:
+  - probabilita-statistica/media-moda-mediana
+  - funzioni-analisi/retta-piano-cartesiano
+fonti:
+  - titolo: "Francis Galton"
+    url: "https://mathshistory.st-andrews.ac.uk/Biographies/Galton/"
+    editore: "MacTutor History of Mathematics, University of St Andrews"
+    autore: "J J O'Connor, E F Robertson"
+    consultato: "2026-12-13"
+essenziale:
+  idee:
+    - 'Il **diagramma a dispersione** mette in un piano le coppie $(x_i, y_i)$: a colpo d’occhio si vede se le due grandezze crescono insieme.'
+    - 'Il **coefficiente di correlazione** $r = \frac{\sigma_{xy}}{\sigma_x \sigma_y}$ sta tra $-1$ e $1$: vicino a $\pm1$ i punti sono quasi allineati, vicino a 0 non c’è legame **lineare**.'
+    - 'La **retta di regressione** $y = a + bx$ rende minima la somma dei quadrati degli scarti verticali: $b = \frac{\sigma_{xy}}{\sigma_x^2}$, $a = \bar y - b\bar x$.'
+    - '**Correlazione non è causa**: due grandezze possono andare insieme perché dipendono entrambe da una terza.'
+  esempio: 'Punti $(1, 2), (2, 3), (3, 5)$: $\bar x = 2$, $\bar y = \frac{10}3$, $b = \frac32$, $a = \frac13$; retta $y = \frac13 + \frac32 x$.'
+---
+
+## Due grandezze insieme
+
+Ore di studio e voto, altezza e numero di scarpe, temperatura e gelati venduti: per ogni persona o giorno hai una **coppia** di numeri $(x_i, y_i)$. Disegnale come punti: è il **diagramma a dispersione**.
+
+- I punti salgono verso destra: **correlazione positiva**.
+- Scendono: **correlazione negativa**.
+- Una nuvola senza direzione: nessuna correlazione lineare.
+
+## Il coefficiente di correlazione
+
+Per misurare il legame si usa la **covarianza**
+$$\sigma_{xy} = \frac1n \sum_i (x_i - \bar x)(y_i - \bar y)$$
+che è positiva quando i punti stanno soprattutto nei quadranti «entrambi sopra la media» o «entrambi sotto». Per non dipendere dalle unità di misura si divide per le deviazioni standard:
+$$r = \frac{\sigma_{xy}}{\sigma_x\, \sigma_y}, \qquad -1 \le r \le 1$$
+
+| $r$ | lettura |
+|---|---|
+| vicino a $1$ | forte legame lineare crescente |
+| vicino a $-1$ | forte legame lineare decrescente |
+| vicino a $0$ | nessun legame lineare (ma forse uno curvo!) |
+
+## La retta di regressione
+
+Tra tutte le rette, quella di **regressione** è quella che rende minima la somma dei quadrati delle distanze verticali dei punti dalla retta (**metodo dei minimi quadrati**). Si dimostra che è
+$$y = a + bx, \qquad b = \frac{\sigma_{xy}}{\sigma_x^2}, \qquad a = \bar y - b\,\bar x$$
+Passa sempre per il **baricentro** $(\bar x, \bar y)$ dei punti.
+
+<Esempio titolo="Caso svolto: tre punti">
+Punti $(1, 2)$, $(2, 3)$, $(3, 5)$. Medie: $\bar x = 2$, $\bar y = \frac{10}{3}$.
+Scarti di $x$: $-1, 0, 1$; scarti di $y$: $-\frac43, -\frac13, \frac53$.
+$\sigma_{xy} = \frac13\left(\frac43 + 0 + \frac53\right) = 1$; $\sigma_x^2 = \frac13(1 + 0 + 1) = \frac23$.
+$b = \frac{1}{2/3} = \frac32$, $a = \frac{10}{3} - \frac32 \cdot 2 = \frac13$. Retta: $y = \frac13 + \frac32 x$. Per $x = 4$ prevede $y \approx 6{,}33$.
+</Esempio>
+
+La retta serve per **prevedere**, ma con prudenza: fuori dall’intervallo dei dati osservati (estrapolazione) la previsione può essere molto sbagliata.
+
+<Attenzione distrattore="barone">
+Il Barone del Panico ha letto: «Nelle città dove si vendono più gelati ci sono più scottature: i gelati fanno male alla pelle!». Correlazione **non** vuol dire causa. Qui c’è una terza variabile, il **sole**, che fa crescere entrambe.
+Prima di concludere che $x$ causa $y$, chiediti: c’è una causa comune? Potrebbe essere $y$ a causare $x$? È solo una coincidenza?
+</Attenzione>
+
+<Storia titolo="Galton e i piselli odorosi">
+Secondo MacTutor, verso il 1875 Francis Galton seminò piselli odorosi di sette diametri diversi e confrontò ogni seme con i semi della generazione successiva. Notò che i figli dei semi grandi erano in mediana più piccoli dei genitori e quelli dei semi piccoli più grandi: tendevano a tornare verso la media. Chiamò il fenomeno prima «reversione», poi **regressione**.
+Più tardi studiò allo stesso modo le altezze di genitori e figli e definì un indice di **correlazione**. MacTutor ricorda anche il lato oscuro: Galton è considerato il fondatore dell’eugenetica, un uso dei dati sulle persone che oggi respingiamo.
+</Storia>
+
+<Applicazioni voci={[
+  { ambito: "informatica", titolo: "Apprendimento automatico", testo: "La regressione lineare è il primo modello che si studia nel machine learning: si «addestra» trovando i coefficienti con i minimi quadrati." },
+  { ambito: "ingegneria", titolo: "Tarare uno strumento", testo: "Per tarare un sensore si confrontano le sue letture con valori noti e si usa la retta di regressione per correggerle." },
+  { ambito: "natura", titolo: "Regressione verso la media", testo: "Dopo una misura eccezionale (un voto altissimo, una stagione record) la successiva tende a essere più vicina alla media, anche senza cause particolari." }
+]} />
+
+<Sfida domande={[
+  { testo: "r = −0,95 indica…", opzioni: ["nessun legame", "forte legame decrescente", "forte legame crescente"], risposta: 1, spiegazione: "Vicino a −1." },
+  { testo: "Il coefficiente r può valere 1,3?", opzioni: ["sì", "no"], risposta: 1, spiegazione: "−1 ≤ r ≤ 1." },
+  { testo: "La retta y = 2 + 3x: quanto prevede per x = 4?", risposta: 14, spiegazione: "2 + 12 = 14." },
+  { testo: "Se x̄ = 5, ȳ = 20 e b = 2, quanto vale a?", risposta: 10, spiegazione: "a = ȳ − b x̄ = 20 − 10." },
+  { testo: "Una correlazione forte dimostra un rapporto di causa?", opzioni: ["sì", "no"], risposta: 1, spiegazione: "Può esserci una causa comune." }
+]} />
