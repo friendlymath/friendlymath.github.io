@@ -41,10 +41,11 @@ const visita = (n: NodoMappa, f: (n: NodoMappa, p: number) => void, p = 0) => { 
 const forma = (n: NodoMappa): unknown => [n.id, (n.children ?? []).map(forma)];
 const profondita = (n: NodoMappa): number => (n.children?.length ? 1 + Math.max(...n.children.map(profondita)) : 0);
 const esiste = (link: string) => {
-  const m = link.match(/^\/(?:en\/)?(libro|storia)\/(.+?)\/$/);
+  const m = link.match(/^\/(?:en\/)?(libro|storia|curiosita)\/(.+?)\/$/);
   if (!m) return false;
   const lingua = link.startsWith('/en/') ? 'en' : 'it';
-  return m[1] === 'libro' ? existsSync(`src/content/lezioni/${lingua}/${m[2]}.mdx`) : existsSync(`src/content/storia/${lingua}/${m[2]}.mdx`);
+  const cartella = m[1] === 'libro' ? 'lezioni' : m[1];
+  return existsSync(`src/content/${cartella}/${lingua}/${m[2]}.mdx`);
 };
 
 describe.each(SLUG_MACRO)('mappa %s', (slug) => {
