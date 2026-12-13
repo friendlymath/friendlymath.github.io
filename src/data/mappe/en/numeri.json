@@ -16,6 +16,11 @@
     "expanded": true,
     "children": [
      {
+      "id": "altri-popoli",
+      "topic": "Numbers of other peoples",
+      "link": "/en/libro/numeri/numeri-altri-popoli/"
+     },
+     {
       "id": "posizionale",
       "topic": "Place value",
       "link": "/en/libro/numeri/valore-posizionale/"
@@ -61,7 +66,8 @@
      },
      {
       "id": "criteri",
-      "topic": "Divisibility rules"
+      "topic": "Divisibility rules",
+      "link": "/en/libro/numeri/numeri-primi/"
      }
     ]
    },
@@ -108,7 +114,8 @@
      },
      {
       "id": "grandezze",
-      "topic": "Direct and inverse proportion"
+      "topic": "Direct and inverse proportion",
+      "link": "/en/libro/numeri/proporzioni/"
      }
     ]
    },
@@ -151,7 +158,8 @@
      },
      {
       "id": "retta-num",
-      "topic": "The number line"
+      "topic": "The number line",
+      "link": "/en/libro/numeri/numeri-relativi/"
      }
     ]
    },
@@ -177,7 +185,8 @@
         "topic": "…and beyond: quaternions ℍ",
         "link": "/en/storia/hamilton-quaternioni/"
        }
-      ]
+      ],
+      "link": "/en/libro/strutture-avanzate/numeri-complessi/"
      }
     ]
    }

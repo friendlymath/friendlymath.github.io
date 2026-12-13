@@ -16,6 +16,11 @@
     "expanded": true,
     "children": [
      {
+      "id": "altri-popoli",
+      "topic": "Numeri di altri popoli",
+      "link": "/libro/numeri/numeri-altri-popoli/"
+     },
+     {
       "id": "posizionale",
       "topic": "Valore posizionale",
       "link": "/libro/numeri/valore-posizionale/"
@@ -61,7 +66,8 @@
      },
      {
       "id": "criteri",
-      "topic": "Criteri di divisibilità"
+      "topic": "Criteri di divisibilità",
+      "link": "/libro/numeri/numeri-primi/"
      }
     ]
    },
@@ -108,7 +114,8 @@
      },
      {
       "id": "grandezze",
-      "topic": "Proporzionalità diretta e inversa"
+      "topic": "Proporzionalità diretta e inversa",
+      "link": "/libro/numeri/proporzioni/"
      }
     ]
    },
@@ -151,7 +158,8 @@
      },
      {
       "id": "retta-num",
-      "topic": "La retta dei numeri"
+      "topic": "La retta dei numeri",
+      "link": "/libro/numeri/numeri-relativi/"
      }
     ]
    },
@@ -177,7 +185,8 @@
         "topic": "…e oltre: quaternioni ℍ",
         "link": "/storia/hamilton-quaternioni/"
        }
-      ]
+      ],
+      "link": "/libro/strutture-avanzate/numeri-complessi/"
      }
     ]
    }

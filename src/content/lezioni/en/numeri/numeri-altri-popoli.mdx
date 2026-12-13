@@ -1,0 +1,112 @@
+---
+titolo: "Numbers of other peoples and times, and beyond a million"
+descrizione: "Romans, Babylonians and Maya wrote numbers differently from us. Comparing them shows why our place-value system with zero is so powerful, all the way up to millions and billions."
+macroargomento: numeri
+sottoargomento: "Counting and writing numbers"
+grado: 1
+prerequisiti:
+  - numeri/valore-posizionale
+fonti:
+  - titolo: "Babylonian numerals"
+    url: "https://mathshistory.st-andrews.ac.uk/HistTopics/Babylonian_numerals/"
+    editore: "MacTutor History of Mathematics, University of St Andrews"
+    autore: "J J O'Connor, E F Robertson"
+    consultato: "2026-12-13"
+  - titolo: "Mayan mathematics"
+    url: "https://mathshistory.st-andrews.ac.uk/HistTopics/Mayan_mathematics/"
+    editore: "MacTutor History of Mathematics, University of St Andrews"
+    autore: "J J O'Connor, E F Robertson"
+    consultato: "2026-12-13"
+essenziale:
+  idee:
+    - 'The **Romans** used letters that add up (VI = 6) or, if a smaller one comes before a larger one, subtract (IV = 4). They had no zero.'
+    - 'The **Babylonians** counted in **base 60** with only two signs; the **Maya** in **base 20**, with a dot, a bar and a shell for zero.'
+    - 'Our system is **decimal and place-value**: each digit is worth 10 times more if it moves one place left, and **zero** marks empty places.'
+    - 'Beyond a thousand: **million** = 1,000,000, **billion** = 1,000,000,000. Digits are read in groups of three.'
+  esempio: '$\text{MCMXC} = 1000 + 900 + 90 = 1990$.'
+---
+
+## Many ways to write numbers
+
+Today almost the whole world writes numbers with the same ten digits, 0 to 9. But it was not always so: different peoples at different times invented different systems. Getting to know them shows how clever ours is.
+
+## Roman numerals
+
+The Romans used seven letters:
+
+| I | V | X | L | C | D | M |
+|---|---|---|---|---|---|---|
+| 1 | 5 | 10 | 50 | 100 | 500 | 1000 |
+
+There are only a few rules:
+
+- equal or smaller letters placed **after** are **added**: $\text{VI} = 5 + 1 = 6$, $\text{XXV} = 25$;
+- a smaller letter placed **before** a larger one is **subtracted**: $\text{IV} = 4$, $\text{IX} = 9$, $\text{XL} = 40$, $\text{XC} = 90$, $\text{CM} = 900$;
+- the same letter is repeated at most **three times** in a row: 4 is written IV, not IIII.
+
+Roman numerals still appear on clocks, in the names of kings and popes, and in book chapters. But calculating with them is awkward: try multiplying XLVII by XIII! And there is no **zero**.
+
+## The Babylonians and base 60
+
+According to MacTutor, the Babylonians of Mesopotamia counted in **base 60**, a base inherited from earlier peoples such as the Sumerians; the Babylonian novelty was to make it **place-value**. They used just two signs, pressed with a stylus into clay tablets: one for **one** and one for **ten**. With these they made the numbers from 1 to 59; then, just as we do with tens, a sign moved one place left was worth 60 times more.
+
+For example the number MacTutor writes as "2,27" is $2 \times 60 + 27 = 147$.
+
+For a long time they had no sign for zero: "1" and "60" were written the same way and the context made it clear. Later they invented a sign to mark an empty place.
+
+We still count minutes and seconds in sixtieths: an hour has 60 minutes, a minute 60 seconds.
+
+## The Maya and base 20
+
+The Maya of Central America used **base 20**, probably because they counted on their fingers and toes. They had only three signs: a **dot** for 1, a **bar** for 5 and a **shell** for **zero**. Seven, for example, is a bar with two dots above it.
+
+In the first two places the system worked as a true base 20: the lowest place counted units (up to 19), the one above counted groups of 20. So 45 was written as $2 \times 20 + 5$: two dots on top, a bar below. MacTutor stresses that the zero and the idea of place were surprisingly advanced features.
+
+## Our system: decimal and place-value
+
+Our digits come from India and reached Europe through the Arab world. The system has two winning ideas:
+
+- it is **place-value**: in 333 the same 3 is worth 300, 30 and 3 depending on its place;
+- it has **zero**, which holds an empty place: 305 is not 35.
+
+With ten digits you can write any number, tiny or huge.
+
+## Beyond a million
+
+To read a large number, split the digits into **groups of three**, starting from the right:
+
+| billions | millions | thousands | units |
+|---|---|---|---|
+| 7 | 250 | 000 | 000 |
+
+It reads "seven billion two hundred and fifty million". Remember:
+
+- $1{,}000$ = a thousand;
+- $1{,}000{,}000$ = a million = a thousand thousands;
+- $1{,}000{,}000{,}000$ = a billion = a thousand millions.
+
+<Esempio titolo="Worked example: translating a Roman numeral">
+What year is $\text{MCMXC}$?
+Read it in pieces: $\text{M} = 1000$; then $\text{CM}$, i.e. C before M: $1000 - 100 = 900$; then $\text{XC}$, i.e. X before C: $100 - 10 = 90$.
+Add: $1000 + 900 + 90 = 1990$.
+**The other way**: 2024 is $2000 = \text{MM}$, $20 = \text{XX}$, $4 = \text{IV}$, i.e. $\text{MMXXIV}$.
+</Esempio>
+
+<Attenzione distrattore="menestrello">
+The Minstrel of "I'm Just Not a Maths Person" sings: "Huge numbers confuse me, I'll never be able to read them". But no special talent is needed, just a trick. **Split the digits into groups of three from the right**, and each group has its name: units, thousands, millions, billions.
+$12{,}500{,}000$: the leftmost group is 12, in the millions place. Twelve and a half million.
+</Attenzione>
+
+<Applicazioni voci={[
+  { ambito: "quotidiano", titolo: "Clocks and chapters", testo: "Roman numerals appear on clock faces, in names such as Pope John XXIII and in book chapters." },
+  { ambito: "informatica", titolo: "Other bases", testo: "Computers work in base 2, with only the digits 0 and 1; programmers often use base 16 too. It is the same place-value idea as the Babylonians and the Maya, with a different base." },
+  { ambito: "natura", titolo: "Astronomical numbers", testo: "The Earth has about 8 billion inhabitants and is about 150 million km from the Sun: without place value, writing these numbers would be a feat." }
+]} />
+
+<Sfida domande={[
+  { testo: "What is XIV?", risposta: 14, spiegazione: "X = 10, IV = 4." },
+  { testo: "What is MCMXC?", risposta: 1990, spiegazione: "1000 + 900 + 90." },
+  { testo: "In base 60, \"2,27\" is worth…", risposta: 147, spiegazione: "2 × 60 + 27." },
+  { testo: "How many zeros does a billion have?", risposta: 9, spiegazione: "1,000,000,000." },
+  { testo: "Which of these peoples had a sign for zero?", opzioni: ["Romans", "Maya"], risposta: 1, spiegazione: "The Maya used a shell; the Romans had no zero." }
+]} />

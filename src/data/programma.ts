@@ -42,10 +42,10 @@ export const PROGRAMMA: Anno[] = [
     a('Traslazioni, rotazioni, simmetrie', 'geometria', 'geometria/trasformazioni'), a('Moda e media', 'probabilita-statistica', 'probabilita-statistica/media-moda-mediana'),
   ] },
   { id: 'primaria-5', ciclo: 'Scuola primaria', classe: '5ª elementare', grado: 1, argomenti: [
-    a('Oltre il milione', 'numeri'), a('Le potenze', 'numeri', 'numeri/potenze'), a('I numeri negativi', 'numeri', 'numeri/numeri-relativi'),
+    a('Oltre il milione', 'numeri', 'numeri/numeri-altri-popoli'), a('Le potenze', 'numeri', 'numeri/potenze'), a('I numeri negativi', 'numeri', 'numeri/numeri-relativi'),
     a('Le percentuali', 'numeri', 'numeri/percentuali'), a('Divisioni con i decimali', 'numeri', 'numeri/numeri-decimali'), a('Le aree dei poligoni', 'geometria', 'geometria/aree-poligoni'),
     a('Circonferenza e cerchio', 'geometria', 'geometria/cerchio-e-pi'), a('Il piano cartesiano', 'geometria', 'funzioni-analisi/retta-piano-cartesiano'), a('Media, moda e mediana', 'probabilita-statistica', 'probabilita-statistica/media-moda-mediana'),
-    a('Prime probabilità', 'probabilita-statistica', 'probabilita-statistica/probabilita-classica'), a('Numeri di altri popoli e tempi', 'numeri'),
+    a('Prime probabilità', 'probabilita-statistica', 'probabilita-statistica/probabilita-classica'), a('Numeri di altri popoli e tempi', 'numeri', 'numeri/numeri-altri-popoli'),
   ] },
   // ——— Scuola secondaria di primo grado ———
   { id: 'medie-1', ciclo: 'Scuola media', classe: '1ª media', grado: 2, argomenti: [
