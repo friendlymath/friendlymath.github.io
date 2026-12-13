@@ -54,7 +54,8 @@
      },
      {
       "id": "inversa",
-      "topic": "Inverse matrix"
+      "topic": "Inverse matrix",
+      "link": "/en/libro/algebra-lineare/gauss-inversa/"
      }
     ]
    },
@@ -70,7 +71,8 @@
      },
      {
       "id": "invertibile",
-      "topic": "Invertibility"
+      "topic": "Invertibility",
+      "link": "/en/libro/algebra-lineare/gauss-inversa/"
      }
     ]
    },
@@ -103,7 +105,8 @@
      },
      {
       "id": "gauss",
-      "topic": "Gaussian elimination"
+      "topic": "Gaussian elimination",
+      "link": "/en/libro/algebra-lineare/gauss-inversa/"
      }
     ]
    },

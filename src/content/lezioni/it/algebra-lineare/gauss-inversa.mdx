@@ -1,0 +1,99 @@
+---
+titolo: "Il metodo di Gauss e la matrice inversa"
+descrizione: "Risolvere un sistema riducendolo a scala con tre mosse sempre lecite, capire quando ha una, nessuna o infinite soluzioni, e calcolare la matrice inversa con lo stesso procedimento."
+macroargomento: algebra-lineare
+sottoargomento: "Matrici"
+grado: 5
+prerequisiti:
+  - algebra/sistemi-lineari
+  - algebra-lineare/matrici-trasformazioni
+  - algebra-lineare/determinante
+essenziale:
+  idee:
+    - 'Un sistema lineare si scrive come **matrice completa**; tre **mosse elementari** (scambiare righe, moltiplicare una riga per un numero non nullo, sommare a una riga un multiplo di un’altra) non cambiano le soluzioni.'
+    - 'Il **metodo di Gauss** porta la matrice in forma **a scala**; poi si risolve dal basso verso l’alto.'
+    - 'Una riga $0 \; 0 \; 0 \mid c$ con $c \neq 0$ significa **nessuna soluzione**; meno pivot che incognite (senza contraddizioni) significa **infinite soluzioni**.'
+    - 'Una matrice quadrata $A$ è **invertibile** se e solo se $\det A \neq 0$; l’inversa si ottiene riducendo $[A \mid I]$ fino a $[I \mid A^{-1}]$.'
+  esempio: '$A = \begin{pmatrix} 2 & 1 \\ 5 & 3 \end{pmatrix}$, $\det A = 1$, $A^{-1} = \begin{pmatrix} 3 & -1 \\ -5 & 2 \end{pmatrix}$.'
+---
+
+## Il sistema come tabella
+
+Il sistema
+$$\begin{cases} x + 2y + z = 4 \\ 2x + 5y + 3z = 9 \\ x + 3y + 3z = 6 \end{cases}$$
+contiene solo numeri che contano: i coefficienti e i termini noti. Li raccogliamo nella **matrice completa**
+$$\left(\begin{array}{ccc|c} 1 & 2 & 1 & 4 \\ 2 & 5 & 3 & 9 \\ 1 & 3 & 3 & 6 \end{array}\right).$$
+
+## Tre mosse che non cambiano le soluzioni
+
+Su una matrice completa si possono fare tre **operazioni elementari di riga**:
+
+1. **scambiare** due righe;
+2. **moltiplicare** una riga per un numero diverso da zero;
+3. **sommare** a una riga un multiplo di un’altra riga.
+
+Ognuna si può annullare con un’altra mossa dello stesso tipo, quindi il sistema nuovo ha **esattamente** le stesse soluzioni del vecchio. La terza mossa è il metodo di riduzione che conosci, scritto in modo ordinato.
+
+## Il metodo di Gauss: arrivare alla scala
+
+L’obiettivo è la forma **a scala**: sotto il primo elemento non nullo di ogni riga (il **pivot**) ci sono solo zeri.
+
+<Esempio titolo="Caso svolto: un sistema 3 × 3">
+**Prima colonna**: $R_2 \to R_2 - 2R_1$ e $R_3 \to R_3 - R_1$.
+$$\left(\begin{array}{ccc|c} 1 & 2 & 1 & 4 \\ 0 & 1 & 1 & 1 \\ 0 & 1 & 2 & 2 \end{array}\right)$$
+**Seconda colonna**: $R_3 \to R_3 - R_2$.
+$$\left(\begin{array}{ccc|c} 1 & 2 & 1 & 4 \\ 0 & 1 & 1 & 1 \\ 0 & 0 & 1 & 1 \end{array}\right)$$
+**Risalita**: dall’ultima riga $z = 1$; dalla seconda $y + z = 1$, quindi $y = 0$; dalla prima $x + 0 + 1 = 4$, quindi $x = 3$.
+**Controllo**: $3 + 0 + 1 = 4$, $6 + 0 + 3 = 9$, $3 + 0 + 3 = 6$. ✓
+</Esempio>
+
+## Una, nessuna, infinite soluzioni
+
+La forma a scala dice subito com’è fatto l’insieme delle soluzioni.
+
+- Se compare una riga $0 \; 0 \; 0 \mid c$ con $c \neq 0$, il sistema dice $0 = c$: **impossibile**, nessuna soluzione.
+- Altrimenti, se c’è un pivot per ogni incognita, la soluzione è **unica**.
+- Se i pivot sono meno delle incognite, le incognite senza pivot sono **libere**: **infinite** soluzioni, una per ogni scelta dei parametri liberi.
+
+Per esempio, se la scala finale è
+$$\left(\begin{array}{ccc|c} 1 & 1 & 1 & 3 \\ 0 & 1 & 2 & 4 \end{array}\right),$$
+$z = t$ è libera, $y = 4 - 2t$, $x = 3 - y - z = -1 + t$: una retta di soluzioni nello spazio.
+
+## La matrice inversa
+
+L’**inversa** di una matrice quadrata $A$ è la matrice $A^{-1}$ tale che
+$$A A^{-1} = A^{-1} A = I,$$
+dove $I$ è la matrice identità. Geometricamente, $A^{-1}$ è la trasformazione che **annulla** $A$. Se esiste, il sistema $A\vec x = \vec b$ si risolve in un colpo: $\vec x = A^{-1}\vec b$.
+
+**Quando esiste?** $A$ è invertibile se e solo se $\det A \neq 0$. Se $\det A = 0$ la trasformazione schiaccia il piano (o lo spazio) su una retta o un punto, e nessuna trasformazione può «gonfiarlo» di nuovo in modo unico.
+
+Per le $2 \times 2$ c’è una formula:
+$$\begin{pmatrix} a & b \\ c & d \end{pmatrix}^{-1} = \frac{1}{ad - bc} \begin{pmatrix} d & -b \\ -c & a \end{pmatrix}.$$
+Si scambiano gli elementi della diagonale, si cambia segno agli altri due e si divide per il determinante.
+
+Per matrici più grandi si usa Gauss: si scrive $[A \mid I]$ e si riduce finché a sinistra compare $I$; a destra c’è $A^{-1}$.
+
+$$\left(\begin{array}{cc|cc} 2 & 1 & 1 & 0 \\ 5 & 3 & 0 & 1 \end{array}\right) \to \cdots \to \left(\begin{array}{cc|cc} 1 & 0 & 3 & -1 \\ 0 & 1 & -5 & 2 \end{array}\right).$$
+Se durante la riduzione una riga a sinistra diventa tutta zero, $A$ non è invertibile.
+
+<Storia titolo="Un metodo più antico del suo nome">
+Il procedimento porta il nome di Gauss perché lui lo usò sistematicamente nei suoi calcoli astronomici e geodetici, ma l’idea di eliminare le incognite operando su tabelle di numeri compare già in un testo cinese antico, i *Nove capitoli sull’arte matematica*, molti secoli prima.
+</Storia>
+
+<Attenzione distrattore="mercante">
+Il Mercante di Scorciatoie inverte una matrice elemento per elemento: «l’inversa di $\begin{pmatrix} 2 & 1 \\ 5 & 3 \end{pmatrix}$ è $\begin{pmatrix} 1/2 & 1 \\ 1/5 & 1/3 \end{pmatrix}$». Basta moltiplicare per accorgersi che non dà $I$. L’inversa di una matrice **non** si ottiene invertendo i singoli numeri: si usa la formula con il determinante o il metodo di Gauss.
+</Attenzione>
+
+<Applicazioni voci={[
+  { ambito: "ingegneria", titolo: "Strutture e circuiti", testo: "Il calcolo delle forze nei nodi di una travatura o delle correnti in una rete elettrica porta a sistemi lineari con decine o migliaia di incognite, risolti al computer con varianti del metodo di Gauss." },
+  { ambito: "informatica", titolo: "Grafica e telecamere", testo: "Per sapere quale punto di una scena 3D corrisponde a un pixel, il motore grafico usa l’inversa della matrice che trasforma la scena in immagine." },
+  { ambito: "quotidiano", titolo: "Miscele e ricette", testo: "Quante parti di tre ingredienti servono per ottenere una miscela con certe quantità di zuccheri, grassi e proteine? È un sistema 3 × 3." }
+]} />
+
+<Sfida domande={[
+  { testo: "Quale mossa NON è lecita nel metodo di Gauss?", opzioni: ["scambiare due righe", "moltiplicare una riga per 0", "sommare a una riga il doppio di un’altra"], risposta: 1, spiegazione: "Moltiplicare per 0 cancella un’equazione e cambia le soluzioni." },
+  { testo: "La riga 0 0 0 | 5 nella forma a scala significa…", opzioni: ["soluzione unica", "nessuna soluzione", "infinite soluzioni"], risposta: 1, spiegazione: "Direbbe 0 = 5." },
+  { testo: "det A = 0. A è invertibile?", opzioni: ["Sì", "No"], risposta: 1, spiegazione: "Serve det A ≠ 0." },
+  { testo: "Determinante di (4 2; 3 2)?", risposta: 2, spiegazione: "4·2 − 2·3 = 2." },
+  { testo: "3 incognite, 2 pivot, nessuna contraddizione: quanti parametri liberi?", risposta: 1, spiegazione: "3 − 2 = 1: infinite soluzioni su una retta." }
+]} />
