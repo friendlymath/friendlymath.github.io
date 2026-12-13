@@ -19,12 +19,12 @@ const a = (titolo: string, macro: string, lezione?: string): Argomento => ({ tit
 export const PROGRAMMA: Anno[] = [
   // ——— Scuola primaria ———
   { id: 'primaria-1', ciclo: 'Scuola primaria', classe: '1ª elementare', grado: 1, argomenti: [
-    a('Contare in avanti e all’indietro', 'numeri'), a('I numeri fino a 20', 'numeri'), a('Maggiore, minore, uguale', 'numeri'),
-    a('Addizioni e sottrazioni entro il 20', 'numeri'), a('Sopra, sotto, destra, sinistra: orientarsi nello spazio', 'geometria'),
+    a('Contare in avanti e all’indietro', 'numeri', 'numeri/contare-confrontare'), a('I numeri fino a 20', 'numeri', 'numeri/contare-confrontare'), a('Maggiore, minore, uguale', 'numeri', 'numeri/contare-confrontare'),
+    a('Addizioni e sottrazioni entro il 20', 'numeri', 'numeri/addizioni-sottrazioni'), a('Sopra, sotto, destra, sinistra: orientarsi nello spazio', 'geometria'),
     a('Riconoscere forme e figure', 'geometria'), a('Classificare e mettere in ordine', 'logica-insiemi'), a('Ritmi e sequenze', 'logica-insiemi'),
   ] },
   { id: 'primaria-2', ciclo: 'Scuola primaria', classe: '2ª elementare', grado: 1, argomenti: [
-    a('I numeri fino a 100', 'numeri'), a('Unità e decine: il valore posizionale', 'numeri', 'numeri/valore-posizionale'),
+    a('I numeri fino a 100', 'numeri', 'numeri/contare-confrontare'), a('Unità e decine: il valore posizionale', 'numeri', 'numeri/valore-posizionale'),
     a('Addizioni e sottrazioni con il cambio', 'numeri', 'numeri/guardiano-villaggio'), a('La moltiplicazione come addizione ripetuta', 'numeri', 'numeri/tabelline'),
     a('Prime tabelline', 'numeri', 'numeri/tabelline'), a('Linee aperte, chiuse, rette e curve', 'geometria', 'geometria/enti-geometrici'), a('La simmetria', 'geometria', 'geometria/trasformazioni'),
     a('Tabelle e grafici semplici', 'probabilita-statistica', 'probabilita-statistica/tabelle-grafici'), a('Certo, possibile, impossibile', 'probabilita-statistica', 'probabilita-statistica/probabilita-classica'),

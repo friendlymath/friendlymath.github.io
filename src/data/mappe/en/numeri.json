@@ -16,6 +16,11 @@
     "expanded": true,
     "children": [
      {
+      "id": "contare",
+      "topic": "Counting and comparing",
+      "link": "/en/libro/numeri/contare-confrontare/"
+     },
+     {
       "id": "altri-popoli",
       "topic": "Numbers of other peoples",
       "link": "/en/libro/numeri/numeri-altri-popoli/"
@@ -39,7 +44,8 @@
         "topic": "Division with remainder",
         "link": "/en/libro/numeri/divisione-con-resto/"
        }
-      ]
+      ],
+      "link": "/en/libro/numeri/addizioni-sottrazioni/"
      },
      {
       "id": "proprieta",
