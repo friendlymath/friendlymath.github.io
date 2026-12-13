@@ -1,0 +1,90 @@
+---
+titolo: "Curve sketching: drawing a graph by reasoning"
+descrizione: "Domain, symmetries, sign, limits and asymptotes, the first derivative for increase and extrema, the second derivative for concavity and inflection points: the full recipe for sketching the graph of a function."
+macroargomento: funzioni-analisi
+sottoargomento: "Curve sketching"
+grado: 4
+prerequisiti:
+  - funzioni-analisi/limiti
+  - funzioni-analisi/derivata
+fonti:
+  - titolo: "Maria Gaëtana Agnesi"
+    url: "https://mathshistory.st-andrews.ac.uk/Biographies/Agnesi/"
+    editore: "MacTutor History of Mathematics, University of St Andrews"
+    autore: "J J O'Connor, E F Robertson"
+    consultato: "2026-12-13"
+essenziale:
+  idee:
+    - 'Start with the **domain**, the **symmetries** (even, odd), the **intercepts** and the **sign**.'
+    - '**Limits** at the ends of the domain: they give vertical, horizontal and oblique asymptotes.'
+    - '**First derivative**: where $f'' > 0$ the function increases, where $f'' < 0$ it decreases; where it changes sign there are **maxima** and **minima**.'
+    - '**Second derivative**: where $f'''' > 0$ it is concave up, where $f'''' < 0$ concave down; where it changes sign there are **inflection points**.'
+  esempio: '$f(x) = \frac{1}{1 + x^2}$: even, always positive, asymptote $y = 0$, maximum at $(0, 1)$, inflection points at $x = \pm\frac{1}{\sqrt3}$.'
+---
+
+## The recipe
+
+Drawing a graph "point by point" is slow and can mislead: anything might happen between two computed points. **Curve sketching** instead gathers information that, put together, forces the graph to have a certain shape.
+
+1. **Domain**: where the formula makes sense (denominators $\neq 0$, even roots of numbers $\ge 0$, logarithm arguments $> 0$).
+2. **Symmetries**: **even** if $f(-x) = f(x)$ (symmetric about the $y$-axis), **odd** if $f(-x) = -f(x)$ (symmetric about the origin).
+3. **Intercepts** and **sign**: where $f(x) = 0$, where it is positive, where negative.
+4. **Limits** at the ends of the domain and **asymptotes**.
+5. **First derivative**: increase, decrease, maxima and minima.
+6. **Second derivative**: concavity and inflection points.
+7. **Graph**: put the pieces together.
+
+## Rising, falling, stopping
+
+The sign of the derivative tells you which way the graph goes:
+
+| $f'(x)$ | the function |
+|---|---|
+| $> 0$ | increases |
+| $< 0$ | decreases |
+| $= 0$ and changes from $+$ to $-$ | has a local **maximum** |
+| $= 0$ and changes from $-$ to $+$ | has a local **minimum** |
+
+Careful: $f'(x) = 0$ is not enough. For $f(x) = x^3$ the derivative $3x^2$ is zero at 0 but does not change sign: there is a horizontal inflection point there, not a maximum.
+
+## Concavity and inflection points
+
+The second derivative tells you how the graph **bends**: $f'' > 0$ concave up (like a cup), $f'' < 0$ concave down (like a dome). The points where concavity changes are **inflection points**.
+
+## A complete example: Agnesi's curve
+
+Let us study $f(x) = \dfrac{1}{1 + x^2}$.
+
+<Esempio titolo="Worked case: f(x) = 1/(1 + x²)">
+**Domain**: $1 + x^2 > 0$ always, so all of $\mathbb R$.
+**Symmetry**: $f(-x) = f(x)$, it is **even**: it is enough to study it for $x \ge 0$.
+**Sign and intercepts**: always positive; it meets the $y$-axis at $(0, 1)$, never the $x$-axis.
+**Limits**: $\lim_{x \to \pm\infty} f(x) = 0$: horizontal asymptote $y = 0$.
+**First derivative**: $f'(x) = -\dfrac{2x}{(1 + x^2)^2}$. It is positive for $x < 0$ and negative for $x > 0$: **maximum** at $(0, 1)$.
+**Second derivative**: $f''(x) = \dfrac{6x^2 - 2}{(1 + x^2)^3}$. It is zero at $x = \pm\frac{1}{\sqrt3}$ and changes sign there: **inflection points** at $\left(\pm\frac{1}{\sqrt3}, \frac34\right)$.
+**Graph**: a symmetric hill, 1 high in the middle, flattening towards the $x$-axis on both sides.
+</Esempio>
+
+<Attenzione distrattore="menestrello">
+The Minstrel of "I'm Just Not a Maths Person" sings: "Curve sketching is too long, I'll never finish it". It is long, yes, but each step is small and mechanical, and each one adds a piece. If one step is hard (the second derivative, say) you can skip it and still draw a fairly faithful graph with the others.
+And a trick to avoid getting lost: at the end, **check for consistency**. If you found a maximum where the sign says the function is negative and the asymptote is above it, something is off.
+</Attenzione>
+
+<Storia titolo="Maria Gaetana Agnesi and the «versiera»">
+According to MacTutor, Maria Gaetana Agnesi of Milan published in 1748 and 1749 the *Instituzioni analitiche ad uso della gioventù italiana*, a two-volume calculus textbook written in Italian. A committee of the Paris Académie des Sciences judged it "the most complete and best made treatise".
+The book contains the curve now called the "witch of Agnesi", a close relative of the one studied here. Agnesi correctly called it "la versiera" (from a Latin term linked to sails); the English translator John Colson read "l'aversiera", that is "the witch", and the wrong name stuck.
+</Storia>
+
+<Applicazioni voci={[
+  { ambito: "ingegneria", titolo: "Optimising", testo: "Finding the maximum or minimum of a function is how you choose the strongest shape, the lowest consumption, the highest profit." },
+  { ambito: "natura", titolo: "Peaks and resonances", testo: "Hill-shaped curves like Agnesi's describe spectral lines and resonances in physics: the maximum marks the frequency at which the system responds most." },
+  { ambito: "informatica", titolo: "Plotting graphs by computer", testo: "Graph-plotting programs must find asymptotes and critical points, otherwise they join points at random and draw lines that do not exist." }
+]} />
+
+<Sfida domande={[
+  { testo: "f(x) = x² is…", opzioni: ["even", "odd", "neither even nor odd"], risposta: 0, spiegazione: "(−x)² = x²." },
+  { testo: "f'(x) = 2x − 6. At which x is there a minimum?", risposta: 3, spiegazione: "f' is zero at 3 and goes from − to +." },
+  { testo: "Vertical asymptote of f(x) = 1/(x − 4): x = ?", risposta: 4, spiegazione: "The denominator vanishes." },
+  { testo: "Does f(x) = x³ have a maximum at x = 0?", opzioni: ["yes", "no"], risposta: 1, spiegazione: "f' = 3x² does not change sign: it is an inflection point." },
+  { testo: "Maximum value of 1/(1 + x²)?", risposta: 1, spiegazione: "At x = 0." }
+]} />

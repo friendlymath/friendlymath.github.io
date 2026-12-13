@@ -90,8 +90,8 @@ export const PROGRAMMA: Anno[] = [
     a('Probabilità condizionata e formula di Bayes', 'probabilita-statistica', 'probabilita-statistica/probabilita-condizionata'),
   ] },
   { id: 'superiori-5', ciclo: 'Scuola superiore', classe: '5ª superiore', grado: 4, argomenti: [
-    a('Limiti e continuità', 'funzioni-analisi', 'funzioni-analisi/limiti'), a('Derivate', 'funzioni-analisi', 'funzioni-analisi/derivata'), a('Studio di funzione', 'funzioni-analisi'),
-    a('Integrali', 'funzioni-analisi', 'funzioni-analisi/integrali'), a('Equazioni differenziali', 'funzioni-analisi'), a('Distribuzioni di probabilità', 'probabilita-statistica', 'probabilita-statistica/variabili-aleatorie'),
+    a('Limiti e continuità', 'funzioni-analisi', 'funzioni-analisi/limiti'), a('Derivate', 'funzioni-analisi', 'funzioni-analisi/derivata'), a('Studio di funzione', 'funzioni-analisi', 'funzioni-analisi/studio-di-funzione'),
+    a('Integrali', 'funzioni-analisi', 'funzioni-analisi/integrali'), a('Equazioni differenziali', 'funzioni-analisi', 'funzioni-analisi/equazioni-differenziali'), a('Distribuzioni di probabilità', 'probabilita-statistica', 'probabilita-statistica/variabili-aleatorie'),
     a('Geometria analitica nello spazio', 'geometria'),
   ] },
   // ——— Università e oltre ———

@@ -1,0 +1,90 @@
+---
+titolo: "Lo studio di funzione: disegnare un grafico con il ragionamento"
+descrizione: "Dominio, simmetrie, segno, limiti e asintoti, derivata prima per crescenza e massimi, derivata seconda per concavità e flessi: la ricetta completa per disegnare il grafico di una funzione."
+macroargomento: funzioni-analisi
+sottoargomento: "Studio di funzione"
+grado: 4
+prerequisiti:
+  - funzioni-analisi/limiti
+  - funzioni-analisi/derivata
+fonti:
+  - titolo: "Maria Gaëtana Agnesi"
+    url: "https://mathshistory.st-andrews.ac.uk/Biographies/Agnesi/"
+    editore: "MacTutor History of Mathematics, University of St Andrews"
+    autore: "J J O'Connor, E F Robertson"
+    consultato: "2026-12-13"
+essenziale:
+  idee:
+    - 'Si parte dal **dominio**, dalle **simmetrie** (pari, dispari), dalle **intersezioni con gli assi** e dal **segno**.'
+    - '**Limiti** agli estremi del dominio: danno gli asintoti verticali, orizzontali e obliqui.'
+    - '**Derivata prima**: dove $f'' > 0$ la funzione cresce, dove $f'' < 0$ decresce; dove cambia segno ci sono **massimi** e **minimi**.'
+    - '**Derivata seconda**: dove $f'''' > 0$ la concavità è verso l’alto, dove $f'''' < 0$ verso il basso; dove cambia segno ci sono i **flessi**.'
+  esempio: '$f(x) = \frac{1}{1 + x^2}$: pari, sempre positiva, asintoto $y = 0$, massimo in $(0, 1)$, flessi in $x = \pm\frac{1}{\sqrt3}$.'
+---
+
+## La ricetta
+
+Disegnare un grafico «per punti» è lento e può ingannare: tra due punti calcolati può succedere di tutto. Lo **studio di funzione** raccoglie invece le informazioni che, messe insieme, obbligano il grafico ad avere una certa forma.
+
+1. **Dominio**: dove la formula ha senso (denominatori $\neq 0$, radici pari di numeri $\ge 0$, argomenti dei logaritmi $> 0$).
+2. **Simmetrie**: **pari** se $f(-x) = f(x)$ (simmetrica rispetto all’asse $y$), **dispari** se $f(-x) = -f(x)$ (simmetrica rispetto all’origine).
+3. **Intersezioni con gli assi** e **segno**: dove $f(x) = 0$, dove è positiva, dove negativa.
+4. **Limiti** agli estremi del dominio e **asintoti**.
+5. **Derivata prima**: crescenza, decrescenza, massimi e minimi.
+6. **Derivata seconda**: concavità e flessi.
+7. **Grafico**: si mettono insieme i pezzi.
+
+## Crescere, decrescere, fermarsi
+
+Il segno della derivata dice da che parte va il grafico:
+
+| $f'(x)$ | la funzione |
+|---|---|
+| $> 0$ | cresce |
+| $< 0$ | decresce |
+| $= 0$ e cambia da $+$ a $-$ | ha un **massimo** relativo |
+| $= 0$ e cambia da $-$ a $+$ | ha un **minimo** relativo |
+
+Attenzione: $f'(x) = 0$ non basta. Per $f(x) = x^3$ la derivata $3x^2$ si annulla in 0 ma non cambia segno: lì c’è un flesso a tangente orizzontale, non un massimo.
+
+## Concavità e flessi
+
+La derivata seconda dice come si **curva** il grafico: $f'' > 0$ concavità verso l’alto (come una tazza), $f'' < 0$ verso il basso (come una cupola). I punti in cui la concavità cambia sono i **flessi**.
+
+## Un esempio completo: la curva di Agnesi
+
+Studiamo $f(x) = \dfrac{1}{1 + x^2}$.
+
+<Esempio titolo="Caso svolto: f(x) = 1/(1 + x²)">
+**Dominio**: $1 + x^2 > 0$ sempre, quindi tutto $\mathbb R$.
+**Simmetria**: $f(-x) = f(x)$, è **pari**: basta studiarla per $x \ge 0$.
+**Segno e assi**: sempre positiva; taglia l’asse $y$ in $(0, 1)$, mai l’asse $x$.
+**Limiti**: $\lim_{x \to \pm\infty} f(x) = 0$: asintoto orizzontale $y = 0$.
+**Derivata prima**: $f'(x) = -\dfrac{2x}{(1 + x^2)^2}$. È positiva per $x < 0$ e negativa per $x > 0$: **massimo** in $(0, 1)$.
+**Derivata seconda**: $f''(x) = \dfrac{6x^2 - 2}{(1 + x^2)^3}$. Si annulla per $x = \pm\frac{1}{\sqrt3}$ e lì cambia segno: **flessi** in $\left(\pm\frac{1}{\sqrt3}, \frac34\right)$.
+**Grafico**: una collina simmetrica, alta 1 al centro, che si appiattisce verso l’asse $x$ da entrambe le parti.
+</Esempio>
+
+<Attenzione distrattore="menestrello">
+Il Menestrello del «Non sono portato» canta: «Lo studio di funzione è troppo lungo, non lo finirò mai». È lungo, sì, ma ogni passo è piccolo e meccanico, e ognuno aggiunge un tassello. Se un passo è difficile (per esempio la derivata seconda) puoi saltarlo e disegnare comunque un grafico abbastanza fedele con gli altri.
+E un trucco per non perdersi: alla fine **controlla la coerenza**. Se hai trovato un massimo dove il segno dice che la funzione è negativa e l’asintoto è sopra, qualcosa non torna.
+</Attenzione>
+
+<Storia titolo="Maria Gaetana Agnesi e la «versiera»">
+Secondo MacTutor, la milanese Maria Gaetana Agnesi pubblicò nel 1748 e 1749 le *Instituzioni analitiche ad uso della gioventù italiana*, un manuale di calcolo in due volumi scritto in italiano. Una commissione dell’Accademia delle Scienze di Parigi lo giudicò «il trattato più completo e meglio fatto».
+Nel libro c’è la curva oggi chiamata «strega di Agnesi», parente stretta di quella studiata qui. Agnesi la chiamava correttamente «la versiera» (da un termine latino legato alle vele); il traduttore inglese John Colson lesse «l’aversiera», cioè «la strega», e il nome sbagliato è rimasto.
+</Storia>
+
+<Applicazioni voci={[
+  { ambito: "ingegneria", titolo: "Ottimizzare", testo: "Trovare il massimo o il minimo di una funzione serve a scegliere la forma più resistente, il consumo minimo, il profitto massimo." },
+  { ambito: "natura", titolo: "Picchi e risonanze", testo: "Curve a collina come quella di Agnesi descrivono righe spettrali e risonanze in fisica: il massimo indica la frequenza in cui il sistema risponde di più." },
+  { ambito: "informatica", titolo: "Disegnare grafici al computer", testo: "I programmi che tracciano grafici devono trovare asintoti e punti critici, altrimenti collegano punti a caso e disegnano linee che non esistono." }
+]} />
+
+<Sfida domande={[
+  { testo: "f(x) = x² è…", opzioni: ["pari", "dispari", "né pari né dispari"], risposta: 0, spiegazione: "(−x)² = x²." },
+  { testo: "f'(x) = 2x − 6. In quale x c’è un minimo?", risposta: 3, spiegazione: "f' si annulla in 3 e passa da − a +." },
+  { testo: "Asintoto verticale di f(x) = 1/(x − 4): x = ?", risposta: 4, spiegazione: "Il denominatore si annulla." },
+  { testo: "f(x) = x³ ha un massimo in x = 0?", opzioni: ["sì", "no"], risposta: 1, spiegazione: "f' = 3x² non cambia segno: è un flesso." },
+  { testo: "Valore massimo di 1/(1 + x²)?", risposta: 1, spiegazione: "In x = 0." }
+]} />

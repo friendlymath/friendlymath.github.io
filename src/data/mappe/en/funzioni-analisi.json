@@ -105,7 +105,8 @@
      },
      {
       "id": "max-min",
-      "topic": "Maxima and minima"
+      "topic": "Maxima and minima",
+      "link": "/en/libro/funzioni-analisi/studio-di-funzione/"
      }
     ]
    },
@@ -114,6 +115,11 @@
     "topic": "Integrals",
     "icona": "∫",
     "children": [
+     {
+      "id": "eq-diff",
+      "topic": "Differential equations",
+      "link": "/en/libro/funzioni-analisi/equazioni-differenziali/"
+     },
      {
       "id": "int-l",
       "topic": "Adding up infinitely many slices",

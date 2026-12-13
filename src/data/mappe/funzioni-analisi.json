@@ -105,7 +105,8 @@
      },
      {
       "id": "max-min",
-      "topic": "Massimi e minimi"
+      "topic": "Massimi e minimi",
+      "link": "/libro/funzioni-analisi/studio-di-funzione/"
      }
     ]
    },
@@ -114,6 +115,11 @@
     "topic": "Integrali",
     "icona": "∫",
     "children": [
+     {
+      "id": "eq-diff",
+      "topic": "Equazioni differenziali",
+      "link": "/libro/funzioni-analisi/equazioni-differenziali/"
+     },
      {
       "id": "int-l",
       "topic": "Sommare infiniti pezzetti",

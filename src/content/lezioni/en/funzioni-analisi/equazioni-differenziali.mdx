@@ -1,0 +1,115 @@
+---
+titolo: "Differential equations: laws that speak about change"
+descrizione: "A differential equation links a function to its derivative: it says how a quantity changes, and from that it rebuilds how it evolves. Growth, decay, cooling and oscillations."
+macroargomento: funzioni-analisi
+sottoargomento: "Differential equations"
+grado: 5
+prerequisiti:
+  - funzioni-analisi/derivata
+  - funzioni-analisi/integrali
+  - funzioni-analisi/esponenziali-logaritmi
+fonti:
+  - titolo: "Pierre François Verhulst"
+    url: "https://mathshistory.st-andrews.ac.uk/Biographies/Verhulst/"
+    editore: "MacTutor History of Mathematics, University of St Andrews"
+    autore: "J J O'Connor, E F Robertson"
+    consultato: "2026-12-13"
+essenziale:
+  idee:
+    - 'A **differential equation** is an equation whose unknown is a **function**, and in which its derivative appears, for example $y'' = 2y$.'
+    - 'The solution of $y'' = ky$ is $y = C e^{kx}$: exponential growth if $k > 0$, decay if $k < 0$.'
+    - 'The **general solution** contains constants; an **initial condition** such as $y(0) = 3$ fixes them.'
+    - 'The **order** is that of the highest derivative: $y'''' + \omega^2 y = 0$ is second order and describes an oscillation.'
+  esempio: '$y'' = -2y$ with $y(0) = 4$ has solution $y = 4e^{-2x}$: indeed $y'' = -8e^{-2x} = -2y$.'
+---
+
+## An equation whose unknown is a function
+
+In the equations you know, the unknown is a number: $2x + 1 = 7$ has solution $x = 3$. In a **differential equation** the unknown is a **function** $y(x)$, and the equation says something about its **derivative**.
+
+For example $y' = 2y$ says: "at every instant the quantity grows at a rate equal to twice its value". It does not say what $y$ is; it says **how it changes**. Solving the equation means finding all the functions that behave like this.
+
+Many laws of nature are written this way, because it is easier to observe how something changes than to guess straight away what it will be like in a year.
+
+## Checking a solution
+
+To check whether a function is a solution, just substitute it. Take $y = e^{2x}$: its derivative is $y' = 2e^{2x}$, which is exactly $2y$. So $y = e^{2x}$ solves $y' = 2y$.
+
+So does $y = 5e^{2x}$, and so does every $y = Ce^{2x}$ with $C$ constant. The family $y = Ce^{2x}$ is the **general solution**. To pick one you need one more piece of information, the **initial condition**: if you know that $y(0) = 3$, then $C = 3$ and the solution is $y = 3e^{2x}$.
+
+## The simplest case: y′ = f(x)
+
+If the derivative depends only on $x$, the equation is solved by an integral. From $y' = 2x$ we get $y = x^2 + C$. It is the same job as finding antiderivatives: a differential equation generalises the problem of finding an antiderivative.
+
+## Growth and decay: y′ = ky
+
+The most important equation of all is
+$$y' = ky,$$
+and its general solution is $y = Ce^{kx}$, with $C = y(0)$.
+
+- With $k > 0$ it is **exponential growth**: bacteria with unlimited food, continuously compounded interest.
+- With $k < 0$ it is **exponential decay**: radioactive substances, drugs the body clears.
+
+In decay, the **half-life** is the time after which half is left: $T = \frac{\ln 2}{|k|}$. In growth, likewise, $\frac{\ln 2}{k}$ is the doubling time.
+
+<Esempio titolo="Worked example: coffee cooling down">
+A coffee at 90 °C sits in a room at 20 °C. According to the cooling law named after Newton, its temperature falls faster the further it is from the room's:
+$$T' = -k(T - 20).$$
+Set $u = T - 20$: then $u' = T'$ and the equation becomes $u' = -ku$, with solution $u = Ce^{-kt}$. Going back to $T$:
+$$T(t) = 20 + Ce^{-kt}.$$
+From $T(0) = 90$ we get $C = 70$. If $k = 0.1$ per minute, after 10 minutes
+$$T(10) = 20 + 70e^{-1} \approx 20 + 25.8 = 45.8\ ^\circ\text{C}.$$
+As $t$ grows, $e^{-0.1t} \to 0$ and $T \to 20$: the coffee approaches room temperature without ever dropping below it.
+</Esempio>
+
+## Separable equations
+
+If the equation can be written as $y' = g(x)\,h(y)$, you **separate the variables**: put everything with $y$ on one side and everything with $x$ on the other, then integrate.
+
+Example: $y' = xy$ with $y(0) = 1$. Separating, $\frac{1}{y}\,dy = x\,dx$; integrating, $\ln|y| = \frac{x^2}{2} + c$. So $y = Ce^{x^2/2}$ and, from the initial condition, $y = e^{x^2/2}$.
+
+## Growth with a ceiling: the logistic equation
+
+Exponential growth cannot last forever: sooner or later space and food run out. The **logistic** model corrects $y' = ry$ with a brake:
+$$P' = rP\left(1 - \frac{P}{K}\right).$$
+When $P$ is small the bracket is almost 1 and growth is almost exponential. When $P$ approaches $K$ the bracket tends to 0 and growth stops. $K$ is the **carrying capacity**: the most the environment can sustain.
+
+The values where $P' = 0$ are the **equilibria**: here $P = 0$ and $P = K$. Starting from a positive population, $P$ approaches $K$: the equilibrium $K$ is **stable**. Growth is fastest halfway, when $P = \frac{K}{2}$.
+
+## Second order: oscillations
+
+A weight on a spring, with no friction, obeys
+$$y'' + \omega^2 y = 0:$$
+the acceleration is opposite to the displacement. The solutions are
+$$y = A\cos(\omega t) + B\sin(\omega t),$$
+oscillations with period $\frac{2\pi}{\omega}$. Now there are **two** constants, because the equation is second order: fixing them takes two conditions, usually the initial position $y(0)$ and the initial velocity $y'(0)$.
+
+## When you cannot solve it: Euler's method
+
+Almost all real differential equations have no solution formula. Then you go in small steps: start from $y(x_0)$ and move forward by $h$ following the slope,
+$$y_{n+1} = y_n + h \cdot y'_n.$$
+With $y' = y$, $y(0) = 1$ and $h = 0.5$: $y(0.5) \approx 1.5$ and $y(1) \approx 1.5 \cdot 1.5 = 2.25$, against the true value $e \approx 2.718$. Smaller steps give better results. In refined form, this is what computers do to forecast the weather or simulate a bridge.
+
+<Attenzione distrattore="gnomo">
+The Copycat Gnome sees $y' = 2y$ and hastily writes "$y = 2x$", copying the 2 wherever it fits. But $y = 2x$ has derivative 2, which is not $2y = 4x$. The cure is always the same: **substitute the solution into the equation** and check. It takes thirty seconds and exposes almost every mistake.
+And don't forget the constant: a single solution without $C$ is an incomplete answer until you have an initial condition.
+</Attenzione>
+
+<Storia titolo="Verhulst and the logistic curve">
+According to MacTutor, the Belgian mathematician Pierre François Verhulst proposed in 1838 the model we now call the logistic equation. He started from Malthus, who had argued that a population tends to grow in a geometric progression; Verhulst observed that growth is limited by the size and fertility of the country, and that the population approaches a steady state.
+In 1844 he named the solution curve "logistic", without explaining why. His work was then almost forgotten, until Raymond Pearl and Lowell Reed rediscovered the same equation in 1920.
+</Storia>
+
+<Applicazioni voci={[
+  { ambito: "natura", titolo: "Carbon-14 dating", testo: "Carbon-14 decays according to y′ = −ky, with a half-life of about 5730 years. Measuring how much is left in a find tells you its age." },
+  { ambito: "ingegneria", titolo: "Circuits and vibrations", testo: "The charge of a capacitor, the vibrations of a building during an earthquake, a car's shock absorber: all are described by first- or second-order differential equations." },
+  { ambito: "informatica", titolo: "Numerical simulations", testo: "Weather forecasts, physics in video games, simulated epidemics: the computer moves forward in small steps with methods that refine Euler's idea." }
+]} />
+
+<Sfida domande={[
+  { testo: "Is y = e^{3x} a solution of y′ = 3y?", opzioni: ["yes", "no"], risposta: 0, spiegazione: "y′ = 3e^{3x} = 3y." },
+  { testo: "y′ = 5y, y(0) = 2. What is C in y = Ce^{5x}?", risposta: 2, spiegazione: "C = y(0)." },
+  { testo: "Order of y″ + 4y = 0?", risposta: 2, spiegazione: "The highest derivative is the second." },
+  { testo: "Stable equilibrium of P′ = 0.5P(1 − P/100)?", risposta: 100, spiegazione: "It is the carrying capacity K." },
+  { testo: "y′ = −0.1y: half-life (round to two decimals)?", risposta: 6.93, spiegazione: "ln 2 / 0.1 ≈ 6.93." }
+]} />
