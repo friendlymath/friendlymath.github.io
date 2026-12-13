@@ -1,0 +1,85 @@
+---
+titolo: "Orientarsi nello spazio e riconoscere le forme"
+descrizione: "Sopra, sotto, destra, sinistra: le parole per dire dove stanno le cose, i percorsi sulla griglia e le prime figure, dal quadrato al cubo. Il punto di partenza della geometria."
+macroargomento: geometria
+sottoargomento: "Figure piane"
+grado: 1
+essenziale:
+  idee:
+    - '**Sopra/sotto**, **davanti/dietro**, **destra/sinistra**, **dentro/fuori** dicono dove sta un oggetto **rispetto a qualcosa**: cambiano se cambia il punto di vista.'
+    - 'Su una **griglia** una casella si trova con due indicazioni: colonna e riga, come nella battaglia navale.'
+    - 'Le **figure piane** si riconoscono da lati e vertici: triangolo 3, quadrato e rettangolo 4, cerchio nessun lato dritto.'
+    - 'I **solidi** hanno volume: cubo, parallelepipedo, sfera, cilindro, cono, piramide.'
+  esempio: 'Un quadrato ha 4 lati uguali e 4 vertici; un cubo ha 6 facce quadrate.'
+---
+
+## Dove sta? Le parole dello spazio
+
+Il gatto è **sopra** il tavolo, la palla **sotto** la sedia, il libro **dentro** lo zaino. Queste parole non descrivono l’oggetto da solo: dicono dove sta **rispetto a qualcos’altro**.
+
+Alcune coppie:
+
+| | |
+|---|---|
+| sopra | sotto |
+| davanti | dietro |
+| dentro | fuori |
+| vicino | lontano |
+| destra | sinistra |
+
+**Destra e sinistra** sono le più difficili, perché dipendono da **chi guarda**. Se un amico è di fronte a te e alza la mano destra, a te sembra che alzi quella dalla parte della tua sinistra. Per lui è destra, per te è dal lato sinistro.
+
+## Percorsi e griglie
+
+Un robot giocattolo capisce comandi semplici: «avanti di 2», «gira a destra», «avanti di 1». Una sequenza di comandi è un **percorso**, ed è la prima forma di programma per computer.
+
+Su una **griglia** ogni casella ha un nome fatto di due parti: una lettera per la colonna e un numero per la riga. La casella **C2** sta nella colonna C e nella riga 2. È lo stesso sistema della battaglia navale e della scacchiera, e anticipa il **piano cartesiano**.
+
+<Esempio titolo="Caso svolto: il percorso del robot">
+Il robot parte dalla casella A1 e guarda verso destra.
+**Avanti di 3**: arriva in D1.
+**Gira a sinistra** (ora guarda verso l’alto) e **avanti di 2**: arriva in D3.
+**Arrivo**: casella D3, cioè colonna D, riga 3.
+</Esempio>
+
+## Le figure piane
+
+Le figure piane sono «piatte», come un disegno sul foglio. Si riconoscono contando i **lati** (le linee dritte del bordo) e i **vertici** (gli angoli, dove due lati si incontrano).
+
+| Figura | Lati | Vertici | Come la riconosci |
+|---|---|---|---|
+| triangolo | 3 | 3 | tre lati |
+| quadrato | 4 | 4 | quattro lati **uguali**, angoli «a squadra» |
+| rettangolo | 4 | 4 | angoli «a squadra», lati uguali a due a due |
+| cerchio | nessuno | nessuno | bordo tutto curvo |
+
+Un quadrato girato «a rombo» resta un quadrato: la forma non cambia se la giri.
+
+## I solidi
+
+I solidi non sono piatti: occupano spazio. Si riconoscono dalle **facce**.
+
+- **Cubo**: 6 facce quadrate, come un dado.
+- **Parallelepipedo**: 6 facce rettangolari, come una scatola di scarpe.
+- **Sfera**: tutta curva, come un pallone.
+- **Cilindro**: due cerchi e una parte curva, come una lattina.
+- **Cono**: un cerchio e una punta, come un cono gelato.
+- **Piramide**: una base e facce triangolari che si incontrano in una punta.
+
+<Attenzione distrattore="gnomo">
+Lo Gnomo Copione ha visto solo triangoli con la punta in alto e dice: «Questo ha la punta in basso, quindi non è un triangolo». Ma un triangolo è qualunque figura con **3 lati dritti**, comunque sia girato. Lo stesso vale per il quadrato: girato resta un quadrato.
+</Attenzione>
+
+<Applicazioni voci={[
+  { ambito: "informatica", titolo: "Programmare un robot", testo: "Avanti, gira a destra, avanti: i robot didattici e i giochi di programmazione a blocchi si guidano con le stesse parole dell’orientamento." },
+  { ambito: "quotidiano", titolo: "Le mappe", testo: "Molte cartine stradali hanno una griglia con lettere e numeri: «la piazza è in C4» dice dove cercare." },
+  { ambito: "natura", titolo: "Forme in natura", testo: "Le celle delle api sono esagoni, molte arance sono quasi sfere, i tronchi degli alberi assomigliano a cilindri." }
+]} />
+
+<Sfida domande={[
+  { testo: "Quanti lati ha un triangolo?", risposta: 3, spiegazione: "Tri = tre." },
+  { testo: "Quante facce ha un cubo?", risposta: 6, spiegazione: "Come un dado: 6 facce quadrate." },
+  { testo: "Quale figura non ha lati dritti?", opzioni: ["quadrato", "cerchio", "rettangolo"], risposta: 1, spiegazione: "Il bordo del cerchio è tutto curvo." },
+  { testo: "Una lattina assomiglia a…", opzioni: ["un cono", "un cilindro", "una sfera"], risposta: 1, spiegazione: "Due cerchi e una parte curva." },
+  { testo: "Parti da B2, vai a destra di 2 colonne. In che colonna arrivi?", opzioni: ["C", "D", "E"], risposta: 1, spiegazione: "B → C → D." }
+]} />

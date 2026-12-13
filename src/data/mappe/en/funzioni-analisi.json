@@ -81,11 +81,13 @@
      },
      {
       "id": "continuita",
-      "topic": "Continuity"
+      "topic": "Continuity",
+      "link": "/en/libro/funzioni-analisi/limiti/"
      },
      {
       "id": "asintoti",
-      "topic": "Asymptotes"
+      "topic": "Asymptotes",
+      "link": "/en/libro/funzioni-analisi/studio-di-funzione/"
      }
     ]
    },
@@ -101,7 +103,8 @@
      },
      {
       "id": "tangente",
-      "topic": "Tangent line"
+      "topic": "Tangent line",
+      "link": "/en/libro/funzioni-analisi/derivata/"
      },
      {
       "id": "max-min",
@@ -127,15 +130,18 @@
      },
      {
       "id": "area",
-      "topic": "Area under a curve"
+      "topic": "Area under a curve",
+      "link": "/en/libro/funzioni-analisi/integrali/"
      },
      {
       "id": "fondamentale",
-      "topic": "Fundamental theorem"
+      "topic": "Fundamental theorem",
+      "link": "/en/libro/funzioni-analisi/integrali/"
      },
      {
       "id": "primitive",
-      "topic": "Antiderivatives"
+      "topic": "Antiderivatives",
+      "link": "/en/libro/funzioni-analisi/integrali/"
      }
     ]
    },

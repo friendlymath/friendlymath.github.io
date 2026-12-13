@@ -1,0 +1,81 @@
+---
+titolo: "Sorting, ordering, finding the rule"
+descrizione: "Grouping things that are alike, lining them up by a rule and discovering the hidden rule in a pattern or sequence. The first workout for logical reasoning."
+macroargomento: logica-insiemi
+sottoargomento: "Sets"
+grado: 1
+essenziale:
+  idee:
+    - '**Sorting** means splitting objects into groups by a **criterion** (colour, shape, size): each object goes into exactly one group.'
+    - '**Ordering** means lining them up by a criterion: smallest to biggest, lightest to heaviest.'
+    - 'A **repeating pattern** is a motif that repeats: red, blue, red, blue… To continue it, find the part that repeats.'
+    - 'In a **number sequence** look for the rule that takes each number to the next: $2, 4, 6, 8$ goes up by 2.'
+  esempio: 'In the pattern ▲●●▲●●▲ the repeating part is ▲●●: after the last ▲ come ●●.'
+---
+
+## Sorting: making groups
+
+In front of you are buttons of different colours and shapes. You can group them **by colour** (red, blue, yellow) or **by shape** (round, square). The rule you use to make the groups is called a **criterion**.
+
+A good criterion has two qualities:
+
+1. every object fits into **a** group;
+2. no object is in **two** groups at once.
+
+You can also sort with **yes and no**: "is it red?" splits the buttons into red and not red. Two questions together, for example "is it red?" and "is it round?", give four groups that fit in a **table**.
+
+| | round | not round |
+|---|---|---|
+| **red** | red round buttons | red non-round buttons |
+| **not red** | non-red round buttons | non-red non-round buttons |
+
+This table is the seed of **sets** and of the diagrams you will use later on.
+
+## Ordering: lining up
+
+Ordering is different from sorting: instead of making groups, you put the objects **in a line** by a criterion. Pencils from shortest to longest, classmates from shortest to tallest, numbers from smallest to biggest.
+
+A safe method for ordering many objects: find the **smallest** and put it first; among those left, find the smallest again; and so on. Some computer programs use the same method to sort lists.
+
+## Patterns: the part that repeats
+
+Clap, clap, rest; clap, clap, rest… In music and drawings a **repeating pattern** is a motif that repeats the same way. To continue it:
+
+1. find the shortest **part** that repeats;
+2. see where you are inside that part;
+3. carry on from there.
+
+<Esempio titolo="Worked example: continuing a pattern">
+Pattern: red, red, blue, red, red, blue, red, …
+**Repeating part**: red, red, blue (3 items).
+**Where I am**: the last colour is the first red of a new part.
+**Continue**: red, blue. So the next two are **red, blue**.
+</Esempio>
+
+## Number sequences: the hidden rule
+
+Numbers can also form sequences with a rule:
+
+- $2, 4, 6, 8, \dots$ add 2: next comes 10;
+- $20, 17, 14, 11, \dots$ take away 3: next comes 8;
+- $1, 2, 4, 8, \dots$ double: next comes 16.
+
+To discover the rule, look at **how each number changes** from the one before. Then **check it** on every number, not just the first two.
+
+<Attenzione distrattore="mercante">
+The Shortcut Merchant looks only at the first two numbers of $1, 2, 4, 8$ and says: "Add 1, so after 2 comes 3". But from 2 to 4 you add 2, from 4 to 8 you add 4: the real rule is **doubling**. A rule must be checked on **every** step.
+</Attenzione>
+
+<Applicazioni voci={[
+  { ambito: "quotidiano", titolo: "Recycling", testo: "Paper, plastic, glass, food waste: separating rubbish is sorting with a precise criterion, the material." },
+  { ambito: "informatica", titolo: "Sorting lists", testo: "When an app puts contacts in alphabetical order it uses a sorting algorithm, a precise method for lining things up." },
+  { ambito: "natura", titolo: "Nature’s rhythms", testo: "Day and night, the seasons, the phases of the moon: they are repeating patterns that people learned to predict." }
+]} />
+
+<Sfida domande={[
+  { testo: "2, 5, 8, 11, …?", risposta: 14, spiegazione: "Add 3." },
+  { testo: "In the pattern A B B A B B A, what comes next?", opzioni: ["A", "B"], risposta: 1, spiegazione: "The part is A B B: after A come B B." },
+  { testo: "30, 25, 20, 15, …?", risposta: 10, spiegazione: "Take away 5." },
+  { testo: "Which criterion separates apples, bananas and cherries from tomatoes and carrots?", opzioni: ["colour", "fruit / vegetable", "size"], risposta: 1, spiegazione: "Not colour: cherries and tomatoes are both red." },
+  { testo: "3, 6, 12, 24, …?", risposta: 48, spiegazione: "Double." }
+]} />

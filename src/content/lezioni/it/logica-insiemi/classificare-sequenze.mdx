@@ -1,0 +1,81 @@
+---
+titolo: "Classificare, ordinare, trovare la regola"
+descrizione: "Mettere insieme le cose che si somigliano, metterle in fila secondo un criterio e scoprire la regola nascosta in un ritmo o in una sequenza. Il primo allenamento al ragionamento logico."
+macroargomento: logica-insiemi
+sottoargomento: "Insiemi"
+grado: 1
+essenziale:
+  idee:
+    - '**Classificare** vuol dire dividere oggetti in gruppi secondo un **criterio** (colore, forma, grandezza): ogni oggetto va in un solo gruppo.'
+    - '**Ordinare** vuol dire metterli in fila secondo un criterio: dal più piccolo al più grande, dal più leggero al più pesante.'
+    - 'Un **ritmo** è un motivo che si ripete: rosso, blu, rosso, blu… Per continuarlo trova il pezzo che si ripete.'
+    - 'In una **sequenza di numeri** cerca la regola che porta da un numero al successivo: $2, 4, 6, 8$ cresce di 2.'
+  esempio: 'Nel ritmo ▲●●▲●●▲ il pezzo che si ripete è ▲●●: dopo l’ultimo ▲ vengono ●●.'
+---
+
+## Classificare: fare gruppi
+
+Davanti a te ci sono bottoni di colori e forme diverse. Puoi metterli in gruppi **per colore** (rossi, blu, gialli) oppure **per forma** (tondi, quadrati). La regola che usi per fare i gruppi si chiama **criterio**.
+
+Un buon criterio ha due qualità:
+
+1. ogni oggetto trova posto in **un** gruppo;
+2. nessun oggetto sta in **due** gruppi insieme.
+
+Si può classificare anche con il **sì e no**: «è rosso?» divide i bottoni in rossi e non rossi. Due domande insieme, per esempio «è rosso?» e «è tondo?», danno quattro gruppi: si possono mettere in una **tabella**.
+
+| | tondo | non tondo |
+|---|---|---|
+| **rosso** | bottoni rossi tondi | bottoni rossi non tondi |
+| **non rosso** | bottoni non rossi tondi | bottoni non rossi non tondi |
+
+Questa tabella è il seme degli **insiemi** e dei diagrammi che userai più avanti.
+
+## Ordinare: mettere in fila
+
+Ordinare è diverso da classificare: invece di fare gruppi, metti gli oggetti **in fila** secondo un criterio. Matite dalla più corta alla più lunga, compagni dal più basso al più alto, numeri dal più piccolo al più grande.
+
+Per ordinare tanti oggetti un metodo sicuro è: trova il **più piccolo**, mettilo per primo; tra quelli che restano trova di nuovo il più piccolo; e così via. È lo stesso metodo che alcuni programmi per computer usano per ordinare elenchi.
+
+## Ritmi: il pezzo che si ripete
+
+Battito, battito, pausa; battito, battito, pausa… In musica e nei disegni un **ritmo** è un motivo che si ripete sempre uguale. Per continuarlo:
+
+1. trova il **pezzo** più corto che si ripete;
+2. guarda dove sei arrivato dentro quel pezzo;
+3. continua da lì.
+
+<Esempio titolo="Caso svolto: continuare un ritmo">
+Ritmo: rosso, rosso, blu, rosso, rosso, blu, rosso, …
+**Pezzo che si ripete**: rosso, rosso, blu (3 elementi).
+**Dove sono**: l’ultimo colore è il primo rosso di un nuovo pezzo.
+**Continuo**: rosso, blu. Quindi i prossimi due sono **rosso, blu**.
+</Esempio>
+
+## Sequenze di numeri: la regola nascosta
+
+Anche i numeri possono formare sequenze con una regola:
+
+- $2, 4, 6, 8, \dots$ si aggiunge 2: dopo viene 10;
+- $20, 17, 14, 11, \dots$ si toglie 3: dopo viene 8;
+- $1, 2, 4, 8, \dots$ si raddoppia: dopo viene 16.
+
+Per scoprire la regola guarda **come cambia** ogni numero rispetto al precedente. Poi **controllala** su tutti i numeri, non solo sui primi due.
+
+<Attenzione distrattore="mercante">
+Il Mercante di Scorciatoie guarda solo i primi due numeri di $1, 2, 4, 8$ e dice: «Si aggiunge 1, dopo il 2 viene 3». Ma da 2 a 4 si aggiunge 2, da 4 a 8 si aggiunge 4: la regola vera è **raddoppiare**. Una regola va controllata su **tutti** i passaggi.
+</Attenzione>
+
+<Applicazioni voci={[
+  { ambito: "quotidiano", titolo: "La raccolta differenziata", testo: "Carta, plastica, vetro, organico: dividere i rifiuti è una classificazione con un criterio preciso, il materiale." },
+  { ambito: "informatica", titolo: "Ordinare elenchi", testo: "Quando un’app mette i contatti in ordine alfabetico usa un algoritmo di ordinamento, cioè un metodo preciso per mettere in fila." },
+  { ambito: "natura", titolo: "I ritmi della natura", testo: "Giorno e notte, le stagioni, le fasi della luna: sono ritmi che si ripetono e che le persone hanno imparato a prevedere." }
+]} />
+
+<Sfida domande={[
+  { testo: "2, 5, 8, 11, …?", risposta: 14, spiegazione: "Si aggiunge 3." },
+  { testo: "Nel ritmo A B B A B B A, cosa viene dopo?", opzioni: ["A", "B"], risposta: 1, spiegazione: "Il pezzo è A B B: dopo A vengono B B." },
+  { testo: "30, 25, 20, 15, …?", risposta: 10, spiegazione: "Si toglie 5." },
+  { testo: "Quale criterio divide bene mele, banane e ciliegie da pomodori e carote?", opzioni: ["colore", "frutta / verdura", "grandezza"], risposta: 1, spiegazione: "Il colore no: ciliegie e pomodori sono entrambi rossi." },
+  { testo: "3, 6, 12, 24, …?", risposta: 48, spiegazione: "Si raddoppia." }
+]} />

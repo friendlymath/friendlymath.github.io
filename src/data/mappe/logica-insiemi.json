@@ -27,7 +27,8 @@
      },
      {
       "id": "tavole",
-      "topic": "Tavole di verità"
+      "topic": "Tavole di verità",
+      "link": "/libro/logica-insiemi/connettivi/"
      }
     ]
    },
@@ -44,7 +45,8 @@
      },
      {
       "id": "porte",
-      "topic": "Porte logiche e circuiti"
+      "topic": "Porte logiche e circuiti",
+      "link": "/libro/logica-insiemi/algebra-di-boole/"
      }
     ]
    },
@@ -53,6 +55,11 @@
     "topic": "Insiemi",
     "icona": "📦",
     "children": [
+     {
+      "id": "classificare",
+      "topic": "Classificare e sequenze",
+      "link": "/libro/logica-insiemi/classificare-sequenze/"
+     },
      {
       "id": "insiemi-l",
       "topic": "Operazioni e diagrammi di Venn",
@@ -114,7 +121,8 @@
      },
      {
       "id": "induzione",
-      "topic": "Per induzione"
+      "topic": "Per induzione",
+      "link": "/libro/logica-insiemi/come-si-dimostra/"
      }
     ]
    },

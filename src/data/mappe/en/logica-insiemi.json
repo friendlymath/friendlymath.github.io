@@ -27,7 +27,8 @@
      },
      {
       "id": "tavole",
-      "topic": "Truth tables"
+      "topic": "Truth tables",
+      "link": "/en/libro/logica-insiemi/connettivi/"
      }
     ]
    },
@@ -44,7 +45,8 @@
      },
      {
       "id": "porte",
-      "topic": "Logic gates and circuits"
+      "topic": "Logic gates and circuits",
+      "link": "/en/libro/logica-insiemi/algebra-di-boole/"
      }
     ]
    },
@@ -53,6 +55,11 @@
     "topic": "Sets",
     "icona": "📦",
     "children": [
+     {
+      "id": "classificare",
+      "topic": "Sorting and sequences",
+      "link": "/en/libro/logica-insiemi/classificare-sequenze/"
+     },
      {
       "id": "insiemi-l",
       "topic": "Operations and Venn diagrams",
@@ -114,7 +121,8 @@
      },
      {
       "id": "induzione",
-      "topic": "By induction"
+      "topic": "By induction",
+      "link": "/en/libro/logica-insiemi/come-si-dimostra/"
      }
     ]
    },

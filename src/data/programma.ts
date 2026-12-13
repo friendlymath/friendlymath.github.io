@@ -20,8 +20,8 @@ export const PROGRAMMA: Anno[] = [
   // ——— Scuola primaria ———
   { id: 'primaria-1', ciclo: 'Scuola primaria', classe: '1ª elementare', grado: 1, argomenti: [
     a('Contare in avanti e all’indietro', 'numeri', 'numeri/contare-confrontare'), a('I numeri fino a 20', 'numeri', 'numeri/contare-confrontare'), a('Maggiore, minore, uguale', 'numeri', 'numeri/contare-confrontare'),
-    a('Addizioni e sottrazioni entro il 20', 'numeri', 'numeri/addizioni-sottrazioni'), a('Sopra, sotto, destra, sinistra: orientarsi nello spazio', 'geometria'),
-    a('Riconoscere forme e figure', 'geometria'), a('Classificare e mettere in ordine', 'logica-insiemi'), a('Ritmi e sequenze', 'logica-insiemi'),
+    a('Addizioni e sottrazioni entro il 20', 'numeri', 'numeri/addizioni-sottrazioni'), a('Sopra, sotto, destra, sinistra: orientarsi nello spazio', 'geometria', 'geometria/orientarsi-forme'),
+    a('Riconoscere forme e figure', 'geometria', 'geometria/orientarsi-forme'), a('Classificare e mettere in ordine', 'logica-insiemi', 'logica-insiemi/classificare-sequenze'), a('Ritmi e sequenze', 'logica-insiemi', 'logica-insiemi/classificare-sequenze'),
   ] },
   { id: 'primaria-2', ciclo: 'Scuola primaria', classe: '2ª elementare', grado: 1, argomenti: [
     a('I numeri fino a 100', 'numeri', 'numeri/contare-confrontare'), a('Unità e decine: il valore posizionale', 'numeri', 'numeri/valore-posizionale'),

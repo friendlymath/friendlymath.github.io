@@ -1,0 +1,85 @@
+---
+titolo: "Finding your way in space and recognising shapes"
+descrizione: "Above, below, right, left: the words that say where things are, paths on a grid and the first shapes, from the square to the cube. Where geometry begins."
+macroargomento: geometria
+sottoargomento: "Plane shapes"
+grado: 1
+essenziale:
+  idee:
+    - '**Above/below**, **in front/behind**, **right/left**, **inside/outside** say where an object is **relative to something**: they change when the point of view changes.'
+    - 'On a **grid** a square is found with two pieces of information: column and row, as in Battleships.'
+    - '**Flat shapes** are recognised by sides and vertices: triangle 3, square and rectangle 4, circle no straight sides.'
+    - '**Solids** take up space: cube, cuboid, sphere, cylinder, cone, pyramid.'
+  esempio: 'A square has 4 equal sides and 4 vertices; a cube has 6 square faces.'
+---
+
+## Where is it? The words of space
+
+The cat is **on** the table, the ball **under** the chair, the book **inside** the backpack. These words do not describe the object on its own: they say where it is **relative to something else**.
+
+Some pairs:
+
+| | |
+|---|---|
+| above | below |
+| in front | behind |
+| inside | outside |
+| near | far |
+| right | left |
+
+**Right and left** are the hardest, because they depend on **who is looking**. If a friend facing you raises their right hand, it is on the side of your left. For them it is right; for you it is on the left side.
+
+## Paths and grids
+
+A toy robot understands simple commands: "forward 2", "turn right", "forward 1". A sequence of commands is a **path**, and it is the first kind of computer program.
+
+On a **grid** each square has a two-part name: a letter for the column and a number for the row. Square **C2** is in column C and row 2. It is the same system as Battleships and the chessboard, and it leads to the **Cartesian plane**.
+
+<Esempio titolo="Worked example: the robot’s path">
+The robot starts on A1 facing right.
+**Forward 3**: it reaches D1.
+**Turn left** (now facing up) and **forward 2**: it reaches D3.
+**Finish**: square D3, that is column D, row 3.
+</Esempio>
+
+## Flat shapes
+
+Flat shapes are like a drawing on paper. You recognise them by counting **sides** (the straight edges) and **vertices** (the corners, where two sides meet).
+
+| Shape | Sides | Vertices | How to spot it |
+|---|---|---|---|
+| triangle | 3 | 3 | three sides |
+| square | 4 | 4 | four **equal** sides, square corners |
+| rectangle | 4 | 4 | square corners, opposite sides equal |
+| circle | none | none | edge entirely curved |
+
+A square turned "on its corner" is still a square: turning a shape does not change it.
+
+## Solids
+
+Solids are not flat: they take up space. You recognise them by their **faces**.
+
+- **Cube**: 6 square faces, like a dice.
+- **Cuboid**: 6 rectangular faces, like a shoebox.
+- **Sphere**: entirely curved, like a ball.
+- **Cylinder**: two circles and a curved part, like a can.
+- **Cone**: a circle and a tip, like an ice-cream cone.
+- **Pyramid**: a base and triangular faces meeting at a tip.
+
+<Attenzione distrattore="gnomo">
+The Copycat Gnome has only ever seen triangles pointing up and says: "This one points down, so it is not a triangle". But a triangle is any shape with **3 straight sides**, however it is turned. The same holds for the square: turned, it is still a square.
+</Attenzione>
+
+<Applicazioni voci={[
+  { ambito: "informatica", titolo: "Programming a robot", testo: "Forward, turn right, forward: educational robots and block-coding games are steered with the same words we use for directions." },
+  { ambito: "quotidiano", titolo: "Maps", testo: "Many street maps have a grid of letters and numbers: \"the square is in C4\" tells you where to look." },
+  { ambito: "natura", titolo: "Shapes in nature", testo: "Bee cells are hexagons, many oranges are nearly spheres, tree trunks look like cylinders." }
+]} />
+
+<Sfida domande={[
+  { testo: "How many sides does a triangle have?", risposta: 3, spiegazione: "Tri = three." },
+  { testo: "How many faces does a cube have?", risposta: 6, spiegazione: "Like a dice: 6 square faces." },
+  { testo: "Which shape has no straight sides?", opzioni: ["square", "circle", "rectangle"], risposta: 1, spiegazione: "A circle’s edge is entirely curved." },
+  { testo: "A can looks like…", opzioni: ["a cone", "a cylinder", "a sphere"], risposta: 1, spiegazione: "Two circles and a curved part." },
+  { testo: "Start on B2 and move right 2 columns. Which column do you reach?", opzioni: ["C", "D", "E"], risposta: 1, spiegazione: "B → C → D." }
+]} />
