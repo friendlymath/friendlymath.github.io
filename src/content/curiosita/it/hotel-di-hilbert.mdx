@@ -1,0 +1,43 @@
+---
+titolo: "L'Hotel di Hilbert: sempre una stanza libera"
+descrizione: "Un albergo con infinite stanze, tutte occupate. Arriva un nuovo ospite, e il portiere gli trova posto senza mandare via nessuno."
+macroargomento: logica-insiemi
+icona: "🏨"
+fonti:
+  - titolo: "Hilbert Hotel"
+    url: "https://mathworld.wolfram.com/HilbertHotel.html"
+    editore: "Wolfram MathWorld"
+    autore: "Eric W. Weisstein"
+    consultato: "2026-12-13"
+  - titolo: "Paradosso del Grand Hotel di Hilbert"
+    url: "https://it.wikipedia.org/wiki/Paradosso_del_Grand_Hotel_di_Hilbert"
+    editore: "Wikipedia, l'enciclopedia libera"
+    consultato: "2026-12-13"
+---
+
+Il matematico tedesco **David Hilbert** usava un esempio per mostrare quanto l'infinito sia strano. Immagina un albergo con **infinite stanze**,
+numerate $1, 2, 3, \dots$, e tutte **occupate**.
+
+## Arriva un ospite
+
+In un albergo normale, pieno vuol dire pieno. Qui il portiere chiede a ogni ospite di spostarsi nella stanza successiva: chi sta nella $n$ va nella $n + 1$.
+Nessuno resta senza stanza, e la stanza $1$ si libera per il nuovo arrivato.
+
+## Arriva un pullman infinito
+
+Arriva un pullman con **infiniti** passeggeri. Il portiere chiede a ogni ospite di spostarsi nella stanza con il **numero doppio**: dalla $n$ alla $2n$.
+Tutti gli ospiti finiscono nelle stanze pari, e le stanze dispari $1, 3, 5, \dots$, che sono infinite, accolgono i nuovi passeggeri.
+
+$$
+n \mapsto 2n \qquad \text{(vecchi ospiti)} \qquad\qquad k\text{-esimo passeggero} \mapsto 2k - 1
+$$
+
+## Che cosa ci insegna
+
+Con gli insiemi infiniti, **una parte può essere grande quanto il tutto**: i numeri pari sono «tanti quanti» tutti i numeri naturali,
+perché si possono mettere in corrispondenza uno a uno ($n \leftrightarrow 2n$). Per un insieme finito questo è impossibile.
+
+<Curiosita titolo="Non tutti gli infiniti sono uguali">
+L'Hotel di Hilbert accoglie tutti gli insiemi che si possono numerare, come i naturali o le frazioni. Ma Georg Cantor dimostrò che i **numeri reali**
+sono un infinito più grande: nessun portiere riuscirebbe a dare a ciascuno di loro una stanza numerata.
+</Curiosita>

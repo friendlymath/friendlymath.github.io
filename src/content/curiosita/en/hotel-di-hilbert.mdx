@@ -1,0 +1,43 @@
+---
+titolo: "Hilbert's Hotel: always a free room"
+descrizione: "A hotel with infinitely many rooms, all occupied. A new guest arrives, and the receptionist finds them a room without turning anyone out."
+macroargomento: logica-insiemi
+icona: "🏨"
+fonti:
+  - titolo: "Hilbert Hotel"
+    url: "https://mathworld.wolfram.com/HilbertHotel.html"
+    editore: "Wolfram MathWorld"
+    autore: "Eric W. Weisstein"
+    consultato: "2026-12-13"
+  - titolo: "Paradosso del Grand Hotel di Hilbert"
+    url: "https://it.wikipedia.org/wiki/Paradosso_del_Grand_Hotel_di_Hilbert"
+    editore: "Wikipedia, l'enciclopedia libera"
+    consultato: "2026-12-13"
+---
+
+The German mathematician **David Hilbert** used an example to show how strange infinity is. Imagine a hotel with **infinitely many rooms**,
+numbered $1, 2, 3, \dots$, and all of them **occupied**.
+
+## A guest arrives
+
+In an ordinary hotel, full means full. Here the receptionist asks every guest to move to the next room: whoever is in room $n$ goes to room $n + 1$.
+Nobody is left without a room, and room $1$ is freed for the newcomer.
+
+## An infinite coach arrives
+
+A coach arrives with **infinitely many** passengers. The receptionist asks every guest to move to the room with **double the number**: from $n$ to $2n$.
+All the guests end up in the even rooms, and the odd rooms $1, 3, 5, \dots$, of which there are infinitely many, take in the new passengers.
+
+$$
+n \mapsto 2n \qquad \text{(old guests)} \qquad\qquad k\text{-th passenger} \mapsto 2k - 1
+$$
+
+## What it teaches us
+
+With infinite sets, **a part can be as big as the whole**: the even numbers are “as many as” all the natural numbers,
+because they can be paired up one to one ($n \leftrightarrow 2n$). For a finite set this is impossible.
+
+<Curiosita titolo="Not all infinities are equal">
+Hilbert's Hotel can take in every set that can be numbered, such as the naturals or the fractions. But Georg Cantor proved that the **real numbers**
+are a bigger infinity: no receptionist could give each of them a numbered room.
+</Curiosita>

@@ -1,0 +1,41 @@
+---
+titolo: "Monty Hall: three doors, a car and two goats"
+descrizione: "The host opens a door with a goat and asks if you want to switch. It seems not to matter, yet switching doubles your chance of winning."
+icona: "🚪"
+lezioniCollegate: []
+fonti:
+  - titolo: "Monty Hall Problem"
+    url: "https://mathworld.wolfram.com/MontyHallProblem.html"
+    editore: "Wolfram MathWorld"
+    autore: "Eric W. Weisstein"
+    consultato: "2026-12-13"
+  - titolo: "Problema di Monty Hall"
+    url: "https://it.wikipedia.org/wiki/Problema_di_Monty_Hall"
+    editore: "Wikipedia, l'enciclopedia libera"
+    consultato: "2026-12-13"
+---
+
+The problem is named after **Monty Hall**, host of the American TV game show *Let's Make a Deal*. The rules:
+
+1. There are **three doors**: behind one is a **car**, behind the other two a **goat**.
+2. You pick a door, but do not open it.
+3. The host, **who knows where the car is**, opens one of the other two doors and shows a goat.
+4. He asks: do you want to **stick** with your door or **switch** to the other one still closed?
+
+Almost everyone answers: “Now there are two doors, it's 50%, I might as well stick.” That is wrong. **Switching wins 2 times out of 3.**
+
+<Interattivo tipo="montyhall" titolo="Play with the three doors" didascalia="Play a few games by hand, then simulate a thousand games for each strategy and compare the percentages." altezza={620} />
+
+## Why switching pays
+
+When you pick the first door, you have a **1 in 3** chance of having picked the car and **2 in 3** of having picked a goat.
+
+- If you had picked the **car** (1 time in 3), switching loses.
+- If you had picked a **goat** (2 times in 3), the host is *forced* to open the other goat: the only closed door left hides the car. Switching wins.
+
+So sticking wins 1 time in 3, switching 2 times in 3. The host does not open a door at random: his choice **carries information**.
+
+<Curiosita titolo="With a hundred doors it's clearer">
+Imagine 100 doors. You pick number 1; the host, who knows everything, opens 98 doors with goats and leaves only number 74 closed.
+Sticking with 1 means betting you guessed right first time, with probability 1 in 100. Door 74 is the one the host *avoided* opening.
+</Curiosita>

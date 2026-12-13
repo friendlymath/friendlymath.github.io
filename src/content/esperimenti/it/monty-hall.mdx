@@ -1,0 +1,41 @@
+---
+titolo: "Monty Hall: tre porte, un'auto e due capre"
+descrizione: "Il conduttore apre una porta con la capra e ti chiede se vuoi cambiare. Sembra indifferente, e invece cambiare raddoppia le probabilità di vincere."
+icona: "🚪"
+lezioniCollegate: []
+fonti:
+  - titolo: "Monty Hall Problem"
+    url: "https://mathworld.wolfram.com/MontyHallProblem.html"
+    editore: "Wolfram MathWorld"
+    autore: "Eric W. Weisstein"
+    consultato: "2026-12-13"
+  - titolo: "Problema di Monty Hall"
+    url: "https://it.wikipedia.org/wiki/Problema_di_Monty_Hall"
+    editore: "Wikipedia, l'enciclopedia libera"
+    consultato: "2026-12-13"
+---
+
+Il problema prende il nome da **Monty Hall**, conduttore del gioco televisivo americano *Let's Make a Deal*. Le regole:
+
+1. Ci sono **tre porte**: dietro una c'è un'**auto**, dietro le altre due una **capra**.
+2. Tu scegli una porta, ma non la apri.
+3. Il conduttore, **che sa dov'è l'auto**, apre una delle altre due porte e mostra una capra.
+4. Ti chiede: vuoi **restare** sulla tua porta o **cambiare** con l'altra ancora chiusa?
+
+Quasi tutti rispondono: «Ormai sono due porte, è al 50%, tanto vale restare». È sbagliato. **Cambiando si vince 2 volte su 3.**
+
+<Interattivo tipo="montyhall" titolo="Gioca con le tre porte" didascalia="Gioca qualche partita a mano, poi simula mille partite per ciascuna strategia e confronta le percentuali." altezza={620} />
+
+## Perché cambiare conviene
+
+Quando scegli la prima porta, hai **1 probabilità su 3** di aver preso l'auto e **2 su 3** di aver preso una capra.
+
+- Se avevi preso l'**auto** (1 volta su 3), cambiando perdi.
+- Se avevi preso una **capra** (2 volte su 3), il conduttore è *costretto* ad aprire l'altra capra: l'unica porta chiusa rimasta nasconde l'auto. Cambiando vinci.
+
+Quindi chi resta vince 1 volta su 3, chi cambia 2 volte su 3. Il conduttore non apre una porta a caso: la sua scelta **porta informazione**.
+
+<Curiosita titolo="Con cento porte è più chiaro">
+Immagina 100 porte. Scegli la numero 1; il conduttore, che sa tutto, apre 98 porte con le capre e lascia chiusa solo la numero 74.
+Restare sulla 1 vuol dire scommettere di aver indovinato al primo colpo, con probabilità 1 su 100. La 74 è la porta che il conduttore ha *evitato* di aprire.
+</Curiosita>
