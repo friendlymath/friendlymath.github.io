@@ -1,0 +1,95 @@
+---
+titolo: "Integrali: sommare infiniti pezzetti"
+descrizione: "L’integrale misura l’area sotto una curva sommando rettangoli sempre più sottili. Il teorema fondamentale del calcolo rivela che integrare è l’operazione inversa del derivare."
+macroargomento: funzioni-analisi
+sottoargomento: "Integrali"
+grado: 4
+prerequisiti:
+  - funzioni-analisi/derivata
+  - funzioni-analisi/limiti
+fonti:
+  - titolo: "A history of the calculus"
+    url: "https://mathshistory.st-andrews.ac.uk/HistTopics/The_rise_of_calculus/"
+    editore: "MacTutor History of Mathematics, University of St Andrews"
+    autore: "J J O'Connor, E F Robertson"
+    consultato: "2026-12-13"
+  - titolo: "Archimedes of Syracuse"
+    url: "https://mathshistory.st-andrews.ac.uk/Biographies/Archimedes/"
+    editore: "MacTutor History of Mathematics, University of St Andrews"
+    autore: "J J O'Connor, E F Robertson"
+    consultato: "2026-12-13"
+essenziale:
+  idee:
+    - 'L’**integrale definito** $\int_a^b f(x)\,dx$ è l’area (con segno) tra il grafico di $f$ e l’asse $x$, da $a$ a $b$: il limite delle somme di rettangoli sempre più sottili.'
+    - 'Una **primitiva** di $f$ è una funzione $F$ con $F'' = f$. Per esempio una primitiva di $x^2$ è $\frac{x^3}{3}$.'
+    - '**Teorema fondamentale del calcolo**: $\int_a^b f(x)\,dx = F(b) - F(a)$.'
+    - 'Le aree sotto l’asse $x$ contano con il segno meno.'
+  esempio: '$\int_0^3 x^2\,dx = \left[\frac{x^3}{3}\right]_0^3 = 9 - 0 = 9$.'
+---
+
+## L’area sotto una curva
+
+Un’auto viaggia a velocità costante di 60 km/h per 2 ore: percorre $60 \cdot 2 = 120$ km. Sul grafico velocità–tempo, è l’**area del rettangolo** sotto la retta $v = 60$.
+
+E se la velocità cambia? Lo spazio percorso è ancora l’**area sotto il grafico** della velocità. Ma come si calcola l’area sotto una curva?
+
+## Rettangoli sempre più sottili
+
+Dividi l’intervallo $[a, b]$ in $n$ strisce uguali, di larghezza $\Delta x = \frac{b - a}{n}$. Su ogni striscia costruisci un rettangolo alto quanto la funzione in un punto della striscia. La somma delle aree dei rettangoli approssima l’area cercata.
+
+Più strisce usi, migliore è l’approssimazione. Il **limite** di queste somme, quando la larghezza delle strisce tende a zero, è l’**integrale definito**:
+$$\int_a^b f(x)\,dx$$
+Il simbolo $\int$ è una S allungata, per «somma»; $dx$ ricorda la larghezza infinitesima delle strisce.
+
+<Esempio titolo="Caso svolto: l’area sotto y = x da 0 a 4 con i rettangoli">
+Con 4 strisce larghe 1 e altezza presa a destra: $1 + 2 + 3 + 4 = 10$. Con altezza a sinistra: $0 + 1 + 2 + 3 = 6$. L’area vera è nel mezzo: è un triangolo di base 4 e altezza 4, quindi $\frac{4 \cdot 4}{2} = 8$.
+Con più strisce le due somme si avvicinano entrambe a 8: con 100 strisce valgono $8{,}16$ e $7{,}84$.
+</Esempio>
+
+## Primitive
+
+Una **primitiva** di $f$ è una funzione $F$ la cui derivata è $f$: $F'(x) = f(x)$. Si va «all’indietro» rispetto alla derivata.
+
+| $f(x)$ | una primitiva $F(x)$ |
+|---|---|
+| $k$ (costante) | $kx$ |
+| $x$ | $\frac{x^2}{2}$ |
+| $x^n$ ($n \neq -1$) | $\frac{x^{n+1}}{n + 1}$ |
+| $\frac1x$ ($x > 0$) | $\ln x$ |
+| $e^x$ | $e^x$ |
+| $\cos x$ | $\sin x$ |
+| $\sin x$ | $-\cos x$ |
+
+Se $F$ è una primitiva, anche $F + c$ lo è per qualunque costante $c$, perché la derivata di una costante è zero. L’insieme di tutte le primitive si scrive $\int f(x)\,dx = F(x) + c$ (**integrale indefinito**).
+
+## Il teorema fondamentale del calcolo
+
+Ecco la sorpresa: per calcolare l’area non serve sommare rettangoli. Se $f$ è continua su $[a, b]$ e $F$ è una sua primitiva,
+$$\int_a^b f(x)\,dx = F(b) - F(a)$$
+che si scrive anche $\big[F(x)\big]_a^b$. Due problemi che sembravano diversi, trovare le **pendenze** (derivate) e trovare le **aree** (integrali), sono uno l’inverso dell’altro.
+
+Controlliamo con l’esempio: $\int_0^4 x\,dx = \left[\frac{x^2}{2}\right]_0^4 = 8 - 0 = 8$. ✔️
+
+<Attenzione distrattore="barone">
+Il Barone del Panico avverte: «L’integrale di $\sin x$ da $0$ a $2\pi$ è zero, quindi non c’è area!». Calma: l’integrale conta con il **segno meno** le parti sotto l’asse $x$.
+Da $0$ a $\pi$ l’area è $+2$, da $\pi$ a $2\pi$ è $-2$: la somma fa zero. Se vuoi l’area geometrica, integra separatamente i tratti e prendi i valori assoluti: $2 + 2 = 4$.
+</Attenzione>
+
+<Storia titolo="Da Archimede a Newton e Leibniz">
+Secondo MacTutor, già Archimede, nel III secolo a.C., calcolò l’area di un segmento di parabola riempiendolo con infiniti triangoli sempre più piccoli: trovò che è $\frac43$ dell’area di un triangolo inscritto. Era un’idea molto vicina all’integrale.
+Il legame tra aree e tangenti, cioè il teorema fondamentale, fu sviluppato nel Seicento da Newton e da Leibniz; a Leibniz si deve il simbolo $\int$ che usiamo ancora.
+</Storia>
+
+<Applicazioni voci={[
+  { ambito: "ingegneria", titolo: "Lavoro e energia", testo: "Il lavoro fatto da una forza che cambia lungo il percorso è l’integrale della forza: serve per progettare molle, motori e ascensori." },
+  { ambito: "quotidiano", titolo: "Il contatore della corrente", testo: "L’energia consumata in un giorno è l’integrale della potenza nel tempo: è quello che il contatore somma istante per istante." },
+  { ambito: "natura", titolo: "Volumi e masse", testo: "Volumi di serbatoi, dighe e organi del corpo si calcolano sommando infinite sezioni sottili: un integrale." }
+]} />
+
+<Sfida domande={[
+  { testo: "Quanto vale l’integrale di 3 da 0 a 5?", risposta: 15, spiegazione: "È un rettangolo di base 5 e altezza 3." },
+  { testo: "Una primitiva di 2x è…", opzioni: ["x²", "2", "2x²"], risposta: 0, spiegazione: "La derivata di x² è 2x." },
+  { testo: "Quanto vale l’integrale di x² da 0 a 3?", risposta: 9, spiegazione: "[x³/3] da 0 a 3: 27/3 = 9." },
+  { testo: "Quanto vale l’integrale di 2x da 1 a 3?", risposta: 8, spiegazione: "[x²] da 1 a 3: 9 − 1 = 8." },
+  { testo: "Quanto vale l’integrale di sin x da 0 a π?", risposta: 2, spiegazione: "[−cos x] da 0 a π: 1 − (−1) = 2." }
+]} />

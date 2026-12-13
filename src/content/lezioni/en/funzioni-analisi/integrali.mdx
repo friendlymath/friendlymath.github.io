@@ -1,0 +1,95 @@
+---
+titolo: "Integrals: adding up infinitely many slices"
+descrizione: "The integral measures the area under a curve by adding thinner and thinner rectangles. The fundamental theorem of calculus reveals that integrating is the inverse of differentiating."
+macroargomento: funzioni-analisi
+sottoargomento: "Integrals"
+grado: 4
+prerequisiti:
+  - funzioni-analisi/derivata
+  - funzioni-analisi/limiti
+fonti:
+  - titolo: "A history of the calculus"
+    url: "https://mathshistory.st-andrews.ac.uk/HistTopics/The_rise_of_calculus/"
+    editore: "MacTutor History of Mathematics, University of St Andrews"
+    autore: "J J O'Connor, E F Robertson"
+    consultato: "2026-12-13"
+  - titolo: "Archimedes of Syracuse"
+    url: "https://mathshistory.st-andrews.ac.uk/Biographies/Archimedes/"
+    editore: "MacTutor History of Mathematics, University of St Andrews"
+    autore: "J J O'Connor, E F Robertson"
+    consultato: "2026-12-13"
+essenziale:
+  idee:
+    - 'The **definite integral** $\int_a^b f(x)\,dx$ is the (signed) area between the graph of $f$ and the $x$-axis, from $a$ to $b$: the limit of sums of thinner and thinner rectangles.'
+    - 'An **antiderivative** of $f$ is a function $F$ with $F'' = f$. For example, an antiderivative of $x^2$ is $\frac{x^3}{3}$.'
+    - '**Fundamental theorem of calculus**: $\int_a^b f(x)\,dx = F(b) - F(a)$.'
+    - 'Areas below the $x$-axis count with a minus sign.'
+  esempio: '$\int_0^3 x^2\,dx = \left[\frac{x^3}{3}\right]_0^3 = 9 - 0 = 9$.'
+---
+
+## The area under a curve
+
+A car travels at a constant 60 km/h for 2 hours: it covers $60 \cdot 2 = 120$ km. On the speed–time graph, that is the **area of the rectangle** under the line $v = 60$.
+
+What if the speed changes? The distance travelled is still the **area under the graph** of the speed. But how do you compute the area under a curve?
+
+## Thinner and thinner rectangles
+
+Split the interval $[a, b]$ into $n$ equal strips of width $\Delta x = \frac{b - a}{n}$. On each strip build a rectangle as tall as the function at some point of the strip. The sum of the rectangles' areas approximates the area you want.
+
+The more strips you use, the better the approximation. The **limit** of these sums, as the strip width tends to zero, is the **definite integral**:
+$$\int_a^b f(x)\,dx$$
+The symbol $\int$ is a stretched S, for "sum"; $dx$ recalls the infinitesimal width of the strips.
+
+<Esempio titolo="Worked case: the area under y = x from 0 to 4 with rectangles">
+With 4 strips of width 1 and height taken on the right: $1 + 2 + 3 + 4 = 10$. With height on the left: $0 + 1 + 2 + 3 = 6$. The true area lies in between: it is a triangle with base 4 and height 4, so $\frac{4 \cdot 4}{2} = 8$.
+With more strips both sums approach 8: with 100 strips they are $8.16$ and $7.84$.
+</Esempio>
+
+## Antiderivatives
+
+An **antiderivative** of $f$ is a function $F$ whose derivative is $f$: $F'(x) = f(x)$. You go "backwards" from the derivative.
+
+| $f(x)$ | an antiderivative $F(x)$ |
+|---|---|
+| $k$ (constant) | $kx$ |
+| $x$ | $\frac{x^2}{2}$ |
+| $x^n$ ($n \neq -1$) | $\frac{x^{n+1}}{n + 1}$ |
+| $\frac1x$ ($x > 0$) | $\ln x$ |
+| $e^x$ | $e^x$ |
+| $\cos x$ | $\sin x$ |
+| $\sin x$ | $-\cos x$ |
+
+If $F$ is an antiderivative, so is $F + c$ for any constant $c$, because the derivative of a constant is zero. The set of all antiderivatives is written $\int f(x)\,dx = F(x) + c$ (**indefinite integral**).
+
+## The fundamental theorem of calculus
+
+Here is the surprise: to compute the area you do not need to add rectangles. If $f$ is continuous on $[a, b]$ and $F$ is an antiderivative of it,
+$$\int_a^b f(x)\,dx = F(b) - F(a)$$
+also written $\big[F(x)\big]_a^b$. Two problems that looked different, finding **slopes** (derivatives) and finding **areas** (integrals), are inverses of each other.
+
+Check with the example: $\int_0^4 x\,dx = \left[\frac{x^2}{2}\right]_0^4 = 8 - 0 = 8$. ✔️
+
+<Attenzione distrattore="barone">
+The Baron of Panic warns: "The integral of $\sin x$ from $0$ to $2\pi$ is zero, so there is no area!". Calm down: the integral counts the parts below the $x$-axis with a **minus sign**.
+From $0$ to $\pi$ the area is $+2$, from $\pi$ to $2\pi$ it is $-2$: the sum is zero. If you want the geometric area, integrate each piece separately and take absolute values: $2 + 2 = 4$.
+</Attenzione>
+
+<Storia titolo="From Archimedes to Newton and Leibniz">
+According to MacTutor, Archimedes, in the 3rd century BC, already computed the area of a parabolic segment by filling it with infinitely many smaller and smaller triangles: he found it is $\frac43$ of the area of an inscribed triangle. It was an idea very close to the integral.
+The link between areas and tangents, the fundamental theorem, was developed in the 17th century by Newton and by Leibniz; we owe to Leibniz the symbol $\int$ we still use.
+</Storia>
+
+<Applicazioni voci={[
+  { ambito: "ingegneria", titolo: "Work and energy", testo: "The work done by a force that changes along the path is the integral of the force: it is needed to design springs, engines and lifts." },
+  { ambito: "quotidiano", titolo: "The electricity meter", testo: "The energy used in a day is the integral of power over time: it is what the meter adds up instant by instant." },
+  { ambito: "natura", titolo: "Volumes and masses", testo: "Volumes of tanks, dams and body organs are computed by adding infinitely many thin slices: an integral." }
+]} />
+
+<Sfida domande={[
+  { testo: "What is the integral of 3 from 0 to 5?", risposta: 15, spiegazione: "It is a rectangle with base 5 and height 3." },
+  { testo: "An antiderivative of 2x is…", opzioni: ["x²", "2", "2x²"], risposta: 0, spiegazione: "The derivative of x² is 2x." },
+  { testo: "What is the integral of x² from 0 to 3?", risposta: 9, spiegazione: "[x³/3] from 0 to 3: 27/3 = 9." },
+  { testo: "What is the integral of 2x from 1 to 3?", risposta: 8, spiegazione: "[x²] from 1 to 3: 9 − 1 = 8." },
+  { testo: "What is the integral of sin x from 0 to π?", risposta: 2, spiegazione: "[−cos x] from 0 to π: 1 − (−1) = 2." }
+]} />

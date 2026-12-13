@@ -1,0 +1,96 @@
+---
+titolo: "Seno, coseno e tangente: misurare con gli angoli"
+descrizione: "Goniometria e trigonometria: radianti, la circonferenza goniometrica, le funzioni seno e coseno e come usarle per risolvere i triangoli e misurare distanze che non si possono raggiungere."
+macroargomento: geometria
+sottoargomento: "Trigonometria"
+grado: 4
+prerequisiti:
+  - geometria/teorema-di-pitagora
+  - geometria/talete-similitudine
+fonti:
+  - titolo: "The trigonometric functions"
+    url: "https://mathshistory.st-andrews.ac.uk/HistTopics/Trigonometric_functions/"
+    editore: "MacTutor History of Mathematics, University of St Andrews"
+    autore: "J J O'Connor, E F Robertson"
+    consultato: "2026-12-13"
+essenziale:
+  idee:
+    - 'Nel triangolo rettangolo: $\sin\alpha = \dfrac{\text{opposto}}{\text{ipotenusa}}$, $\cos\alpha = \dfrac{\text{adiacente}}{\text{ipotenusa}}$, $\tan\alpha = \dfrac{\text{opposto}}{\text{adiacente}}$.'
+    - 'Sulla **circonferenza goniometrica** (raggio 1) il punto di angolo $\alpha$ ha coordinate $(\cos\alpha, \sin\alpha)$: quindi $\sin^2\alpha + \cos^2\alpha = 1$.'
+    - 'Un angolo giro vale $360° = 2\pi$ radianti: $180° = \pi$.'
+    - 'Per i triangoli qualsiasi: **teorema dei seni** $\dfrac{a}{\sin\alpha} = \dfrac{b}{\sin\beta} = \dfrac{c}{\sin\gamma}$ e **teorema del coseno** $a^2 = b^2 + c^2 - 2bc\cos\alpha$.'
+  esempio: 'Una scala lunga 5 m forma 60° con il pavimento: arriva a un’altezza $5 \sin 60° = 5 \cdot \tfrac{\sqrt3}{2} \approx 4{,}33$ m.'
+---
+
+## Rapporti che dipendono solo dall’angolo
+
+Prendi due triangoli rettangoli con lo stesso angolo acuto $\alpha$: sono **simili**, quindi i rapporti tra i loro lati sono uguali. Il rapporto tra il cateto opposto ad $\alpha$ e l’ipotenusa, per esempio, non dipende da quanto è grande il triangolo, ma **solo dall’angolo**. Gli diamo un nome:
+
+$$\sin\alpha = \frac{\text{cateto opposto}}{\text{ipotenusa}} \qquad \cos\alpha = \frac{\text{cateto adiacente}}{\text{ipotenusa}} \qquad \tan\alpha = \frac{\text{cateto opposto}}{\text{cateto adiacente}}$$
+
+Seno e coseno di un angolo acuto sono numeri tra 0 e 1, perché l’ipotenusa è il lato più lungo. E $\tan\alpha = \dfrac{\sin\alpha}{\cos\alpha}$.
+
+## Gli angoli notevoli
+
+Con la metà di un triangolo equilatero e con la metà di un quadrato si ricavano i valori esatti:
+
+| $\alpha$ | $0°$ | $30°$ | $45°$ | $60°$ | $90°$ |
+|---|---|---|---|---|---|
+| radianti | $0$ | $\frac{\pi}{6}$ | $\frac{\pi}{4}$ | $\frac{\pi}{3}$ | $\frac{\pi}{2}$ |
+| $\sin\alpha$ | $0$ | $\frac12$ | $\frac{\sqrt2}{2}$ | $\frac{\sqrt3}{2}$ | $1$ |
+| $\cos\alpha$ | $1$ | $\frac{\sqrt3}{2}$ | $\frac{\sqrt2}{2}$ | $\frac12$ | $0$ |
+| $\tan\alpha$ | $0$ | $\frac{\sqrt3}{3}$ | $1$ | $\sqrt3$ | non esiste |
+
+## I radianti
+
+In matematica gli angoli si misurano spesso in **radianti**: l’angolo che, su una circonferenza di raggio $r$, stacca un arco lungo proprio $r$. Siccome la circonferenza è lunga $2\pi r$, un angolo giro vale $2\pi$ radianti:
+$$360° = 2\pi \qquad 180° = \pi \qquad \alpha_{\text{rad}} = \alpha_{°} \cdot \frac{\pi}{180}$$
+
+## La circonferenza goniometrica
+
+Disegna una circonferenza di **raggio 1** con il centro nell’origine. Parti dal punto $(1, 0)$ e ruota in senso antiorario di un angolo $\alpha$: arrivi in un punto $P$. Le sue coordinate sono per definizione
+$$P = (\cos\alpha, \sin\alpha)$$
+Così seno e coseno hanno senso per **qualunque angolo**, anche ottuso, negativo o più grande di un giro, e possono essere negativi. Per Pitagora, dato che $OP = 1$:
+$$\sin^2\alpha + \cos^2\alpha = 1$$
+la **relazione fondamentale** della goniometria. Dopo un giro completo si torna allo stesso punto: seno e coseno sono funzioni **periodiche** di periodo $2\pi$, e i loro grafici sono onde.
+
+## Risolvere i triangoli qualsiasi
+
+Se il triangolo non è rettangolo servono due teoremi. Con lati $a, b, c$ opposti agli angoli $\alpha, \beta, \gamma$:
+
+- **teorema dei seni**: $\dfrac{a}{\sin\alpha} = \dfrac{b}{\sin\beta} = \dfrac{c}{\sin\gamma}$, utile se conosci due angoli e un lato;
+- **teorema del coseno** (o di Carnot): $a^2 = b^2 + c^2 - 2bc\cos\alpha$, utile se conosci due lati e l’angolo compreso. Se $\alpha = 90°$ diventa il teorema di Pitagora.
+
+<Esempio titolo="Caso svolto: quanto è larga la valle?">
+Due escursionisti, in $A$ e in $B$ a 200 m di distanza sullo stesso lato di una valle, vedono una baita $C$ sull’altro lato. Misurano gli angoli $\widehat{CAB} = 70°$ e $\widehat{ABC} = 60°$. Quanto dista la baita da $A$?
+
+1. Il terzo angolo è $\widehat{ACB} = 180° - 70° - 60° = 50°$.
+2. Il lato $AC$ è opposto all’angolo in $B$; il lato $AB = 200$ m è opposto all’angolo in $C$.
+3. Teorema dei seni: $\dfrac{AC}{\sin 60°} = \dfrac{200}{\sin 50°}$, quindi $AC = \dfrac{200 \cdot \sin 60°}{\sin 50°} \approx \dfrac{200 \cdot 0{,}866}{0{,}766} \approx 226$ m.
+
+Senza attraversare la valle, la distanza è circa **226 m**.
+</Esempio>
+
+<Attenzione distrattore="menestrello">
+Il Menestrello Distratto canta e intanto preme i tasti a caso: calcola $\sin 30$ con la calcolatrice in **radianti** e ottiene $-0{,}988$ invece di $0{,}5$.
+Prima di usare seno, coseno e tangente controlla sempre se la calcolatrice è in gradi (DEG) o in radianti (RAD). Un risultato negativo per un angolo acuto è un campanello d’allarme.
+</Attenzione>
+
+<Storia titolo="Dalle corde degli astronomi al seno">
+Secondo MacTutor, la prima tavola nota di **corde** di una circonferenza fu compilata dall’astronomo greco Ipparco intorno al 140 a.C., e Tolomeo ne scrisse un’altra. La prima vera tavola di **seni** (mezze corde) compare nell’opera del matematico indiano Aryabhata, intorno al 500.
+La parola indiana *jya* passò agli Arabi come *jiba*, e da lì, attraverso le traduzioni latine, nacque il nostro «seno».
+</Storia>
+
+<Applicazioni voci={[
+  { ambito: "ingegneria", titolo: "Rilievo topografico", testo: "I topografi misurano angoli e una sola distanza nota, poi calcolano tutte le altre con i teoremi dei seni e del coseno (triangolazione)." },
+  { ambito: "natura", titolo: "Onde e suoni", testo: "Le onde sonore, la corrente alternata e le maree si descrivono con funzioni seno e coseno, perché si ripetono periodicamente." },
+  { ambito: "quotidiano", titolo: "La pendenza delle rampe", testo: "Una rampa per carrozzine con pendenza dell’8% sale di 8 cm ogni metro in orizzontale: l’angolo di salita è circa 4,6°, perché tan α = 0,08." }
+]} />
+
+<Sfida domande={[
+  { testo: "Quanto vale sin 30°?", opzioni: ["1/2", "√3/2", "1"], risposta: 0, spiegazione: "È metà del lato di un triangolo equilatero di lato 1." },
+  { testo: "Quanti gradi sono π radianti?", risposta: 180, spiegazione: "Un angolo piatto: 2π = 360°." },
+  { testo: "Se sin α = 0,6 e α è acuto, quanto vale cos α?", risposta: 0.8, spiegazione: "cos²α = 1 − 0,36 = 0,64." },
+  { testo: "Quanto vale tan 45°?", risposta: 1, spiegazione: "I due cateti sono uguali." },
+  { testo: "Un triangolo rettangolo ha ipotenusa 10 e un angolo di 30°. Quanto è lungo il cateto opposto a 30°?", risposta: 5, spiegazione: "10 · sin 30° = 5." }
+]} />

@@ -1,0 +1,95 @@
+---
+titolo: "Conditional probability and Bayes' formula"
+descrizione: "When you learn something new, probabilities change. Conditional probability says by how much, and Bayes' formula lets you reason backwards: from effects to causes."
+macroargomento: probabilita-statistica
+sottoargomento: "Probability"
+grado: 4
+prerequisiti:
+  - probabilita-statistica/probabilita-classica
+fonti:
+  - titolo: "Thomas Bayes"
+    url: "https://mathshistory.st-andrews.ac.uk/Biographies/Bayes/"
+    editore: "MacTutor History of Mathematics, University of St Andrews"
+    autore: "J J O'Connor, E F Robertson"
+    consultato: "2026-12-13"
+essenziale:
+  idee:
+    - '$P(A \mid B)$ is the probability of $A$ **given that** $B$ happened: $P(A \mid B) = \dfrac{P(A \cap B)}{P(B)}$.'
+    - '$A$ and $B$ are **independent** if knowing $B$ changes nothing: $P(A \mid B) = P(A)$, that is $P(A \cap B) = P(A)\,P(B)$.'
+    - '**Bayes'' formula**: $P(A \mid B) = \dfrac{P(B \mid A)\,P(A)}{P(B)}$. It lets you reverse the conditioning.'
+    - 'In general $P(A \mid B) \neq P(B \mid A)$: mixing them up is one of the most common mistakes.'
+  esempio: 'A die shows an even number. Probability it is 6? The possible outcomes are now 2, 4, 6: $P(6 \mid \text{even}) = \frac13$.'
+---
+
+## When information changes the game
+
+You roll a die without looking. The probability that it shows 6 is $\frac16$. A friend peeks and tells you: “It's an even number.” Now there are only three possible outcomes, $\{2, 4, 6\}$, and the probability of 6 becomes $\frac13$.
+
+This is **conditional probability**: the probability of an event $A$ when you know an event $B$ has happened. It is written $P(A \mid B)$, “probability of $A$ given $B$”.
+
+## The formula
+
+Knowing that $B$ happened shrinks the world of possible cases down to $B$. Inside $B$, the cases favourable to $A$ are those in $A \cap B$. So
+$$P(A \mid B) = \frac{P(A \cap B)}{P(B)} \qquad (P(B) > 0)$$
+and, turned around, the **product rule**: $P(A \cap B) = P(B)\,P(A \mid B)$.
+
+## Two-way tables
+
+It often helps to organise the data in a table. In a class of 25 students:
+
+| | wears glasses | no glasses | total |
+|---|---|---|---|
+| plays sport | 4 | 11 | 15 |
+| no sport | 6 | 4 | 10 |
+| total | 10 | 15 | 25 |
+
+Pick at random a student who plays sport: the probability they wear glasses is $P(\text{glasses} \mid \text{sport}) = \frac{4}{15}$. Pick instead at random one who wears glasses: the probability they play sport is $P(\text{sport} \mid \text{glasses}) = \frac{4}{10}$. **They are not the same thing**: the group you pick from changes.
+
+## Independent events
+
+Two events are **independent** if knowing that one happened does not change the probability of the other: $P(A \mid B) = P(A)$. This is equivalent to
+$$P(A \cap B) = P(A) \cdot P(B)$$
+Two coin tosses are independent: the coin has no memory. Drawing two cards from a deck **without putting them back** is not: the first draw changes the deck.
+
+## Bayes' formula
+
+Often you know $P(B \mid A)$ but want $P(A \mid B)$: you know how often a cause produces an effect, and want to go back from the effect to the cause. From the product rule, $P(A \cap B) = P(A)\,P(B \mid A) = P(B)\,P(A \mid B)$, so
+$$P(A \mid B) = \frac{P(B \mid A)\,P(A)}{P(B)}$$
+The denominator comes from **total probability**: $P(B) = P(B \mid A)\,P(A) + P(B \mid \bar A)\,P(\bar A)$.
+
+<Esempio titolo="Worked case: a positive test">
+A disease affects 1% of the population. A test detects it in 90% of sick people, but also gives a positive result in 5% of healthy people. Someone takes the test and is positive: how likely is it that they are sick?
+
+Reason with 10,000 people:
+
+1. Sick: 100. The test finds $90$ of them positive.
+2. Healthy: 9900. The test wrongly gives 5% of them positive: $495$.
+3. Positives in all: $90 + 495 = 585$.
+4. Among the positives, $90$ are sick: $P(\text{sick} \mid +) = \dfrac{90}{585} \approx 0.15$.
+
+Only about **15%**! The reason is that healthy people are so numerous: even a small error rate produces more positives than true cases. That is why a positive test is usually confirmed with a second examination.
+</Esempio>
+
+<Attenzione distrattore="sirena">
+The Shortcut Siren whispers: “The test is 90% reliable, so if you're positive you're 90% likely to be sick.” This is the most common swap: $P(+ \mid \text{sick}) = 0.9$, but the question was $P(\text{sick} \mid +)$.
+Before answering always ask yourself: **given what?** And don't forget how rare or common the starting event is.
+</Attenzione>
+
+<Storia titolo="An essay published by a friend">
+According to MacTutor, the English minister Thomas Bayes (1702–1761) did not publish his work on probability during his lifetime. After his death his friend Richard Price presented it to the Royal Society: the *Essay towards solving a problem in the doctrine of chances* appeared in the *Philosophical Transactions*.
+Its problem was precisely to go back from observations to what cannot be seen: the probability of an event, knowing how many times it has happened.
+</Storia>
+
+<Applicazioni voci={[
+  { ambito: "informatica", titolo: "Spam filters", testo: "Many spam filters estimate the probability that a message is spam given the words it contains, using exactly Bayes' formula." },
+  { ambito: "quotidiano", titolo: "Medical tests", testo: "Doctors and statisticians use Bayesian reasoning to interpret test results, taking into account how widespread a disease is." },
+  { ambito: "ingegneria", titolo: "Robot navigation", testo: "A moving robot keeps updating its estimate of where it is by combining what it knew with new sensor readings." }
+]} />
+
+<Sfida domande={[
+  { testo: "You roll a die and get a number greater than 3. Probability it is 5? (write the denominator of the fraction)", risposta: 3, spiegazione: "The possible outcomes are 4, 5, 6: probability 1/3." },
+  { testo: "P(A ∩ B) = 0.12 and P(B) = 0.4. What is P(A | B)?", risposta: 0.3, spiegazione: "0.12 / 0.4 = 0.3." },
+  { testo: "P(A) = 0.5, P(B) = 0.2 and A, B are independent. What is P(A ∩ B)?", risposta: 0.1, spiegazione: "For independent events you multiply: 0.5 · 0.2." },
+  { testo: "Two tosses of a coin are…", opzioni: ["independent", "dependent", "mutually exclusive"], risposta: 0, spiegazione: "The first toss does not change the probabilities of the second." },
+  { testo: "In general, is P(A | B) equal to P(B | A)?", opzioni: ["yes, always", "no"], risposta: 1, spiegazione: "The reference group changes: think of the medical test." }
+]} />

@@ -61,6 +61,11 @@
       "topic": "Events",
       "children": [
        {
+        "id": "cond-l",
+        "topic": "Conditional and Bayes",
+        "link": "/en/libro/probabilita-statistica/probabilita-condizionata/"
+       },
+       {
         "id": "unione",
         "topic": "Union and intersection"
        },

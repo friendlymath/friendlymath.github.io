@@ -36,6 +36,11 @@
     "expanded": true,
     "children": [
      {
+      "id": "trig-l",
+      "topic": "Seno, coseno, tangente",
+      "link": "/libro/geometria/trigonometria/"
+     },
+     {
       "id": "congruenza",
       "topic": "Criteri di congruenza",
       "link": "/libro/geometria/triangoli-congruenza/"

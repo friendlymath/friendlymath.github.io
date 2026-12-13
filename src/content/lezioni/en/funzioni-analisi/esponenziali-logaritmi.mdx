@@ -1,0 +1,101 @@
+---
+titolo: "Exponentials and logarithms: growing by multiplying"
+descrizione: "When a quantity is multiplied by the same factor again and again it grows exponentially. The logarithm answers the reverse question: how many times must I multiply?"
+macroargomento: funzioni-analisi
+sottoargomento: "Elementary functions"
+grado: 4
+prerequisiti:
+  - numeri/potenze
+  - funzioni-analisi/funzioni
+fonti:
+  - titolo: "John Napier"
+    url: "https://mathshistory.st-andrews.ac.uk/Biographies/Napier/"
+    editore: "MacTutor History of Mathematics, University of St Andrews"
+    autore: "J J O'Connor, E F Robertson"
+    consultato: "2026-12-13"
+essenziale:
+  idee:
+    - 'The **exponential** function $y = a^x$ (with $a > 0$, $a \neq 1$) multiplies by $a$ every time $x$ goes up by 1.'
+    - 'The **logarithm** is the inverse operation: $\log_a b = c$ means $a^c = b$.'
+    - 'Properties: $\log(xy) = \log x + \log y$, $\log\frac{x}{y} = \log x - \log y$, $\log x^n = n \log x$.'
+    - 'To solve $a^x = b$ take the logarithm: $x = \log_a b = \dfrac{\log b}{\log a}$.'
+  esempio: '$2^x = 32$: since $2^5 = 32$, $x = \log_2 32 = 5$.'
+---
+
+## Doubling, doubling, doubling
+
+A bacterium splits in two every hour. After 1 hour there are 2 bacteria, after 2 hours 4, after 3 hours 8, after $x$ hours $2^x$. After one day there are $2^{24}$, more than 16 million.
+
+This is **exponential growth**: the quantity does not increase by the same amount each time (as in linear growth), but is **multiplied** by the same factor.
+
+## The exponential function
+
+The function $f(x) = a^x$, with base $a > 0$ and $a \neq 1$, is called **exponential**.
+
+| $x$ | $-2$ | $-1$ | $0$ | $1$ | $2$ | $3$ |
+|---|---|---|---|---|---|---|
+| $2^x$ | $\tfrac14$ | $\tfrac12$ | $1$ | $2$ | $4$ | $8$ |
+| $\left(\tfrac12\right)^x$ | $4$ | $2$ | $1$ | $\tfrac12$ | $\tfrac14$ | $\tfrac18$ |
+
+What you can see:
+
+- the graph always passes through $(0, 1)$, because $a^0 = 1$;
+- $a^x$ is always **positive**: the whole graph lies above the $x$-axis;
+- if $a > 1$ the function **increases** (faster and faster); if $0 < a < 1$ it **decreases** (decay, like a radioactive substance that halves).
+
+## The logarithm: the reverse question
+
+$2^x = 8$: what is $x$? You must ask “to what power must I raise 2 to get 8?”. The answer is 3, and we write
+$$\log_2 8 = 3 \qquad \text{because} \qquad 2^3 = 8$$
+
+In general, for $a > 0$, $a \neq 1$ and $b > 0$:
+$$\log_a b = c \iff a^c = b$$
+$a$ is the **base**, $b$ the **argument**. The logarithm of a negative number or of zero does not exist, because $a^c$ is always positive.
+
+The most common bases are $10$ (written $\log$ or $\log_{10}$) and Euler's number $e \approx 2.718$ (natural logarithm, $\ln$).
+
+## The properties of logarithms
+
+The properties of logarithms follow from those of powers:
+
+| powers | logarithms |
+|---|---|
+| $a^m \cdot a^n = a^{m+n}$ | $\log_a (xy) = \log_a x + \log_a y$ |
+| $a^m : a^n = a^{m-n}$ | $\log_a \dfrac{x}{y} = \log_a x - \log_a y$ |
+| $(a^m)^n = a^{mn}$ | $\log_a x^n = n \log_a x$ |
+
+And the **change of base**: $\log_a b = \dfrac{\log b}{\log a}$, useful because calculators only have $\log$ and $\ln$.
+
+<Esempio titolo="Worked case: when does money double?">
+You put €1000 in the bank at 5% compound interest per year. After $t$ years you have $1000 \cdot 1.05^t$. When do you reach €2000?
+
+1. Set up the equation: $1000 \cdot 1.05^t = 2000$, that is $1.05^t = 2$.
+2. Take the logarithm of both sides: $t \log 1.05 = \log 2$.
+3. Divide: $t = \dfrac{\log 2}{\log 1.05} \approx \dfrac{0.3010}{0.0212} \approx 14.2$.
+
+It takes about **14 years and two months**. Notice that the result does not depend on the initial €1000: any sum doubles in the same time.
+</Esempio>
+
+<Attenzione distrattore="mercante">
+The Shortcut Merchant sells you a handy rule: “$\log(x + y) = \log x + \log y$”. It is false! The logarithm turns **products** into sums, not sums into sums.
+Check: $\log(10 + 10) = \log 20 \approx 1.30$, while $\log 10 + \log 10 = 2$. The correct rule is $\log(10 \cdot 10) = \log 100 = 2$.
+</Attenzione>
+
+<Storia titolo="Napier and the tables that saved time">
+According to MacTutor, the Scot John Napier presented logarithms in 1614, in the *Mirifici logarithmorum canonis descriptio*. He hoped they would save calculators time and errors: with a table of logarithms, a hard multiplication becomes an addition.
+For more than three centuries astronomers, navigators and engineers calculated this way, with tables and slide rules, until electronic calculators arrived.
+</Storia>
+
+<Applicazioni voci={[
+  { ambito: "natura", titolo: "Earthquakes and the logarithmic scale", testo: "Earthquake magnitude scales are logarithmic: one step up corresponds to seismic waves ten times larger in amplitude." },
+  { ambito: "quotidiano", titolo: "Decibels", testo: "Sound levels are measured in decibels, a logarithmic scale: 10 decibels more means ten times the intensity." },
+  { ambito: "informatica", titolo: "Binary search", testo: "Looking up a word in a sorted list by halving it each time takes about log₂ n steps: for a million words about twenty are enough." }
+]} />
+
+<Sfida domande={[
+  { testo: "What is log₂ 64?", risposta: 6, spiegazione: "2⁶ = 64." },
+  { testo: "What is log₁₀ 0.001?", risposta: -3, spiegazione: "10⁻³ = 0.001." },
+  { testo: "What is 3⁰?", risposta: 1, spiegazione: "Any positive base raised to 0 gives 1." },
+  { testo: "log 2 + log 5 = ?", risposta: 1, spiegazione: "log 2 + log 5 = log 10 = 1." },
+  { testo: "Does log₂(−4) exist?", opzioni: ["yes, it is −2", "no", "yes, it is 2"], risposta: 1, spiegazione: "2ˣ is always positive: no exponent gives −4." }
+]} />

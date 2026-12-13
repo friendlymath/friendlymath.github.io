@@ -47,7 +47,14 @@
        },
        {
         "id": "esp",
-        "topic": "Esponenziali e logaritmi"
+        "topic": "Esponenziali e logaritmi",
+        "children": [
+         {
+          "id": "esp-l",
+          "topic": "Crescere moltiplicando",
+          "link": "/libro/funzioni-analisi/esponenziali-logaritmi/"
+         }
+        ]
        },
        {
         "id": "gonio",
@@ -66,6 +73,11 @@
     "topic": "Limiti",
     "icona": "♾️",
     "children": [
+     {
+      "id": "lim-l",
+      "topic": "Avvicinarsi senza arrivare",
+      "link": "/libro/funzioni-analisi/limiti/"
+     },
      {
       "id": "continuita",
       "topic": "Continuità"
@@ -101,6 +113,11 @@
     "topic": "Integrali",
     "icona": "∫",
     "children": [
+     {
+      "id": "int-l",
+      "topic": "Sommare infiniti pezzetti",
+      "link": "/libro/funzioni-analisi/integrali/"
+     },
      {
       "id": "area",
       "topic": "Area sotto una curva"

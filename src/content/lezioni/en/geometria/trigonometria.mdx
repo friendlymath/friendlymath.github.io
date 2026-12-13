@@ -1,0 +1,96 @@
+---
+titolo: "Sine, cosine and tangent: measuring with angles"
+descrizione: "Trigonometry: radians, the unit circle, the sine and cosine functions and how to use them to solve triangles and measure distances you cannot reach."
+macroargomento: geometria
+sottoargomento: "Trigonometry"
+grado: 4
+prerequisiti:
+  - geometria/teorema-di-pitagora
+  - geometria/talete-similitudine
+fonti:
+  - titolo: "The trigonometric functions"
+    url: "https://mathshistory.st-andrews.ac.uk/HistTopics/Trigonometric_functions/"
+    editore: "MacTutor History of Mathematics, University of St Andrews"
+    autore: "J J O'Connor, E F Robertson"
+    consultato: "2026-12-13"
+essenziale:
+  idee:
+    - 'In a right triangle: $\sin\alpha = \dfrac{\text{opposite}}{\text{hypotenuse}}$, $\cos\alpha = \dfrac{\text{adjacent}}{\text{hypotenuse}}$, $\tan\alpha = \dfrac{\text{opposite}}{\text{adjacent}}$.'
+    - 'On the **unit circle** (radius 1) the point at angle $\alpha$ has coordinates $(\cos\alpha, \sin\alpha)$: hence $\sin^2\alpha + \cos^2\alpha = 1$.'
+    - 'A full turn is $360° = 2\pi$ radians: $180° = \pi$.'
+    - 'For any triangle: **law of sines** $\dfrac{a}{\sin\alpha} = \dfrac{b}{\sin\beta} = \dfrac{c}{\sin\gamma}$ and **law of cosines** $a^2 = b^2 + c^2 - 2bc\cos\alpha$.'
+  esempio: 'A 5 m ladder makes 60° with the floor: it reaches a height of $5 \sin 60° = 5 \cdot \tfrac{\sqrt3}{2} \approx 4.33$ m.'
+---
+
+## Ratios that depend only on the angle
+
+Take two right triangles with the same acute angle $\alpha$: they are **similar**, so the ratios between their sides are equal. The ratio between the side opposite $\alpha$ and the hypotenuse, for example, does not depend on how big the triangle is, but **only on the angle**. We give it a name:
+
+$$\sin\alpha = \frac{\text{opposite side}}{\text{hypotenuse}} \qquad \cos\alpha = \frac{\text{adjacent side}}{\text{hypotenuse}} \qquad \tan\alpha = \frac{\text{opposite side}}{\text{adjacent side}}$$
+
+The sine and cosine of an acute angle are numbers between 0 and 1, because the hypotenuse is the longest side. And $\tan\alpha = \dfrac{\sin\alpha}{\cos\alpha}$.
+
+## The special angles
+
+Half an equilateral triangle and half a square give the exact values:
+
+| $\alpha$ | $0°$ | $30°$ | $45°$ | $60°$ | $90°$ |
+|---|---|---|---|---|---|
+| radians | $0$ | $\frac{\pi}{6}$ | $\frac{\pi}{4}$ | $\frac{\pi}{3}$ | $\frac{\pi}{2}$ |
+| $\sin\alpha$ | $0$ | $\frac12$ | $\frac{\sqrt2}{2}$ | $\frac{\sqrt3}{2}$ | $1$ |
+| $\cos\alpha$ | $1$ | $\frac{\sqrt3}{2}$ | $\frac{\sqrt2}{2}$ | $\frac12$ | $0$ |
+| $\tan\alpha$ | $0$ | $\frac{\sqrt3}{3}$ | $1$ | $\sqrt3$ | undefined |
+
+## Radians
+
+In mathematics angles are often measured in **radians**: the angle that, on a circle of radius $r$, cuts off an arc of length exactly $r$. Since the circumference is $2\pi r$, a full turn is $2\pi$ radians:
+$$360° = 2\pi \qquad 180° = \pi \qquad \alpha_{\text{rad}} = \alpha_{°} \cdot \frac{\pi}{180}$$
+
+## The unit circle
+
+Draw a circle of **radius 1** centred at the origin. Start from the point $(1, 0)$ and turn anticlockwise through an angle $\alpha$: you reach a point $P$. By definition its coordinates are
+$$P = (\cos\alpha, \sin\alpha)$$
+So sine and cosine make sense for **any angle**, even obtuse, negative or bigger than a full turn, and they can be negative. By Pythagoras, since $OP = 1$:
+$$\sin^2\alpha + \cos^2\alpha = 1$$
+the **fundamental identity** of trigonometry. After a full turn you are back at the same point: sine and cosine are **periodic** functions with period $2\pi$, and their graphs are waves.
+
+## Solving any triangle
+
+If the triangle is not right-angled you need two theorems. With sides $a, b, c$ opposite the angles $\alpha, \beta, \gamma$:
+
+- **law of sines**: $\dfrac{a}{\sin\alpha} = \dfrac{b}{\sin\beta} = \dfrac{c}{\sin\gamma}$, useful when you know two angles and a side;
+- **law of cosines**: $a^2 = b^2 + c^2 - 2bc\cos\alpha$, useful when you know two sides and the angle between them. If $\alpha = 90°$ it becomes Pythagoras' theorem.
+
+<Esempio titolo="Worked case: how wide is the valley?">
+Two hikers, at $A$ and $B$ 200 m apart on the same side of a valley, see a hut $C$ on the other side. They measure the angles $\widehat{CAB} = 70°$ and $\widehat{ABC} = 60°$. How far is the hut from $A$?
+
+1. The third angle is $\widehat{ACB} = 180° - 70° - 60° = 50°$.
+2. Side $AC$ is opposite the angle at $B$; side $AB = 200$ m is opposite the angle at $C$.
+3. Law of sines: $\dfrac{AC}{\sin 60°} = \dfrac{200}{\sin 50°}$, so $AC = \dfrac{200 \cdot \sin 60°}{\sin 50°} \approx \dfrac{200 \cdot 0.866}{0.766} \approx 226$ m.
+
+Without crossing the valley, the distance is about **226 m**.
+</Esempio>
+
+<Attenzione distrattore="menestrello">
+The Absent-Minded Minstrel sings while pressing keys at random: he works out $\sin 30$ with the calculator in **radians** and gets $-0.988$ instead of $0.5$.
+Before using sine, cosine and tangent, always check whether the calculator is in degrees (DEG) or radians (RAD). A negative result for an acute angle is a warning sign.
+</Attenzione>
+
+<Storia titolo="From the astronomers' chords to the sine">
+According to MacTutor, the first known table of **chords** of a circle was compiled by the Greek astronomer Hipparchus around 140 BC, and Ptolemy wrote another. The first true table of **sines** (half-chords) appears in the work of the Indian mathematician Aryabhata, around 500.
+The Indian word *jya* passed to the Arabs as *jiba*, and from there, through Latin translations, our word “sine” was born.
+</Storia>
+
+<Applicazioni voci={[
+  { ambito: "ingegneria", titolo: "Surveying", testo: "Surveyors measure angles and a single known distance, then compute all the others with the laws of sines and cosines (triangulation)." },
+  { ambito: "natura", titolo: "Waves and sound", testo: "Sound waves, alternating current and tides are described with sine and cosine functions, because they repeat periodically." },
+  { ambito: "quotidiano", titolo: "The slope of ramps", testo: "A wheelchair ramp with an 8% gradient rises 8 cm for every metre horizontally: the angle of climb is about 4.6°, because tan α = 0.08." }
+]} />
+
+<Sfida domande={[
+  { testo: "What is sin 30°?", opzioni: ["1/2", "√3/2", "1"], risposta: 0, spiegazione: "It is half the side of an equilateral triangle with side 1." },
+  { testo: "How many degrees are π radians?", risposta: 180, spiegazione: "A straight angle: 2π = 360°." },
+  { testo: "If sin α = 0.6 and α is acute, what is cos α?", risposta: 0.8, spiegazione: "cos²α = 1 − 0.36 = 0.64." },
+  { testo: "What is tan 45°?", risposta: 1, spiegazione: "The two legs are equal." },
+  { testo: "A right triangle has hypotenuse 10 and an angle of 30°. How long is the side opposite 30°?", risposta: 5, spiegazione: "10 · sin 30° = 5." }
+]} />

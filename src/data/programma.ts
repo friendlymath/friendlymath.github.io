@@ -85,13 +85,13 @@ export const PROGRAMMA: Anno[] = [
     a('Successioni e progressioni', 'funzioni-analisi'), a('Statistica: correlazione e regressione', 'probabilita-statistica'),
   ] },
   { id: 'superiori-4', ciclo: 'Scuola superiore', classe: '4ª superiore', grado: 4, argomenti: [
-    a('Esponenziali e logaritmi', 'funzioni-analisi'), a('Goniometria', 'geometria'), a('Trigonometria', 'geometria'),
+    a('Esponenziali e logaritmi', 'funzioni-analisi', 'funzioni-analisi/esponenziali-logaritmi'), a('Goniometria', 'geometria', 'geometria/trigonometria'), a('Trigonometria', 'geometria', 'geometria/trigonometria'),
     a('Numeri complessi', 'strutture-avanzate', 'strutture-avanzate/numeri-complessi'), a('Geometria nello spazio', 'geometria'), a('Calcolo combinatorio', 'probabilita-statistica', 'probabilita-statistica/calcolo-combinatorio'),
-    a('Probabilità condizionata e formula di Bayes', 'probabilita-statistica'),
+    a('Probabilità condizionata e formula di Bayes', 'probabilita-statistica', 'probabilita-statistica/probabilita-condizionata'),
   ] },
   { id: 'superiori-5', ciclo: 'Scuola superiore', classe: '5ª superiore', grado: 4, argomenti: [
-    a('Limiti e continuità', 'funzioni-analisi'), a('Derivate', 'funzioni-analisi', 'funzioni-analisi/derivata'), a('Studio di funzione', 'funzioni-analisi'),
-    a('Integrali', 'funzioni-analisi'), a('Equazioni differenziali', 'funzioni-analisi'), a('Distribuzioni di probabilità', 'probabilita-statistica'),
+    a('Limiti e continuità', 'funzioni-analisi', 'funzioni-analisi/limiti'), a('Derivate', 'funzioni-analisi', 'funzioni-analisi/derivata'), a('Studio di funzione', 'funzioni-analisi'),
+    a('Integrali', 'funzioni-analisi', 'funzioni-analisi/integrali'), a('Equazioni differenziali', 'funzioni-analisi'), a('Distribuzioni di probabilità', 'probabilita-statistica'),
     a('Geometria analitica nello spazio', 'geometria'),
   ] },
   // ——— Università e oltre ———

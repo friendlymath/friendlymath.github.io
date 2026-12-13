@@ -47,7 +47,14 @@
        },
        {
         "id": "esp",
-        "topic": "Exponentials and logarithms"
+        "topic": "Exponentials and logarithms",
+        "children": [
+         {
+          "id": "esp-l",
+          "topic": "Growing by multiplying",
+          "link": "/en/libro/funzioni-analisi/esponenziali-logaritmi/"
+         }
+        ]
        },
        {
         "id": "gonio",
@@ -66,6 +73,11 @@
     "topic": "Limits",
     "icona": "♾️",
     "children": [
+     {
+      "id": "lim-l",
+      "topic": "Getting close without arriving",
+      "link": "/en/libro/funzioni-analisi/limiti/"
+     },
      {
       "id": "continuita",
       "topic": "Continuity"
@@ -101,6 +113,11 @@
     "topic": "Integrals",
     "icona": "∫",
     "children": [
+     {
+      "id": "int-l",
+      "topic": "Adding up infinitely many slices",
+      "link": "/en/libro/funzioni-analisi/integrali/"
+     },
      {
       "id": "area",
       "topic": "Area under a curve"

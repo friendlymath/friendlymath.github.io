@@ -1,0 +1,95 @@
+---
+titolo: "Probabilità condizionata e formula di Bayes"
+descrizione: "Quando scopri un’informazione nuova, le probabilità cambiano. La probabilità condizionata dice di quanto, e la formula di Bayes permette di ragionare all’indietro: dagli effetti alle cause."
+macroargomento: probabilita-statistica
+sottoargomento: "Probabilità"
+grado: 4
+prerequisiti:
+  - probabilita-statistica/probabilita-classica
+fonti:
+  - titolo: "Thomas Bayes"
+    url: "https://mathshistory.st-andrews.ac.uk/Biographies/Bayes/"
+    editore: "MacTutor History of Mathematics, University of St Andrews"
+    autore: "J J O'Connor, E F Robertson"
+    consultato: "2026-12-13"
+essenziale:
+  idee:
+    - '$P(A \mid B)$ è la probabilità di $A$ **sapendo che** è successo $B$: $P(A \mid B) = \dfrac{P(A \cap B)}{P(B)}$.'
+    - '$A$ e $B$ sono **indipendenti** se sapere $B$ non cambia nulla: $P(A \mid B) = P(A)$, cioè $P(A \cap B) = P(A)\,P(B)$.'
+    - '**Formula di Bayes**: $P(A \mid B) = \dfrac{P(B \mid A)\,P(A)}{P(B)}$. Permette di invertire il condizionamento.'
+    - 'In genere $P(A \mid B) \neq P(B \mid A)$: confonderle è uno degli errori più comuni.'
+  esempio: 'Un dado esce pari. Probabilità che sia 6? Gli esiti possibili ora sono 2, 4, 6: $P(6 \mid \text{pari}) = \frac13$.'
+---
+
+## Quando un’informazione cambia le carte
+
+Lanci un dado senza guardare. La probabilità che sia uscito 6 è $\frac16$. Un amico sbircia e ti dice: «È uscito un numero pari». Ora gli esiti possibili sono solo tre, $\{2, 4, 6\}$, e la probabilità di 6 diventa $\frac13$.
+
+Questa è la **probabilità condizionata**: la probabilità di un evento $A$ quando sai che è successo un evento $B$. Si scrive $P(A \mid B)$, «probabilità di $A$ dato $B$».
+
+## La formula
+
+Sapere che è successo $B$ restringe il mondo dei casi possibili a $B$. Dentro $B$, i casi favorevoli ad $A$ sono quelli in $A \cap B$. Quindi
+$$P(A \mid B) = \frac{P(A \cap B)}{P(B)} \qquad (P(B) > 0)$$
+e, girandola, la **regola del prodotto**: $P(A \cap B) = P(B)\,P(A \mid B)$.
+
+## Tabelle a doppia entrata
+
+Spesso conviene organizzare i dati in una tabella. In una classe di 25 studenti:
+
+| | porta gli occhiali | non porta gli occhiali | totale |
+|---|---|---|---|
+| fa sport | 4 | 11 | 15 |
+| non fa sport | 6 | 4 | 10 |
+| totale | 10 | 15 | 25 |
+
+Scegli a caso uno studente che fa sport: la probabilità che porti gli occhiali è $P(\text{occhiali} \mid \text{sport}) = \frac{4}{15}$. Scegli invece a caso uno che porta gli occhiali: la probabilità che faccia sport è $P(\text{sport} \mid \text{occhiali}) = \frac{4}{10}$. **Non sono la stessa cosa**: cambia il gruppo da cui scegli.
+
+## Eventi indipendenti
+
+Due eventi sono **indipendenti** se sapere che uno è successo non cambia la probabilità dell’altro: $P(A \mid B) = P(A)$. Equivale a
+$$P(A \cap B) = P(A) \cdot P(B)$$
+Due lanci di moneta sono indipendenti: la moneta non ricorda. Estrarre due carte da un mazzo **senza rimetterle** non lo è: la prima estrazione cambia il mazzo.
+
+## La formula di Bayes
+
+Spesso si conosce $P(B \mid A)$ ma si vuole $P(A \mid B)$: si conosce quanto spesso una causa produce un effetto, e si vuole risalire dall’effetto alla causa. Dalla regola del prodotto, $P(A \cap B) = P(A)\,P(B \mid A) = P(B)\,P(A \mid B)$, quindi
+$$P(A \mid B) = \frac{P(B \mid A)\,P(A)}{P(B)}$$
+Il denominatore si calcola con la **probabilità totale**: $P(B) = P(B \mid A)\,P(A) + P(B \mid \bar A)\,P(\bar A)$.
+
+<Esempio titolo="Caso svolto: un test positivo">
+Una malattia colpisce l’1% della popolazione. Un test la rileva nel 90% dei malati, ma dà anche un risultato positivo nel 5% dei sani. Una persona fa il test ed è positiva: quanto è probabile che sia malata?
+
+Ragiona su 10 000 persone:
+
+1. Malati: 100. Il test ne trova positivi $90$.
+2. Sani: 9900. Il test ne dà positivi per errore il 5%: $495$.
+3. Positivi in tutto: $90 + 495 = 585$.
+4. Tra i positivi, i malati sono $90$: $P(\text{malato} \mid +) = \dfrac{90}{585} \approx 0{,}15$.
+
+Solo il **15% circa**! Il motivo è che i sani sono tantissimi: anche una piccola percentuale di errori produce più positivi dei malati veri. Per questo un test positivo di solito va confermato con un secondo esame.
+</Esempio>
+
+<Attenzione distrattore="sirena">
+La Sirena delle Scorciatoie sussurra: «Il test è affidabile al 90%, quindi se sei positivo sei malato al 90%». È lo scambio più comune: $P(+ \mid \text{malato}) = 0{,}9$, ma la domanda era $P(\text{malato} \mid +)$.
+Prima di rispondere chiediti sempre: **dato che cosa?** E non dimenticare quanto è raro o frequente l’evento di partenza.
+</Attenzione>
+
+<Storia titolo="Un saggio pubblicato da un amico">
+Secondo MacTutor, il reverendo inglese Thomas Bayes (1702–1761) non pubblicò in vita il suo lavoro sulla probabilità. Dopo la sua morte, l’amico Richard Price ne curò la presentazione alla Royal Society: il *Saggio per risolvere un problema nella dottrina delle probabilità* uscì nelle *Philosophical Transactions*.
+Il problema era proprio quello di risalire dalle osservazioni a ciò che non si vede: la probabilità di un evento, sapendo quante volte è successo.
+</Storia>
+
+<Applicazioni voci={[
+  { ambito: "informatica", titolo: "Filtri antispam", testo: "Molti filtri antispam stimano la probabilità che un messaggio sia spam sapendo quali parole contiene, proprio con la formula di Bayes." },
+  { ambito: "quotidiano", titolo: "Esami medici", testo: "Medici e statistici usano il ragionamento bayesiano per interpretare i risultati dei test, tenendo conto di quanto è diffusa una malattia." },
+  { ambito: "ingegneria", titolo: "Navigazione dei robot", testo: "Un robot che si muove aggiorna continuamente la stima di dove si trova combinando ciò che sapeva con le nuove misure dei sensori." }
+]} />
+
+<Sfida domande={[
+  { testo: "Lanci un dado ed esce un numero maggiore di 3. Probabilità che sia 5? (scrivi il denominatore della frazione)", risposta: 3, spiegazione: "Gli esiti possibili sono 4, 5, 6: probabilità 1/3." },
+  { testo: "P(A ∩ B) = 0,12 e P(B) = 0,4. Quanto vale P(A | B)?", risposta: 0.3, spiegazione: "0,12 / 0,4 = 0,3." },
+  { testo: "P(A) = 0,5, P(B) = 0,2 e A, B sono indipendenti. Quanto vale P(A ∩ B)?", risposta: 0.1, spiegazione: "Per eventi indipendenti si moltiplica: 0,5 · 0,2." },
+  { testo: "Due lanci di una moneta sono…", opzioni: ["indipendenti", "dipendenti", "incompatibili"], risposta: 0, spiegazione: "Il primo lancio non cambia le probabilità del secondo." },
+  { testo: "In generale P(A | B) è uguale a P(B | A)?", opzioni: ["sì, sempre", "no"], risposta: 1, spiegazione: "Cambia il gruppo di riferimento: pensa al test medico." }
+]} />

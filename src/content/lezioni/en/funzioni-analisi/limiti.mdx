@@ -1,0 +1,102 @@
+---
+titolo: "Limits and continuity: getting close without arriving"
+descrizione: "A limit describes where a function is heading as x approaches a value, even if the function is not defined there. It is the idea behind derivatives, integrals and asymptotes."
+macroargomento: funzioni-analisi
+sottoargomento: "Limits"
+grado: 4
+prerequisiti:
+  - funzioni-analisi/funzioni
+  - algebra/scomposizione
+fonti:
+  - titolo: "Cauchy's Calculus"
+    url: "https://mathshistory.st-andrews.ac.uk/Extras/Cauchy_Calculus/"
+    editore: "MacTutor History of Mathematics, University of St Andrews"
+    consultato: "2026-12-13"
+essenziale:
+  idee:
+    - '$\lim_{x \to c} f(x) = L$ means: as $x$ approaches $c$ (without being $c$), $f(x)$ gets as close as you like to $L$.'
+    - 'Forms like $\dfrac00$ and $\dfrac{\infty}{\infty}$ are **indeterminate**: you must transform the expression, for example by factorising and cancelling.'
+    - '$f$ is **continuous** at $c$ if $\lim_{x \to c} f(x) = f(c)$: the graph can be drawn without lifting the pencil.'
+    - 'Limits at infinity and infinite limits describe horizontal and vertical **asymptotes**.'
+  esempio: '$\lim_{x \to 2} \dfrac{x^2 - 4}{x - 2} = \lim_{x \to 2} (x + 2) = 4$, even though the fraction is not defined at $x = 2$.'
+---
+
+## Approaching a point
+
+Consider $f(x) = \dfrac{x^2 - 4}{x - 2}$. At $x = 2$ it is not defined: it would give $\frac00$. But what happens **near** 2?
+
+| $x$ | $1.9$ | $1.99$ | $1.999$ | $2$ | $2.001$ | $2.01$ | $2.1$ |
+|---|---|---|---|---|---|---|---|
+| $f(x)$ | $3.9$ | $3.99$ | $3.999$ | — | $4.001$ | $4.01$ | $4.1$ |
+
+The values approach **4**. We write
+$$\lim_{x \to 2} \frac{x^2 - 4}{x - 2} = 4$$
+The reason shows when you factorise: for $x \neq 2$, $\dfrac{x^2 - 4}{x - 2} = \dfrac{(x - 2)(x + 2)}{x - 2} = x + 2$. The graph is the line $y = x + 2$ with a **hole** at the point $(2, 4)$.
+
+## The precise idea
+
+$\lim_{x \to c} f(x) = L$ means: **you can make $f(x)$ as close as you like to $L$, provided you take $x$ close enough to $c$** (but different from $c$). The value of $f$ at $c$ itself does not count: it may not exist, or be different.
+
+Sometimes you need to say from which side you approach: the **right-hand limit** $x \to c^+$ and the **left-hand limit** $x \to c^-$. The limit exists only if the two agree.
+
+## Computing limits
+
+If the function is “well behaved” (polynomials, roots, exponentials… where they are defined) you just **substitute**: $\lim_{x \to 3} (x^2 + 1) = 10$.
+
+If substituting gives an **indeterminate form** like $\frac00$, you have to work:
+
+- **factorise and cancel**: $\lim_{x \to 1} \dfrac{x^2 - 1}{x - 1} = \lim_{x \to 1}(x + 1) = 2$;
+- with **roots**, rationalise: $\dfrac{\sqrt{x} - 2}{x - 4} = \dfrac{1}{\sqrt x + 2} \to \dfrac14$ as $x \to 4$.
+
+Limits involving infinity:
+
+- $\lim_{x \to 0^+} \dfrac1x = +\infty$ and $\lim_{x \to 0^-} \dfrac1x = -\infty$: the line $x = 0$ is a **vertical asymptote**;
+- $\lim_{x \to +\infty} \dfrac1x = 0$: the line $y = 0$ is a **horizontal asymptote**;
+- for ratios of polynomials at infinity only the highest-degree terms matter: $\lim_{x \to \infty} \dfrac{3x^2 + 5}{x^2 - 7x} = 3$.
+
+## Continuity
+
+A function $f$ is **continuous** at the point $c$ if
+
+1. $f(c)$ exists,
+2. the limit $\lim_{x \to c} f(x)$ exists,
+3. and the two are equal: $\lim_{x \to c} f(x) = f(c)$.
+
+Intuitively, the graph passes through $c$ **with no jumps or holes**. Polynomials, sine, cosine and exponentials are continuous everywhere. An example of a jump: a delivery price that is €5 up to 1 kg and €8 above: at 1 kg the left-hand limit is 5 and the right-hand limit is 8.
+
+Functions continuous on a closed interval have important properties: for example, if $f$ is continuous on $[a, b]$ and $f(a)$, $f(b)$ have opposite signs, then $f$ is zero at least once between $a$ and $b$ (**intermediate value theorem**).
+
+<Esempio titolo="Worked case: a limit with a root">
+Compute $\lim_{x \to 9} \dfrac{x - 9}{\sqrt x - 3}$.
+
+1. Substituting gives $\frac00$: indeterminate form.
+2. Multiply top and bottom by $\sqrt x + 3$: $\dfrac{(x - 9)(\sqrt x + 3)}{x - 9}$, because $(\sqrt x - 3)(\sqrt x + 3) = x - 9$.
+3. Cancel (for $x \neq 9$): $\sqrt x + 3$ is left.
+4. Now substitute: $\sqrt 9 + 3 = 6$.
+
+The limit is **6**.
+</Esempio>
+
+<Attenzione distrattore="gnomo">
+The Copycat Gnome copied from somewhere that “$\frac00 = 1$” and “$\frac00 = 0$”. Neither! $\frac00$ is an **indeterminate** form: the limit can be any number, or not exist.
+Just compare: $\dfrac{x^2 - 4}{x - 2} \to 4$, $\dfrac{x^2}{x} \to 0$ as $x \to 0$, $\dfrac{x}{x^2}$ has no finite limit. Each time you transform the expression and look.
+</Attenzione>
+
+<Storia titolo="From “infinitely small” to a definition">
+Newton and Leibniz used “infinitely small” quantities without defining them precisely. According to MacTutor, Augustin-Louis Cauchy, in the courses he gave at the École Polytechnique in the 1820s, put the **limit** at the centre of analysis, defined as the value a variable approaches indefinitely.
+Later Weierstrass turned it into the definition with $\varepsilon$ and $\delta$ still used in university courses today.
+</Storia>
+
+<Applicazioni voci={[
+  { ambito: "ingegneria", titolo: "Instantaneous speed", testo: "A speedometer shows a limit: the average speed computed over ever smaller time intervals." },
+  { ambito: "quotidiano", titolo: "Continuously compounded interest", testo: "If interest is compounded more and more often, the total approaches a limit: this is where the number e ≈ 2.718 comes from." },
+  { ambito: "informatica", titolo: "Converging algorithms", testo: "Many numerical algorithms produce successive approximations that close in on the solution: the result is the limit of the sequence." }
+]} />
+
+<Sfida domande={[
+  { testo: "What is the limit of (x² − 9)/(x − 3) as x → 3?", risposta: 6, spiegazione: "It simplifies to x + 3, which is 6." },
+  { testo: "What is the limit of 1/x as x → +∞?", risposta: 0, spiegazione: "Dividing 1 by huge numbers gives numbers very close to 0." },
+  { testo: "What is the limit of (2x² + 1)/(x² + 5) as x → ∞?", risposta: 2, spiegazione: "Only the highest-degree terms matter: 2x²/x²." },
+  { testo: "The form 0/0 equals…", opzioni: ["always 0", "always 1", "it depends: it is indeterminate"], risposta: 2, spiegazione: "You must transform the expression case by case." },
+  { testo: "If the left-hand limit at c is 2 and the right-hand limit is 5, is the function continuous at c?", opzioni: ["yes", "no"], risposta: 1, spiegazione: "There is a jump: the limit does not exist." }
+]} />

@@ -1,0 +1,101 @@
+---
+titolo: "Esponenziali e logaritmi: crescere moltiplicando"
+descrizione: "Quando una grandezza si moltiplica sempre per lo stesso fattore cresce in modo esponenziale. Il logaritmo risponde alla domanda inversa: quante volte devo moltiplicare?"
+macroargomento: funzioni-analisi
+sottoargomento: "Funzioni elementari"
+grado: 4
+prerequisiti:
+  - numeri/potenze
+  - funzioni-analisi/funzioni
+fonti:
+  - titolo: "John Napier"
+    url: "https://mathshistory.st-andrews.ac.uk/Biographies/Napier/"
+    editore: "MacTutor History of Mathematics, University of St Andrews"
+    autore: "J J O'Connor, E F Robertson"
+    consultato: "2026-12-13"
+essenziale:
+  idee:
+    - 'La funzione **esponenziale** $y = a^x$ (con $a > 0$, $a \neq 1$) moltiplica per $a$ ogni volta che $x$ aumenta di 1.'
+    - 'Il **logaritmo** è l’operazione inversa: $\log_a b = c$ vuol dire $a^c = b$.'
+    - 'Proprietà: $\log(xy) = \log x + \log y$, $\log\frac{x}{y} = \log x - \log y$, $\log x^n = n \log x$.'
+    - 'Per risolvere $a^x = b$ si prende il logaritmo: $x = \log_a b = \dfrac{\log b}{\log a}$.'
+  esempio: '$2^x = 32$: siccome $2^5 = 32$, $x = \log_2 32 = 5$.'
+---
+
+## Raddoppiare, raddoppiare, raddoppiare
+
+Un batterio si divide in due ogni ora. Dopo 1 ora i batteri sono 2, dopo 2 ore 4, dopo 3 ore 8, dopo $x$ ore $2^x$. Dopo un giorno sono $2^{24}$, più di 16 milioni.
+
+Questa è la **crescita esponenziale**: la grandezza non aumenta sempre della stessa quantità (come nella crescita lineare), ma viene **moltiplicata** sempre per lo stesso fattore.
+
+## La funzione esponenziale
+
+La funzione $f(x) = a^x$, con base $a > 0$ e $a \neq 1$, si chiama **esponenziale**.
+
+| $x$ | $-2$ | $-1$ | $0$ | $1$ | $2$ | $3$ |
+|---|---|---|---|---|---|---|
+| $2^x$ | $\tfrac14$ | $\tfrac12$ | $1$ | $2$ | $4$ | $8$ |
+| $\left(\tfrac12\right)^x$ | $4$ | $2$ | $1$ | $\tfrac12$ | $\tfrac14$ | $\tfrac18$ |
+
+Che cosa si vede:
+
+- il grafico passa sempre per $(0, 1)$, perché $a^0 = 1$;
+- $a^x$ è sempre **positivo**: il grafico sta tutto sopra l’asse $x$;
+- se $a > 1$ la funzione **cresce** (sempre più in fretta); se $0 < a < 1$ **decresce** (decadimento, come una sostanza radioattiva che si dimezza).
+
+## Il logaritmo: la domanda inversa
+
+$2^x = 8$: quanto vale $x$? Bisogna chiedersi «a che esponente devo elevare 2 per ottenere 8?». La risposta è 3, e si scrive
+$$\log_2 8 = 3 \qquad \text{perché} \qquad 2^3 = 8$$
+
+In generale, per $a > 0$, $a \neq 1$ e $b > 0$:
+$$\log_a b = c \iff a^c = b$$
+$a$ è la **base**, $b$ l’**argomento**. Il logaritmo di un numero negativo o di zero non esiste, perché $a^c$ è sempre positivo.
+
+Le basi più usate sono $10$ (si scrive $\log$ o $\log_{10}$) e il numero di Nepero $e \approx 2{,}718$ (logaritmo naturale, $\ln$).
+
+## Le proprietà dei logaritmi
+
+Dalle proprietà delle potenze seguono quelle dei logaritmi:
+
+| potenze | logaritmi |
+|---|---|
+| $a^m \cdot a^n = a^{m+n}$ | $\log_a (xy) = \log_a x + \log_a y$ |
+| $a^m : a^n = a^{m-n}$ | $\log_a \dfrac{x}{y} = \log_a x - \log_a y$ |
+| $(a^m)^n = a^{mn}$ | $\log_a x^n = n \log_a x$ |
+
+E il **cambio di base**: $\log_a b = \dfrac{\log b}{\log a}$, utile perché la calcolatrice ha solo $\log$ e $\ln$.
+
+<Esempio titolo="Caso svolto: quando si raddoppia un capitale?">
+Metti 1000 € in banca al 5% di interesse composto annuo. Dopo $t$ anni hai $1000 \cdot 1{,}05^t$. Quando arrivi a 2000 €?
+
+1. Imposta l’equazione: $1000 \cdot 1{,}05^t = 2000$, cioè $1{,}05^t = 2$.
+2. Prendi il logaritmo di entrambi i membri: $t \log 1{,}05 = \log 2$.
+3. Dividi: $t = \dfrac{\log 2}{\log 1{,}05} \approx \dfrac{0{,}3010}{0{,}0212} \approx 14{,}2$.
+
+Servono circa **14 anni e due mesi**. Nota che il risultato non dipende dai 1000 € iniziali: qualunque capitale raddoppia nello stesso tempo.
+</Esempio>
+
+<Attenzione distrattore="mercante">
+Il Mercante di Scorciatoie ti vende una regola comoda: «$\log(x + y) = \log x + \log y$». È falsa! Il logaritmo trasforma i **prodotti** in somme, non le somme in somme.
+Prova: $\log(10 + 10) = \log 20 \approx 1{,}30$, mentre $\log 10 + \log 10 = 2$. La regola giusta è $\log(10 \cdot 10) = \log 100 = 2$.
+</Attenzione>
+
+<Storia titolo="Napier e le tavole che salvavano il tempo">
+Secondo MacTutor, lo scozzese John Napier presentò i logaritmi nel 1614, nella *Mirifici logarithmorum canonis descriptio*. Sperava che risparmiassero ai calcolatori tempo ed errori: con una tavola di logaritmi, una moltiplicazione difficile diventa una somma.
+Per più di tre secoli astronomi, navigatori e ingegneri hanno calcolato così, con tavole e regoli calcolatori, fino all’arrivo delle calcolatrici elettroniche.
+</Storia>
+
+<Applicazioni voci={[
+  { ambito: "natura", titolo: "Il terremoto e la scala logaritmica", testo: "Le scale delle magnitudo dei terremoti sono logaritmiche: un grado in più corrisponde a un’ampiezza delle onde dieci volte maggiore." },
+  { ambito: "quotidiano", titolo: "Decibel", testo: "Anche il volume dei suoni si misura in decibel, una scala logaritmica: 10 decibel in più vogliono dire un’intensità dieci volte maggiore." },
+  { ambito: "informatica", titolo: "Ricerca binaria", testo: "Cercare una parola in un elenco ordinato dimezzandolo ogni volta richiede circa log₂ n passi: per un milione di parole ne bastano una ventina." }
+]} />
+
+<Sfida domande={[
+  { testo: "Quanto vale log₂ 64?", risposta: 6, spiegazione: "2⁶ = 64." },
+  { testo: "Quanto vale log₁₀ 0,001?", risposta: -3, spiegazione: "10⁻³ = 0,001." },
+  { testo: "Quanto vale 3⁰?", risposta: 1, spiegazione: "Qualunque base positiva elevata a 0 dà 1." },
+  { testo: "log 2 + log 5 = ?", risposta: 1, spiegazione: "log 2 + log 5 = log 10 = 1." },
+  { testo: "Esiste log₂(−4)?", opzioni: ["sì, vale −2", "no", "sì, vale 2"], risposta: 1, spiegazione: "2ˣ è sempre positivo: nessun esponente dà −4." }
+]} />

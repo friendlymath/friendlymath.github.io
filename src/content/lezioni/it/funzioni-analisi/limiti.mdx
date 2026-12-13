@@ -1,0 +1,102 @@
+---
+titolo: "Limiti e continuità: avvicinarsi senza arrivare"
+descrizione: "Il limite descrive dove va una funzione quando x si avvicina a un valore, anche se in quel punto la funzione non è definita. È l’idea su cui si reggono derivate, integrali e asintoti."
+macroargomento: funzioni-analisi
+sottoargomento: "Limiti"
+grado: 4
+prerequisiti:
+  - funzioni-analisi/funzioni
+  - algebra/scomposizione
+fonti:
+  - titolo: "Cauchy's Calculus"
+    url: "https://mathshistory.st-andrews.ac.uk/Extras/Cauchy_Calculus/"
+    editore: "MacTutor History of Mathematics, University of St Andrews"
+    consultato: "2026-12-13"
+essenziale:
+  idee:
+    - '$\lim_{x \to c} f(x) = L$ vuol dire: quando $x$ si avvicina a $c$ (senza essere $c$), $f(x)$ si avvicina quanto vuoi a $L$.'
+    - 'Le forme come $\dfrac00$ e $\dfrac{\infty}{\infty}$ sono **indeterminate**: bisogna trasformare l’espressione, per esempio scomponendo e semplificando.'
+    - '$f$ è **continua** in $c$ se $\lim_{x \to c} f(x) = f(c)$: il grafico si disegna senza staccare la matita.'
+    - 'Limiti all’infinito e limiti infiniti descrivono gli **asintoti** orizzontali e verticali.'
+  esempio: '$\lim_{x \to 2} \dfrac{x^2 - 4}{x - 2} = \lim_{x \to 2} (x + 2) = 4$, anche se in $x = 2$ la frazione non è definita.'
+---
+
+## Avvicinarsi a un punto
+
+Considera $f(x) = \dfrac{x^2 - 4}{x - 2}$. In $x = 2$ non è definita: verrebbe $\frac00$. Ma che cosa succede **vicino** a 2?
+
+| $x$ | $1{,}9$ | $1{,}99$ | $1{,}999$ | $2$ | $2{,}001$ | $2{,}01$ | $2{,}1$ |
+|---|---|---|---|---|---|---|---|
+| $f(x)$ | $3{,}9$ | $3{,}99$ | $3{,}999$ | — | $4{,}001$ | $4{,}01$ | $4{,}1$ |
+
+I valori si avvicinano a **4**. Si scrive
+$$\lim_{x \to 2} \frac{x^2 - 4}{x - 2} = 4$$
+Il motivo si vede scomponendo: per $x \neq 2$, $\dfrac{x^2 - 4}{x - 2} = \dfrac{(x - 2)(x + 2)}{x - 2} = x + 2$. Il grafico è la retta $y = x + 2$ con un **buco** nel punto $(2, 4)$.
+
+## L’idea precisa
+
+$\lim_{x \to c} f(x) = L$ significa: **puoi rendere $f(x)$ vicino quanto vuoi a $L$, pur di prendere $x$ abbastanza vicino a $c$** (ma diverso da $c$). Il valore di $f$ proprio in $c$ non conta: può non esistere, o essere diverso.
+
+A volte serve distinguere da che parte ci si avvicina: il **limite destro** $x \to c^+$ e il **limite sinistro** $x \to c^-$. Il limite esiste solo se i due coincidono.
+
+## Calcolare i limiti
+
+Se la funzione è «normale» (polinomi, radici, esponenziali… dove sono definiti) basta **sostituire**: $\lim_{x \to 3} (x^2 + 1) = 10$.
+
+Se sostituendo viene una **forma indeterminata** come $\frac00$, bisogna lavorare:
+
+- **scomporre e semplificare**: $\lim_{x \to 1} \dfrac{x^2 - 1}{x - 1} = \lim_{x \to 1}(x + 1) = 2$;
+- con le **radici**, razionalizzare: $\dfrac{\sqrt{x} - 2}{x - 4} = \dfrac{1}{\sqrt x + 2} \to \dfrac14$ per $x \to 4$.
+
+Limiti che vanno a infinito:
+
+- $\lim_{x \to 0^+} \dfrac1x = +\infty$ e $\lim_{x \to 0^-} \dfrac1x = -\infty$: la retta $x = 0$ è un **asintoto verticale**;
+- $\lim_{x \to +\infty} \dfrac1x = 0$: la retta $y = 0$ è un **asintoto orizzontale**;
+- per i rapporti di polinomi all’infinito contano i termini di grado massimo: $\lim_{x \to \infty} \dfrac{3x^2 + 5}{x^2 - 7x} = 3$.
+
+## La continuità
+
+Una funzione $f$ è **continua** nel punto $c$ se
+
+1. $f(c)$ esiste,
+2. il limite $\lim_{x \to c} f(x)$ esiste,
+3. e i due sono uguali: $\lim_{x \to c} f(x) = f(c)$.
+
+Intuitivamente, il grafico passa per $c$ **senza salti né buchi**. Polinomi, seno, coseno ed esponenziali sono continui ovunque. Un esempio di salto: il prezzo di una spedizione che è 5 € fino a 1 kg e 8 € sopra: in 1 kg il limite sinistro è 5 e quello destro 8.
+
+Le funzioni continue su un intervallo chiuso hanno proprietà importanti: per esempio, se $f$ è continua su $[a, b]$ e $f(a)$, $f(b)$ hanno segni opposti, allora $f$ si annulla almeno una volta tra $a$ e $b$ (**teorema degli zeri**).
+
+<Esempio titolo="Caso svolto: un limite con la radice">
+Calcola $\lim_{x \to 9} \dfrac{x - 9}{\sqrt x - 3}$.
+
+1. Sostituendo viene $\frac00$: forma indeterminata.
+2. Moltiplica sopra e sotto per $\sqrt x + 3$: $\dfrac{(x - 9)(\sqrt x + 3)}{x - 9}$, perché $(\sqrt x - 3)(\sqrt x + 3) = x - 9$.
+3. Semplifica (per $x \neq 9$): resta $\sqrt x + 3$.
+4. Ora sostituisci: $\sqrt 9 + 3 = 6$.
+
+Il limite è **6**.
+</Esempio>
+
+<Attenzione distrattore="gnomo">
+Lo Gnomo Copione ha copiato da qualche parte che «$\frac00 = 1$» e «$\frac00 = 0$». Nessuna delle due! $\frac00$ è una forma **indeterminata**: il limite può valere qualunque numero, o non esistere.
+Basta confrontare: $\dfrac{x^2 - 4}{x - 2} \to 4$, $\dfrac{x^2}{x} \to 0$ per $x \to 0$, $\dfrac{x}{x^2}$ non ha limite finito. Ogni volta si trasforma l’espressione e si guarda.
+</Attenzione>
+
+<Storia titolo="Da «infinitamente piccolo» a una definizione">
+Newton e Leibniz usavano quantità «infinitamente piccole» senza definirle con precisione. Secondo MacTutor, Augustin-Louis Cauchy, nei corsi tenuti all’École Polytechnique negli anni 1820, mise al centro dell’analisi il **limite**, definito come il valore a cui una variabile si avvicina indefinitamente.
+Più tardi Weierstrass lo trasformò nella definizione con $\varepsilon$ e $\delta$ usata ancora oggi nei corsi universitari.
+</Storia>
+
+<Applicazioni voci={[
+  { ambito: "ingegneria", titolo: "Velocità istantanea", testo: "Il tachimetro mostra un limite: la velocità media calcolata su intervalli di tempo sempre più piccoli." },
+  { ambito: "quotidiano", titolo: "Interesse composto continuo", testo: "Se gli interessi si capitalizzano sempre più spesso, il montante si avvicina a un limite: è da qui che nasce il numero e ≈ 2,718." },
+  { ambito: "informatica", titolo: "Algoritmi che convergono", testo: "Molti algoritmi numerici producono approssimazioni successive che si avvicinano alla soluzione: il risultato è il limite della successione." }
+]} />
+
+<Sfida domande={[
+  { testo: "Quanto vale il limite di (x² − 9)/(x − 3) per x → 3?", risposta: 6, spiegazione: "Si semplifica in x + 3, che vale 6." },
+  { testo: "Quanto vale il limite di 1/x per x → +∞?", risposta: 0, spiegazione: "Dividendo 1 per numeri enormi si ottengono numeri vicinissimi a 0." },
+  { testo: "Quanto vale il limite di (2x² + 1)/(x² + 5) per x → ∞?", risposta: 2, spiegazione: "Contano i termini di grado massimo: 2x²/x²." },
+  { testo: "La forma 0/0 vale…", opzioni: ["sempre 0", "sempre 1", "dipende: è indeterminata"], risposta: 2, spiegazione: "Bisogna trasformare l’espressione caso per caso." },
+  { testo: "Se il limite sinistro in c è 2 e quello destro è 5, la funzione è continua in c?", opzioni: ["sì", "no"], risposta: 1, spiegazione: "C’è un salto: il limite non esiste." }
+]} />
