@@ -1,0 +1,89 @@
+---
+titolo: "Number sets: natural, integer, rational, real"
+descrizione: "Each new set of numbers is born from an operation the previous one could not do. From ℕ to ℝ through ℤ and ℚ: what each one adds and why √2 is not a fraction."
+macroargomento: numeri
+sottoargomento: "Number sets"
+grado: 3
+prerequisiti:
+  - numeri/numeri-relativi
+  - numeri/frazioni-equivalenti
+  - numeri/radice-quadrata
+fonti:
+  - titolo: "Richard Dedekind"
+    url: "https://mathshistory.st-andrews.ac.uk/Biographies/Dedekind/"
+    editore: "MacTutor History of Mathematics, University of St Andrews"
+    autore: "J J O'Connor, E F Robertson"
+    consultato: "2026-12-13"
+essenziale:
+  idee:
+    - '$\mathbb{N} \subset \mathbb{Z} \subset \mathbb{Q} \subset \mathbb{R}$: each set **contains** the previous one.'
+    - 'Each extension makes an operation possible: $\mathbb{Z}$ **subtraction** ($3 - 5$), $\mathbb{Q}$ **division** ($3 \div 5$), $\mathbb{R}$ the **square root** of every positive number ($\sqrt2$).'
+    - 'A number is **rational** if it is a fraction $\frac{m}{n}$ of integers; its decimal expansion **terminates or repeats**.'
+    - 'An **irrational** number ($\sqrt2$, $\pi$) has an infinite, **non-repeating** decimal expansion.'
+  esempio: '$-4 \in \mathbb{Z}$ but $-4 \notin \mathbb{N}$; $0.\overline{3} = \frac13 \in \mathbb{Q}$; $\sqrt2 \in \mathbb{R}$ but $\sqrt2 \notin \mathbb{Q}$.'
+---
+
+## A ladder of sets
+
+School numbers fit into a ladder of sets, each inside the next:
+$$\mathbb{N} \subset \mathbb{Z} \subset \mathbb{Q} \subset \mathbb{R}.$$
+Each rung comes from a problem: an operation that, with the numbers of the previous rung, **cannot always be done**.
+
+| Set | Name | Examples | Always possible |
+|---|---|---|---|
+| $\mathbb{N}$ | natural | $0, 1, 2, 3, \dots$ | addition, multiplication |
+| $\mathbb{Z}$ | integers | $\dots, -2, -1, 0, 1, 2, \dots$ | subtraction too |
+| $\mathbb{Q}$ | rational | $\frac34,\ -\frac52,\ 0.2,\ 7$ | division too (not by 0) |
+| $\mathbb{R}$ | real | $\sqrt2,\ \pi,\ -1.5,\ \frac13$ | square roots of positive numbers too |
+
+When an operation always gives a result in the same set, the set is **closed** under that operation. $\mathbb{N}$ is closed under addition ($2 + 5 = 7$) but not under subtraction: $3 - 5$ is not a natural number.
+
+## From ℕ to ℤ: we need to subtract
+
+Temperatures below zero, debts, basement floors: natural numbers are not enough. Adding the **opposites** of the naturals gives $\mathbb{Z}$, where every subtraction has an answer: $3 - 5 = -2$.
+
+## From ℤ to ℚ: we need to divide
+
+In $\mathbb{Z}$ division often fails: $3 \div 5$ is not an integer. Adding **fractions** gives $\mathbb{Q}$ (from "quotient"): every number that can be written as $\frac{m}{n}$ with $m, n$ integers and $n \neq 0$.
+
+Every integer is rational: $7 = \frac71$, $-2 = \frac{-4}{2}$.
+
+Written as a decimal, a rational either **terminates** ($\frac34 = 0.75$) or **repeats** ($\frac13 = 0.\overline{3}$, $\frac{1}{7} = 0.\overline{142857}$). The converse holds too: every terminating or repeating decimal is a fraction.
+
+The rationals are **dense**: between two different rationals there is always another, for example their average. Between $\frac12$ and $\frac23$ lies $\frac{7}{12}$.
+
+## From ℚ to ℝ: the "holes" in the line
+
+Dense, yes, but not enough. A square with side 1 has a diagonal $d$ with $d^2 = 1^2 + 1^2 = 2$ (Pythagoras). You can draw that diagonal, yet **no fraction** squares to 2.
+
+<Esempio titolo="Why √2 is not a fraction">
+Suppose, for contradiction, that $\sqrt2 = \frac{m}{n}$ with the fraction **in lowest terms** (no common factor).
+**Square both sides**: $2 = \frac{m^2}{n^2}$, so $m^2 = 2n^2$. Then $m^2$ is even, so $m$ is even too (the square of an odd number is odd).
+**Write** $m = 2k$: $4k^2 = 2n^2$, so $n^2 = 2k^2$. By the same argument $n$ is even.
+**Contradiction**: $m$ and $n$ are both even, but the fraction was in lowest terms.
+So $\sqrt2$ is not rational.
+</Esempio>
+
+Numbers like $\sqrt2$, $\sqrt3$, $\pi$ are called **irrational**: their decimal expansion is infinite and **non-repeating**. Rationals and irrationals together form the **reals** $\mathbb{R}$, which fill the line with no holes: every point of the line corresponds to a real number and vice versa.
+
+<Storia titolo="Dedekind and the continuity of the line">
+That the reals "fill" the line seems obvious, but for centuries nobody had defined it precisely. In 1872 Richard Dedekind published the essay *Stetigkeit und irrationale Zahlen* ("Continuity and irrational numbers"), defining each real number as a **cut** of the rationals: the way a point splits the line into a left and a right part. For $\sqrt2$, the left part holds the negative rationals and those with square less than 2, the right part the positive ones with square greater than 2.
+</Storia>
+
+<Attenzione distrattore="gnomo">
+The Copycat Gnome learned that "numbers with infinitely many digits are irrational" and repeats it: "$0.\overline{3}$ has infinitely many digits, so it is irrational". But $0.\overline{3} = \frac13$: it is rational. What matters is not how many digits there are but whether they **repeat with a period**. Infinite and repeating: rational. Infinite and non-repeating: irrational.
+</Attenzione>
+
+<Applicazioni voci={[
+  { ambito: "informatica", titolo: "Numbers in a computer", testo: "A computer distinguishes integers from floating-point numbers. The latter have finitely many binary digits: √2 and even 0.1 get rounded, which is why 0.1 + 0.2 is not exactly 0.3 in many languages." },
+  { ambito: "ingegneria", titolo: "A4 paper", testo: "A4, A3 and A5 sheets have sides in ratio √2: folding one in half keeps the same ratio. The ratio is irrational, so the sides in millimetres are only approximations." },
+  { ambito: "quotidiano", titolo: "The thermometer", testo: "A thermometer needs negative integers; a recipe needs fractions; the diagonal of a square tile needs an irrational. Each set answers a concrete need." }
+]} />
+
+<Sfida domande={[
+  { testo: "Does −7 belong to ℕ?", opzioni: ["Yes", "No"], risposta: 1, spiegazione: "Natural numbers are not negative; −7 ∈ ℤ." },
+  { testo: "Is 0.25 rational?", opzioni: ["Yes", "No"], risposta: 0, spiegazione: "0.25 = 1/4." },
+  { testo: "Which one is irrational?", opzioni: ["0.333…", "√9", "√5"], risposta: 2, spiegazione: "√9 = 3; 0.333… = 1/3; 5 is not a perfect square." },
+  { testo: "Under which operation is ℕ NOT closed?", opzioni: ["addition", "subtraction", "multiplication"], risposta: 1, spiegazione: "3 − 5 is not natural." },
+  { testo: "How many rationals lie between 1/2 and 2/3?", opzioni: ["none", "one", "infinitely many"], risposta: 2, spiegazione: "The rationals are dense: between two there is always another, so infinitely many." }
+]} />

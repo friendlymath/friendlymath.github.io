@@ -1,0 +1,89 @@
+---
+titolo: "Gli insiemi numerici: naturali, interi, razionali, reali"
+descrizione: "Ogni nuovo insieme di numeri nasce da un’operazione che in quello precedente non si poteva fare. Da ℕ a ℝ, passando per ℤ e ℚ: cosa aggiunge ciascuno e perché √2 non è una frazione."
+macroargomento: numeri
+sottoargomento: "Insiemi numerici"
+grado: 3
+prerequisiti:
+  - numeri/numeri-relativi
+  - numeri/frazioni-equivalenti
+  - numeri/radice-quadrata
+fonti:
+  - titolo: "Richard Dedekind"
+    url: "https://mathshistory.st-andrews.ac.uk/Biographies/Dedekind/"
+    editore: "MacTutor History of Mathematics, University of St Andrews"
+    autore: "J J O'Connor, E F Robertson"
+    consultato: "2026-12-13"
+essenziale:
+  idee:
+    - '$\mathbb{N} \subset \mathbb{Z} \subset \mathbb{Q} \subset \mathbb{R}$: ogni insieme **contiene** il precedente.'
+    - 'Ogni ampliamento rende possibile un’operazione: $\mathbb{Z}$ la **sottrazione** ($3 - 5$), $\mathbb{Q}$ la **divisione** ($3 : 5$), $\mathbb{R}$ la **radice** di ogni numero positivo ($\sqrt2$).'
+    - 'Un numero è **razionale** se è una frazione $\frac{m}{n}$ di interi; il suo sviluppo decimale è **finito o periodico**.'
+    - 'Un numero **irrazionale** ($\sqrt2$, $\pi$) ha uno sviluppo decimale infinito **non periodico**.'
+  esempio: '$-4 \in \mathbb{Z}$ ma $-4 \notin \mathbb{N}$; $0{,}\overline{3} = \frac13 \in \mathbb{Q}$; $\sqrt2 \in \mathbb{R}$ ma $\sqrt2 \notin \mathbb{Q}$.'
+---
+
+## Una scala di insiemi
+
+I numeri della matematica scolastica si possono ordinare in una scala di insiemi, ognuno dentro il successivo:
+$$\mathbb{N} \subset \mathbb{Z} \subset \mathbb{Q} \subset \mathbb{R}.$$
+Ogni gradino nasce da un problema: un’operazione che con i numeri del gradino precedente **non sempre si può fare**.
+
+| Insieme | Nome | Esempi | Cosa si può fare sempre |
+|---|---|---|---|
+| $\mathbb{N}$ | naturali | $0, 1, 2, 3, \dots$ | addizione, moltiplicazione |
+| $\mathbb{Z}$ | interi (relativi) | $\dots, -2, -1, 0, 1, 2, \dots$ | anche la sottrazione |
+| $\mathbb{Q}$ | razionali | $\frac34,\ -\frac52,\ 0{,}2,\ 7$ | anche la divisione (non per 0) |
+| $\mathbb{R}$ | reali | $\sqrt2,\ \pi,\ -1{,}5,\ \frac13$ | anche la radice dei numeri positivi |
+
+Quando un’operazione dà sempre un risultato nello stesso insieme si dice che l’insieme è **chiuso** rispetto a quell’operazione. $\mathbb{N}$ è chiuso rispetto all’addizione ($2 + 5 = 7$) ma non alla sottrazione: $3 - 5$ non è un numero naturale.
+
+## Da ℕ a ℤ: serve sottrarre
+
+Temperature sotto zero, debiti, piani interrati: i naturali non bastano. Aggiungendo gli **opposti** dei naturali si ottiene $\mathbb{Z}$, dove ogni sottrazione ha un risultato: $3 - 5 = -2$.
+
+## Da ℤ a ℚ: serve dividere
+
+In $\mathbb{Z}$ la divisione spesso non si può fare: $3 : 5$ non è un intero. Aggiungendo le **frazioni** si ottiene $\mathbb{Q}$ (da «quoziente»): ogni numero che si scrive come $\frac{m}{n}$ con $m, n$ interi e $n \neq 0$.
+
+Ogni intero è razionale: $7 = \frac71$, $-2 = \frac{-4}{2}$.
+
+Un razionale scritto con la virgola ha uno sviluppo **finito** ($\frac34 = 0{,}75$) oppure **periodico** ($\frac13 = 0{,}\overline{3}$, $\frac{1}{7} = 0{,}\overline{142857}$). Vale anche il contrario: ogni decimale finito o periodico è una frazione.
+
+I razionali sono **densi**: tra due razionali diversi ce n’è sempre un altro, per esempio la loro media. Tra $\frac12$ e $\frac23$ c’è $\frac{7}{12}$.
+
+## Da ℚ a ℝ: le «buche» nella retta
+
+Densi sì, ma non bastano. Un quadrato di lato 1 ha diagonale $d$ con $d^2 = 1^2 + 1^2 = 2$ (Pitagora). Quella diagonale esiste, la puoi disegnare: eppure **nessuna frazione** ha quadrato uguale a 2.
+
+<Esempio titolo="Perché √2 non è una frazione">
+Supponiamo per assurdo che $\sqrt2 = \frac{m}{n}$, con la frazione **ridotta ai minimi termini** (nessun fattore comune).
+**Eleviamo al quadrato**: $2 = \frac{m^2}{n^2}$, cioè $m^2 = 2n^2$. Quindi $m^2$ è pari, e allora anche $m$ è pari (il quadrato di un dispari è dispari).
+**Scriviamo** $m = 2k$: $4k^2 = 2n^2$, cioè $n^2 = 2k^2$. Per lo stesso motivo anche $n$ è pari.
+**Contraddizione**: $m$ e $n$ sono entrambi pari, ma avevamo detto che la frazione era ridotta.
+Quindi $\sqrt2$ non è razionale.
+</Esempio>
+
+I numeri come $\sqrt2$, $\sqrt3$, $\pi$ si chiamano **irrazionali**: il loro sviluppo decimale è infinito e **non periodico**. Razionali e irrazionali insieme formano i **reali** $\mathbb{R}$, che riempiono la retta senza lasciare buchi: a ogni punto della retta corrisponde un numero reale e viceversa.
+
+<Storia titolo="Dedekind e la continuità della retta">
+Che i reali «riempiano» la retta sembra ovvio, ma per secoli nessuno l’aveva definito con precisione. Nel 1872 Richard Dedekind pubblicò il saggio *Stetigkeit und irrationale Zahlen* («Continuità e numeri irrazionali»), dove definiva ogni numero reale come un **taglio** dei razionali: il modo in cui un punto divide la retta in una parte sinistra e una destra. Per $\sqrt2$, a sinistra stanno i razionali negativi e quelli con quadrato minore di 2, a destra quelli positivi con quadrato maggiore di 2.
+</Storia>
+
+<Attenzione distrattore="gnomo">
+Lo Gnomo Copione ha imparato che «i numeri con infinite cifre sono irrazionali» e lo ripete: «$0{,}\overline{3}$ ha infinite cifre, quindi è irrazionale». Ma $0{,}\overline{3} = \frac13$: è razionale. Conta non quante cifre ci sono, ma se **si ripetono con un periodo**. Infinite e periodiche: razionale. Infinite e non periodiche: irrazionale.
+</Attenzione>
+
+<Applicazioni voci={[
+  { ambito: "informatica", titolo: "I numeri nel computer", testo: "Un computer distingue interi e numeri «in virgola mobile». Questi ultimi hanno un numero finito di cifre binarie: √2 e perfino 0,1 vengono arrotondati, ed è per questo che 0,1 + 0,2 in molti linguaggi non dà esattamente 0,3." },
+  { ambito: "ingegneria", titolo: "Il formato A4", testo: "I fogli A4, A3, A5 hanno lati in rapporto √2: piegandoli a metà il rapporto resta lo stesso. Un rapporto irrazionale, quindi i lati in millimetri sono solo approssimati." },
+  { ambito: "quotidiano", titolo: "Il termometro", testo: "Un termometro richiede gli interi negativi; una ricetta le frazioni; la diagonale di una piastrella quadrata un irrazionale. Ogni insieme risponde a un bisogno concreto." }
+]} />
+
+<Sfida domande={[
+  { testo: "−7 appartiene a ℕ?", opzioni: ["Sì", "No"], risposta: 1, spiegazione: "I naturali non hanno numeri negativi; −7 ∈ ℤ." },
+  { testo: "0,25 è razionale?", opzioni: ["Sì", "No"], risposta: 0, spiegazione: "0,25 = 1/4." },
+  { testo: "Quale di questi è irrazionale?", opzioni: ["0,333…", "√9", "√5"], risposta: 2, spiegazione: "√9 = 3; 0,333… = 1/3; √5 non è un quadrato perfetto." },
+  { testo: "Rispetto a quale operazione ℕ NON è chiuso?", opzioni: ["addizione", "sottrazione", "moltiplicazione"], risposta: 1, spiegazione: "3 − 5 non è naturale." },
+  { testo: "Quanti razionali ci sono tra 1/2 e 2/3?", opzioni: ["nessuno", "uno", "infiniti"], risposta: 2, spiegazione: "I razionali sono densi: tra due ce n’è sempre un altro, quindi infiniti." }
+]} />

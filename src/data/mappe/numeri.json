@@ -171,11 +171,13 @@
     "children": [
      {
       "id": "razionali",
-      "topic": "Razionali ℚ"
+      "topic": "Razionali ℚ",
+      "link": "/libro/numeri/insiemi-numerici/"
      },
      {
       "id": "reali",
-      "topic": "Reali ℝ (√2, π…)"
+      "topic": "Reali ℝ (√2, π…)",
+      "link": "/libro/numeri/insiemi-numerici/"
      },
      {
       "id": "complessi",
