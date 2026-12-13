@@ -102,7 +102,7 @@ export const PROGRAMMA: Anno[] = [
   ] },
   { id: 'avanzato', ciclo: 'Matematica avanzata', classe: 'Oltre', grado: 6, argomenti: [
     a('Numeri complessi e piano di Gauss', 'strutture-avanzate', 'strutture-avanzate/numeri-complessi'), a('Quaternioni e rotazioni nello spazio', 'strutture-avanzate', 'strutture-avanzate/quaternioni'),
-    a('Gruppi e simmetrie', 'strutture-avanzate', 'strutture-avanzate/gruppi-simmetrie'), a('Topologia: la forma senza misure', 'strutture-avanzate', 'strutture-avanzate/topologia'), a('Teoria dei numeri', 'numeri'),
+    a('Gruppi e simmetrie', 'strutture-avanzate', 'strutture-avanzate/gruppi-simmetrie'), a('Topologia: la forma senza misure', 'strutture-avanzate', 'strutture-avanzate/topologia'), a('Teoria dei numeri', 'numeri', 'numeri/aritmetica-modulare'),
   ] },
 ];
 

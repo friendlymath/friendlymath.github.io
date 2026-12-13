@@ -1,0 +1,98 @@
+---
+titolo: "Aritmetica modulare: i numeri dell’orologio"
+descrizione: "Contare «in cerchio» come fanno le lancette: congruenze, resti, inversi, il piccolo teorema di Fermat e l’idea su cui si regge la crittografia moderna."
+macroargomento: numeri
+sottoargomento: "Divisibilità"
+grado: 6
+prerequisiti:
+  - numeri/divisione-con-resto
+  - numeri/mcd-mcm
+  - numeri/numeri-primi
+fonti:
+  - titolo: "Carl Friedrich Gauss"
+    url: "https://mathshistory.st-andrews.ac.uk/Biographies/Gauss/"
+    editore: "MacTutor History of Mathematics, University of St Andrews"
+    autore: "J J O'Connor, E F Robertson"
+    consultato: "2026-12-13"
+essenziale:
+  idee:
+    - '$a \equiv b \pmod n$ («$a$ è congruo a $b$ modulo $n$») vuol dire che $n$ divide $a - b$, cioè che $a$ e $b$ danno lo **stesso resto** divisi per $n$.'
+    - 'Le congruenze si possono **sommare, sottrarre e moltiplicare** come uguaglianze: si può ridurre modulo $n$ a ogni passo.'
+    - '$a$ ha un **inverso** modulo $n$ (un $x$ con $ax \equiv 1$) se e solo se $\text{MCD}(a, n) = 1$; si trova con l’algoritmo di Euclide.'
+    - '**Piccolo teorema di Fermat**: se $p$ è primo e $p \nmid a$, allora $a^{p-1} \equiv 1 \pmod p$.'
+  esempio: 'Fra 100 ore, se ora sono le 9: $9 + 100 = 109 \equiv 13 \pmod{24}$, quindi saranno le 13.'
+---
+
+## Contare in cerchio
+
+Sono le 9 e tra 5 ore saranno le 14; tra 20 ore non saranno «le 29», ma le 5 del giorno dopo. Sull’orologio i numeri **tornano indietro** dopo 24: contano solo i **resti** della divisione per 24.
+
+Questa idea si chiama **aritmetica modulare**. Fissato un intero $n \ge 2$ (il **modulo**), si scrive
+$$a \equiv b \pmod n$$
+e si legge «$a$ è congruo a $b$ modulo $n$» quando $n$ divide $a - b$. Equivalentemente, $a$ e $b$ hanno lo stesso resto nella divisione per $n$.
+
+$$29 \equiv 5 \pmod{24}, \qquad 17 \equiv 2 \pmod 5, \qquad -1 \equiv 6 \pmod 7.$$
+
+Modulo $n$ ci sono esattamente $n$ **classi di resto**: $0, 1, \dots, n - 1$. Ogni intero sta in una e una sola di esse.
+
+## Le operazioni rispettano le congruenze
+
+Se $a \equiv a'$ e $b \equiv b' \pmod n$, allora
+$$a + b \equiv a' + b', \qquad a - b \equiv a' - b', \qquad a \cdot b \equiv a' \cdot b' \pmod n.$$
+In pratica puoi **ridurre a ogni passo**, lavorando sempre con numeri piccoli.
+
+<Esempio titolo="Caso svolto: l’ultima cifra di 7^100">
+L’ultima cifra è il resto modulo 10.
+**Potenze piccole**: $7^1 \equiv 7$, $7^2 = 49 \equiv 9$, $7^3 \equiv 9 \cdot 7 = 63 \equiv 3$, $7^4 \equiv 3 \cdot 7 = 21 \equiv 1 \pmod{10}$.
+**Ciclo**: da $7^4 \equiv 1$ segue che le ultime cifre si ripetono ogni 4 esponenti.
+**Riduco l’esponente**: $100 = 4 \cdot 25$, quindi $7^{100} = (7^4)^{25} \equiv 1^{25} = 1$.
+**Risposta**: $7^{100}$ finisce con la cifra $1$.
+</Esempio>
+
+Anche i **criteri di divisibilità** sono aritmetica modulare. Poiché $10 \equiv 1 \pmod 9$, ogni potenza di 10 è congrua a 1 modulo 9, e quindi un numero è congruo alla **somma delle sue cifre**: $4\,725 \equiv 4 + 7 + 2 + 5 = 18 \equiv 0 \pmod 9$. Da qui il criterio del 9 (e del 3). Con $10 \equiv -1 \pmod{11}$ si ottiene il criterio dell’11: somma delle cifre a segni alterni.
+
+## Dividere: gli inversi
+
+La divisione è delicata. Modulo $n$, un **inverso** di $a$ è un numero $x$ con
+$$a x \equiv 1 \pmod n.$$
+Modulo 7, l’inverso di 3 è 5, perché $3 \cdot 5 = 15 \equiv 1$. Modulo 6, invece, 2 non ha inverso: $2x$ è sempre pari, e un pari non può avere resto 1 diviso per 6.
+
+**$a$ è invertibile modulo $n$ se e solo se $\text{MCD}(a, n) = 1$.** Per trovarlo si usa l’**algoritmo di Euclide esteso**, che scrive $1 = a x + n y$; allora $x$ è l’inverso.
+
+Per esempio, inverso di 7 modulo 26: $26 = 3 \cdot 7 + 5$, $7 = 1 \cdot 5 + 2$, $5 = 2 \cdot 2 + 1$. Risalendo:
+$$1 = 5 - 2 \cdot 2 = 5 - 2(7 - 5) = 3 \cdot 5 - 2 \cdot 7 = 3(26 - 3 \cdot 7) - 2 \cdot 7 = 3 \cdot 26 - 11 \cdot 7.$$
+Quindi $7 \cdot (-11) \equiv 1$, e l’inverso è $-11 \equiv 15 \pmod{26}$. Controllo: $7 \cdot 15 = 105 = 4 \cdot 26 + 1$. ✓
+
+Se il modulo è un **primo** $p$, ogni numero non multiplo di $p$ è invertibile: modulo un primo si può sempre dividere (per un non-zero).
+
+## Il piccolo teorema di Fermat
+
+Se $p$ è primo e $a$ non è multiplo di $p$:
+$$a^{p-1} \equiv 1 \pmod p.$$
+Per esempio $3^6 = 729 = 104 \cdot 7 + 1 \equiv 1 \pmod 7$.
+
+Il teorema permette di ridurre esponenti enormi: modulo 7, $3^{100} = 3^{6 \cdot 16 + 4} \equiv 3^4 = 81 \equiv 4$.
+
+Il suo «quasi contrario» è utile per scoprire che un numero **non** è primo: se $a^{n-1} \not\equiv 1 \pmod n$, allora $n$ è composto, anche senza trovarne un divisore. Attenzione però: esistono numeri composti (come $561 = 3 \cdot 11 \cdot 17$) che superano il test per ogni $a$ coprimo con loro, quindi il test da solo non dimostra che un numero è primo.
+
+<Storia titolo="Gauss e il simbolo ≡">
+Nell’estate del 1801 Carl Friedrich Gauss, poco più che ventenne, pubblicò le *Disquisitiones Arithmeticae*, un libro in sette sezioni, sei delle quali dedicate alla teoria dei numeri. Fu lì che le congruenze ricevettero la notazione e il trattamento sistematico che usiamo ancora oggi, con il simbolo $\equiv$. Nell’ultima sezione Gauss mostrò quali poligoni regolari si possono costruire con riga e compasso.
+</Storia>
+
+<Attenzione distrattore="mercante">
+Il Mercante di Scorciatoie semplifica le congruenze come le equazioni: «$2x \equiv 2y \pmod 6$, divido per 2: $x \equiv y \pmod 6$». Ma con $x = 0$ e $y = 3$ si ha $0 \equiv 6 \pmod 6$, vero, mentre $0 \not\equiv 3 \pmod 6$. Si può «dividere» per $a$ solo se $a$ è **invertibile** modulo $n$, cioè se $\text{MCD}(a, n) = 1$.
+</Attenzione>
+
+<Applicazioni voci={[
+  { ambito: "informatica", titolo: "La crittografia RSA", testo: "Quando un sito usa una connessione sicura, parte dello scambio di chiavi può basarsi su potenze modulo numeri enormi: calcolarle è facile, invertirle senza conoscere i fattori primi del modulo è (per quanto se ne sa) praticamente impossibile." },
+  { ambito: "quotidiano", titolo: "Codici di controllo", testo: "Codici a barre EAN, IBAN e codice fiscale contengono una cifra o lettera di controllo calcolata con un resto: un errore di battitura cambia quasi sempre il resto e viene scoperto." },
+  { ambito: "quotidiano", titolo: "Calendari", testo: "Che giorno della settimana sarà fra 100 giorni? 100 ≡ 2 (mod 7): due giorni dopo oggi." }
+]} />
+
+<Sfida domande={[
+  { testo: "Resto di 47 modulo 5?", risposta: 2, spiegazione: "47 = 9 · 5 + 2." },
+  { testo: "Sono le 22. Che ore saranno tra 30 ore?", risposta: 4, spiegazione: "22 + 30 = 52 ≡ 4 (mod 24)." },
+  { testo: "Inverso di 3 modulo 7?", risposta: 5, spiegazione: "3 · 5 = 15 ≡ 1." },
+  { testo: "4 è invertibile modulo 10?", opzioni: ["Sì", "No"], risposta: 1, spiegazione: "MCD(4, 10) = 2 ≠ 1." },
+  { testo: "2^10 modulo 11 (piccolo teorema di Fermat)?", risposta: 1, spiegazione: "11 è primo e non divide 2: 2^10 ≡ 1." }
+]} />

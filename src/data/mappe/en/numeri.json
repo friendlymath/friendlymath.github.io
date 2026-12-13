@@ -61,6 +61,11 @@
     "expanded": true,
     "children": [
      {
+      "id": "modulare",
+      "topic": "Modular arithmetic",
+      "link": "/en/libro/numeri/aritmetica-modulare/"
+     },
+     {
       "id": "primi",
       "topic": "Prime numbers",
       "link": "/en/libro/numeri/numeri-primi/"

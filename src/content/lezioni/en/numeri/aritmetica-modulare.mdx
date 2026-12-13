@@ -1,0 +1,98 @@
+---
+titolo: "Modular arithmetic: clock numbers"
+descrizione: "Counting \"in a circle\" like the hands of a clock: congruences, remainders, inverses, Fermat’s little theorem and the idea behind modern cryptography."
+macroargomento: numeri
+sottoargomento: "Divisibility"
+grado: 6
+prerequisiti:
+  - numeri/divisione-con-resto
+  - numeri/mcd-mcm
+  - numeri/numeri-primi
+fonti:
+  - titolo: "Carl Friedrich Gauss"
+    url: "https://mathshistory.st-andrews.ac.uk/Biographies/Gauss/"
+    editore: "MacTutor History of Mathematics, University of St Andrews"
+    autore: "J J O'Connor, E F Robertson"
+    consultato: "2026-12-13"
+essenziale:
+  idee:
+    - '$a \equiv b \pmod n$ ("$a$ is congruent to $b$ modulo $n$") means that $n$ divides $a - b$, so $a$ and $b$ leave the **same remainder** when divided by $n$.'
+    - 'Congruences can be **added, subtracted and multiplied** like equations: you can reduce modulo $n$ at every step.'
+    - '$a$ has an **inverse** modulo $n$ (an $x$ with $ax \equiv 1$) exactly when $\gcd(a, n) = 1$; Euclid’s algorithm finds it.'
+    - '**Fermat’s little theorem**: if $p$ is prime and $p \nmid a$, then $a^{p-1} \equiv 1 \pmod p$.'
+  esempio: 'In 100 hours, if it is 9 o’clock now: $9 + 100 = 109 \equiv 13 \pmod{24}$, so it will be 13:00.'
+---
+
+## Counting in a circle
+
+It is 9 o’clock; in 5 hours it will be 14:00; in 20 hours it will not be "29:00" but 5:00 the next day. On a clock numbers **wrap around** after 24: only the **remainders** on division by 24 matter.
+
+This idea is called **modular arithmetic**. Fix an integer $n \ge 2$ (the **modulus**) and write
+$$a \equiv b \pmod n,$$
+read "$a$ is congruent to $b$ modulo $n$", when $n$ divides $a - b$. Equivalently, $a$ and $b$ leave the same remainder on division by $n$.
+
+$$29 \equiv 5 \pmod{24}, \qquad 17 \equiv 2 \pmod 5, \qquad -1 \equiv 6 \pmod 7.$$
+
+Modulo $n$ there are exactly $n$ **residue classes**: $0, 1, \dots, n - 1$. Every integer belongs to exactly one of them.
+
+## Operations respect congruences
+
+If $a \equiv a'$ and $b \equiv b' \pmod n$, then
+$$a + b \equiv a' + b', \qquad a - b \equiv a' - b', \qquad a \cdot b \equiv a' \cdot b' \pmod n.$$
+In practice you can **reduce at every step** and always work with small numbers.
+
+<Esempio titolo="Worked example: the last digit of 7^100">
+The last digit is the remainder modulo 10.
+**Small powers**: $7^1 \equiv 7$, $7^2 = 49 \equiv 9$, $7^3 \equiv 9 \cdot 7 = 63 \equiv 3$, $7^4 \equiv 3 \cdot 7 = 21 \equiv 1 \pmod{10}$.
+**Cycle**: since $7^4 \equiv 1$, the last digits repeat every 4 exponents.
+**Reduce the exponent**: $100 = 4 \cdot 25$, so $7^{100} = (7^4)^{25} \equiv 1^{25} = 1$.
+**Answer**: $7^{100}$ ends in the digit $1$.
+</Esempio>
+
+**Divisibility rules** are modular arithmetic too. Since $10 \equiv 1 \pmod 9$, every power of 10 is congruent to 1 modulo 9, so a number is congruent to the **sum of its digits**: $4\,725 \equiv 4 + 7 + 2 + 5 = 18 \equiv 0 \pmod 9$. That gives the rule for 9 (and 3). With $10 \equiv -1 \pmod{11}$ you get the rule for 11: the alternating sum of the digits.
+
+## Dividing: inverses
+
+Division is delicate. Modulo $n$, an **inverse** of $a$ is a number $x$ with
+$$a x \equiv 1 \pmod n.$$
+Modulo 7, the inverse of 3 is 5, because $3 \cdot 5 = 15 \equiv 1$. Modulo 6, on the other hand, 2 has no inverse: $2x$ is always even, and an even number cannot leave remainder 1 on division by 6.
+
+**$a$ is invertible modulo $n$ exactly when $\gcd(a, n) = 1$.** To find the inverse, use the **extended Euclidean algorithm**, which writes $1 = a x + n y$; then $x$ is the inverse.
+
+For example, the inverse of 7 modulo 26: $26 = 3 \cdot 7 + 5$, $7 = 1 \cdot 5 + 2$, $5 = 2 \cdot 2 + 1$. Working back:
+$$1 = 5 - 2 \cdot 2 = 5 - 2(7 - 5) = 3 \cdot 5 - 2 \cdot 7 = 3(26 - 3 \cdot 7) - 2 \cdot 7 = 3 \cdot 26 - 11 \cdot 7.$$
+So $7 \cdot (-11) \equiv 1$, and the inverse is $-11 \equiv 15 \pmod{26}$. Check: $7 \cdot 15 = 105 = 4 \cdot 26 + 1$. ✓
+
+If the modulus is a **prime** $p$, every number that is not a multiple of $p$ is invertible: modulo a prime you can always divide (by a non-zero number).
+
+## Fermat’s little theorem
+
+If $p$ is prime and $a$ is not a multiple of $p$:
+$$a^{p-1} \equiv 1 \pmod p.$$
+For example $3^6 = 729 = 104 \cdot 7 + 1 \equiv 1 \pmod 7$.
+
+The theorem cuts huge exponents down to size: modulo 7, $3^{100} = 3^{6 \cdot 16 + 4} \equiv 3^4 = 81 \equiv 4$.
+
+Its "near converse" helps show that a number is **not** prime: if $a^{n-1} \not\equiv 1 \pmod n$, then $n$ is composite, even without finding a divisor. Careful, though: some composite numbers (such as $561 = 3 \cdot 11 \cdot 17$) pass the test for every $a$ coprime to them, so the test alone does not prove a number is prime.
+
+<Storia titolo="Gauss and the symbol ≡">
+In the summer of 1801 Carl Friedrich Gauss, then in his early twenties, published the *Disquisitiones Arithmeticae*, a book in seven sections, six of them devoted to number theory. There congruences received the notation and the systematic treatment we still use today, including the symbol $\equiv$. In the last section Gauss showed which regular polygons can be constructed with ruler and compass.
+</Storia>
+
+<Attenzione distrattore="mercante">
+The Shortcut Merchant simplifies congruences like equations: "$2x \equiv 2y \pmod 6$, divide by 2: $x \equiv y \pmod 6$". But with $x = 0$ and $y = 3$ we get $0 \equiv 6 \pmod 6$, which is true, while $0 \not\equiv 3 \pmod 6$. You can only "divide" by $a$ if $a$ is **invertible** modulo $n$, that is if $\gcd(a, n) = 1$.
+</Attenzione>
+
+<Applicazioni voci={[
+  { ambito: "informatica", titolo: "RSA cryptography", testo: "When a website uses a secure connection, part of the key exchange can rely on powers modulo huge numbers: computing them is easy, undoing them without knowing the prime factors of the modulus is (as far as anyone knows) practically impossible." },
+  { ambito: "quotidiano", titolo: "Check digits", testo: "EAN barcodes, IBANs and many ID codes contain a check digit or letter computed from a remainder: a typing error almost always changes the remainder and is caught." },
+  { ambito: "quotidiano", titolo: "Calendars", testo: "What day of the week will it be in 100 days? 100 ≡ 2 (mod 7): two days after today." }
+]} />
+
+<Sfida domande={[
+  { testo: "Remainder of 47 modulo 5?", risposta: 2, spiegazione: "47 = 9 · 5 + 2." },
+  { testo: "It is 22:00. What time will it be in 30 hours?", risposta: 4, spiegazione: "22 + 30 = 52 ≡ 4 (mod 24)." },
+  { testo: "Inverse of 3 modulo 7?", risposta: 5, spiegazione: "3 · 5 = 15 ≡ 1." },
+  { testo: "Is 4 invertible modulo 10?", opzioni: ["Yes", "No"], risposta: 1, spiegazione: "gcd(4, 10) = 2 ≠ 1." },
+  { testo: "2^10 modulo 11 (Fermat’s little theorem)?", risposta: 1, spiegazione: "11 is prime and does not divide 2: 2^10 ≡ 1." }
+]} />
