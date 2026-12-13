@@ -1,0 +1,126 @@
+---
+titolo: "Gruppi e simmetrie: l’algebra dei movimenti"
+descrizione: "Le mosse che lasciano una figura uguale a sé stessa si possono comporre, annullare e contare. Le loro regole sono quelle di un gruppo: la stessa struttura che vive negli orologi, nei numeri interi e nel cubo di Rubik."
+macroargomento: strutture-avanzate
+sottoargomento: "Gruppi"
+grado: 6
+regione: 6
+stanza: 3
+nomeStanza: "Il Caleidoscopio dei Gruppi"
+distrattore: gnomo
+prerequisiti:
+  - algebra-lineare/matrici-trasformazioni
+  - strutture-avanzate/numeri-complessi
+scenaStanza:
+  ambiente: rifugio
+  loci:
+    - { oggetto: specchio, concetto: "Le sei simmetrie del triangolo", ancora: "le-simmetrie-di-un-triangolo" }
+    - { oggetto: ruota, concetto: "Comporre: rs non è sr", ancora: "interattivo" }
+    - { oggetto: scacchiera, concetto: "Le quattro regole di un gruppo", ancora: "le-quattro-regole-di-un-gruppo" }
+    - { oggetto: clessidra, concetto: "Gruppi ciclici: l’orologio", ancora: "gruppi-ciclici-e-orologi" }
+    - { oggetto: pergamena, concetto: "Galois e le equazioni", ancora: "storia" }
+fonti:
+  - titolo: "The development of group theory"
+    url: "https://mathshistory.st-andrews.ac.uk/HistTopics/Development_group_theory/"
+    editore: "MacTutor History of Mathematics, University of St Andrews"
+    autore: "J J O'Connor, E F Robertson"
+    consultato: "2026-12-13"
+  - titolo: "Évariste Galois"
+    url: "https://mathshistory.st-andrews.ac.uk/Biographies/Galois/"
+    editore: "MacTutor History of Mathematics, University of St Andrews"
+    autore: "J J O'Connor, E F Robertson"
+    consultato: "2026-12-13"
+  - titolo: "The abstract group concept"
+    url: "https://mathshistory.st-andrews.ac.uk/HistTopics/Abstract_groups/"
+    editore: "MacTutor History of Mathematics, University of St Andrews"
+    autore: "J J O'Connor, E F Robertson"
+    consultato: "2026-12-13"
+essenziale:
+  idee:
+    - 'Una **simmetria** di una figura è un movimento che la lascia identica a prima. Il triangolo equilatero ne ha **6**: 3 rotazioni (compresa quella nulla) e 3 riflessioni.'
+    - 'Due simmetrie fatte una dopo l’altra sono ancora una simmetria: si **compongono**. L’ordine può contare: $rs \neq sr$.'
+    - 'Un **gruppo** è un insieme con un’operazione che rispetta quattro regole: chiusura, associatività, elemento neutro, inverso.'
+    - 'Le ore dell’orologio con la somma «modulo 12» formano un **gruppo ciclico**: tutto nasce ripetendo un solo elemento.'
+  esempio: 'Nel triangolo, $r$ = rotazione di 120°: $r^3 = e$ (tre rotazioni riportano tutto com’era), quindi l’inverso di $r$ è $r^2$.'
+---
+
+<Scena personaggio="narratore">
+Dalla Torre delle Quattro Dimensioni si passa in un rifugio di vetro. Al centro c’è un caleidoscopio grande come una stanza: dentro, un triangolo colorato si riflette all’infinito. Lo giri, lo ribalti, lo giri ancora… e dopo poche mosse ti accorgi che le figure che vedi sono sempre le stesse. Sono **sei**, e non una di più.
+</Scena>
+
+## Le simmetrie di un triangolo
+
+Prendi un triangolo equilatero ritagliato nel cartone, appoggiato sul suo contorno. Quante mosse puoi fare in modo che il cartone **ricada esattamente nel suo contorno**?
+
+- **Rotazioni** attorno al centro: di $0°$ (la mossa nulla, che chiamiamo $e$), di $120°$ (chiamiamola $r$), di $240°$ ($r^2$, cioè $r$ due volte).
+- **Riflessioni**: ribalti il triangolo attorno a uno dei tre assi che passano per un vertice e il punto medio del lato opposto. Chiamiamo $s$ quella sull’asse verticale.
+
+In tutto **6 simmetrie**. Il contorno non cambia, ma se coloriamo gli angoli vediamo dove è finito ciascun vertice.
+
+## Comporre le simmetrie
+
+Due simmetrie fatte una dopo l’altra sono ancora una simmetria: se il triangolo ricade nel contorno dopo la prima e dopo la seconda, ci ricade anche alla fine. Questa operazione si chiama **composizione**.
+
+<Interattivo tipo="simmetrie" titolo="Il caleidoscopio del triangolo" didascalia="Premi r (ruota di 120°) e s (rifletti sull’asse tratteggiato) in qualunque ordine. Per quante mosse tu faccia, il triangolo finisce sempre in una delle sei posizioni." altezza={560} />
+
+Prova: prima $r$ e poi $s$, oppure prima $s$ e poi $r$. Il triangolo finisce in due posizioni **diverse**: sono due riflessioni con assi diversi. Come per le matrici e i quaternioni, l’ordine conta. Un gruppo in cui l’ordine non conta mai si dice **commutativo** (o abeliano); questo non lo è.
+
+## Le quattro regole di un gruppo
+
+Le simmetrie del triangolo sono solo un esempio. La stessa struttura compare in moltissimi posti, e i matematici le hanno dato un nome. Un **gruppo** è un insieme $G$ con un’operazione $\ast$ che rispetta quattro regole:
+
+| regola | che cosa dice | nel triangolo |
+|---|---|---|
+| chiusura | $a \ast b$ sta ancora in $G$ | due simmetrie danno una simmetria |
+| associatività | $(a \ast b) \ast c = a \ast (b \ast c)$ | conta solo la sequenza delle mosse |
+| elemento neutro | esiste $e$ con $a \ast e = e \ast a = a$ | la mossa nulla |
+| inverso | per ogni $a$ esiste $a^{-1}$ con $a \ast a^{-1} = e$ | ogni mossa si può disfare |
+
+Nel triangolo: l’inverso di $r$ è $r^2$, perché $r^3 = e$. L’inverso di una riflessione è la riflessione stessa: ribaltare due volte riporta tutto com’era, $s^2 = e$.
+
+Altri gruppi che conosci già:
+
+- i **numeri interi** con la somma: il neutro è $0$, l’inverso di $5$ è $-5$;
+- i **numeri reali diversi da zero** con il prodotto: il neutro è $1$, l’inverso di $5$ è $\tfrac15$;
+- i **complessi di modulo 1** con il prodotto: le rotazioni del piano;
+- le **matrici con determinante diverso da zero** con il prodotto.
+
+Non sono gruppi, invece, i naturali con la somma (manca l’inverso di $3$) e i reali con il prodotto (lo $0$ non ha inverso).
+
+## Gruppi ciclici e orologi
+
+Se adesso sono le 9, fra 5 ore saranno le 2: sull’orologio $9 + 5 = 2$. È la **somma modulo 12**: si somma e si tiene il resto della divisione per 12. Le ore $\{0, 1, \dots, 11\}$ con questa somma formano un gruppo, chiamato $\mathbb Z_{12}$. Il neutro è $0$ (le 12), l’inverso di $5$ è $7$, perché $5 + 7 = 12 = 0$.
+
+Tutto $\mathbb Z_{12}$ si ottiene partendo da $1$ e sommandolo a sé stesso: $1, 2, 3, \dots$ Un gruppo fatto così, in cui un solo elemento **genera** tutti gli altri, si dice **ciclico**. Anche le tre rotazioni del triangolo, $\{e, r, r^2\}$, formano un gruppo ciclico: è generato da $r$.
+
+L’**ordine** di un elemento è quante volte bisogna ripeterlo per tornare al neutro. In $\mathbb Z_{12}$ l’ordine di $4$ è $3$ ($4, 8, 12 = 0$); nel triangolo l’ordine di $r$ è $3$ e quello di $s$ è $2$.
+
+<Esempio titolo="Caso svolto: le simmetrie del quadrato">
+Il quadrato ha **8 simmetrie**: 4 rotazioni ($0°, 90°, 180°, 270°$) e 4 riflessioni (2 assi per i punti medi dei lati, 2 diagonali).
+La rotazione di $90°$, $r$, ha ordine 4: $r^4 = e$, e il suo inverso è $r^3$, la rotazione di $270°$.
+Le rotazioni da sole formano un gruppo ciclico di 4 elementi, generato da $r$. In generale un poligono regolare di $n$ lati ha $2n$ simmetrie: $n$ rotazioni e $n$ riflessioni.
+</Esempio>
+
+<Attenzione distrattore="gnomo">
+Lo Gnomo Copione suggerisce: «Gruppo vuol dire “un mucchio di cose”, no? Allora qualunque insieme va bene». No: un gruppo è un insieme **con un’operazione** che rispetta tutte e quattro le regole.
+Il controllo che si salta più spesso è l’**inverso**: i naturali con la somma sembrano a posto, ma $3$ non ha nessun naturale da sommare per tornare a $0$. Controlla sempre le quattro regole, una per una.
+</Attenzione>
+
+<Storia titolo="Galois e le equazioni">
+Secondo MacTutor, l’idea di gruppo nacque studiando le **equazioni**, non le figure. Nel 1831 il giovane Évariste Galois capì che la risolubilità di un’equazione con radicali dipende da un gruppo di permutazioni delle sue soluzioni, ed è a lui che si attribuisce di solito il concetto di gruppo. La parola divenne d’uso comune dopo il 1863, quando Camille Jordan pubblicò un commento al suo lavoro.
+Galois morì nel 1832 per le ferite di un duello, a vent’anni. Più tardi Arthur Cayley si accorse che anche le matrici e i quaternioni di Hamilton formano gruppi: la stessa struttura spuntava ovunque.
+</Storia>
+
+<Applicazioni voci={[
+  { ambito: "natura", titolo: "Cristalli e molecole", testo: "I chimici classificano molecole e cristalli secondo il loro gruppo di simmetria: da esso dipendono proprietà come la forma degli spettri." },
+  { ambito: "informatica", titolo: "Crittografia", testo: "Molti sistemi crittografici moderni fanno i conti in gruppi finiti, come i numeri modulo un primo o i punti di una curva ellittica." },
+  { ambito: "quotidiano", titolo: "Il cubo di Rubik", testo: "Le mosse del cubo formano un gruppo enorme: ogni sequenza si può disfare, e gli algoritmi per risolverlo sono calcoli in quel gruppo." }
+]} />
+
+<Sfida domande={[
+  { testo: "Quante simmetrie ha un triangolo equilatero?", risposta: 6, spiegazione: "3 rotazioni (0°, 120°, 240°) e 3 riflessioni." },
+  { testo: "Nel triangolo, r è la rotazione di 120°. Qual è l’inverso di r?", opzioni: ["r", "r²", "s"], risposta: 1, spiegazione: "r · r² = r³ = e: tre rotazioni di 120° fanno un giro completo." },
+  { testo: "Quante simmetrie ha un esagono regolare?", risposta: 12, spiegazione: "Un poligono regolare di n lati ne ha 2n: 6 rotazioni e 6 riflessioni." },
+  { testo: "Sull’orologio (modulo 12), quanto fa 8 + 7?", risposta: 3, spiegazione: "15 diviso 12 dà resto 3." },
+  { testo: "I numeri naturali con la somma formano un gruppo?", opzioni: ["sì", "no, manca l’elemento neutro", "no, mancano gli inversi"], risposta: 2, spiegazione: "Lo 0 c’è, ma nessun naturale sommato a 3 dà 0." }
+]} />

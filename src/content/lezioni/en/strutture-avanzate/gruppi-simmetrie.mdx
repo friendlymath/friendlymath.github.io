@@ -1,0 +1,126 @@
+---
+titolo: "Groups and symmetries: the algebra of moves"
+descrizione: "The moves that leave a figure looking the same can be combined, undone and counted. Their rules are those of a group: the same structure found in clocks, in the integers and in Rubik’s cube."
+macroargomento: strutture-avanzate
+sottoargomento: "Groups"
+grado: 6
+regione: 6
+stanza: 3
+nomeStanza: "The Kaleidoscope of Groups"
+distrattore: gnomo
+prerequisiti:
+  - strutture-avanzate/numeri-complessi
+  - algebra-lineare/matrici-trasformazioni
+scenaStanza:
+  ambiente: rifugio
+  loci:
+    - { oggetto: specchio, concetto: "The six symmetries of the triangle", ancora: "the-symmetries-of-a-triangle" }
+    - { oggetto: ruota, concetto: "Composing: rs is not sr", ancora: "interattivo" }
+    - { oggetto: scacchiera, concetto: "The four rules of a group", ancora: "the-four-rules-of-a-group" }
+    - { oggetto: clessidra, concetto: "Cyclic groups: the clock", ancora: "cyclic-groups-and-clocks" }
+    - { oggetto: pergamena, concetto: "Galois and equations", ancora: "storia" }
+fonti:
+  - titolo: "The development of group theory"
+    url: "https://mathshistory.st-andrews.ac.uk/HistTopics/Development_group_theory/"
+    editore: "MacTutor History of Mathematics, University of St Andrews"
+    autore: "J J O'Connor, E F Robertson"
+    consultato: "2026-12-13"
+  - titolo: "Évariste Galois"
+    url: "https://mathshistory.st-andrews.ac.uk/Biographies/Galois/"
+    editore: "MacTutor History of Mathematics, University of St Andrews"
+    autore: "J J O'Connor, E F Robertson"
+    consultato: "2026-12-13"
+  - titolo: "The abstract group concept"
+    url: "https://mathshistory.st-andrews.ac.uk/HistTopics/Abstract_groups/"
+    editore: "MacTutor History of Mathematics, University of St Andrews"
+    autore: "J J O'Connor, E F Robertson"
+    consultato: "2026-12-13"
+essenziale:
+  idee:
+    - 'A **symmetry** of a figure is a move that leaves it looking exactly as before. The equilateral triangle has **6**: 3 rotations (including the null one) and 3 reflections.'
+    - 'Two symmetries done one after the other are again a symmetry: they **compose**. Order can matter: $rs \neq sr$.'
+    - 'A **group** is a set with an operation obeying four rules: closure, associativity, identity element, inverse.'
+    - 'Clock hours with addition “modulo 12” form a **cyclic group**: everything comes from repeating a single element.'
+  esempio: 'In the triangle, $r$ = rotation by 120°: $r^3 = e$ (three rotations put everything back), so the inverse of $r$ is $r^2$.'
+---
+
+<Scena personaggio="narratore">
+From the Tower of Four Dimensions you step into a glass refuge. In the middle stands a kaleidoscope as big as a room: inside it, a coloured triangle is reflected without end. You turn it, flip it, turn it again… and after a few moves you notice that the pictures you see are always the same ones. There are **six**, and not one more.
+</Scena>
+
+## The symmetries of a triangle
+
+Take an equilateral triangle cut out of card, lying in its outline. How many moves can you make so that the card **falls back exactly into its outline**?
+
+- **Rotations** about the centre: by $0°$ (the null move, which we call $e$), by $120°$ (call it $r$), by $240°$ ($r^2$, that is $r$ twice).
+- **Reflections**: flip the triangle over one of the three axes running through a vertex and the midpoint of the opposite side. Call $s$ the one about the vertical axis.
+
+That makes **6 symmetries**. The outline does not change, but if we colour the corners we can see where each vertex went.
+
+## Composing symmetries
+
+Two symmetries done one after the other are again a symmetry: if the triangle falls back into its outline after the first and after the second, it does at the end too. This operation is called **composition**.
+
+<Interattivo tipo="simmetrie" titolo="The triangle kaleidoscope" didascalia="Press r (rotate 120°) and s (reflect in the dashed axis) in any order. However many moves you make, the triangle always ends up in one of six positions." altezza={560} />
+
+Try it: first $r$ then $s$, or first $s$ then $r$. The triangle ends up in two **different** positions: they are two reflections with different axes. As with matrices and quaternions, order matters. A group where order never matters is called **commutative** (or abelian); this one is not.
+
+## The four rules of a group
+
+The symmetries of the triangle are just one example. The same structure appears in a great many places, and mathematicians gave it a name. A **group** is a set $G$ with an operation $\ast$ obeying four rules:
+
+| rule | what it says | in the triangle |
+|---|---|---|
+| closure | $a \ast b$ is still in $G$ | two symmetries give a symmetry |
+| associativity | $(a \ast b) \ast c = a \ast (b \ast c)$ | only the sequence of moves matters |
+| identity element | there is $e$ with $a \ast e = e \ast a = a$ | the null move |
+| inverse | every $a$ has $a^{-1}$ with $a \ast a^{-1} = e$ | every move can be undone |
+
+In the triangle: the inverse of $r$ is $r^2$, because $r^3 = e$. The inverse of a reflection is the reflection itself: flipping twice puts everything back, $s^2 = e$.
+
+Other groups you already know:
+
+- the **integers** under addition: the identity is $0$, the inverse of $5$ is $-5$;
+- the **non-zero real numbers** under multiplication: the identity is $1$, the inverse of $5$ is $\tfrac15$;
+- the **complex numbers of modulus 1** under multiplication: the rotations of the plane;
+- the **matrices with non-zero determinant** under multiplication.
+
+On the other hand, the natural numbers under addition are not a group (the inverse of $3$ is missing), nor are the reals under multiplication ($0$ has no inverse).
+
+## Cyclic groups and clocks
+
+If it is 9 o’clock now, in 5 hours it will be 2: on the clock $9 + 5 = 2$. This is **addition modulo 12**: add, then keep the remainder after dividing by 12. The hours $\{0, 1, \dots, 11\}$ with this addition form a group, called $\mathbb Z_{12}$. The identity is $0$ (12 o’clock), the inverse of $5$ is $7$, because $5 + 7 = 12 = 0$.
+
+All of $\mathbb Z_{12}$ comes from starting at $1$ and adding it to itself: $1, 2, 3, \dots$ A group like this, where a single element **generates** all the others, is called **cyclic**. The three rotations of the triangle, $\{e, r, r^2\}$, also form a cyclic group: it is generated by $r$.
+
+The **order** of an element is how many times you must repeat it to get back to the identity. In $\mathbb Z_{12}$ the order of $4$ is $3$ ($4, 8, 12 = 0$); in the triangle the order of $r$ is $3$ and that of $s$ is $2$.
+
+<Esempio titolo="Worked case: the symmetries of the square">
+The square has **8 symmetries**: 4 rotations ($0°, 90°, 180°, 270°$) and 4 reflections (2 axes through the midpoints of the sides, 2 diagonals).
+The rotation by $90°$, $r$, has order 4: $r^4 = e$, and its inverse is $r^3$, the rotation by $270°$.
+The rotations alone form a cyclic group of 4 elements, generated by $r$. In general a regular polygon with $n$ sides has $2n$ symmetries: $n$ rotations and $n$ reflections.
+</Esempio>
+
+<Attenzione distrattore="gnomo">
+The Copycat Gnome whispers: “Group just means ‘a bunch of things’, right? So any set will do.” No: a group is a set **with an operation** that obeys all four rules.
+The check people skip most often is the **inverse**: the natural numbers under addition look fine, but there is no natural number you can add to $3$ to get back to $0$. Always check the four rules, one by one.
+</Attenzione>
+
+<Storia titolo="Galois and equations">
+According to MacTutor, the idea of a group was born from studying **equations**, not figures. In 1831 the young Évariste Galois understood that whether an equation can be solved by radicals depends on a group of permutations of its solutions, and the concept of a group is generally credited to him. The word became standard after 1863, when Camille Jordan published a commentary on his work.
+Galois died in 1832 from wounds received in a duel, aged twenty. Later Arthur Cayley realised that matrices and Hamilton’s quaternions form groups too: the same structure kept turning up everywhere.
+</Storia>
+
+<Applicazioni voci={[
+  { ambito: "natura", titolo: "Crystals and molecules", testo: "Chemists classify molecules and crystals by their symmetry group: properties such as the shape of their spectra depend on it." },
+  { ambito: "informatica", titolo: "Cryptography", testo: "Many modern cryptosystems compute in finite groups, such as the integers modulo a prime or the points of an elliptic curve." },
+  { ambito: "quotidiano", titolo: "Rubik’s cube", testo: "The moves of the cube form a huge group: every sequence can be undone, and the algorithms that solve it are calculations in that group." }
+]} />
+
+<Sfida domande={[
+  { testo: "How many symmetries does an equilateral triangle have?", risposta: 6, spiegazione: "3 rotations (0°, 120°, 240°) and 3 reflections." },
+  { testo: "In the triangle, r is the rotation by 120°. What is the inverse of r?", opzioni: ["r", "r²", "s"], risposta: 1, spiegazione: "r · r² = r³ = e: three rotations by 120° make a full turn." },
+  { testo: "How many symmetries does a regular hexagon have?", risposta: 12, spiegazione: "A regular polygon with n sides has 2n: 6 rotations and 6 reflections." },
+  { testo: "On the clock (modulo 12), what is 8 + 7?", risposta: 3, spiegazione: "15 divided by 12 leaves remainder 3." },
+  { testo: "Do the natural numbers under addition form a group?", opzioni: ["yes", "no, the identity is missing", "no, the inverses are missing"], risposta: 2, spiegazione: "0 is there, but no natural number added to 3 gives 0." }
+]} />

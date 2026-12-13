@@ -41,6 +41,11 @@
     "expanded": true,
     "children": [
      {
+      "id": "qt-l",
+      "topic": "Four-dimensional numbers",
+      "link": "/en/libro/strutture-avanzate/quaternioni/"
+     },
+     {
       "id": "hamilton",
       "topic": "Hamilton and the Dublin bridge",
       "link": "/en/storia/hamilton-quaternioni/"
@@ -56,6 +61,11 @@
     "topic": "Groups",
     "icona": "🔄",
     "children": [
+     {
+      "id": "gr-l",
+      "topic": "The algebra of moves",
+      "link": "/en/libro/strutture-avanzate/gruppi-simmetrie/"
+     },
      {
       "id": "simmetrie",
       "topic": "Symmetries"
@@ -87,6 +97,11 @@
     "topic": "Topology",
     "icona": "🍩",
     "children": [
+     {
+      "id": "tp-l",
+      "topic": "Shape without measurements",
+      "link": "/en/libro/strutture-avanzate/topologia/"
+     },
      {
       "id": "tazza",
       "topic": "Mug = doughnut"

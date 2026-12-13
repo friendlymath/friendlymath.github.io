@@ -1,0 +1,130 @@
+---
+titolo: "Topology: shape without measurements"
+descrizione: "To a topologist a mug and a doughnut are the same thing. You may stretch, bend and deform, but never tear or glue: what is left is the essence of shape. From the bridges of Königsberg to the Möbius strip."
+macroargomento: strutture-avanzate
+sottoargomento: "Topology"
+grado: 6
+regione: 6
+stanza: 4
+nomeStanza: "The Rubber Workshop"
+distrattore: sirena
+prerequisiti:
+  - strutture-avanzate/gruppi-simmetrie
+scenaStanza:
+  ambiente: bottega
+  loci:
+    - { oggetto: mappa, concetto: "The seven bridges of Königsberg", ancora: "the-bridges-of-königsberg" }
+    - { oggetto: dadi, concetto: "The bridge game", ancora: "interattivo" }
+    - { oggetto: forziere, concetto: "V − E + F = 2", ancora: "eulers-formula" }
+    - { oggetto: calderone, concetto: "Mug = doughnut: holes are what count", ancora: "deforming-without-tearing" }
+    - { oggetto: ruota, concetto: "The strip with only one side", ancora: "the-möbius-strip" }
+fonti:
+  - titolo: "A history of Topology"
+    url: "https://mathshistory.st-andrews.ac.uk/HistTopics/Topology_in_mathematics/"
+    editore: "MacTutor History of Mathematics, University of St Andrews"
+    autore: "J J O'Connor, E F Robertson"
+    consultato: "2026-12-13"
+  - titolo: "The Königsberg Bridges"
+    url: "https://mathshistory.st-andrews.ac.uk/Extras/Konigsberg/"
+    editore: "MacTutor History of Mathematics, University of St Andrews"
+    consultato: "2026-12-13"
+  - titolo: "Leonhard Euler"
+    url: "https://mathshistory.st-andrews.ac.uk/Biographies/Euler/"
+    editore: "MacTutor History of Mathematics, University of St Andrews"
+    autore: "J J O'Connor, E F Robertson"
+    consultato: "2026-12-13"
+essenziale:
+  idee:
+    - '**Topology** studies the properties that do not change when you deform a figure without tearing or gluing it: lengths and angles do not matter.'
+    - 'A walk crossing every bridge exactly once exists only if **0 or 2** points have an odd number of bridges (Euler, 1736).'
+    - 'For every polyhedron without holes, $V - E + F = 2$ (vertices − edges + faces).'
+    - 'A mug and a doughnut are **equivalent**: each has one hole. The Möbius strip has only one side and only one edge.'
+  esempio: 'The cube has $V = 8$, $E = 12$, $F = 6$: $8 - 12 + 6 = 2$. A square picture frame (with a hole) gives $0$ instead.'
+---
+
+<Scena personaggio="narratore">
+The Kaleidoscope opens onto a strange workshop: everything is made of rubber. The bench stretches when you pull it, the mug on the table slowly turns into a doughnut, and on the floor is drawn the map of a city crossed by a river with seven bridges. A sign reads: “Measurements do not count here. Only what remains when everything is deformed.”
+</Scena>
+
+## The bridges of Königsberg
+
+The city of Königsberg was crossed by a river with two islands, joined to the banks and to each other by **seven bridges**. The townspeople wondered: is there a walk that crosses **every bridge exactly once**?
+
+In 1736 Euler answered no, and the way he did it is the important part. He realised that the shape of the islands, the length of the bridges and the distances **do not matter**: all that matters is **what is connected to what**. He reduced the city to four points (the land masses) and seven lines (the bridges): today we call this a **graph**.
+
+Then he counted, for each land mass, how many bridges touch it: its **degree**. Every time you enter a land mass and leave it you use two bridges; so a land mass you pass through must have **even** degree. Only the start and the finish can have odd degree.
+
+**Euler’s theorem.** A walk using every line exactly once exists only if the number of odd-degree points is **0** (and then you can even return to the start) or **2** (and then you start at one and finish at the other).
+
+In Königsberg the four land masses have degrees $5, 3, 3, 3$: all odd. The walk is impossible.
+
+<Interattivo tipo="konigsberg" titolo="The seven bridges game" didascalia="Tap a land mass to start, then tap the bridges to cross them. The number on each land mass is its degree. Then try with an eighth bridge." altezza={600} />
+
+## Euler’s formula
+
+Take a polyhedron without holes, such as a cube or a pyramid. Count its **vertices** $V$, **edges** $E$ and **faces** $F$. Something surprising always happens:
+$$V - E + F = 2$$
+
+| solid | $V$ | $E$ | $F$ | $V - E + F$ |
+|---|---|---|---|---|
+| tetrahedron | 4 | 6 | 4 | 2 |
+| cube | 8 | 12 | 6 | 2 |
+| octahedron | 6 | 12 | 8 | 2 |
+| square-based pyramid | 5 | 8 | 5 | 2 |
+| hexagonal prism | 12 | 18 | 8 | 2 |
+
+The reason is topological: if you inflate a polyhedron like a balloon it becomes a **sphere**, and any way of dividing the sphere into faces gives the same number, $2$. That is why $V - E + F$ is called the **Euler characteristic** of the sphere.
+
+According to MacTutor, it was Simon Lhuilier who noticed that the formula **fails for solids with holes**. A square wooden picture frame, with a hole in the middle, gives $V - E + F = 0$: the hole changes the number.
+
+## Deforming without tearing
+
+In topology two figures are **equivalent** if you can turn one into the other by stretching, bending and squashing, as if they were made of rubber, but **without tearing and without gluing**.
+
+- A circle, a square and a triangle are equivalent: they are all one closed line.
+- A sphere, a cube and an egg are equivalent.
+- A **mug** and a **doughnut** are equivalent: the hole in the handle becomes the hole of the doughnut, and the part holding the coffee gets squashed into the rest.
+- A sphere and a doughnut are **not**: making the hole would need a tear.
+
+What stays the same is called a **topological invariant**. The number of holes is one; the Euler characteristic is another: it is $2$ for the sphere and $0$ for the doughnut.
+
+## The Möbius strip
+
+Take a strip of paper, give one end a **half-twist** and glue the two ends together. You get the **Möbius strip**, studied in the nineteenth century by August Möbius.
+
+It has strange properties:
+
+- it has **only one side**: if you start colouring it with a marker without ever lifting it, you colour the whole strip and get back to where you started;
+- it has **only one edge**: follow it with your finger and you travel along all of it;
+- if you cut it along its middle line, it does not fall into two pieces: it becomes **a single, longer loop**.
+
+No deformation without tearing turns the Möbius strip into an ordinary paper ring (which has two sides and two edges): they are topologically different.
+
+<Esempio titolo="Worked case: the postwoman’s round">
+A postwoman must walk along every street of a neighbourhood exactly once. The neighbourhood has 5 crossroads; their degrees (how many streets meet there) are $2, 4, 3, 2, 3$.
+There are two odd degrees ($3$ and $3$): the round **exists**, but it must start at one of the two degree-$3$ crossroads and finish at the other.
+To get back to the start, she would need zero odd degrees: for example by adding a street between the two degree-$3$ crossroads, which would then have degree $4$.
+</Esempio>
+
+<Attenzione distrattore="sirena">
+The Shortcut Siren sings: “Measure the distances carefully, try every route one by one, sooner or later you’ll find the right one!” But measuring is useless here, and trying every route is slow and proves nothing when you fail.
+Just **count the degrees**: if more than two points have odd degree, the walk is impossible, without having to try anything.
+</Attenzione>
+
+<Storia titolo="The word “topology”">
+According to MacTutor, the Königsberg bridge problem (1736) and Euler’s polyhedron formula are regarded as the first results of what we now call topology. In the nineteenth century August Möbius studied the strip that bears his name, and Johann Benedict Listing introduced the word **topology**, from the Greek *tópos*, “place”.
+</Storia>
+
+<Applicazioni voci={[
+  { ambito: "informatica", titolo: "Networks and routes", testo: "Euler graphs help plan the rounds of street sweepers, snowploughs and mail vans that must cover every street." },
+  { ambito: "natura", titolo: "Knotted DNA", testo: "Long DNA molecules twist and knot; knot theory, a part of topology, helps describe how enzymes untangle them." },
+  { ambito: "ingegneria", titolo: "Conveyor belts", testo: "Some conveyor belts have been built in a Möbius shape: having only one side, they wear evenly over their whole surface." }
+]} />
+
+<Sfida domande={[
+  { testo: "What is V − E + F for an octahedron?", risposta: 2, spiegazione: "6 − 12 + 8 = 2, as for every polyhedron without holes." },
+  { testo: "A dodecahedron has 20 vertices and 12 faces. How many edges does it have?", risposta: 30, spiegazione: "20 − E + 12 = 2, so E = 30." },
+  { testo: "A graph has degrees 2, 3, 4, 3, 2. Is there a walk using every line exactly once?", opzioni: ["yes", "no"], risposta: 0, spiegazione: "Exactly 2 points have odd degree: start at one and finish at the other." },
+  { testo: "To a topologist, which object is a one-handled mug equivalent to?", opzioni: ["a ball", "a doughnut", "a plate"], risposta: 1, spiegazione: "Both have exactly one hole." },
+  { testo: "How many sides does a Möbius strip have?", risposta: 1, spiegazione: "Colouring it without lifting the marker, you end up colouring all of it." }
+]} />

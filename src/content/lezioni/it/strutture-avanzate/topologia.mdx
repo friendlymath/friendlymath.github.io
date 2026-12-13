@@ -1,0 +1,130 @@
+---
+titolo: "Topologia: la forma senza misure"
+descrizione: "Per un topologo una tazza e una ciambella sono la stessa cosa. Si può stirare, piegare e deformare, ma non strappare né incollare: quello che resta è l’essenza della forma. Dai ponti di Königsberg al nastro di Möbius."
+macroargomento: strutture-avanzate
+sottoargomento: "Topologia"
+grado: 6
+regione: 6
+stanza: 4
+nomeStanza: "Il Laboratorio della Gomma"
+distrattore: sirena
+prerequisiti:
+  - strutture-avanzate/gruppi-simmetrie
+scenaStanza:
+  ambiente: bottega
+  loci:
+    - { oggetto: mappa, concetto: "I sette ponti di Königsberg", ancora: "i-ponti-di-königsberg" }
+    - { oggetto: dadi, concetto: "Il gioco dei ponti", ancora: "interattivo" }
+    - { oggetto: forziere, concetto: "V − S + F = 2", ancora: "la-formula-di-eulero" }
+    - { oggetto: calderone, concetto: "Tazza = ciambella: contano i buchi", ancora: "deformare-senza-strappare" }
+    - { oggetto: ruota, concetto: "Il nastro con una faccia sola", ancora: "il-nastro-di-möbius" }
+fonti:
+  - titolo: "A history of Topology"
+    url: "https://mathshistory.st-andrews.ac.uk/HistTopics/Topology_in_mathematics/"
+    editore: "MacTutor History of Mathematics, University of St Andrews"
+    autore: "J J O'Connor, E F Robertson"
+    consultato: "2026-12-13"
+  - titolo: "The Königsberg Bridges"
+    url: "https://mathshistory.st-andrews.ac.uk/Extras/Konigsberg/"
+    editore: "MacTutor History of Mathematics, University of St Andrews"
+    consultato: "2026-12-13"
+  - titolo: "Leonhard Euler"
+    url: "https://mathshistory.st-andrews.ac.uk/Biographies/Euler/"
+    editore: "MacTutor History of Mathematics, University of St Andrews"
+    autore: "J J O'Connor, E F Robertson"
+    consultato: "2026-12-13"
+essenziale:
+  idee:
+    - 'La **topologia** studia le proprietà che non cambiano se deformi una figura senza strapparla né incollarla: lunghezze e angoli non contano.'
+    - 'Un percorso che passa su ogni ponte una volta sola esiste solo se **0 o 2** punti hanno un numero dispari di ponti (Eulero, 1736).'
+    - 'Per ogni poliedro senza buchi vale $V - S + F = 2$ (vertici − spigoli + facce).'
+    - 'Una tazza e una ciambella sono **equivalenti**: hanno un buco ciascuna. Il nastro di Möbius ha una sola faccia e un solo bordo.'
+  esempio: 'Il cubo ha $V = 8$, $S = 12$, $F = 6$: $8 - 12 + 6 = 2$. Una cornice quadrata (con un buco) dà invece $0$.'
+---
+
+<Scena personaggio="narratore">
+Il Caleidoscopio si apre su una bottega strana: tutto è fatto di gomma. Il banco si allunga quando lo tiri, la tazza sul tavolo si trasforma lentamente in una ciambella, e sul pavimento è disegnata la mappa di una città attraversata da un fiume con sette ponti. Un cartello dice: «Qui le misure non valgono. Conta solo ciò che resta quando tutto si deforma».
+</Scena>
+
+## I ponti di Königsberg
+
+La città di Königsberg era attraversata da un fiume con due isole, collegate alle rive e fra loro da **sette ponti**. Gli abitanti si chiedevano: si può fare una passeggiata che attraversi **ogni ponte una volta sola**?
+
+Nel 1736 Eulero rispose di no, e il modo in cui lo fece è il punto importante. Capì che la forma delle isole, la lunghezza dei ponti e le distanze **non contano**: conta solo **che cosa è collegato a che cosa**. Ridusse la città a quattro punti (le terre) e sette linee (i ponti): oggi lo chiamiamo un **grafo**.
+
+Poi contò, per ogni terra, quanti ponti la toccano: il suo **grado**. Ogni volta che entri in una terra e ne esci usi due ponti; quindi una terra di passaggio deve avere grado **pari**. Solo la partenza e l’arrivo possono avere grado dispari.
+
+**Teorema di Eulero.** Un percorso che usa ogni linea esattamente una volta esiste solo se i punti di grado dispari sono **0** (e allora si può anche tornare al punto di partenza) oppure **2** (e allora si parte da uno e si arriva all’altro).
+
+A Königsberg le quattro terre hanno grado $5, 3, 3, 3$: tutte dispari. La passeggiata è impossibile.
+
+<Interattivo tipo="konigsberg" titolo="Il gioco dei sette ponti" didascalia="Tocca una terra per partire, poi tocca i ponti per attraversarli. Il numero su ogni terra è il suo grado. Prova poi con un ottavo ponte." altezza={600} />
+
+## La formula di Eulero
+
+Prendi un poliedro senza buchi, come un cubo o una piramide. Conta i **vertici** $V$, gli **spigoli** $S$ e le **facce** $F$. Succede sempre una cosa sorprendente:
+$$V - S + F = 2$$
+
+| solido | $V$ | $S$ | $F$ | $V - S + F$ |
+|---|---|---|---|---|
+| tetraedro | 4 | 6 | 4 | 2 |
+| cubo | 8 | 12 | 6 | 2 |
+| ottaedro | 6 | 12 | 8 | 2 |
+| piramide a base quadrata | 5 | 8 | 5 | 2 |
+| prisma esagonale | 12 | 18 | 8 | 2 |
+
+Il motivo è topologico: se gonfi un poliedro come un palloncino diventa una **sfera**, e qualunque modo di dividere la sfera in facce dà lo stesso numero, $2$. Per questo $V - S + F$ si chiama **caratteristica di Eulero** della sfera.
+
+Secondo MacTutor, fu Simon Lhuilier a notare che la formula **non vale per i solidi con buchi**. Una cornice quadrata fatta di legno, con un buco al centro, dà $V - S + F = 0$: il buco cambia il numero.
+
+## Deformare senza strappare
+
+In topologia due figure sono **equivalenti** se puoi trasformare l’una nell’altra stirando, piegando e schiacciando, come se fossero di gomma, ma **senza strappare e senza incollare**.
+
+- Un cerchio, un quadrato e un triangolo sono equivalenti: sono tutti una linea chiusa.
+- Una sfera, un cubo e un uovo sono equivalenti.
+- Una **tazza** e una **ciambella** sono equivalenti: il buco del manico diventa il buco della ciambella, e la parte che contiene il caffè si schiaccia nel resto.
+- Una sfera e una ciambella **non** lo sono: per fare il buco bisognerebbe strappare.
+
+Quello che resta uguale si chiama **invariante topologico**. Il numero di buchi è uno di questi; la caratteristica di Eulero è un altro: vale $2$ per la sfera e $0$ per la ciambella.
+
+## Il nastro di Möbius
+
+Prendi una striscia di carta, dai un **mezzo giro** a un’estremità e incolla le due estremità. Ottieni il **nastro di Möbius**, studiato nell’Ottocento da August Möbius.
+
+Ha proprietà strane:
+
+- ha **una sola faccia**: se cominci a colorarlo con un pennarello senza mai staccarlo, colori tutto il nastro e torni al punto di partenza;
+- ha **un solo bordo**: seguilo con il dito, e lo percorri tutto;
+- se lo tagli lungo la linea di mezzo, non si divide in due: diventa **un unico anello più lungo**.
+
+Nessuna deformazione senza strappi trasforma il nastro di Möbius in un normale anello di carta (che ha due facce e due bordi): sono topologicamente diversi.
+
+<Esempio titolo="Caso svolto: il percorso della postina">
+Una postina deve percorrere ogni strada di un quartiere una volta sola. Il quartiere ha 5 incroci; i gradi (quante strade arrivano a ogni incrocio) sono $2, 4, 3, 2, 3$.
+I gradi dispari sono due ($3$ e $3$): il percorso **esiste**, ma deve cominciare in uno dei due incroci di grado $3$ e finire nell’altro.
+Se volesse tornare al punto di partenza, servirebbero zero gradi dispari: per esempio aggiungendo una strada tra i due incroci di grado $3$, che diventerebbero di grado $4$.
+</Esempio>
+
+<Attenzione distrattore="sirena">
+La Sirena delle Scorciatoie canta: «Misura bene le distanze, prova tutti i percorsi uno a uno, prima o poi troverai quello giusto!». Ma qui misurare non serve, e provare tutti i percorsi è lento e non dimostra niente quando fallisci.
+Basta **contare i gradi**: se più di due punti hanno grado dispari, il percorso è impossibile, senza dover provare nulla.
+</Attenzione>
+
+<Storia titolo="La parola «topologia»">
+Secondo MacTutor, il problema dei ponti di Königsberg (1736) e la formula dei poliedri di Eulero sono considerati i primi risultati di quella che oggi chiamiamo topologia. Nell’Ottocento August Möbius studiò il nastro che porta il suo nome, e Johann Benedict Listing introdusse la parola **topologia**, dal greco *tópos*, «luogo».
+</Storia>
+
+<Applicazioni voci={[
+  { ambito: "informatica", titolo: "Reti e percorsi", testo: "I grafi di Eulero servono a pianificare i giri di spazzatrici, spazzaneve e camion della posta che devono passare per ogni strada." },
+  { ambito: "natura", titolo: "Il DNA annodato", testo: "Le lunghe molecole di DNA si attorcigliano e si annodano; la teoria dei nodi, una parte della topologia, aiuta a descrivere come gli enzimi le sciolgono." },
+  { ambito: "ingegneria", titolo: "Nastri trasportatori", testo: "Alcuni nastri trasportatori sono stati costruiti a forma di Möbius: avendo una sola faccia, si consumano in modo uniforme su tutta la superficie." }
+]} />
+
+<Sfida domande={[
+  { testo: "Quanto vale V − S + F per un ottaedro?", risposta: 2, spiegazione: "6 − 12 + 8 = 2, come per ogni poliedro senza buchi." },
+  { testo: "Un dodecaedro ha 20 vertici e 12 facce. Quanti spigoli ha?", risposta: 30, spiegazione: "20 − S + 12 = 2, quindi S = 30." },
+  { testo: "Un grafo ha gradi 2, 3, 4, 3, 2. Esiste un percorso che usa ogni linea una volta sola?", opzioni: ["sì", "no"], risposta: 0, spiegazione: "I punti di grado dispari sono esattamente 2: si parte da uno e si arriva all’altro." },
+  { testo: "Per un topologo, a quale oggetto è equivalente una tazza con un manico?", opzioni: ["una palla", "una ciambella", "un piatto"], risposta: 1, spiegazione: "Entrambi hanno esattamente un buco." },
+  { testo: "Quante facce ha un nastro di Möbius?", risposta: 1, spiegazione: "Colorandolo senza staccare il pennarello si arriva a colorarlo tutto." }
+]} />

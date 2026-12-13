@@ -1,0 +1,66 @@
+---
+titolo: "Il Guardiano dei Cieli: l’Oracolo delle Strutture"
+descrizione: "Sfida riassuntiva delle strutture avanzate: numeri complessi, quaternioni, gruppi e topologia."
+macroargomento: strutture-avanzate
+sottoargomento: "Strutture avanzate"
+grado: 6
+regione: 6
+stanza: 5
+guardiano: true
+nomeStanza: "L’Oracolo delle Strutture"
+distrattore: mercante
+prerequisiti:
+  - strutture-avanzate/numeri-complessi
+  - strutture-avanzate/quaternioni
+  - strutture-avanzate/gruppi-simmetrie
+  - strutture-avanzate/topologia
+scenaStanza:
+  ambiente: fortezza
+  loci:
+    - { oggetto: trono, concetto: "L’Oracolo e le quattro chiavi", ancora: "le-quattro-chiavi-delloracolo" }
+    - { oggetto: cannocchiale, concetto: "Complessi: moduli e angoli", ancora: "le-quattro-chiavi-delloracolo" }
+    - { oggetto: bilancia, concetto: "Il Mercante e il baratto delle regole", ancora: "errore-tipico" }
+    - { oggetto: specchio, concetto: "Una struttura, quattro volti", ancora: "esempio" }
+    - { oggetto: catapulta, concetto: "Le domande dell’Oracolo", ancora: "sfida" }
+essenziale:
+  idee:
+    - 'Complessi: $i^2 = -1$; moltiplicare **moltiplica i moduli e somma gli angoli**.'
+    - 'Quaternioni: $i^2 = j^2 = k^2 = ijk = -1$, $ij = k$ ma $ji = -k$; ruotano lo spazio con $q v \bar q$.'
+    - 'Gruppi: chiusura, associatività, neutro, inverso. Le simmetrie di una figura ne sono l’esempio più visibile.'
+    - 'Topologia: contano solo i collegamenti e i buchi; $V - S + F = 2$ e la regola dei gradi dispari.'
+  esempio: '$\{1, i, -1, -i\}$ con il prodotto è un gruppo ciclico: moltiplicare per $i$ è ruotare di 90°, proprio come la rotazione $r$ del quadrato.'
+---
+
+<Scena personaggio="narratore">
+In cima ai Cieli Immaginari c’è una fortezza sospesa fra le nuvole. Sul trono siede l’**Oracolo delle Strutture**: un volto che cambia forma, ora un numero complesso, ora un quaternione, ora un triangolo che ruota, ora una ciambella di gomma. «Ogni volto che vedi obbedisce a regole», dice. «Mostrami che le conosci, e il Cammino ti sarà aperto».
+</Scena>
+
+## Le quattro chiavi dell’Oracolo
+
+| chiave | regole da ricordare |
+|---|---|
+| numeri complessi | $i^2 = -1$; modulo $\sqrt{a^2 + b^2}$; il prodotto moltiplica i moduli e somma gli angoli |
+| quaternioni | $ij = k$, $jk = i$, $ki = j$; scambiando l’ordine cambia il segno; rotazioni con il mezzo angolo |
+| gruppi | quattro regole; ordine di un elemento; un poligono di $n$ lati ha $2n$ simmetrie |
+| topologia | deformare senza strappare né incollare; $V - S + F = 2$; percorso di Eulero con 0 o 2 gradi dispari |
+
+<Attenzione distrattore="mercante">
+Il Mercante delle Regole propone un baratto: «Dammi la proprietà commutativa e ti regalo la quarta dimensione». È proprio lo scambio che fece Hamilton, ma solo dopo averne capito il prezzo.
+Quando cambi struttura, **controlla quali regole valgono ancora**: con i quaternioni e le simmetrie $ab \neq ba$; nei gruppi esiste sempre l’inverso; in topologia le misure non valgono più.
+</Attenzione>
+
+<Esempio titolo="Esempio pratico: una struttura, quattro volti">
+Moltiplicare per $i$ nel piano di Gauss ruota di 90°: $i, i^2 = -1, i^3 = -i, i^4 = 1$. Quindi $\{1, i, -1, -i\}$ è un **gruppo ciclico** di 4 elementi, generato da $i$.
+È lo stesso gruppo delle rotazioni del quadrato, $\{e, r, r^2, r^3\}$, e lo stesso di $\mathbb Z_4$, le ore di un orologio con 4 tacche: tre «volti» diversi, una sola struttura.
+Il quaternione $k$ fa qualcosa di simile nello spazio: $k^2 = -1$, quindi anche $\{1, k, -1, -k\}$ è un gruppo ciclico di 4 elementi.
+</Esempio>
+
+<Sfida titolo="L’Oracolo ti sfida!" domande={[
+  { testo: "Quanto vale il modulo di 5 + 12i?", risposta: 13, spiegazione: "√(25 + 144) = √169 = 13." },
+  { testo: "Quanto vale i⁶?", risposta: -1, spiegazione: "i⁴ = 1, quindi i⁶ = i² = −1." },
+  { testo: "kj = ?", opzioni: ["i", "−i", "j"], risposta: 1, spiegazione: "Contro il verso del cerchio i → j → k: segno meno." },
+  { testo: "Quante simmetrie ha un quadrato?", risposta: 8, spiegazione: "4 rotazioni e 4 riflessioni." },
+  { testo: "In ℤ₁₂, qual è l’inverso di 9?", risposta: 3, spiegazione: "9 + 3 = 12 = 0." },
+  { testo: "Un poliedro senza buchi ha 6 vertici e 9 spigoli. Quante facce?", risposta: 5, spiegazione: "6 − 9 + F = 2, quindi F = 5 (è un prisma triangolare)." },
+  { testo: "Un grafo ha gradi 3, 3, 3, 1. Si può percorrere ogni linea una volta sola?", opzioni: ["sì", "no"], risposta: 1, spiegazione: "Quattro vertici di grado dispari: più di due, impossibile." },
+]} />

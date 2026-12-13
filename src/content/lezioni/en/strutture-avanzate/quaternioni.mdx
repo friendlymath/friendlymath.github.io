@@ -1,0 +1,124 @@
+---
+titolo: "Quaternions: four-dimensional numbers that rotate space"
+descrizione: "Hamilton was looking for numbers that would do in space what complex numbers do in the plane. He found them by adding three imaginary units, i, j, k, and giving up a rule that seemed untouchable."
+macroargomento: strutture-avanzate
+sottoargomento: "Quaternions"
+grado: 6
+regione: 6
+stanza: 2
+nomeStanza: "The Tower of Four Dimensions"
+distrattore: barone
+prerequisiti:
+  - strutture-avanzate/numeri-complessi
+  - algebra-lineare/matrici-trasformazioni
+scenaStanza:
+  ambiente: biblioteca
+  loci:
+    - { oggetto: pergamena, concetto: "The formula carved on the bridge", ancora: "storia" }
+    - { oggetto: scacchiera, concetto: "Three units: i, j, k", ancora: "three-imaginary-units" }
+    - { oggetto: specchio, concetto: "ij = k but ji = −k: order matters", ancora: "order-matters" }
+    - { oggetto: bilancia, concetto: "Conjugate and norm", ancora: "conjugate-and-norm" }
+    - { oggetto: ruota, concetto: "Rotating with q v q̄", ancora: "rotating-space" }
+fonti:
+  - titolo: "William Rowan Hamilton"
+    url: "https://mathshistory.st-andrews.ac.uk/Biographies/Hamilton/"
+    editore: "MacTutor History of Mathematics, University of St Andrews"
+    autore: "J J O'Connor, E F Robertson"
+    consultato: "2026-12-13"
+  - titolo: "Letters describing the Discovery of Quaternions"
+    url: "https://www.maths.tcd.ie/pub/HistMath/People/Hamilton/Letters/BroomeBridge.html"
+    editore: "School of Mathematics, Trinity College Dublin"
+    consultato: "2026-12-13"
+essenziale:
+  idee:
+    - 'A **quaternion** is $q = a + bi + cj + dk$: one real number and three imaginary units.'
+    - 'Hamilton’s rules: $i^2 = j^2 = k^2 = ijk = -1$. It follows that $ij = k$, $jk = i$, $ki = j$.'
+    - 'The product is **not commutative**: $ji = -k$. Swapping the order flips the sign.'
+    - 'A quaternion of norm 1 describes a **rotation of space**: the vector $v$ goes to $q v \bar q$.'
+  esempio: '$q = \frac{1 + k}{\sqrt 2}$ turns by 90° about the $z$ axis: it sends $i$ (the $x$ axis) to $q\,i\,\bar q = j$ (the $y$ axis).'
+---
+
+<Scena personaggio="narratore">
+The Imaginary Bridge climbs to a very tall tower. On its door, carved in stone, is a formula: $i^2 = j^2 = k^2 = ijk = -1$. Inside, the stairs don’t just go up: they turn in every direction of space. To find your way here, complex numbers are no longer enough.
+</Scena>
+
+## Hamilton’s problem
+
+Complex numbers are perfect for the plane: a point is a number, and multiplying by a number of modulus 1 means **rotating**. William Rowan Hamilton wanted the same for **three-dimensional space**: numbers with which to add, multiply and divide the points of space.
+
+He tried for years with “triples” $a + bi + cj$. It didn’t work: he couldn’t define a product that behaved well. The solution took two bold steps: use **four** numbers instead of three, and accept that **the order of multiplication matters**.
+
+## Three imaginary units
+
+A **quaternion** is
+$$q = a + bi + cj + dk \qquad a, b, c, d \in \mathbb R$$
+$a$ is the **real** (or scalar) **part**, $bi + cj + dk$ the **vector part**. The three units obey Hamilton’s rules:
+$$i^2 = j^2 = k^2 = ijk = -1$$
+
+The whole table follows from these rules. For instance, multiplying $ijk = -1$ on the right by $k$: $ij\,k^2 = -k$, that is $-ij = -k$, so $ij = k$. In the same way:
+$$ij = k \qquad jk = i \qquad ki = j$$
+A trick to remember them: $i \to j \to k \to i$ in a circle. Going round the circle, the product gives the third unit with a plus sign.
+
+## Order matters
+
+Now swap the order: $ji$. From the rules you get
+$$ji = -k \qquad kj = -i \qquad ik = -j$$
+Against the circle, the product takes a **minus** sign. So $ij \neq ji$: the product of quaternions is **not commutative**.
+
+That isn’t a flaw: it’s exactly what is needed. **Rotations of space** don’t commute either. Take a book, turn it 90° forwards and then 90° sideways; start again doing the same turns in the opposite order: the book ends up in two different positions.
+
+The product of two quaternions is worked out like a product of polynomials, using the table for the products of units:
+$$(1 + i)(1 + j) = 1 + j + i + ij = 1 + i + j + k$$
+$$(1 + j)(1 + i) = 1 + i + j + ji = 1 + i + j - k$$
+
+## Conjugate and norm
+
+As with complex numbers, the **conjugate** flips the sign of the vector part:
+$$\bar q = a - bi - cj - dk$$
+and the product with the conjugate is a real number, the square of the **norm**:
+$$q \bar q = a^2 + b^2 + c^2 + d^2 = |q|^2$$
+So every non-zero quaternion has an **inverse**, $q^{-1} = \dfrac{\bar q}{|q|^2}$: with quaternions you can divide. And the norm behaves well with products: $|pq| = |p|\,|q|$.
+
+## Rotating space
+
+A vector of space $(x, y, z)$ is written as a quaternion with zero real part: $v = xi + yj + zk$.
+
+To rotate by an angle $\theta$ about an axis with direction $\vec u$ (of length 1), take the quaternion of norm 1
+$$q = \cos\tfrac{\theta}{2} + \sin\tfrac{\theta}{2}\,(u_x i + u_y j + u_z k)$$
+and the rotated vector is
+$$v' = q\, v\, \bar q$$
+
+Note the **half angle**: $q$ appears twice, on the left and on the right, and each half does its share of the rotation.
+
+<Esempio titolo="Worked case: 90° about the z axis">
+Axis $z$, that is $\vec u = k$, angle $90°$: $q = \cos 45° + \sin 45°\,k = \dfrac{1 + k}{\sqrt 2}$ and $\bar q = \dfrac{1 - k}{\sqrt 2}$.
+
+Let’s rotate the $x$ axis, that is $v = i$:
+$$q\,i\,\bar q = \tfrac12 (1 + k)\, i\, (1 - k) = \tfrac12 (i + ki)(1 - k) = \tfrac12 (i + j)(1 - k)$$
+$$= \tfrac12 (i - ik + j - jk) = \tfrac12 (i + j + j - i) = j$$
+The $x$ axis has landed on the $y$ axis: exactly a 90° turn about $z$.
+</Esempio>
+
+<Attenzione distrattore="barone">
+The Baron of Panic shouts: “Four dimensions! Nobody can picture them!”. You don’t need to picture them: just follow the rules, one multiplication at a time. The quaternion lives in four dimensions, but the vector you rotate lives in our space.
+The real trap is order: $ij = k$ but $ji = -k$. When you expand a product, **never swap the factors**, always write them in the order they appear.
+</Attenzione>
+
+<Storia titolo="The formula carved on the bridge">
+According to MacTutor and Hamilton’s letters collected by Trinity College Dublin, the idea came to him on **16 October 1843**, while he was walking along the Royal Canal to the Royal Irish Academy. At Broom Bridge (he called it Brougham Bridge) he cut the formula $i^2 = j^2 = k^2 = ijk = -1$ into a stone with a knife.
+The original carving is gone, but today a plaque on the bridge marks the event. Read the full story on the <a href="/en/storia/hamilton-quaternioni/">page about Hamilton</a>.
+</Storia>
+
+<Applicazioni voci={[
+  { ambito: "informatica", titolo: "Video games and 3D animation", testo: "Graphics engines store the orientation of characters and cameras as quaternions: rotations combine and blend without jerks." },
+  { ambito: "ingegneria", titolo: "Satellites and drones", testo: "Attitude software for satellites and drones uses quaternions to avoid “gimbal lock”, a flaw of rotations described by three angles." },
+  { ambito: "quotidiano", titolo: "The phone that knows where you’re looking", testo: "A smartphone’s motion sensors work out the device’s orientation, often precisely with quaternions." }
+]} />
+
+<Sfida domande={[
+  { testo: "What is j²?", risposta: -1, spiegazione: "It is one of Hamilton’s rules: i² = j² = k² = −1." },
+  { testo: "ij = ?", opzioni: ["k", "−k", "1"], risposta: 0, spiegazione: "Going round the circle i → j → k, the product gives the third unit with a plus sign." },
+  { testo: "ji = ?", opzioni: ["k", "−k", "−1"], risposta: 1, spiegazione: "Against the circle: minus sign. The product is not commutative." },
+  { testo: "What is the norm of 1 + i + j + k?", risposta: 2, spiegazione: "√(1 + 1 + 1 + 1) = 2." },
+  { testo: "To rotate by θ, the quaternion uses the angle…", opzioni: ["θ", "θ/2", "2θ"], risposta: 1, spiegazione: "q appears twice, in q v q̄: each half turns by θ/2." }
+]} />

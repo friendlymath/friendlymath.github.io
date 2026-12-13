@@ -41,6 +41,11 @@
     "expanded": true,
     "children": [
      {
+      "id": "qt-l",
+      "topic": "Numeri a quattro dimensioni",
+      "link": "/libro/strutture-avanzate/quaternioni/"
+     },
+     {
       "id": "hamilton",
       "topic": "Hamilton e il ponte di Dublino",
       "link": "/storia/hamilton-quaternioni/"
@@ -56,6 +61,11 @@
     "topic": "Gruppi",
     "icona": "🔄",
     "children": [
+     {
+      "id": "gr-l",
+      "topic": "L’algebra dei movimenti",
+      "link": "/libro/strutture-avanzate/gruppi-simmetrie/"
+     },
      {
       "id": "simmetrie",
       "topic": "Simmetrie"
@@ -87,6 +97,11 @@
     "topic": "Topologia",
     "icona": "🍩",
     "children": [
+     {
+      "id": "tp-l",
+      "topic": "La forma senza misure",
+      "link": "/libro/strutture-avanzate/topologia/"
+     },
      {
       "id": "tazza",
       "topic": "Tazza = ciambella"
