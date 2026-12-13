@@ -97,7 +97,7 @@ export const PROGRAMMA: Anno[] = [
   // ——— Università e oltre ———
   { id: 'universita', ciclo: 'Università', classe: 'Primi anni', grado: 5, nota: 'Corsi tipici di Analisi, Algebra lineare e Probabilità nelle lauree scientifiche e di ingegneria.', argomenti: [
     a('Successioni e serie', 'funzioni-analisi', 'funzioni-analisi/successioni'), a('Limiti, derivate e integrali (rigore)', 'funzioni-analisi', 'funzioni-analisi/analisi-rigorosa'), a('Vettori e spazi vettoriali', 'algebra-lineare', 'algebra-lineare/vettori'),
-    a('Matrici, determinanti e sistemi lineari', 'algebra-lineare', 'algebra-lineare/determinante'), a('Autovalori e autovettori', 'algebra-lineare', 'algebra-lineare/autovettori'), a('Funzioni di più variabili', 'funzioni-analisi'),
+    a('Matrici, determinanti e sistemi lineari', 'algebra-lineare', 'algebra-lineare/determinante'), a('Autovalori e autovettori', 'algebra-lineare', 'algebra-lineare/autovettori'), a('Funzioni di più variabili', 'funzioni-analisi', 'funzioni-analisi/funzioni-piu-variabili'),
     a('Probabilità e variabili aleatorie', 'probabilita-statistica', 'probabilita-statistica/variabili-aleatorie'),
   ] },
   { id: 'avanzato', ciclo: 'Matematica avanzata', classe: 'Oltre', grado: 6, argomenti: [

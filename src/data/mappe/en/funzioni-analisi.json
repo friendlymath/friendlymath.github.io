@@ -102,6 +102,11 @@
     "icona": "📉",
     "children": [
      {
+      "id": "piuvar",
+      "topic": "Several variables",
+      "link": "/en/libro/funzioni-analisi/funzioni-piu-variabili/"
+     },
+     {
       "id": "derivata",
       "topic": "The derivative",
       "link": "/en/libro/funzioni-analisi/derivata/"

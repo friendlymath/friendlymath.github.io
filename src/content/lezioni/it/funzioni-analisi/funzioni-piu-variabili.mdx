@@ -1,0 +1,103 @@
+---
+titolo: "Funzioni di più variabili: superfici, gradiente, massimi e minimi"
+descrizione: "Quando una grandezza dipende da due o più cause: grafici che diventano superfici, curve di livello come su una carta topografica, derivate parziali, il gradiente che indica la salita più ripida e la ricerca di massimi e minimi."
+macroargomento: funzioni-analisi
+sottoargomento: "Derivate"
+grado: 5
+prerequisiti:
+  - funzioni-analisi/derivata
+  - funzioni-analisi/studio-di-funzione
+  - geometria/geometria-analitica-spazio
+essenziale:
+  idee:
+    - 'Una funzione $f(x, y)$ associa un numero a ogni punto del piano; il grafico $z = f(x, y)$ è una **superficie**, le **curve di livello** $f(x, y) = k$ sono come le isoipse di una carta.'
+    - 'La **derivata parziale** $f_x$ si calcola derivando rispetto a $x$ e trattando $y$ come una costante (e viceversa per $f_y$).'
+    - 'Il **gradiente** $\nabla f = (f_x, f_y)$ punta nella direzione di **massima crescita** ed è perpendicolare alle curve di livello.'
+    - 'Nei punti di massimo o minimo interni il gradiente è nullo; il segno di $f_{xx}f_{yy} - f_{xy}^2$ distingue massimi, minimi e **punti di sella**.'
+  esempio: '$f(x, y) = x^2 y + 3y$: $f_x = 2xy$, $f_y = x^2 + 3$.'
+---
+
+## Quando le cause sono più d’una
+
+La temperatura in una stanza dipende da **dove** ti trovi: $T(x, y, z)$. Il costo di una scatola dipende dalla larghezza e dall’altezza. L’area di un rettangolo è $A(b, h) = bh$. Sono **funzioni di più variabili**: a ogni coppia (o terna) di numeri associano un numero.
+
+Il **dominio** è un insieme del piano: per $f(x, y) = \sqrt{9 - x^2 - y^2}$ è il cerchio $x^2 + y^2 \le 9$.
+
+## Superfici e curve di livello
+
+Il grafico di $f(x, y)$ è l’insieme dei punti $(x, y, f(x, y))$: una **superficie** nello spazio. $z = x^2 + y^2$ è una coppa (paraboloide), $z = \sqrt{9 - x^2 - y^2}$ una semisfera.
+
+Disegnare superfici è difficile; spesso si usano le **curve di livello**: per ogni valore $k$ si disegna nel piano l’insieme $f(x, y) = k$. È esattamente ciò che fa una carta topografica con le **isoipse**: ogni curva unisce punti alla stessa quota. Dove le curve sono fitte il terreno è ripido.
+
+Per $f(x, y) = x^2 + y^2$ le curve di livello sono circonferenze di raggio $\sqrt{k}$.
+
+## Derivate parziali
+
+Su una superficie non c’è una sola pendenza: dipende dalla direzione. Le due più semplici sono lungo gli assi.
+
+La **derivata parziale rispetto a $x$** misura come varia $f$ muovendosi solo in orizzontale lungo $x$:
+$$f_x(x, y) = \frac{\partial f}{\partial x} = \lim_{h \to 0} \frac{f(x + h, y) - f(x, y)}{h}.$$
+In pratica: **derivi rispetto a $x$ trattando $y$ come una costante**. Allo stesso modo $f_y$.
+
+$$f(x, y) = x^3 y^2 + 5x - y \quad\Longrightarrow\quad f_x = 3x^2 y^2 + 5, \qquad f_y = 2x^3 y - 1.$$
+
+Derivando ancora si ottengono le derivate seconde $f_{xx}$, $f_{yy}$, $f_{xy}$, $f_{yx}$. Per le funzioni che si incontrano di solito (con derivate seconde continue) vale $f_{xy} = f_{yx}$ (teorema di Schwarz).
+
+## Il gradiente
+
+Il **gradiente** raccoglie le derivate parziali in un vettore:
+$$\nabla f = (f_x, f_y).$$
+Ha due proprietà che lo rendono prezioso:
+
+1. punta nella direzione in cui $f$ **cresce più rapidamente**, e il suo modulo è quella pendenza massima;
+2. è **perpendicolare** alle curve di livello.
+
+Su una carta topografica il gradiente della quota indica la salita più ripida, perpendicolare alle isoipse; l’acqua scende nella direzione opposta, $-\nabla f$.
+
+Il **piano tangente** al grafico nel punto $(x_0, y_0)$ generalizza la retta tangente:
+$$z = f(x_0, y_0) + f_x(x_0, y_0)\,(x - x_0) + f_y(x_0, y_0)\,(y - y_0).$$
+
+## Massimi, minimi e selle
+
+In un massimo o minimo interno la superficie è «piatta»: il piano tangente è orizzontale, quindi
+$$\nabla f = (0, 0).$$
+I punti dove succede si chiamano **stazionari** (o critici). Per classificarli si usa il **determinante hessiano**
+$$H = f_{xx} f_{yy} - f_{xy}^2$$
+calcolato nel punto:
+
+| Condizione | Tipo |
+|---|---|
+| $H > 0$ e $f_{xx} > 0$ | minimo locale |
+| $H > 0$ e $f_{xx} < 0$ | massimo locale |
+| $H < 0$ | punto di **sella** |
+| $H = 0$ | il test non decide |
+
+Un **punto di sella** è come il passo di montagna: lungo il sentiero di cresta è un minimo, lungo la strada che attraversa il passo è un massimo. $f(x, y) = x^2 - y^2$ ha una sella nell’origine.
+
+<Esempio titolo="Caso svolto: trovare e classificare i punti stazionari">
+$f(x, y) = x^2 + xy + y^2 - 3x$.
+**Gradiente nullo**: $f_x = 2x + y - 3 = 0$, $f_y = x + 2y = 0$. Dalla seconda $x = -2y$; nella prima $-4y + y = 3$, quindi $y = -1$, $x = 2$.
+**Derivate seconde**: $f_{xx} = 2$, $f_{yy} = 2$, $f_{xy} = 1$.
+**Hessiano**: $H = 2 \cdot 2 - 1^2 = 3 > 0$ e $f_{xx} > 0$.
+**Conclusione**: $(2, -1)$ è un minimo, con valore $f(2, -1) = 4 - 2 + 1 - 6 = -3$.
+</Esempio>
+
+Quando le variabili devono rispettare un **vincolo** (per esempio un perimetro fissato) si usa il metodo dei **moltiplicatori di Lagrange**: nel punto ottimo il gradiente di $f$ è parallelo al gradiente del vincolo.
+
+<Attenzione distrattore="gnomo">
+Lo Gnomo Copione deriva $f(x, y) = x^2 y$ rispetto a $x$ e, abituato a una variabile sola, scrive anche la derivata di $y$: «$f_x = 2xy + x^2$». Ma nella derivata parziale rispetto a $x$ la $y$ è una **costante**: $f_x = 2xy$. Il termine $x^2$ comparirebbe solo derivando rispetto a $y$.
+</Attenzione>
+
+<Applicazioni voci={[
+  { ambito: "informatica", titolo: "Come impara una rete neurale", testo: "L’errore di una rete neurale è una funzione di milioni di variabili (i pesi). L’addestramento fa piccoli passi nella direzione −∇: la «discesa del gradiente»." },
+  { ambito: "natura", titolo: "Carte meteo", testo: "Le isobare sono curve di livello della pressione; il vento è spinto dal gradiente di pressione, ed è tanto più forte quanto più le isobare sono fitte." },
+  { ambito: "ingegneria", titolo: "Progettare al minimo costo", testo: "Le dimensioni di una trave, di un serbatoio o di un imballaggio si scelgono minimizzando una funzione di più variabili (materiale, peso, costo) con dei vincoli." }
+]} />
+
+<Sfida domande={[
+  { testo: "f(x, y) = 3x²y. Quanto vale f_x?", opzioni: ["6xy", "3x²", "6xy + 3x²"], risposta: 0, spiegazione: "y è costante: 3y · 2x." },
+  { testo: "Il gradiente punta nella direzione di…", opzioni: ["massima crescita", "massima decrescita", "curva di livello"], risposta: 0, spiegazione: "Ed è perpendicolare alle curve di livello." },
+  { testo: "Le curve di livello di x² + y² sono…", opzioni: ["rette", "circonferenze", "parabole"], risposta: 1, spiegazione: "x² + y² = k." },
+  { testo: "In un punto stazionario H = −4. È…", opzioni: ["un minimo", "un massimo", "una sella"], risposta: 2, spiegazione: "H < 0: sella." },
+  { testo: "f(x, y) = x² + y²: in quale punto il gradiente è nullo? (scrivi la x)", risposta: 0, spiegazione: "∇f = (2x, 2y) = (0, 0) nell’origine." }
+]} />

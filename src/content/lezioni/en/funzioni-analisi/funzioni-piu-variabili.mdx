@@ -1,0 +1,103 @@
+---
+titolo: "Functions of several variables: surfaces, gradient, maxima and minima"
+descrizione: "When a quantity depends on two or more causes: graphs that become surfaces, level curves like a topographic map, partial derivatives, the gradient pointing up the steepest slope, and the search for maxima and minima."
+macroargomento: funzioni-analisi
+sottoargomento: "Derivatives"
+grado: 5
+prerequisiti:
+  - funzioni-analisi/derivata
+  - funzioni-analisi/studio-di-funzione
+  - geometria/geometria-analitica-spazio
+essenziale:
+  idee:
+    - 'A function $f(x, y)$ assigns a number to each point of the plane; the graph $z = f(x, y)$ is a **surface**, and the **level curves** $f(x, y) = k$ are like the contour lines of a map.'
+    - 'The **partial derivative** $f_x$ is found by differentiating with respect to $x$ while treating $y$ as a constant (and vice versa for $f_y$).'
+    - 'The **gradient** $\nabla f = (f_x, f_y)$ points in the direction of **fastest increase** and is perpendicular to the level curves.'
+    - 'At interior maxima and minima the gradient is zero; the sign of $f_{xx}f_{yy} - f_{xy}^2$ tells maxima, minima and **saddle points** apart.'
+  esempio: '$f(x, y) = x^2 y + 3y$: $f_x = 2xy$, $f_y = x^2 + 3$.'
+---
+
+## When there is more than one cause
+
+The temperature in a room depends on **where** you are: $T(x, y, z)$. The cost of a box depends on its width and height. The area of a rectangle is $A(b, h) = bh$. These are **functions of several variables**: they assign a number to each pair (or triple) of numbers.
+
+The **domain** is a region of the plane: for $f(x, y) = \sqrt{9 - x^2 - y^2}$ it is the disc $x^2 + y^2 \le 9$.
+
+## Surfaces and level curves
+
+The graph of $f(x, y)$ is the set of points $(x, y, f(x, y))$: a **surface** in space. $z = x^2 + y^2$ is a bowl (paraboloid), $z = \sqrt{9 - x^2 - y^2}$ a hemisphere.
+
+Surfaces are hard to draw, so we often use **level curves**: for each value $k$ we draw in the plane the set $f(x, y) = k$. That is exactly what a topographic map does with **contour lines**: each curve joins points at the same height. Where the curves are close together the ground is steep.
+
+For $f(x, y) = x^2 + y^2$ the level curves are circles of radius $\sqrt{k}$.
+
+## Partial derivatives
+
+A surface has no single slope: it depends on the direction. The two simplest are along the axes.
+
+The **partial derivative with respect to $x$** measures how $f$ changes moving only along $x$:
+$$f_x(x, y) = \frac{\partial f}{\partial x} = \lim_{h \to 0} \frac{f(x + h, y) - f(x, y)}{h}.$$
+In practice: **differentiate with respect to $x$, treating $y$ as a constant**. Likewise for $f_y$.
+
+$$f(x, y) = x^3 y^2 + 5x - y \quad\Longrightarrow\quad f_x = 3x^2 y^2 + 5, \qquad f_y = 2x^3 y - 1.$$
+
+Differentiating again gives the second derivatives $f_{xx}$, $f_{yy}$, $f_{xy}$, $f_{yx}$. For the functions you usually meet (with continuous second derivatives) $f_{xy} = f_{yx}$ (Schwarz’s theorem).
+
+## The gradient
+
+The **gradient** collects the partial derivatives into a vector:
+$$\nabla f = (f_x, f_y).$$
+Two properties make it precious:
+
+1. it points in the direction in which $f$ **increases fastest**, and its length is that maximum slope;
+2. it is **perpendicular** to the level curves.
+
+On a topographic map the gradient of height shows the steepest climb, perpendicular to the contour lines; water runs the opposite way, $-\nabla f$.
+
+The **tangent plane** to the graph at $(x_0, y_0)$ generalises the tangent line:
+$$z = f(x_0, y_0) + f_x(x_0, y_0)\,(x - x_0) + f_y(x_0, y_0)\,(y - y_0).$$
+
+## Maxima, minima and saddles
+
+At an interior maximum or minimum the surface is "flat": the tangent plane is horizontal, so
+$$\nabla f = (0, 0).$$
+Such points are called **stationary** (or critical). To classify them we use the **Hessian determinant**
+$$H = f_{xx} f_{yy} - f_{xy}^2$$
+evaluated at the point:
+
+| Condition | Type |
+|---|---|
+| $H > 0$ and $f_{xx} > 0$ | local minimum |
+| $H > 0$ and $f_{xx} < 0$ | local maximum |
+| $H < 0$ | **saddle** point |
+| $H = 0$ | the test is inconclusive |
+
+A **saddle point** is like a mountain pass: along the ridge path it is a minimum, along the road crossing the pass it is a maximum. $f(x, y) = x^2 - y^2$ has a saddle at the origin.
+
+<Esempio titolo="Worked example: finding and classifying stationary points">
+$f(x, y) = x^2 + xy + y^2 - 3x$.
+**Zero gradient**: $f_x = 2x + y - 3 = 0$, $f_y = x + 2y = 0$. From the second, $x = -2y$; in the first, $-4y + y = 3$, so $y = -1$, $x = 2$.
+**Second derivatives**: $f_{xx} = 2$, $f_{yy} = 2$, $f_{xy} = 1$.
+**Hessian**: $H = 2 \cdot 2 - 1^2 = 3 > 0$ and $f_{xx} > 0$.
+**Conclusion**: $(2, -1)$ is a minimum, with value $f(2, -1) = 4 - 2 + 1 - 6 = -3$.
+</Esempio>
+
+When the variables must satisfy a **constraint** (for example a fixed perimeter) we use **Lagrange multipliers**: at the optimum the gradient of $f$ is parallel to the gradient of the constraint.
+
+<Attenzione distrattore="gnomo">
+The Copycat Gnome differentiates $f(x, y) = x^2 y$ with respect to $x$ and, used to one variable, also differentiates $y$: "$f_x = 2xy + x^2$". But in the partial derivative with respect to $x$, $y$ is a **constant**: $f_x = 2xy$. The $x^2$ term would only appear when differentiating with respect to $y$.
+</Attenzione>
+
+<Applicazioni voci={[
+  { ambito: "informatica", titolo: "How a neural network learns", testo: "A neural network’s error is a function of millions of variables (the weights). Training takes small steps in the direction −∇: \"gradient descent\"." },
+  { ambito: "natura", titolo: "Weather maps", testo: "Isobars are level curves of pressure; wind is driven by the pressure gradient, and is stronger where the isobars are closer together." },
+  { ambito: "ingegneria", titolo: "Designing for minimum cost", testo: "The dimensions of a beam, a tank or a package are chosen by minimising a function of several variables (material, weight, cost) subject to constraints." }
+]} />
+
+<Sfida domande={[
+  { testo: "f(x, y) = 3x²y. What is f_x?", opzioni: ["6xy", "3x²", "6xy + 3x²"], risposta: 0, spiegazione: "y is constant: 3y · 2x." },
+  { testo: "The gradient points in the direction of…", opzioni: ["fastest increase", "fastest decrease", "the level curve"], risposta: 0, spiegazione: "And it is perpendicular to the level curves." },
+  { testo: "The level curves of x² + y² are…", opzioni: ["lines", "circles", "parabolas"], risposta: 1, spiegazione: "x² + y² = k." },
+  { testo: "At a stationary point H = −4. It is…", opzioni: ["a minimum", "a maximum", "a saddle"], risposta: 2, spiegazione: "H < 0: saddle." },
+  { testo: "f(x, y) = x² + y²: where is the gradient zero? (give x)", risposta: 0, spiegazione: "∇f = (2x, 2y) = (0, 0) at the origin." }
+]} />
