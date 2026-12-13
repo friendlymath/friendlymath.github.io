@@ -1,0 +1,102 @@
+---
+titolo: "Transformations: moving shapes without distorting them"
+descrizione: "Translations, rotations and reflections move a shape without changing its form or size. They are the isometries: with coordinates they become very simple rules."
+macroargomento: geometria
+sottoargomento: "Transformations"
+grado: 2
+prerequisiti:
+  - geometria/aree-poligoni
+  - funzioni-analisi/retta-piano-cartesiano
+fonti:
+  - titolo: "Felix Christian Klein"
+    url: "https://mathshistory.st-andrews.ac.uk/Biographies/Klein/"
+    editore: "MacTutor History of Mathematics, University of St Andrews"
+    autore: "J J O'Connor, E F Robertson"
+    consultato: "2026-12-13"
+essenziale:
+  idee:
+    - 'An **isometry** moves a shape without changing lengths and angles: the shape and its image are **congruent**.'
+    - 'The isometries of the plane are **translations**, **rotations**, **reflections** (and their combinations); **point symmetry** is a rotation by 180°.'
+    - 'Translations and rotations keep the orientation of the shape; a reflection **flips** it, like a mirror.'
+    - 'With coordinates: reflection in the $x$-axis: $(x, y) \to (x, -y)$; in the $y$-axis: $(x, y) \to (-x, y)$; translation: $(x, y) \to (x + a, y + b)$.'
+  esempio: 'The translation by the vector $(3, -1)$ takes $A(1, 2)$ to $A''(4, 1)$; the reflection in the $y$-axis takes $A$ to $(-1, 2)$.'
+---
+
+## Moving without distorting
+
+Slide a sheet of paper across the table, turn it, or look at it in a mirror: the drawing moves, but it does not stretch, shrink or bend. Transformations that do this are called **isometries**, from the Greek for "same measure".
+
+An isometry sends every point $P$ to a point $P'$, its **image**, so that distances stay the same: if $A$ and $B$ are 5 cm apart, so are $A'$ and $B'$. As a result, angles, perimeters and areas stay the same too. Shape and image are **congruent**.
+
+## Translation
+
+A **translation** slides every point by the same amount, in the same direction. It is described by a **vector**, an arrow that says "how far" and "which way".
+
+In the Cartesian plane, the translation by the vector $(a, b)$ is
+$$(x, y) \to (x + a,\ y + b).$$
+With the vector $(3, -1)$, the point $(1, 2)$ goes to $(4, 1)$: three steps right and one down.
+
+## Rotation
+
+A **rotation** turns the shape about a fixed point, the **centre**, through a given **angle**. Usually the positive direction is **anticlockwise**.
+
+About the origin, some rotations have simple rules:
+
+- by 90° anticlockwise: $(x, y) \to (-y,\ x)$;
+- by 180°: $(x, y) \to (-x,\ -y)$.
+
+The rotation by 180° is also called **point symmetry**: each point ends up on the opposite side of the centre, at the same distance.
+
+## Reflection
+
+A **reflection** flips the shape over a line, the **axis**: each point ends up on the other side of the axis, at the same distance, along the perpendicular. It is the mirror effect.
+
+- $x$-axis: $(x, y) \to (x,\ -y)$.
+- $y$-axis: $(x, y) \to (-x,\ y)$.
+- Line $y = x$: $(x, y) \to (y,\ x)$.
+
+There is an important difference from translations and rotations: a reflection **reverses orientation**. If you go round a triangle's vertices clockwise, those of the image go anticlockwise. That is why your right hand looks like a left hand in the mirror.
+
+<Interattivo tipo="isometrie" titolo="The moving flag" didascalia="Apply translations, 90° rotations about O and reflections in the axes. The dashed outline is the starting position; the dot follows vertex A. Try it: two reflections in perpendicular axes equal a rotation by 180°." altezza={600} />
+
+<Esempio titolo="Worked example: images of a triangle">
+The triangle $A(1, 1)$, $B(4, 1)$, $C(1, 3)$ has sides $AB = 3$ and $AC = 2$, at right angles.
+**Translation** by $(-2, 2)$: $A'(-1, 3)$, $B'(2, 3)$, $C'(-1, 5)$. The sides are still 3 and 2.
+**Reflection in the $x$-axis**: $A'(1, -1)$, $B'(4, -1)$, $C'(1, -3)$. Now $C'$ is below $A'$: the triangle is flipped.
+**Rotation by 90°** about the origin: $A'(-1, 1)$, $B'(-1, 4)$, $C'(-3, 1)$. Side $AB$, which was horizontal, has become vertical.
+In all three cases the area is still $\frac{3 \cdot 2}{2} = 3$.
+</Esempio>
+
+## Symmetric shapes
+
+A shape has a **line of symmetry** if reflecting it in that line leaves it unchanged. A square has 4, a rectangle 2, an equilateral triangle 3, a circle infinitely many. Among capital letters, A has a vertical line of symmetry, B a horizontal one, H both.
+
+A shape has a **centre of symmetry** if a rotation by 180° about that point leaves it unchanged: the rectangle, the parallelogram, the letters N and S.
+
+## Beyond isometries: enlargement
+
+Not every transformation keeps measurements. An **enlargement** (dilation) with centre $O$ and scale factor $k$ moves each point towards or away from $O$, multiplying its distance by $k$: about the origin, $(x, y) \to (kx, ky)$. Lengths are multiplied by $k$, areas by $k^2$, but angles stay the same: the shape changes size, not form. It is a **similarity**, like enlarging a photograph.
+
+<Attenzione distrattore="mercante">
+The Shortcut Merchant whispers: "To rotate by 90°, just swap $x$ and $y$". Try $(2, 1)$: the swap gives $(1, 2)$, but the 90° rotation gives $(-1, 2)$. Swapping coordinates is the **reflection in the line** $y = x$, which flips the shape instead of turning it.
+The check is simple: draw the point on squared paper and turn the sheet a quarter turn. Where does it really end up?
+</Attenzione>
+
+<Storia titolo="Klein: geometry as the study of what does not change">
+In 1872 Felix Klein, newly appointed professor at Erlangen in Bavaria, wrote a text that became famous as the "Erlangen programme". According to MacTutor, his idea was that a geometry can be described by studying the properties of a space that remain **invariant** under a given group of transformations.
+Euclidean geometry, in this view, studies what isometries do not change: lengths, angles, areas. Changing the group of transformations gives other geometries. The idea profoundly influenced later mathematics.
+</Storia>
+
+<Applicazioni voci={[
+  { ambito: "informatica", titolo: "Graphics and video games", testo: "Every character that moves, turns or flips on screen is the result of translations, rotations and reflections applied to the coordinates of its points, many times a second." },
+  { ambito: "ingegneria", titolo: "Floors and decorations", testo: "Tiles, wallpapers and fabrics repeat a motif with translations, rotations and reflections. Designing a floor means choosing which isometries to use." },
+  { ambito: "natura", titolo: "Symmetry in living things", testo: "Many animals have a line of symmetry dividing them into two mirror halves; many flowers and starfish have rotational symmetry instead." }
+]} />
+
+<Sfida domande={[
+  { testo: "The translation by (3, −1) takes (1, 2) to (4, ?)", risposta: 1, spiegazione: "2 + (−1) = 1." },
+  { testo: "Which transformation reverses orientation?", opzioni: ["translation", "rotation", "reflection"], risposta: 2, spiegazione: "It is the mirror effect." },
+  { testo: "How many lines of symmetry does a square have?", risposta: 4, spiegazione: "Two diagonals and two midlines." },
+  { testo: "The 90° rotation about the origin takes (2, 1) to (?, 2). First coordinate?", risposta: -1, spiegazione: "(x, y) → (−y, x)." },
+  { testo: "An enlargement with scale factor 3 multiplies areas by…", risposta: 9, spiegazione: "Areas scale with k²." }
+]} />

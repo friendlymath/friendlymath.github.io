@@ -26,7 +26,7 @@ export const PROGRAMMA: Anno[] = [
   { id: 'primaria-2', ciclo: 'Scuola primaria', classe: '2ª elementare', grado: 1, argomenti: [
     a('I numeri fino a 100', 'numeri'), a('Unità e decine: il valore posizionale', 'numeri', 'numeri/valore-posizionale'),
     a('Addizioni e sottrazioni con il cambio', 'numeri', 'numeri/guardiano-villaggio'), a('La moltiplicazione come addizione ripetuta', 'numeri', 'numeri/tabelline'),
-    a('Prime tabelline', 'numeri', 'numeri/tabelline'), a('Linee aperte, chiuse, rette e curve', 'geometria'), a('La simmetria', 'geometria'),
+    a('Prime tabelline', 'numeri', 'numeri/tabelline'), a('Linee aperte, chiuse, rette e curve', 'geometria'), a('La simmetria', 'geometria', 'geometria/trasformazioni'),
     a('Tabelle e grafici semplici', 'probabilita-statistica', 'probabilita-statistica/tabelle-grafici'), a('Certo, possibile, impossibile', 'probabilita-statistica', 'probabilita-statistica/probabilita-classica'),
   ] },
   { id: 'primaria-3', ciclo: 'Scuola primaria', classe: '3ª elementare', grado: 1, argomenti: [
@@ -39,7 +39,7 @@ export const PROGRAMMA: Anno[] = [
     a('I grandi numeri', 'numeri', 'numeri/valore-posizionale'), a('Proprietà delle operazioni', 'numeri'), a('Multipli e divisori', 'numeri', 'numeri/numeri-primi'),
     a('Frazioni proprie, improprie, apparenti', 'numeri'), a('Frazioni equivalenti', 'numeri', 'numeri/frazioni-equivalenti'), a('La frazione di un numero', 'numeri'),
     a('Numeri decimali', 'numeri', 'numeri/numeri-decimali'), a('Equivalenze tra misure', 'geometria'), a('Poligoni e angoli', 'geometria'),
-    a('Traslazioni, rotazioni, simmetrie', 'geometria'), a('Moda e media', 'probabilita-statistica', 'probabilita-statistica/media-moda-mediana'),
+    a('Traslazioni, rotazioni, simmetrie', 'geometria', 'geometria/trasformazioni'), a('Moda e media', 'probabilita-statistica', 'probabilita-statistica/media-moda-mediana'),
   ] },
   { id: 'primaria-5', ciclo: 'Scuola primaria', classe: '5ª elementare', grado: 1, argomenti: [
     a('Oltre il milione', 'numeri'), a('Le potenze', 'numeri', 'numeri/potenze'), a('I numeri negativi', 'numeri', 'numeri/numeri-relativi'),
@@ -58,7 +58,7 @@ export const PROGRAMMA: Anno[] = [
     a('Dalle frazioni ai numeri decimali', 'numeri', 'numeri/numeri-decimali'), a('La radice quadrata', 'numeri', 'numeri/radice-quadrata'), a('Rapporti e proporzioni', 'numeri', 'numeri/proporzioni'),
     a('Proporzionalità diretta e inversa', 'funzioni-analisi', 'numeri/proporzioni'), a('Percentuali, sconti e interessi', 'numeri', 'numeri/percentuali'),
     a('Le aree dei poligoni', 'geometria', 'geometria/aree-poligoni'), a('Il teorema di Pitagora', 'geometria', 'geometria/teorema-di-pitagora'),
-    a('Similitudine e teorema di Talete', 'geometria', 'geometria/talete-similitudine'), a('Le trasformazioni geometriche', 'geometria'),
+    a('Similitudine e teorema di Talete', 'geometria', 'geometria/talete-similitudine'), a('Le trasformazioni geometriche', 'geometria', 'geometria/trasformazioni'),
   ] },
   { id: 'medie-3', ciclo: 'Scuola media', classe: '3ª media', grado: 2, argomenti: [
     a('I numeri relativi', 'numeri', 'numeri/numeri-relativi'), a('Il calcolo letterale: monomi e polinomi', 'algebra', 'algebra/monomi-polinomi'), a('Equazioni di primo grado', 'algebra', 'algebra/equazioni-primo-grado'),

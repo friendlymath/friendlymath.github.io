@@ -1,0 +1,102 @@
+---
+titolo: "Trasformazioni: muovere le figure senza deformarle"
+descrizione: "Traslazioni, rotazioni e simmetrie spostano una figura senza cambiarne forma e misure. Sono le isometrie: con le coordinate diventano regole semplicissime."
+macroargomento: geometria
+sottoargomento: "Trasformazioni"
+grado: 2
+prerequisiti:
+  - geometria/aree-poligoni
+  - funzioni-analisi/retta-piano-cartesiano
+fonti:
+  - titolo: "Felix Christian Klein"
+    url: "https://mathshistory.st-andrews.ac.uk/Biographies/Klein/"
+    editore: "MacTutor History of Mathematics, University of St Andrews"
+    autore: "J J O'Connor, E F Robertson"
+    consultato: "2026-12-13"
+essenziale:
+  idee:
+    - 'Un’**isometria** sposta una figura senza cambiarne lunghezze e angoli: la figura e la sua immagine sono **congruenti**.'
+    - 'Le isometrie del piano sono **traslazioni**, **rotazioni**, **simmetrie assiali** (e le loro combinazioni); la **simmetria centrale** è una rotazione di 180°.'
+    - 'Traslazioni e rotazioni conservano il verso di percorrenza della figura; una simmetria assiale lo **ribalta**, come uno specchio.'
+    - 'Con le coordinate: simmetria sull’asse $x$: $(x, y) \to (x, -y)$; sull’asse $y$: $(x, y) \to (-x, y)$; traslazione: $(x, y) \to (x + a, y + b)$.'
+  esempio: 'La traslazione di vettore $(3, -1)$ porta $A(1, 2)$ in $A''(4, 1)$; la simmetria sull’asse $y$ porta $A$ in $(-1, 2)$.'
+---
+
+## Muovere senza deformare
+
+Fai scivolare un foglio sul tavolo, giralo, oppure guardalo allo specchio: il disegno si sposta, ma non si allunga, non si restringe, non si piega. Le trasformazioni che fanno questo si chiamano **isometrie**, dal greco «stessa misura».
+
+Un’isometria trasforma ogni punto $P$ in un punto $P'$, la sua **immagine**, in modo che le distanze restino uguali: se $A$ e $B$ distano 5 cm, anche $A'$ e $B'$ distano 5 cm. Di conseguenza restano uguali anche angoli, perimetri e aree. Figura e immagine sono **congruenti**.
+
+## Traslazione
+
+Una **traslazione** fa scivolare tutti i punti della stessa quantità, nella stessa direzione e nello stesso verso. È descritta da un **vettore**, una freccia che dice «di quanto» e «dove».
+
+Nel piano cartesiano, la traslazione di vettore $(a, b)$ è
+$$(x, y) \to (x + a,\ y + b).$$
+Con il vettore $(3, -1)$, il punto $(1, 2)$ va in $(4, 1)$: tre passi a destra e uno in giù.
+
+## Rotazione
+
+Una **rotazione** fa girare la figura attorno a un punto fisso, il **centro**, di un certo **angolo**. Di solito il verso positivo è quello **antiorario**.
+
+Attorno all’origine, alcune rotazioni hanno regole semplici:
+
+- di 90° in senso antiorario: $(x, y) \to (-y,\ x)$;
+- di 180°: $(x, y) \to (-x,\ -y)$.
+
+La rotazione di 180° si chiama anche **simmetria centrale**: ogni punto finisce dalla parte opposta del centro, alla stessa distanza.
+
+## Simmetria assiale
+
+Una **simmetria assiale** è un ribaltamento attorno a una retta, l’**asse**: ogni punto finisce dall’altra parte dell’asse, alla stessa distanza, sulla perpendicolare. È l’effetto dello specchio.
+
+- Asse $x$: $(x, y) \to (x,\ -y)$.
+- Asse $y$: $(x, y) \to (-x,\ y)$.
+- Bisettrice $y = x$: $(x, y) \to (y,\ x)$.
+
+C’è una differenza importante rispetto a traslazioni e rotazioni: la simmetria assiale **inverte il verso**. Se percorri i vertici di un triangolo in senso orario, quelli dell’immagine sono in senso antiorario. Per questo la mano destra allo specchio sembra una sinistra.
+
+<Interattivo tipo="isometrie" titolo="La bandierina che si muove" didascalia="Applica traslazioni, rotazioni di 90° attorno a O e simmetrie sugli assi. La sagoma tratteggiata è la posizione di partenza; il pallino segue il vertice A. Prova: due simmetrie su assi perpendicolari equivalgono a una rotazione di 180°." altezza={600} />
+
+<Esempio titolo="Caso svolto: le immagini di un triangolo">
+Il triangolo $A(1, 1)$, $B(4, 1)$, $C(1, 3)$ ha i lati $AB = 3$ e $AC = 2$, perpendicolari.
+**Traslazione** di vettore $(-2, 2)$: $A'(-1, 3)$, $B'(2, 3)$, $C'(-1, 5)$. I lati restano 3 e 2.
+**Simmetria sull’asse $x$**: $A'(1, -1)$, $B'(4, -1)$, $C'(1, -3)$. Ora $C'$ sta sotto $A'$: il triangolo è ribaltato.
+**Rotazione di 90°** attorno all’origine: $A'(-1, 1)$, $B'(-1, 4)$, $C'(-3, 1)$. Il lato $AB$, che era orizzontale, è diventato verticale.
+In tutti e tre i casi l’area resta $\frac{3 \cdot 2}{2} = 3$.
+</Esempio>
+
+## Figure simmetriche
+
+Una figura ha un **asse di simmetria** se la simmetria rispetto a quella retta la lascia uguale a sé stessa. Il quadrato ne ha 4, il rettangolo 2, il triangolo equilatero 3, il cerchio infiniti. Fra le lettere maiuscole, la A ha un asse verticale, la B uno orizzontale, la H entrambi.
+
+Una figura ha un **centro di simmetria** se la rotazione di 180° attorno a quel punto la lascia invariata: il rettangolo, il parallelogramma, la lettera N, la S.
+
+## Oltre le isometrie: l’omotetia
+
+Non tutte le trasformazioni conservano le misure. Un’**omotetia** di centro $O$ e rapporto $k$ allontana o avvicina ogni punto da $O$ moltiplicando la distanza per $k$: attorno all’origine, $(x, y) \to (kx, ky)$. Le lunghezze vengono moltiplicate per $k$, le aree per $k^2$, ma gli angoli restano gli stessi: la figura cambia grandezza, non forma. È una **similitudine**, come l’ingrandimento di una fotografia.
+
+<Attenzione distrattore="mercante">
+Il Mercante di Scorciatoie sussurra: «Per ruotare di 90° basta scambiare $x$ e $y$». Prova con $(2, 1)$: lo scambio dà $(1, 2)$, ma la rotazione di 90° dà $(-1, 2)$. Scambiare le coordinate è la **simmetria sulla bisettrice** $y = x$, che ribalta la figura invece di girarla.
+Il controllo è semplice: disegna il punto su un foglio a quadretti e gira il foglio di un quarto di giro. Dove finisce davvero?
+</Attenzione>
+
+<Storia titolo="Klein: la geometria come studio di ciò che non cambia">
+Nel 1872 Felix Klein, appena nominato professore a Erlangen, in Baviera, scrisse un testo che divenne famoso come «programma di Erlangen». Secondo MacTutor, la sua idea era che una geometria si può descrivere studiando le proprietà di uno spazio che restano **invarianti** sotto un dato gruppo di trasformazioni.
+La geometria euclidea, in questa visione, studia ciò che le isometrie non cambiano: lunghezze, angoli, aree. Cambiando il gruppo di trasformazioni si ottengono altre geometrie. L’idea influenzò profondamente la matematica successiva.
+</Storia>
+
+<Applicazioni voci={[
+  { ambito: "informatica", titolo: "Grafica e videogiochi", testo: "Ogni personaggio che si sposta, gira o si specchia sullo schermo è il risultato di traslazioni, rotazioni e simmetrie applicate alle coordinate dei suoi punti, molte volte al secondo." },
+  { ambito: "ingegneria", titolo: "Pavimenti e decorazioni", testo: "Piastrelle, carte da parati e tessuti ripetono un motivo con traslazioni, rotazioni e simmetrie. Progettare un pavimento è scegliere quali isometrie usare." },
+  { ambito: "natura", titolo: "Simmetrie dei viventi", testo: "Molti animali hanno un asse di simmetria che li divide in due metà speculari; molti fiori e le stelle marine hanno invece simmetrie di rotazione." }
+]} />
+
+<Sfida domande={[
+  { testo: "La traslazione di vettore (3, −1) porta (1, 2) in (4, ?)", risposta: 1, spiegazione: "2 + (−1) = 1." },
+  { testo: "Quale trasformazione inverte il verso di percorrenza?", opzioni: ["traslazione", "rotazione", "simmetria assiale"], risposta: 2, spiegazione: "È l’effetto specchio." },
+  { testo: "Quanti assi di simmetria ha un quadrato?", risposta: 4, spiegazione: "Due diagonali e due mediane." },
+  { testo: "La rotazione di 90° attorno all’origine porta (2, 1) in (?, 2). Prima coordinata?", risposta: -1, spiegazione: "(x, y) → (−y, x)." },
+  { testo: "Un’omotetia di rapporto 3 moltiplica le aree per…", risposta: 9, spiegazione: "Le aree vanno con k²." }
+]} />

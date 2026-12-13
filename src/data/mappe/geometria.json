@@ -141,7 +141,8 @@
     "children": [
      {
       "id": "isometrie",
-      "topic": "Isometrie"
+      "topic": "Isometrie",
+      "link": "/libro/geometria/trasformazioni/"
      },
      {
       "id": "omotetie",
