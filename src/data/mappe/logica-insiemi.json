@@ -67,7 +67,8 @@
      },
      {
       "id": "parti",
-      "topic": "Insieme delle parti"
+      "topic": "Insieme delle parti",
+      "link": "/libro/logica-insiemi/insiemi/"
      }
     ]
    },
@@ -100,7 +101,8 @@
      },
      {
       "id": "quantificatori",
-      "topic": "Quantificatori: per ogni, esiste"
+      "topic": "Quantificatori: per ogni, esiste",
+      "link": "/libro/logica-insiemi/sillogismo/"
      }
     ]
    },
@@ -138,11 +140,13 @@
      },
      {
       "id": "russell",
-      "topic": "Paradosso di Russell"
+      "topic": "Paradosso di Russell",
+      "link": "/libro/logica-insiemi/insiemi/"
      },
      {
       "id": "cantor",
-      "topic": "Cantor: infiniti diversi"
+      "topic": "Cantor: infiniti diversi",
+      "link": "/curiosita/hotel-di-hilbert/"
      }
     ]
    }

@@ -60,7 +60,8 @@
      },
      {
       "id": "eq-sup",
-      "topic": "Grado superiore"
+      "topic": "Grado superiore",
+      "link": "/libro/algebra/scomposizione/"
      }
     ]
    },
@@ -109,11 +110,13 @@
     "children": [
      {
       "id": "prop-op",
-      "topic": "Proprietà delle operazioni"
+      "topic": "Proprietà delle operazioni",
+      "link": "/libro/numeri/operazioni-espressioni/"
      },
      {
       "id": "principi",
-      "topic": "Principi di equivalenza"
+      "topic": "Principi di equivalenza",
+      "link": "/libro/algebra/equazioni-primo-grado/"
      },
      {
       "id": "identita",

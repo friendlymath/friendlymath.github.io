@@ -67,7 +67,8 @@
      },
      {
       "id": "parti",
-      "topic": "Power set"
+      "topic": "Power set",
+      "link": "/en/libro/logica-insiemi/insiemi/"
      }
     ]
    },
@@ -100,7 +101,8 @@
      },
      {
       "id": "quantificatori",
-      "topic": "Quantifiers: for all, there exists"
+      "topic": "Quantifiers: for all, there exists",
+      "link": "/en/libro/logica-insiemi/sillogismo/"
      }
     ]
    },
@@ -138,11 +140,13 @@
      },
      {
       "id": "russell",
-      "topic": "Russell’s paradox"
+      "topic": "Russell’s paradox",
+      "link": "/en/libro/logica-insiemi/insiemi/"
      },
      {
       "id": "cantor",
-      "topic": "Cantor: different infinities"
+      "topic": "Cantor: different infinities",
+      "link": "/en/curiosita/hotel-di-hilbert/"
      }
     ]
    }

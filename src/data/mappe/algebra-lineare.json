@@ -22,15 +22,18 @@
      },
      {
       "id": "somma-v",
-      "topic": "Somma e prodotto per un numero"
+      "topic": "Somma e prodotto per un numero",
+      "link": "/libro/algebra-lineare/vettori/"
      },
      {
       "id": "scalare",
-      "topic": "Prodotto scalare"
+      "topic": "Prodotto scalare",
+      "link": "/libro/algebra-lineare/vettori/"
      },
      {
       "id": "lunghezza",
-      "topic": "Lunghezza e angoli"
+      "topic": "Lunghezza e angoli",
+      "link": "/libro/algebra-lineare/vettori/"
      }
     ]
    },
@@ -83,7 +86,8 @@
      },
      {
       "id": "diagonale",
-      "topic": "Diagonalizzazione"
+      "topic": "Diagonalizzazione",
+      "link": "/libro/algebra-lineare/autovettori/"
      }
     ]
    },
@@ -110,11 +114,13 @@
     "children": [
      {
       "id": "grafica",
-      "topic": "Grafica 3D e videogiochi"
+      "topic": "Grafica 3D e videogiochi",
+      "link": "/libro/algebra-lineare/matrici-trasformazioni/"
      },
      {
       "id": "pagerank",
-      "topic": "Motori di ricerca (PageRank)"
+      "topic": "Motori di ricerca (PageRank)",
+      "link": "/libro/algebra-lineare/autovettori/"
      },
      {
       "id": "markov",

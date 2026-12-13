@@ -22,11 +22,13 @@
      },
      {
       "id": "i",
-      "topic": "L’unità immaginaria i"
+      "topic": "L’unità immaginaria i",
+      "link": "/libro/strutture-avanzate/numeri-complessi/"
      },
      {
       "id": "gauss-piano",
-      "topic": "Il piano di Gauss"
+      "topic": "Il piano di Gauss",
+      "link": "/libro/strutture-avanzate/numeri-complessi/"
      },
      {
       "id": "eulero",
@@ -52,7 +54,8 @@
      },
      {
       "id": "rot3d",
-      "topic": "Rotazioni 3D"
+      "topic": "Rotazioni 3D",
+      "link": "/libro/strutture-avanzate/quaternioni/"
      }
     ]
    },
@@ -68,11 +71,13 @@
      },
      {
       "id": "simmetrie",
-      "topic": "Simmetrie"
+      "topic": "Simmetrie",
+      "link": "/libro/strutture-avanzate/gruppi-simmetrie/"
      },
      {
       "id": "ciclici",
-      "topic": "Gruppi ciclici"
+      "topic": "Gruppi ciclici",
+      "link": "/libro/strutture-avanzate/gruppi-simmetrie/"
      }
     ]
    },
@@ -104,7 +109,8 @@
      },
      {
       "id": "tazza",
-      "topic": "Tazza = ciambella"
+      "topic": "Tazza = ciambella",
+      "link": "/libro/strutture-avanzate/topologia/"
      },
      {
       "id": "mobius",
@@ -112,7 +118,8 @@
      },
      {
       "id": "eulero-poliedri",
-      "topic": "V − S + F = 2"
+      "topic": "V − S + F = 2",
+      "link": "/libro/strutture-avanzate/topologia/"
      }
     ]
    },
@@ -123,7 +130,8 @@
     "children": [
      {
       "id": "cardinalita",
-      "topic": "Cardinalità"
+      "topic": "Cardinalità",
+      "link": "/curiosita/hotel-di-hilbert/"
      },
      {
       "id": "cantor",

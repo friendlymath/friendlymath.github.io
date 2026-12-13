@@ -35,7 +35,8 @@
        },
        {
         "id": "dev-std",
-        "topic": "Standard deviation"
+        "topic": "Standard deviation",
+        "link": "/en/libro/probabilita-statistica/variabili-aleatorie/"
        }
       ]
      }
@@ -54,7 +55,8 @@
      },
      {
       "id": "frequentista",
-      "topic": "Frequentist"
+      "topic": "Frequentist",
+      "link": "/en/libro/probabilita-statistica/probabilita-classica/"
      },
      {
       "id": "eventi",
@@ -71,7 +73,8 @@
        },
        {
         "id": "indip",
-        "topic": "Independence"
+        "topic": "Independence",
+        "link": "/en/libro/probabilita-statistica/probabilita-condizionata/"
        }
       ]
      }
@@ -89,11 +92,13 @@
      },
      {
       "id": "perm",
-      "topic": "Permutations"
+      "topic": "Permutations",
+      "link": "/en/libro/probabilita-statistica/calcolo-combinatorio/"
      },
      {
       "id": "combinazioni",
-      "topic": "Combinations"
+      "topic": "Combinations",
+      "link": "/en/libro/probabilita-statistica/calcolo-combinatorio/"
      }
     ]
    },
@@ -109,7 +114,8 @@
      },
      {
       "id": "normale",
-      "topic": "Normal (Gaussian)"
+      "topic": "Normal (Gaussian)",
+      "link": "/en/libro/probabilita-statistica/variabili-aleatorie/"
      }
     ]
    },
@@ -136,7 +142,8 @@
     "children": [
      {
       "id": "compleanno",
-      "topic": "Birthday paradox"
+      "topic": "Birthday paradox",
+      "link": "/en/curiosita/paradosso-del-compleanno/"
      },
      {
       "id": "giocatore",
@@ -144,7 +151,8 @@
      },
      {
       "id": "causa",
-      "topic": "Correlation is not causation"
+      "topic": "Correlation is not causation",
+      "link": "/en/libro/probabilita-statistica/correlazione-regressione/"
      }
     ]
    }

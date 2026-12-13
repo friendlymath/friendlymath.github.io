@@ -22,15 +22,18 @@
      },
      {
       "id": "somma-v",
-      "topic": "Addition and scaling"
+      "topic": "Addition and scaling",
+      "link": "/en/libro/algebra-lineare/vettori/"
      },
      {
       "id": "scalare",
-      "topic": "Dot product"
+      "topic": "Dot product",
+      "link": "/en/libro/algebra-lineare/vettori/"
      },
      {
       "id": "lunghezza",
-      "topic": "Length and angles"
+      "topic": "Length and angles",
+      "link": "/en/libro/algebra-lineare/vettori/"
      }
     ]
    },
@@ -83,7 +86,8 @@
      },
      {
       "id": "diagonale",
-      "topic": "Diagonalisation"
+      "topic": "Diagonalisation",
+      "link": "/en/libro/algebra-lineare/autovettori/"
      }
     ]
    },
@@ -110,11 +114,13 @@
     "children": [
      {
       "id": "grafica",
-      "topic": "3D graphics and games"
+      "topic": "3D graphics and games",
+      "link": "/en/libro/algebra-lineare/matrici-trasformazioni/"
      },
      {
       "id": "pagerank",
-      "topic": "Search engines (PageRank)"
+      "topic": "Search engines (PageRank)",
+      "link": "/en/libro/algebra-lineare/autovettori/"
      },
      {
       "id": "markov",

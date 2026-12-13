@@ -22,7 +22,8 @@
      },
      {
       "id": "distanza",
-      "topic": "Distanza e punto medio"
+      "topic": "Distanza e punto medio",
+      "link": "/libro/geometria/geometria-analitica-spazio/"
      }
     ]
    },
@@ -59,13 +60,15 @@
        },
        {
         "id": "gonio",
-        "topic": "Goniometriche"
+        "topic": "Goniometriche",
+        "link": "/libro/geometria/trigonometria/"
        }
       ]
      },
      {
       "id": "grafici",
-      "topic": "Leggere un grafico"
+      "topic": "Leggere un grafico",
+      "link": "/libro/funzioni-analisi/funzioni/"
      }
     ]
    },
