@@ -76,7 +76,7 @@ export const PROGRAMMA: Anno[] = [
   { id: 'superiori-2', ciclo: 'Scuola superiore', classe: '2ª superiore', grado: 3, argomenti: [
     a('Sistemi lineari', 'algebra', 'algebra/sistemi-lineari'), a('La retta nel piano cartesiano', 'funzioni-analisi', 'funzioni-analisi/retta-piano-cartesiano'), a('I radicali', 'numeri', 'numeri/radicali'),
     a('Equazioni di secondo grado', 'algebra', 'algebra/equazioni-secondo-grado'), a('Disequazioni di secondo grado', 'algebra', 'algebra/disequazioni-secondo-grado'), a('La parabola', 'funzioni-analisi', 'funzioni-analisi/parabola'),
-    a('Circonferenza e poligoni inscritti', 'geometria'), a('Equivalenza, teoremi di Pitagora ed Euclide', 'geometria', 'geometria/teorema-di-pitagora'),
+    a('Circonferenza e poligoni inscritti', 'geometria', 'geometria/circonferenza-poligoni'), a('Equivalenza, teoremi di Pitagora ed Euclide', 'geometria', 'geometria/teorema-di-pitagora'),
     a('Similitudine e Talete', 'geometria', 'geometria/talete-similitudine'), a('Probabilità classica', 'probabilita-statistica', 'probabilita-statistica/probabilita-classica'),
   ] },
   { id: 'superiori-3', ciclo: 'Scuola superiore', classe: '3ª superiore', grado: 4, argomenti: [

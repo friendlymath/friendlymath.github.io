@@ -1,0 +1,98 @@
+---
+titolo: "Circles and inscribed polygons: angles that go round"
+descrizione: "Chords, tangents and angles in a circle obey surprising rules: the angle at the centre is twice the angle at the circumference, and every triangle inscribed in a semicircle has a right angle."
+macroargomento: geometria
+sottoargomento: "Circle"
+grado: 3
+prerequisiti:
+  - geometria/cerchio-e-pi
+  - geometria/enti-geometrici
+  - geometria/triangoli-congruenza
+fonti:
+  - titolo: "Thales of Miletus"
+    url: "https://mathshistory.st-andrews.ac.uk/Biographies/Thales/"
+    editore: "MacTutor History of Mathematics, University of St Andrews"
+    autore: "J J O'Connor, E F Robertson"
+    consultato: "2026-12-13"
+essenziale:
+  idee:
+    - 'The **angle at the centre** is twice any **angle at the circumference** standing on the same arc.'
+    - 'A triangle inscribed in a **semicircle** is right-angled: the angle opposite the diameter is 90°.'
+    - 'The **tangent** at a point is perpendicular to the radius to that point.'
+    - 'Every triangle can be inscribed in a circle; a quadrilateral can if and only if its opposite angles are **supplementary**.'
+  esempio: 'If the angle at the centre on an arc is 100°, every angle at the circumference on the same arc is 50°.'
+---
+
+## Parts of a circle
+
+A **circle** is the set of points at the same distance, the **radius** $r$, from a fixed point, the **centre** $O$. Some useful names:
+
+- a **chord** is a segment joining two points of the circle; the longest chord is the **diameter**, which passes through the centre and measures $2r$;
+- an **arc** is a piece of the circle between two points;
+- the **perpendicular bisector** of a chord always passes through the centre.
+
+This last property gives a way to find the centre of a drawn circle: draw two chords, then their perpendicular bisectors; the centre is where they meet.
+
+## Lines and circles
+
+A line can share two points with a circle (**secant**), exactly one (**tangent**) or none. It all depends on the distance $d$ of the line from the centre: $d < r$, $d = r$, $d > r$.
+
+The tangent has a key property: it is **perpendicular to the radius** at the point of contact. From an outside point you can draw two tangents, and the two tangent segments are equal.
+
+## Angles at the centre and at the circumference
+
+An **angle at the centre** has its vertex at $O$. An **angle at the circumference** has its vertex on the circle and its arms cutting it. If the two angles "look at" the same arc, that is, **stand on** the same arc, the most important theorem of this chapter holds:
+$$\text{angle at the centre} = 2 \cdot \text{angle at the circumference}.$$
+
+Two immediate consequences:
+
+- all angles at the circumference standing on the same arc are **equal** to each other;
+- if the arc is a semicircle, the angle at the centre is straight (180°), so every angle at the circumference on it is a **right angle**.
+
+<Esempio titolo="Worked example: the angle in a semicircle">
+Let $AB$ be a diameter and $C$ another point on the circle. We prove that $\hat C = 90°$ without the general theorem.
+The segments $OA$, $OB$, $OC$ are radii, so they are equal. Triangles $AOC$ and $BOC$ are **isosceles**.
+Call $\alpha$ the base angles of $AOC$ (at $A$ and at $C$) and $\beta$ those of $BOC$ (at $B$ and at $C$).
+In triangle $ABC$ the angles are $\alpha$, $\beta$ and $\alpha + \beta$; their sum is $180°$:
+$$\alpha + \beta + (\alpha + \beta) = 180° \quad\Rightarrow\quad \alpha + \beta = 90°.$$
+So the angle at $C$, which is exactly $\alpha + \beta$, is a right angle.
+</Esempio>
+
+## Inscribed and circumscribed polygons
+
+A polygon is **inscribed** in a circle if all its vertices lie on the circle; it is **circumscribed** if all its sides are tangent to the circle.
+
+- **Every triangle** can be inscribed: the circle's centre is the **circumcentre**, where the perpendicular bisectors of the sides meet.
+- **Every triangle** can also be circumscribed: the centre of the inscribed circle is the **incentre**, where the angle bisectors meet.
+- A **quadrilateral** can be inscribed if and only if its **opposite angles are supplementary**. Rectangles and isosceles trapezia can; non-square rhombuses cannot.
+- A quadrilateral can be circumscribed if and only if the **sums of opposite sides** are equal.
+
+## Regular polygons
+
+Every regular polygon can be both inscribed and circumscribed, and the two circles have the same centre. The radius of the inscribed circle is called the **apothem** $a$. The area is found by splitting the polygon into triangles with a vertex at the centre:
+$$\text{Area} = \frac{\text{perimeter} \cdot a}{2}.$$
+In a **regular hexagon** the side equals the radius of the circumscribed circle: the hexagon is made of six equilateral triangles. That is why, with compasses and without changing their opening, you can step the radius round six times and close the loop.
+
+<Attenzione distrattore="sirena">
+The Siren of Later sings: "I'll look at which arc the angle stands on later; for now just halve it". But the theorem only holds if the angle at the centre and the one at the circumference stand on the **same** arc. If you take the wrong arc (for example the larger one, on the other side) you get the supplement, not the right angle.
+Before calculating, **mark the arc** on the drawing in colour. Two seconds now save a mistake later.
+</Attenzione>
+
+<Storia titolo="Thales and the triangle in a semicircle">
+The theorem of the angle in a semicircle is traditionally attributed to Thales of Miletus (sixth century BC). According to MacTutor, the attribution rests on a passage by Diogenes Laertius, written many centuries later: quoting a certain Pamphile, he says that Thales was the first to inscribe a right-angled triangle in a circle and that he sacrificed an ox for the discovery.
+Diogenes himself notes, however, that others attributed the discovery to Pythagoras. It is a good example of how uncertain the history of the earliest mathematics is.
+</Storia>
+
+<Applicazioni voci={[
+  { ambito: "ingegneria", titolo: "Finding the centre of a round part", testo: "To find the centre of a disc, a pipe or a log, use a set square: its right angle placed against the edge picks out a diameter; two diameters meet at the centre." },
+  { ambito: "quotidiano", titolo: "The best seat in the cinema", testo: "From every point on the same circular arc through the edges of the screen, the screen is seen under the same angle: that is the theorem on angles at the circumference." },
+  { ambito: "natura", titolo: "Bolts and hexagonal honeycombs", testo: "Hexagonal nuts and bolts are built from a circle: six sides equal to the radius. Hexagons cover the plane without gaps." }
+]} />
+
+<Sfida domande={[
+  { testo: "Angle at the centre 100°: angle at the circumference on the same arc?", risposta: 50, spiegazione: "It is half." },
+  { testo: "How big is an angle inscribed in a semicircle?", risposta: 90, spiegazione: "The matching angle at the centre is straight." },
+  { testo: "The tangent makes with the radius at the point of contact an angle of…", risposta: 90, spiegazione: "Tangent and radius are perpendicular." },
+  { testo: "An inscribed quadrilateral has a 70° angle. The opposite angle?", risposta: 110, spiegazione: "Opposite angles are supplementary." },
+  { testo: "In a regular hexagon inscribed in a circle of radius 5, the side is…", risposta: 5, spiegazione: "The side equals the radius." }
+]} />

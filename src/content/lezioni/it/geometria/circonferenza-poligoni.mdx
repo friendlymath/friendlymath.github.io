@@ -1,0 +1,98 @@
+---
+titolo: "Circonferenza e poligoni inscritti: angoli che girano in tondo"
+descrizione: "Corde, tangenti e angoli nella circonferenza obbediscono a regole sorprendenti: l’angolo al centro è il doppio di quello alla circonferenza, e ogni triangolo inscritto in una semicirconferenza è rettangolo."
+macroargomento: geometria
+sottoargomento: "Cerchio"
+grado: 3
+prerequisiti:
+  - geometria/cerchio-e-pi
+  - geometria/enti-geometrici
+  - geometria/triangoli-congruenza
+fonti:
+  - titolo: "Thales of Miletus"
+    url: "https://mathshistory.st-andrews.ac.uk/Biographies/Thales/"
+    editore: "MacTutor History of Mathematics, University of St Andrews"
+    autore: "J J O'Connor, E F Robertson"
+    consultato: "2026-12-13"
+essenziale:
+  idee:
+    - 'L’**angolo al centro** è il doppio di ogni **angolo alla circonferenza** che insiste sullo stesso arco.'
+    - 'Un triangolo inscritto in una **semicirconferenza** è rettangolo: l’angolo opposto al diametro misura 90°.'
+    - 'La **tangente** in un punto è perpendicolare al raggio che arriva in quel punto.'
+    - 'Ogni triangolo è inscrivibile in una circonferenza; un quadrilatero lo è se e solo se i suoi angoli opposti sono **supplementari**.'
+  esempio: 'Se l’angolo al centro su un arco misura 100°, ogni angolo alla circonferenza sullo stesso arco misura 50°.'
+---
+
+## Le parti della circonferenza
+
+Una **circonferenza** è l’insieme dei punti che hanno la stessa distanza, il **raggio** $r$, da un punto fisso, il **centro** $O$. Alcuni nomi utili:
+
+- una **corda** è un segmento che unisce due punti della circonferenza; la corda più lunga è il **diametro**, che passa per il centro e misura $2r$;
+- un **arco** è un pezzo di circonferenza fra due punti;
+- l’**asse** di una corda (la perpendicolare nel suo punto medio) passa sempre per il centro.
+
+Quest’ultima proprietà dà un modo per trovare il centro di una circonferenza disegnata: traccia due corde, poi i loro assi; il centro è dove si incontrano.
+
+## Retta e circonferenza
+
+Una retta può avere con una circonferenza due punti in comune (**secante**), uno solo (**tangente**) o nessuno (**esterna**). Tutto dipende dalla distanza $d$ della retta dal centro: $d < r$, $d = r$, $d > r$.
+
+La tangente ha una proprietà fondamentale: è **perpendicolare al raggio** nel punto di contatto. Da un punto esterno si possono tracciare due tangenti, e i due segmenti di tangente sono uguali.
+
+## Angoli al centro e alla circonferenza
+
+Un **angolo al centro** ha il vertice in $O$. Un **angolo alla circonferenza** ha il vertice su un punto della circonferenza e i lati che la tagliano. Se i due angoli «guardano» lo stesso arco, cioè **insistono** sullo stesso arco, vale il teorema più importante di questo capitolo:
+$$\text{angolo al centro} = 2 \cdot \text{angolo alla circonferenza}.$$
+
+Due conseguenze immediate:
+
+- tutti gli angoli alla circonferenza che insistono sullo stesso arco sono **uguali** tra loro;
+- se l’arco è una semicirconferenza, l’angolo al centro è piatto (180°), quindi ogni angolo alla circonferenza su di essa è **retto**.
+
+<Esempio titolo="Caso svolto: l’angolo nella semicirconferenza">
+Sia $AB$ un diametro e $C$ un altro punto della circonferenza. Dimostriamo che $\hat C = 90°$ senza usare il teorema generale.
+I segmenti $OA$, $OB$, $OC$ sono raggi, quindi uguali. I triangoli $AOC$ e $BOC$ sono **isosceli**.
+Chiama $\alpha$ gli angoli alla base di $AOC$ (in $A$ e in $C$) e $\beta$ quelli di $BOC$ (in $B$ e in $C$).
+Nel triangolo $ABC$ gli angoli sono $\alpha$, $\beta$ e $\alpha + \beta$; la loro somma è $180°$:
+$$\alpha + \beta + (\alpha + \beta) = 180° \quad\Rightarrow\quad \alpha + \beta = 90°.$$
+Quindi l’angolo in $C$, che è proprio $\alpha + \beta$, è retto.
+</Esempio>
+
+## Poligoni inscritti e circoscritti
+
+Un poligono è **inscritto** in una circonferenza se tutti i suoi vertici stanno sulla circonferenza; è **circoscritto** se tutti i suoi lati sono tangenti alla circonferenza.
+
+- **Ogni triangolo** è inscrivibile: il centro della circonferenza è il **circocentro**, dove si incontrano gli assi dei lati.
+- **Ogni triangolo** è anche circoscrivibile: il centro della circonferenza inscritta è l’**incentro**, dove si incontrano le bisettrici.
+- Un **quadrilatero** è inscrivibile se e solo se i suoi **angoli opposti sono supplementari**. Rettangoli e trapezi isosceli sì, rombi non quadrati no.
+- Un quadrilatero è circoscrivibile se e solo se le **somme dei lati opposti** sono uguali.
+
+## Poligoni regolari
+
+Ogni poligono regolare è sia inscrivibile sia circoscrivibile, e le due circonferenze hanno lo stesso centro. Il raggio di quella inscritta si chiama **apotema** $a$. L’area si calcola dividendo il poligono in triangoli con il vertice nel centro:
+$$\text{Area} = \frac{\text{perimetro} \cdot a}{2}.$$
+Nell’**esagono regolare** il lato è uguale al raggio della circonferenza circoscritta: l’esagono è fatto di sei triangoli equilateri. Per questo con il compasso, senza cambiarne l’apertura, si riporta il raggio sei volte e si chiude il giro.
+
+<Attenzione distrattore="sirena">
+La Sirena del Dopo canta: «L’arco su cui insiste l’angolo lo guardo dopo, intanto divido per due». Ma il teorema vale solo se l’angolo al centro e quello alla circonferenza insistono sullo **stesso** arco. Se prendi l’arco sbagliato (per esempio quello più grande, dall’altra parte) ottieni il supplementare, non l’angolo giusto.
+Prima di fare il calcolo, **segna l’arco** sul disegno con un colore. Due secondi adesso risparmiano un errore dopo.
+</Attenzione>
+
+<Storia titolo="Talete e il triangolo nella semicirconferenza">
+Il teorema dell’angolo nella semicirconferenza è tradizionalmente attribuito a Talete di Mileto (VI secolo a.C.). Secondo MacTutor, l’attribuzione si basa su un passo di Diogene Laerzio, scritto molti secoli dopo: citando una certa Pamfila, racconta che Talete fu il primo a inscrivere in un cerchio un triangolo rettangolo e che per la scoperta sacrificò un bue.
+Lo stesso Diogene ricorda però che altri attribuivano la scoperta a Pitagora. È un buon esempio di quanto sia incerta la storia della matematica più antica.
+</Storia>
+
+<Applicazioni voci={[
+  { ambito: "ingegneria", titolo: "Trovare il centro di un pezzo rotondo", testo: "Per trovare il centro di un disco, un tubo o un tronco si usa la squadra: l’angolo retto appoggiato al bordo individua un diametro; due diametri si incontrano nel centro." },
+  { ambito: "quotidiano", titolo: "Il posto migliore al cinema", testo: "Da tutti i punti di uno stesso arco di circonferenza che passa per i bordi dello schermo, lo schermo si vede sotto lo stesso angolo: è il teorema degli angoli alla circonferenza." },
+  { ambito: "natura", titolo: "Bulloni e alveari esagonali", testo: "Dadi e bulloni esagonali si costruiscono partendo da una circonferenza: sei lati uguali al raggio. Gli esagoni coprono il piano senza lasciare spazi." }
+]} />
+
+<Sfida domande={[
+  { testo: "Angolo al centro di 100°: angolo alla circonferenza sullo stesso arco?", risposta: 50, spiegazione: "È la metà." },
+  { testo: "Quanto misura un angolo inscritto in una semicirconferenza?", risposta: 90, spiegazione: "L’angolo al centro corrispondente è piatto." },
+  { testo: "La tangente forma con il raggio nel punto di contatto un angolo di…", risposta: 90, spiegazione: "Tangente e raggio sono perpendicolari." },
+  { testo: "Un quadrilatero inscritto ha un angolo di 70°. L’angolo opposto?", risposta: 110, spiegazione: "Gli opposti sono supplementari." },
+  { testo: "In un esagono regolare inscritto in un cerchio di raggio 5, il lato misura…", risposta: 5, spiegazione: "Il lato è uguale al raggio." }
+]} />
