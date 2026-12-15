@@ -3,6 +3,7 @@ import { defineConfig } from 'astro/config';
 import mdx from '@astrojs/mdx';
 import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
+import pwa from './src/pwa/integrazione.mjs';
 
 export default defineConfig({
   site: 'https://friendlymath.github.io',
@@ -16,5 +17,5 @@ export default defineConfig({
     remarkPlugins: [remarkMath],
     rehypePlugins: [rehypeKatex],
   },
-  integrations: [mdx()],
+  integrations: [mdx(), pwa()],
 });

@@ -1,0 +1,78 @@
+{
+  "id": "/",
+  "lang": "it",
+  "dir": "ltr",
+  "name": "FriendlyMath — la matematica per chiunque",
+  "short_name": "FriendlyMath",
+  "description": "La matematica per chiunque: un Libro da sfogliare e un Cammino da eroe. Funziona anche offline.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#e8d9b5",
+  "theme_color": "#2b1a10",
+  "categories": [
+    "education"
+  ],
+  "icons": [
+    {
+      "src": "/icone/icona-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icone/icona-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icone/icona-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/icone/icona-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Il Libro",
+      "url": "/libro/",
+      "icons": [
+        {
+          "src": "/icone/icona-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Il Cammino",
+      "url": "/cammino/",
+      "icons": [
+        {
+          "src": "/icone/icona-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "La Palestra",
+      "url": "/palestra/",
+      "icons": [
+        {
+          "src": "/icone/icona-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ]
+}

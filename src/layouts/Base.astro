@@ -9,6 +9,7 @@ import Intestazione from '../components/Intestazione.astro';
 import PiePagina from '../components/PiePagina.astro';
 import Promemoria from '../components/Promemoria.astro';
 import StrumentiStudio from '../components/StrumentiStudio.astro';
+import AvvisoApp from '../components/AvvisoApp.astro';
 import { TEXTURE } from '../lib/texture';
 import { linguaDa, percorsoBase, esisteInInglese, traduttore } from '../lib/lingua';
 const varTexture = `:root{${Object.entries(TEXTURE).map(([k, v]) => `--tx-${k}:url("${v}")`).join(';')}}`;
@@ -29,6 +30,13 @@ const titoloCompleto = titolo === 'FriendlyMath' ? titolo : `${titolo} · Friend
     <title>{titoloCompleto}</title>
     <meta name="description" content={descrizione} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="manifest" href={l === 'en' ? '/en/manifest.webmanifest' : '/manifest.webmanifest'} />
+    <meta name="theme-color" content="#2b1a10" />
+    <link rel="apple-touch-icon" href="/icone/apple-touch-icon.png" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="FriendlyMath" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
     {bilingue && <>
       <link rel="alternate" hreflang="it" href={new URL(base, Astro.site)} />
@@ -72,5 +80,6 @@ const titoloCompleto = titolo === 'FriendlyMath' ? titolo : `${titolo} · Friend
     <PiePagina />
     <Promemoria />
     <StrumentiStudio />
+    <AvvisoApp />
   </body>
 </html>

@@ -1,0 +1,133 @@
+---
+import Base from '../layouts/Base.astro';
+import { linguaDa, traduttore, href } from '../lib/lingua';
+const l = linguaDa(Astro.url);
+const t = traduttore(l);
+const h = (p: string) => href(l, p);
+---
+<Base titolo={t('L’app FriendlyMath', 'The FriendlyMath app')} descrizione={t('Installa FriendlyMath su PC, tablet e smartphone e usalo anche senza connessione.', 'Install FriendlyMath on your computer, tablet or phone and use it offline too.')}>
+  <section class="contenitore stretto app-pagina" data-lingua={l}>
+    <h1>📲 {t('L’app FriendlyMath', 'The FriendlyMath app')}</h1>
+    <p class="sottotitolo">{t('FriendlyMath si può installare come un’app: si apre dalla schermata Home o dal menu Start, a tutto schermo, e funziona anche senza internet. Non serve nessuno store, nessun account, ed è gratis.', 'FriendlyMath can be installed like an app: it opens from your Home screen or Start menu, full screen, and works without internet too. No store, no account, and it is free.')}</p>
+
+    <div class="scheda stato-app">
+      <p data-stato-installata hidden>✅ <b>{t('Stai già usando l’app installata.', 'You are already using the installed app.')}</b></p>
+      <p data-pulsante-installa hidden><button type="button" class="btn gioco grande" data-installa>📲 {t('Installa l’app', 'Install the app')}</button></p>
+      <p data-solo-ios hidden>🍏 <b>{t('Su iPhone e iPad', 'On iPhone and iPad')}:</b> {t('tocca', 'tap')} <b>{t('Condividi', 'Share')}</b> <span aria-hidden="true">(□↑)</span> → <b>{t('Aggiungi alla schermata Home', 'Add to Home Screen')}</b>. {t('Le istruzioni complete sono qui sotto.', 'Full instructions below.')}</p>
+      <p data-nessun-invito class="tenue">{t('Se qui sopra non compare il pulsante, il tuo browser si installa dal suo menu: trovi le istruzioni per ogni dispositivo qui sotto.', 'If no button appears above, your browser installs apps from its own menu: you will find instructions for each device below.')}</p>
+    </div>
+
+    <h2 id="come">{t('Come si installa', 'How to install it')}</h2>
+    <h3>🍏 {t('iPhone e iPad', 'iPhone and iPad')}</h3>
+    <ol>
+      <li>{t('Apri', 'Open')} <b>friendlymath.github.io</b> {t('con Safari (dalla versione 16.4 di iOS va bene anche un altro browser che abbia il pulsante Condividi).', 'in Safari (from iOS 16.4, another browser with a Share button works too).')}</li>
+      <li>{t('Tocca il pulsante', 'Tap the')} <b>{t('Condividi', 'Share')}</b> <span aria-hidden="true">(□↑)</span>{t(': su iPhone è in basso, su iPad in alto. Se non lo vedi, tocca prima i tre puntini «…».', ' button: at the bottom on iPhone, at the top on iPad. If you cannot see it, tap the “…” menu first.')}</li>
+      <li>{t('Scorri e scegli', 'Scroll down and choose')} <b>{t('Aggiungi alla schermata Home', 'Add to Home Screen')}</b>{t(', poi', ', then')} <b>{t('Aggiungi', 'Add')}</b>.</li>
+    </ol>
+    <h3>🤖 Android</h3>
+    <ol>
+      <li>{t('Apri il sito con Chrome (o Edge, Samsung Internet, Firefox).', 'Open the site in Chrome (or Edge, Samsung Internet, Firefox).')}</li>
+      <li>{t('Tocca il pulsante «Installa l’app» qui sopra, oppure il menu ⋮ →', 'Tap the “Install the app” button above, or the ⋮ menu →')} <b>{t('Installa app', 'Install app')}</b> {t('(in alcune versioni:', '(in some versions:')} <b>{t('Aggiungi a schermata Home', 'Add to Home screen')}</b>).</li>
+    </ol>
+    <h3>💻 {t('Computer (Windows, macOS, Linux, ChromeOS)', 'Computer (Windows, macOS, Linux, ChromeOS)')}</h3>
+    <ul>
+      <li><b>Chrome / Edge</b>: {t('il pulsante qui sopra, oppure l’icona di installazione a destra della barra degli indirizzi, oppure il menu →', 'the button above, or the install icon at the right of the address bar, or the menu →')} <b>{t('Trasmetti, salva e condividi → Installa pagina come app', 'Cast, save and share → Install page as app')}</b> {t('(Chrome) o', '(Chrome) or')} <b>{t('App → Installa questo sito come app', 'Apps → Install this site as an app')}</b> (Edge).</li>
+      <li><b>Safari {t('su Mac', 'on Mac')}</b> (macOS Sonoma {t('o successivo', 'or later')}): <b>File → {t('Aggiungi al Dock', 'Add to Dock')}</b>.</li>
+      <li><b>Firefox</b>: {t('sul computer l’installazione delle app web non è disponibile in tutte le versioni; se non trovi l’opzione, usa Chrome, Edge o Safari.', 'on computers, installing web apps is not available in every version; if you cannot find the option, use Chrome, Edge or Safari.')}</li>
+    </ul>
+    <p class="tenue">{t('I nomi dei menu possono cambiare un po’ da una versione all’altra del browser.', 'Menu names may change slightly between browser versions.')}</p>
+
+    <h2 id="offline">{t('Usarlo senza internet', 'Using it offline')}</h2>
+    <p>{t('Appena apri il sito, il browser salva la struttura base (home, Libro, Palestra, Mappe, Cammino, eroe e zaino). Ogni lezione, eserciziario o pagina che apri viene salvata da sola: la volta dopo si apre anche offline. Quando sei connesso vedi sempre la versione più recente.', 'As soon as you open the site, your browser saves the basic structure (home, Book, Training Ground, Maps, Quest, hero and backpack). Every lesson, exercise book or page you open is saved automatically, so next time it opens offline too. When you are online you always see the latest version.')}</p>
+    <div class="scheda scarica" data-scarica>
+      <h3>⬇️ {t('Scarica tutto per l’uso offline', 'Download everything for offline use')}</h3>
+      <p>{t('Salva in un colpo solo tutte le pagine in', 'Save every page in')} <b>{t('italiano', 'English')}</b> {t('con immagini e caratteri: circa', 'with images and fonts in one go: about')} <b data-peso>…</b>. {t('I PDF stampabili restano fuori: si salvano quando li apri. Meglio farlo con il Wi-Fi.', 'Printable PDFs are left out: they are saved when you open them. Best done on Wi-Fi.')}</p>
+      <p class="azioni-sc">
+        <button type="button" class="btn successo" data-avvia-scarica disabled>⬇️ {t('Scarica tutto', 'Download everything')}</button>
+        <button type="button" class="btn vuoto" data-ferma hidden>⏸️ {t('Ferma', 'Stop')}</button>
+      </p>
+      <progress data-barra max="1" value="0" hidden></progress>
+      <p data-esito role="status" aria-live="polite"></p>
+    </div>
+
+    <h2 id="spazio">{t('Spazio e privacy', 'Storage and privacy')}</h2>
+    <p>{t('Le copie offline stanno nella cache del browser, solo su questo dispositivo: non sono cookie, nessuno le riceve e non contengono i tuoi progressi. Spazio usato ora dal sito:', 'Offline copies live in your browser’s cache, only on this device: they are not cookies, nobody receives them and they do not contain your progress. Storage used by the site right now:')} <b data-usato>…</b>. <a href={h('/privacy/#offline')}>{t('Dettagli nella pagina Privacy', 'Details on the Privacy page')}</a>.</p>
+    <p><button type="button" class="btn vuoto" data-svuota>🗑️ {t('Cancella le copie offline', 'Delete offline copies')}</button> <span class="tenue">{t('(progressi, eroe e Pergamena restano)', '(progress, hero and Scroll are kept)')}</span></p>
+    <p class="tenue">{t('Disinstallare: come qualsiasi app (tieni premuta l’icona → Rimuovi; su computer dal menu dell’app). Anche cancellando i dati di navigazione del sito le copie offline spariscono.', 'To uninstall: like any app (long-press the icon → Remove; on a computer from the app’s menu). Clearing the site’s browsing data also removes the offline copies.')}</p>
+  </section>
+</Base>
+<script>
+  import { installa, installata, puoInstallare, suIOS, leggiElenco, scaricaTutto, scaricatoInfo, spazioUsato, svuota } from '../scripts/pwa';
+  const radice = document.querySelector<HTMLElement>('.app-pagina')!;
+  const en = radice.dataset.lingua === 'en';
+  const q = <T extends HTMLElement>(s: string) => radice.querySelector<T>(s)!;
+  const mb = (b: number) => `${(b / 1048576).toLocaleString(en ? 'en-GB' : 'it-IT', { maximumFractionDigits: 0 })} MB`;
+
+  const aggiornaStato = () => {
+    q('[data-stato-installata]').hidden = !installata();
+    q('[data-pulsante-installa]').hidden = installata() || !puoInstallare();
+    q('[data-solo-ios]').hidden = installata() || !suIOS();
+    q('[data-nessun-invito]').hidden = installata() || puoInstallare() || suIOS();
+  };
+  aggiornaStato();
+  document.addEventListener('friendlymath:installabile', aggiornaStato);
+  q('[data-installa]').addEventListener('click', () => installa().then(aggiornaStato));
+
+  const mostraUsato = async () => { const u = await spazioUsato(); q('[data-usato]').textContent = u === null ? (en ? 'not available' : 'non disponibile') : mb(u); };
+  mostraUsato();
+
+  const avviaBtn = q<HTMLButtonElement>('[data-avvia-scarica]'), ferma = q<HTMLButtonElement>('[data-ferma]');
+  const barra = q<HTMLProgressElement>('[data-barra]'), esito = q('[data-esito]');
+  const lingua = en ? 'en' : 'it';
+  if (!('caches' in window) || !('serviceWorker' in navigator)) {
+    q('[data-peso]').textContent = '—';
+    esito.textContent = en ? 'This browser does not support offline use.' : 'Questo browser non permette l’uso offline.';
+  } else {
+    leggiElenco().then((e) => {
+      q('[data-peso]').textContent = mb(e[lingua].byte);
+      avviaBtn.disabled = false;
+      const gia = scaricatoInfo();
+      if (gia?.lingua === lingua) {
+        const data = new Date(gia.data).toLocaleDateString(en ? 'en-GB' : 'it-IT');
+        esito.textContent = gia.versione === e.versione
+          ? (en ? `✅ Everything downloaded on ${data}.` : `✅ Tutto scaricato il ${data}.`)
+          : (en ? `The site has been updated since your download (${data}): download again to refresh it.` : `Il sito è cambiato dal tuo download (${data}): scarica di nuovo per aggiornarlo.`);
+      }
+    }).catch(() => { q('[data-peso]').textContent = '—'; esito.textContent = en ? 'You are offline: connect to download.' : 'Sei offline: connettiti per scaricare.'; });
+  }
+  let controllo: AbortController | null = null;
+  avviaBtn.addEventListener('click', async () => {
+    controllo = new AbortController();
+    avviaBtn.disabled = true; ferma.hidden = false; barra.hidden = false; barra.value = 0;
+    try { await navigator.storage?.persist?.(); } catch {}
+    try {
+      const { errori } = await scaricaTutto(lingua, (f, tot) => {
+        barra.value = f / tot;
+        esito.textContent = en ? `Downloading… ${f} of ${tot} files` : `Download in corso… ${f} di ${tot} file`;
+      }, controllo.signal);
+      esito.textContent = controllo.signal.aborted ? (en ? 'Paused: press Download to resume.' : 'In pausa: premi Scarica tutto per riprendere.')
+        : errori ? (en ? `Finished with ${errori} files missing: try again to complete.` : `Finito, ma mancano ${errori} file: riprova per completare.`)
+        : (en ? '✅ Done! The whole site now works offline.' : '✅ Fatto! Ora tutto il sito funziona anche offline.');
+    } catch {
+      esito.textContent = en ? 'Download failed: check your connection and try again.' : 'Download non riuscito: controlla la connessione e riprova.';
+    }
+    avviaBtn.disabled = false; ferma.hidden = true;
+    mostraUsato();
+  });
+  ferma.addEventListener('click', () => controllo?.abort());
+  q('[data-svuota]').addEventListener('click', async () => {
+    if (!confirm(en ? 'Delete all offline copies of the site from this device?' : 'Cancellare da questo dispositivo tutte le copie offline del sito?')) return;
+    await svuota();
+    esito.textContent = en ? 'Offline copies deleted.' : 'Copie offline cancellate.';
+    mostraUsato();
+  });
+</script>
+<style>
+  .app-pagina { padding-top: 1.2rem; }
+  .sottotitolo { font-size: 1.12rem; }
+  .stato-app p { margin: .3rem 0; }
+  .btn.grande { font-size: 1.15rem; }
+  .azioni-sc { display: flex; flex-wrap: wrap; gap: .4rem; }
+  .scarica progress { width: 100%; height: 1rem; accent-color: var(--successo); }
+  .app-pagina h3 { margin-top: 1.2rem; }
+</style>

@@ -1,0 +1,78 @@
+{
+  "id": "/en/",
+  "lang": "en",
+  "dir": "ltr",
+  "name": "FriendlyMath — maths for anyone",
+  "short_name": "FriendlyMath",
+  "description": "Maths for anyone: a Book to browse and a hero’s Quest. Works offline too.",
+  "start_url": "/en/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#e8d9b5",
+  "theme_color": "#2b1a10",
+  "categories": [
+    "education"
+  ],
+  "icons": [
+    {
+      "src": "/icone/icona-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icone/icona-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icone/icona-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/icone/icona-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "The Book",
+      "url": "/en/libro/",
+      "icons": [
+        {
+          "src": "/icone/icona-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "The Quest",
+      "url": "/en/cammino/",
+      "icons": [
+        {
+          "src": "/icone/icona-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "The Training Ground",
+      "url": "/en/palestra/",
+      "icons": [
+        {
+          "src": "/icone/icona-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ]
+}

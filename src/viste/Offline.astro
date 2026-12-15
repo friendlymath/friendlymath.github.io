@@ -1,0 +1,44 @@
+---
+import Base from '../layouts/Base.astro';
+import { linguaDa, traduttore, href } from '../lib/lingua';
+const l = linguaDa(Astro.url);
+const t = traduttore(l);
+const h = (p: string) => href(l, p);
+---
+<Base titolo={t('Sei offline', 'You are offline')} descrizione={t('Questa pagina non è ancora salvata sul dispositivo.', 'This page is not saved on your device yet.')}>
+  <section class="contenitore stretto offline-pagina" data-lingua={l}>
+    <h1>🌫️ {t('Sei offline', 'You are offline')}</h1>
+    <p class="sottotitolo">{t('La Nebbia ha coperto la strada: questa pagina non è ancora salvata su questo dispositivo. Quando torni online si aprirà normalmente.', 'The Fog has covered the road: this page is not saved on this device yet. It will open normally once you are back online.')}</p>
+    <p><a class="btn" href={h('/')}>🏠 {t('Home', 'Home')}</a> <a class="btn vuoto" href={h('/libro/')}>📖 {t('Il Libro', 'The Book')}</a> <a class="btn vuoto" href={h('/app/#offline')}>⬇️ {t('Scarica tutto per l’uso offline', 'Download everything for offline use')}</a></p>
+    <h2>{t('Pagine disponibili offline', 'Pages available offline')}</h2>
+    <ul class="salvate" data-salvate><li class="tenue">{t('Nessuna pagina trovata.', 'No pages found.')}</li></ul>
+  </section>
+</Base>
+<script>
+  // Elenca le pagine salvate nella cache del browser (solo su questo dispositivo).
+  const radice = document.querySelector<HTMLElement>('.offline-pagina')!;
+  const en = radice.dataset.lingua === 'en';
+  const lista = radice.querySelector<HTMLElement>('[data-salvate]')!;
+  (async () => {
+    if (!('caches' in window)) return;
+    const percorsi = new Set<string>();
+    for (const nome of await caches.keys()) {
+      if (!nome.startsWith('fm-base-') && nome !== 'fm-pagine') continue;
+      for (const r of await (await caches.open(nome)).keys()) {
+        const p = new URL(r.url).pathname;
+        if (p.endsWith('/') && !p.endsWith('/offline/') && (p === '/en/' || p.startsWith('/en/')) === en) percorsi.add(p);
+      }
+    }
+    if (!percorsi.size) return;
+    lista.replaceChildren(...[...percorsi].sort().map((p) => {
+      const li = document.createElement('li'), a = document.createElement('a');
+      a.href = p; a.textContent = decodeURIComponent((en ? p.slice(3) : p).replace(/^\/|\/$/g, '').replace(/\//g, ' › ').replace(/-/g, ' ')) || 'Home';
+      li.append(a); return li;
+    }));
+  })().catch(() => {});
+</script>
+<style>
+  .offline-pagina { padding-top: 1.2rem; }
+  .sottotitolo { font-size: 1.12rem; }
+  .salvate { columns: 2 16rem; }
+</style>

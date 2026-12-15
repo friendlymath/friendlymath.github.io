@@ -1,0 +1,18 @@
+---
+/** App installabile: registra il service worker (solo nel sito pubblicato) e mostra l'avviso "nuova versione disponibile". */
+import { linguaDa, traduttore } from '../lib/lingua';
+const t = traduttore(linguaDa(Astro.url));
+---
+<div class="nuova-versione" data-nuova-versione role="status" hidden>
+  <p>✨ <b>{t('Nuova versione disponibile', 'New version available')}</b> — {t('aggiorna per vedere le ultime pagine.', 'update to see the latest pages.')}</p>
+  <p class="azioni-nv"><button type="button" class="btn successo" data-aggiorna>🔄 {t('Aggiorna', 'Update')}</button> <button type="button" class="btn vuoto" data-chiudi>{t('Più tardi', 'Later')}</button></p>
+</div>
+<script>
+  import { avvia } from '../scripts/pwa';
+  if (import.meta.env.PROD) avvia();
+</script>
+<style>
+  .nuova-versione { position: fixed; left: 16px; right: 16px; top: 16px; max-width: 30rem; margin: 0 auto; z-index: 40; background: var(--superficie); border: 3px solid var(--successo); border-radius: var(--raggio); box-shadow: 0 16px 40px rgba(0,0,0,.25); padding: .7rem 1rem; }
+  .nuova-versione p { margin: .2rem 0; }
+  .azioni-nv { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .45rem !important; }
+</style>

@@ -44,6 +44,18 @@ const l = linguaDa(Astro.url);
     <p>Fonts, images and libraries are loaded from this same site, with no external services. Links to other sites (sources, further reading)
     only take you away from FriendlyMath when you click them: from there, those sites’ rules apply.</p>
 
+    <h2 id="offline">The app and offline copies</h2>
+    <p>FriendlyMath can be <a href="/en/app/">installed as an app</a> and works offline too. To do this, a small program in your browser (the <i>service worker</i>)
+    keeps <b>copies of the site’s public pages and files</b> in the browser’s <b>cache</b>: the basic structure as soon as you visit, then the pages you open,
+    and everything if you choose “Download everything”. These copies:</p>
+    <ul>
+      <li>stay <b>only on your device</b> and are not sent to anyone; the service worker only ever talks to this site;</li>
+      <li><b>are not cookies</b> and contain no data about you, no identifiers and none of your progress: only the same files anyone can download from the site;</li>
+      <li>are a <b>technical</b> tool, like your browser’s ordinary cache, used only to make pages open quickly and without a connection;</li>
+      <li>can be deleted whenever you like: “Delete offline copies” on the <a href="/en/app/">app page</a>, uninstalling the app, or clearing the site’s browsing data.</li>
+    </ul>
+    <p>Installing the app happens entirely in your browser or operating system: no store is involved and no account is needed.</p>
+
     <h2>Cookies and banner</h2>
     <p>FriendlyMath <b>sets no cookies</b> and uses no analytics, pixels, embedded videos or maps, or other tracking tools. It only uses the browser storage described above,
     which makes the features you ask for work (remembering progress, character and preferences): it is a <b>technical</b> tool.
@@ -58,6 +70,7 @@ const l = linguaDa(Astro.url);
     <h2>How long data is kept</h2>
     <ul>
       <li><b>Browser storage</b>: until you delete it (see below). The site owner can neither read nor delete it.</li>
+      <li><b>Offline copies</b> (browser cache): until you delete them or uninstall the app.</li>
       <li><b>Scrolls</b>: they are your files and last as long as you keep them.</li>
       <li><b>GitHub logs</b> (IP address): for the time set by GitHub in its privacy statement.</li>
       <li><b>Emails</b>: only as long as needed to reply, or until you ask me to delete them.</li>
@@ -72,6 +85,7 @@ const l = linguaDa(Astro.url);
     <ul>
       <li>In the <a href="/en/zaino/">Hero’s backpack</a>: “Start again from scratch”.</li>
       <li>On the <a href="/en/studio/">Your way of learning</a> page: “Delete my learning profile”.</li>
+      <li>On the <a href="/en/app/">app page</a>: “Delete offline copies”.</li>
       <li>Or clear this site’s browsing data in your browser settings.</li>
       <li>The Scrolls you downloaded are your own files: you can delete them whenever you like.</li>
     </ul>
@@ -118,6 +132,18 @@ const l = linguaDa(Astro.url);
     <p>Caratteri tipografici, immagini e librerie sono caricati dallo stesso sito, senza servizi esterni. I link verso altri siti (fonti, approfondimenti)
     portano fuori da FriendlyMath solo quando li clicchi: da lì valgono le regole di quei siti.</p>
 
+    <h2 id="offline">L’app e le copie offline</h2>
+    <p>FriendlyMath si può <a href="/app/">installare come app</a> e funziona anche offline. Per farlo, un piccolo programma del browser (il <i>service worker</i>)
+    conserva nella <b>cache</b> del browser delle <b>copie delle pagine e dei file pubblici del sito</b>: la struttura base appena lo visiti, poi le pagine che apri,
+    e tutto il sito se scegli «Scarica tutto». Queste copie:</p>
+    <ul>
+      <li>restano <b>solo sul tuo dispositivo</b> e non vengono inviate a nessuno; il service worker comunica solo con questo sito;</li>
+      <li><b>non sono cookie</b> e non contengono dati su di te, identificativi o progressi: solo gli stessi file che chiunque può scaricare dal sito;</li>
+      <li>sono uno strumento <b>tecnico</b>, come la normale cache del browser, che serve solo ad aprire le pagine in fretta e senza connessione;</li>
+      <li>si cancellano quando vuoi: «Cancella le copie offline» nella <a href="/app/">pagina dell’app</a>, disinstallando l’app o cancellando i dati di navigazione del sito.</li>
+    </ul>
+    <p>L’installazione dell’app avviene tutta nel tuo browser o sistema operativo: non passa da nessuno store e non serve un account.</p>
+
     <h2>Cookie e banner</h2>
     <p>FriendlyMath <b>non imposta cookie</b> e non usa analytics, pixel, video o mappe incorporati, né altri strumenti di tracciamento. Usa solo la memoria locale del browser descritta sopra,
     che serve a far funzionare ciò che chiedi tu (ricordare progressi, personaggio e preferenze): è uno strumento <b>tecnico</b>.
@@ -132,6 +158,7 @@ const l = linguaDa(Astro.url);
     <h2>Per quanto tempo restano i dati</h2>
     <ul>
       <li><b>Memoria del browser</b>: finché non la cancelli tu (vedi sotto). Il gestore del sito non può né leggerla né cancellarla.</li>
+      <li><b>Copie offline</b> (cache del browser): finché non le cancelli o disinstalli l’app.</li>
       <li><b>Pergamene</b>: sono file tuoi, restano finché li tieni.</li>
       <li><b>Registri di GitHub</b> (indirizzo IP): per il tempo stabilito da GitHub nella sua informativa.</li>
       <li><b>Email</b>: solo per il tempo necessario a risponderti, o fino a quando mi chiedi di cancellarle.</li>
@@ -146,6 +173,7 @@ const l = linguaDa(Astro.url);
     <ul>
       <li>Nello <a href="/zaino/">Zaino dell'eroe</a>: «Ricominciare da zero».</li>
       <li>Nella pagina <a href="/studio/">Il tuo modo di studiare</a>: «Cancella il mio profilo di studio».</li>
+      <li>Nella <a href="/app/">pagina dell’app</a>: «Cancella le copie offline».</li>
       <li>Oppure cancella i dati di navigazione di questo sito dalle impostazioni del browser.</li>
       <li>Le Pergamene che hai scaricato sono file tuoi: puoi eliminarle quando vuoi.</li>
     </ul>

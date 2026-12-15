@@ -8,7 +8,9 @@
     "build": "astro build",
     "preview": "astro preview",
     "test": "vitest run",
-    "pdf": "node scripts/pdf-esercizi.cjs"
+    "pdf": "node scripts/pdf-esercizi.cjs",
+    "icone": "node scripts/icone-pwa.mjs",
+    "verifica:pwa": "node scripts/verifica-pwa.mjs"
   },
   "dependencies": {
     "@astrojs/markdown-remark": "^7.3.10",
